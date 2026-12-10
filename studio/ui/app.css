@@ -1,4 +1,5 @@
 /* Студия: оформление в стиле app-starter (Midnight). Окно Студии само берёт цвета из токенов-аналогов ниже. */
+[hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
@@ -84,7 +85,8 @@ input[type=text]:focus{border-color:var(--acc)}
 
 .md{max-width:80ch;display:grid;gap:10px}
 .md h1,.md h2,.md h3{margin:12px 0 0;line-height:1.2}
-.md h1{font-size:24px}.md h2{font-size:20px}.md h3{font-size:16px}
+.md h1{font-size:24px}
+.proj .md h1{font-size:17px}.md h2{font-size:20px}.md h3{font-size:16px}
 .md p,.md ul,.md ol{margin:0}
 .md li{margin:4px 0}
 .md code{font:13px ui-monospace,monospace;background:var(--card2);padding:1px 6px;border-radius:6px}

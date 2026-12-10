@@ -6,6 +6,13 @@ const path = require('path');
 const { execFile } = require('child_process');
 const { loadCatalog } = require('./lib/catalog');
 
+// Своя папка настроек: %APPDATA%/Studio (Windows), ~/.config/Studio (Linux)
+app.setName('Studio');
+app.setPath('userData', path.join(app.getPath('appData'), 'Studio'));
+
+// DartPad (Flutter-превью) использует новые исключения WebAssembly
+app.commandLine.appendSwitch('js-flags', '--experimental-wasm-exnref');
+
 const DEFAULT_URL = 'https://github.com/somon101/starter-app.git';
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 const loadSettings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch { return {}; } };

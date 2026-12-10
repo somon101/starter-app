@@ -7,7 +7,10 @@
       const m = more.parentElement.querySelector('.menu');
       closeAll(m);
       m.hidden = !m.hidden;
-      if (!m.hidden) m.classList.toggle('menu--up', more.getBoundingClientRect().bottom + 200 > innerHeight);
+      if (!m.hidden) {
+        m.classList.remove('menu--up');
+        m.classList.toggle('menu--up', more.getBoundingClientRect().bottom + m.offsetHeight + 12 > innerHeight);
+      }
       return;
     }
     if (!e.target.closest('.menu') || e.target.closest('.mi')) closeAll();
