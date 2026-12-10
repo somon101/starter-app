@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Макеты (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D;--curve:cubic-bezier(.2,.9,.3,1.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);height:100%}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 14px}
+.logo b{width:30px;height:30px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:15px}
+.grp-t{font-size:13px;color:var(--mut);padding:14px 10px 4px}
+.nv{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:999px}
+.nv.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.nv .tag{margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;color:var(--run);background:color-mix(in srgb,var(--run) 18%,transparent)}
+.nv.on .tag{background:var(--onacc)}
+main{overflow:auto;height:100%;position:relative}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 28px;background:#0B0B0De6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 auto 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--ink);transition:transform .12s var(--curve)}
+.pill:active{transform:scale(.96)}
+.pill:hover{background:var(--card2)}
+.pill.sm{height:32px;padding:0 12px;font-size:13px}
+.icb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mut);padding:0}
+.icb:hover,.icb.on{color:var(--ink);background:var(--card2)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.seg button b{font-weight:600;opacity:.6}
+.body{padding:20px 28px 60px;display:grid;gap:16px}
+
+/* карточки макетов */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .18s,transform .18s var(--curve);text-align:left;padding:0}
+.mc:hover{border-color:#ffffff30}
+.mc:active{transform:scale(.985)}
+.thumb{position:relative;aspect-ratio:16/10;background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform-origin:0 0;pointer-events:none}
+.thumb .self{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;color:var(--mut);font-size:13px}
+.mi{padding:12px 16px 14px;display:grid;gap:4px}
+.mt{display:flex;align-items:center;gap:8px;font-weight:600}
+.mt span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md{font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;color:var(--mut);display:flex;gap:10px;margin-top:2px}
+.chip{flex:none;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.chip.ok{--c:var(--ok)}.chip.run{--c:var(--run)}.chip.bad{--c:var(--bad)}
+.new{position:absolute;top:10px;left:10px;z-index:2}
+.empty{padding:28px;border:1px dashed var(--line);border-radius:20px;color:var(--mut);text-align:center}
+
+/* просмотр макета */
+.view{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;animation:vin .22s var(--curve)}
+@keyframes vin{from{opacity:0;transform:scale(.98)}}
+.vbar{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
+.vbar h2{margin:0;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar .sp{margin-left:auto}
+.vwrap{flex:1;min-height:0;display:flex}
+.vstage{flex:1;min-width:0;display:grid;place-items:center;background:#060607;overflow:auto;padding:16px}
+.vstage iframe{border:0;background:var(--bg);border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:width .3s var(--curve),height .3s var(--curve)}
+.vside{width:320px;flex:none;border-left:1px solid var(--line);padding:16px;display:grid;align-content:start;gap:14px;overflow:auto;background:var(--card)}
+.vside h4{margin:0;font-size:13px;color:var(--mut);font-weight:600}
+.vside p{margin:0;font-size:14px;color:var(--mut)}
+.sts{display:flex;gap:6px;flex-wrap:wrap}
+.st{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font-size:13px;font-weight:600;cursor:pointer}
+.st.on{color:var(--c);border-color:color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.st[data-s=ok]{--c:var(--ok)}.st[data-s=run]{--c:var(--run)}.st[data-s=bad]{--c:var(--bad)}
+.note{width:100%;min-height:90px;resize:vertical;border-radius:15px;border:1px solid var(--line);background:var(--card2);padding:10px 12px;font-size:14px;outline:0}
+.files{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);display:grid;gap:4px;background:var(--card2);border-radius:14px;padding:10px 12px}
+.files b{color:var(--ink);font-weight:500}
+.hist{display:grid;gap:6px}
+.hv{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:var(--card2);cursor:pointer;border:1px solid transparent}
+.hv.on{border-color:var(--mut)}
+.hv span{color:var(--mut);margin-left:auto;font-size:12px}
+.code{flex:1;min-width:0;overflow:auto;background:var(--card2)}
+.code pre{margin:0;padding:14px 18px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.k-tag{color:#7AB7FF}.k-attr{color:#C9A7FF}.k-str{color:#8BD99E}.k-com{color:#6B7079;font-style:italic}
+.help{position:fixed;z-index:30;top:66px;right:28px;width:380px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 16px 40px #0008;display:grid;gap:10px;font-size:14px;color:var(--mut);transform-origin:top right;animation:pop .18s var(--curve)}
+.help b{color:var(--ink)}
+.help h4{margin:0;color:var(--ink);font-size:16px}
+.help ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.help code{font:12px ui-monospace,monospace;background:var(--card2);padding:1px 5px;border-radius:6px;color:var(--ink)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:40;padding:12px 20px;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:600;animation:up .22s var(--curve)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <div class="logo"><b>S</b>Студия</div>
+    <div class="grp-t">Компоненты</div>
+    <div class="nv">Кнопки</div>
+    <div class="nv">Переключатели</div>
+    <div class="grp-t">Шаблоны</div>
+    <div class="nv">Экран: задачи</div>
+    <div class="grp-t">Проекты</div>
+    <div class="nv">Проекты</div>
+    <div class="nv">Правила студии</div>
+    <div class="nv on">Макеты<span class="tag">1</span></div>
+  </nav>
+  <main>
+    <header class="top">
+      <h1>Макеты</h1>
+      <div class="seg" id="flt"></div>
+      <button class="icb" id="q" aria-label="Что это" title="Что это"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></button>
+    </header>
+    <div class="body"><div class="grid" id="grid"></div></div>
+  </main>
+</div>
+<div id="layer"></div>
+
+<script>
+const EMBED = location.search.includes('embed');
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const STN = { ok: 'Одобрен', run: 'Обсуждаем', bad: 'Отклонён' };
+const IC = {
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  pc: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+  tab: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',
+  ph: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/></svg>',
+  code: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  open: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>',
+  folder: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6h6l2 2h10v11H3z"/></svg>',
+  chat: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  self: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 4v16"/></svg>',
+};
+
+// Каждый макет хранится в репозитории: mockups/<id>/index.html + info.json
+const M = [
+  { id: 'artifacts', file: 'artifacts.html', title: 'Раздел «Макеты»', about: 'Все макеты из чата сохраняются в репозиторий и видны здесь живыми карточками: открыть, посмотреть как ПК/телефон, поставить статус, оставить заметку.', status: 'run', date: '10 дек', chat: 'https://claude.ai/artifact/', v: ['Первая версия'], fresh: true, self: true },
+  { id: 'rules', file: 'rules.html', title: 'Правила студии', about: 'Правила нумерованным списком по разделам: раскрыть, изменить каждую деталь, добавить «+ Правило». Подсказка за «?».', status: 'ok', date: '10 дек', chat: 'https://claude.ai/artifact/Pkzv6peptLZDBpHTvS8xJR', v: ['«Изменить» в строке заголовка', 'Первая версия'] },
+  { id: 'screens', file: 'screens.html', title: 'Экраны-телефоны', about: 'Шаблоны экранов показываются телефоном по размеру, по 3 в ряд. 5 вариантов экрана задач, всё внутри нажимается.', status: 'ok', date: '10 дек', chat: 'https://claude.ai/artifact/2fxdcLh8RDwKyE9hiMaoW8', v: ['3 в ряд', 'Первая версия'] },
+  { id: 'cards', file: 'cards.html', title: 'Компактные карточки', about: 'Карточка показывает только живой элемент. «Код» открывает вкладки Описание / HTML / CSS / Dart с подсветкой и копированием.', status: 'ok', date: '9 дек', chat: 'https://claude.ai/artifact/UFJR4JfxZK3EYKDDWzEiRP', v: ['Первая версия'] },
+  { id: 'studio', file: 'studio.html', title: 'Студия: первый вид', about: 'Первый макет Студии в стиле app-starter: меню слева, цвета и размеры, компоненты, проекты, обновления.', status: 'ok', date: '8 дек', chat: 'https://claude.ai/artifact/B491sB22rvBsfaFQrfaWvF', v: ['Первая версия'] },
+];
+const S = { flt: 'all', open: null, dev: 'pc', code: false, notes: {} };
+
+function filters() {
+  const n = (s) => M.filter((m) => s === 'all' || m.status === s).length;
+  document.getElementById('flt').innerHTML = [['all', 'Все'], ['run', 'Обсуждаем'], ['ok', 'Одобрены'], ['bad', 'Отклонены']]
+    .map(([k, t]) => `<button data-flt="${k}" class="${S.flt === k ? 'on' : ''}">${t} <b>${n(k)}</b></button>`).join('');
+}
+function grid() {
+  filters();
+  const list = M.filter((m) => S.flt === 'all' || m.status === S.flt);
+  const g = document.getElementById('grid');
+  g.innerHTML = list.map((m) => `<button class="mc" data-open="${m.id}">
+    <div class="thumb">${m.fresh ? '<span class="chip run new">новое</span>' : ''}${m.self || EMBED ? `<div class="self">${IC.self}Предпросмотр этого же раздела</div>` : `<iframe src="${m.file}" loading="lazy" tabindex="-1" title=""></iframe>`}</div>
+    <div class="mi"><div class="mt"><span>${esc(m.title)}</span><span class="chip ${m.status}">${STN[m.status]}</span></div>
+      <div class="md">${esc(m.about)}</div>
+      <div class="meta"><span>${m.date}</span><span>версий: ${m.v.length}</span><span>mockups/${m.id}/</span></div></div></button>`).join('')
+    || '<div class="empty">0 макетов в этом фильтре.</div>';
+  fit();
+}
+function fit() { document.querySelectorAll('.thumb iframe').forEach((f) => { f.style.transform = `scale(${f.parentElement.clientWidth / 1440})`; }); }
+addEventListener('resize', fit);
+
+function hl(src) {
+  return esc(src).replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="k-com">$1</span>')
+    .replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="k-tag">$2</span>')
+    .replace(/([\w-]+)=(&quot;[^&]*&quot;)/g, '<span class="k-attr">$1</span>=<span class="k-str">$2</span>');
+}
+const DEV = { pc: ['100%', '100%'], tab: ['820px', '1100px'], ph: ['390px', '780px'] };
+
+async function view() {
+  const m = M.find((x) => x.id === S.open);
+  if (!m) { document.getElementById('layer').innerHTML = ''; return; }
+  m.fresh = false;
+  const [w, h] = DEV[S.dev];
+  let code = '';
+  if (S.code) { try { code = await (await fetch(m.file)).text(); } catch { code = '<!-- Код не загрузился в этом окне -->'; } }
+  document.getElementById('layer').innerHTML = `<div class="view">
+    <div class="vbar"><button class="icb" data-close aria-label="Назад" title="Назад">${IC.back}</button><h2>${esc(m.title)}</h2><span class="chip ${m.status}">${STN[m.status]}</span>
+      <span class="sp"></span>
+      <div class="seg">${[['pc', 'ПК'], ['tab', 'Планшет'], ['ph', 'Телефон']].map(([k, t]) => `<button data-dev="${k}" class="${S.dev === k && !S.code ? 'on' : ''}">${IC[k]}${t}</button>`).join('')}<button data-code class="${S.code ? 'on' : ''}">${IC.code}Код</button></div>
+      <a class="pill sm" href="${m.file}" target="_blank" rel="noopener">${IC.open}Во весь экран</a></div>
+    <div class="vwrap">
+      ${S.code ? `<div class="code"><pre><code>${hl(code)}</code></pre></div>`
+        : `<div class="vstage"><iframe src="${m.self ? m.file + '?embed=1' : m.file}" title="${esc(m.title)}" style="width:${w};height:${h}"></iframe></div>`}
+      <aside class="vside">
+        <div><h4>Что это</h4><p>${esc(m.about)}</p></div>
+        <div><h4>Статус</h4><div class="sts" style="margin-top:6px">${Object.entries(STN).map(([k, t]) => `<button class="st ${m.status === k ? 'on' : ''}" data-s="${k}">${t}</button>`).join('')}</div></div>
+        <div><h4>Заметка</h4><textarea class="note" data-note placeholder="Что поправить. Агент прочитает это вместе с макетом." style="margin-top:6px">${esc(S.notes[m.id] || '')}</textarea></div>
+        <div><h4>Версии</h4><div class="hist" style="margin-top:6px">${m.v.map((v, i) => `<div class="hv ${i ? '' : 'on'}">${esc(v)}<span>${i ? 'раньше' : 'сейчас'}</span></div>`).join('')}</div></div>
+        <div><h4>Файлы</h4><div class="files" style="margin-top:6px"><b>mockups/${m.id}/</b><span>index.html</span><span>info.json</span></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pill sm" data-toast="Открылась папка mockups/${m.id}">${IC.folder}Открыть папку</button><a class="pill sm" href="${m.chat}" target="_blank" rel="noopener">${IC.chat}В чате</a></div>
+      </aside>
+    </div></div>`;
+  grid();
+}
+function toast(t) { document.querySelectorAll('.toast').forEach((x) => x.remove()); const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2000); }
+const helpHtml = `<div class="help" id="help"><h4>Что такое макеты</h4>
+  <span>Все макеты, которые агент делает в чате, <b>сами сохраняются в репозиторий</b> Студии. Здесь их видно живыми, как компоненты.</span>
+  <ul><li>Каждый макет: <code>mockups/&lt;id&gt;/index.html</code> и <code>info.json</code> (название, описание, статус, ссылка на чат).</li>
+  <li>Новый макет приходит как обычное «Обновление» и отмечается «новое».</li>
+  <li>Нажмите на карточку: макет откроется целиком, его можно смотреть как ПК, планшет или телефон и нажимать.</li>
+  <li><b>Статус</b> и <b>заметка</b> пишутся в info.json. Агент их читает: «Одобрен» значит можно делать в программе.</li></ul></div>`;
+
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let el;
+  const help = document.getElementById('help');
+  if (q('#q')) { if (help) { help.remove(); q('#q').classList.remove('on'); } else { document.body.insertAdjacentHTML('beforeend', helpHtml); q('#q').classList.add('on'); } return; }
+  if (help && !q('#help')) { help.remove(); document.getElementById('q').classList.remove('on'); }
+  if ((el = q('[data-flt]'))) { S.flt = el.dataset.flt; grid(); return; }
+  if ((el = q('[data-open]'))) { S.open = el.dataset.open; S.code = false; view(); return; }
+  if (q('[data-close]')) { S.open = null; view(); return; }
+  if ((el = q('[data-dev]'))) { S.dev = el.dataset.dev; S.code = false; view(); return; }
+  if (q('[data-code]')) { S.code = !S.code; view(); return; }
+  if ((el = q('[data-s]'))) { const m = M.find((x) => x.id === S.open); m.status = el.dataset.s; view(); toast('Статус: ' + STN[m.status] + ' (записано в info.json)'); return; }
+  if ((el = q('[data-toast]'))) toast(el.dataset.toast);
+});
+document.addEventListener('input', (e) => { if (e.target.matches('[data-note]')) S.notes[S.open] = e.target.value; });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { if (S.open) { S.open = null; view(); } const h = document.getElementById('help'); if (h) h.remove(); } });
+grid();
+</script>
+</body>
+</html>
