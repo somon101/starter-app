@@ -12,6 +12,7 @@ contextBridge.exposeInMainWorld('studio', {
   openUrl: (url) => ipcRenderer.invoke('open:url', url),
   createProject: (p) => ipcRenderer.invoke('project:create', p),
   addRule: (id, text) => ipcRenderer.invoke('project:rule', id, text),
+  saveComponent: (c, push) => ipcRenderer.invoke('component:save', c, push),
   pushProjects: () => ipcRenderer.invoke('projects:push'),
   onChanged: (fn) => ipcRenderer.on('changed', () => fn()),
   onUpdates: (fn) => ipcRenderer.on('updates', (_e, u) => fn(u)),

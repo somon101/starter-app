@@ -42,6 +42,10 @@
         "to": "studio-data/projects"
       },
       {
+        "from": "../previews",
+        "to": "studio-data/previews"
+      },
+      {
         "from": "../AGENTS.md",
         "to": "studio-data/AGENTS.md"
       }

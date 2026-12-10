@@ -3,7 +3,7 @@ name: Studio desktop
 on:
   workflow_dispatch:
   push:
-    paths: ['studio/**', 'library/**', 'tokens/**', 'tools/**', 'AGENTS.md', '.github/workflows/studio-desktop.yml']
+    paths: ['studio/**', 'library/**', 'previews/**', 'tokens/**', 'tools/**', 'AGENTS.md', '.github/workflows/studio-desktop.yml']
 
 jobs:
   check:

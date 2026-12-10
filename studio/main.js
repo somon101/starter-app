@@ -1,6 +1,6 @@
 // Студия для ПК (Electron). Читает репозиторий Студии, следит за изменениями,
 // проверяет и принимает обновления через git.
-const { app, BrowserWindow, ipcMain, dialog, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, protocol } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
@@ -12,6 +12,10 @@ app.setPath('userData', path.join(app.getPath('appData'), 'Studio'));
 
 // DartPad (Flutter-превью) использует новые исключения WebAssembly
 app.commandLine.appendSwitch('js-flags', '--experimental-wasm-exnref');
+
+// studio://app/... — файлы окна, studio://repo/... — папка Студии (нужно для Flutter-превью: wasm и fetch не работают с file://)
+protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.map': 'application/json', '.symbols': 'text/plain' };
 
 const DEFAULT_URL = 'https://github.com/somon101/starter-app.git';
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
@@ -174,13 +178,61 @@ ipcMain.handle('projects:push', async () => {
   }
 });
 
+// Новый компонент из окна «Новый компонент»: пишем library/<id>/ и (по желанию) отправляем в GitHub
+ipcMain.handle('component:save', async (_e, c, push) => {
+  const { root, kind } = source();
+  if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория в настройках.' };
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(c.id || '')) return { ok: false, error: 'Неверное имя папки.' };
+  const dir = path.join(root, 'library', c.id);
+  try {
+    const old = fs.existsSync(path.join(dir, 'info.json')) ? JSON.parse(fs.readFileSync(path.join(dir, 'info.json'), 'utf8')) : null;
+    const rel = (f) => path.join(dir, f);
+    const web = {};
+    const cssFile = (old && old.web && old.web.css) || `web/${c.id}.css`;
+    const jsFile = (old && old.web && old.web.js) || `web/${c.id}.js`;
+    const dartFile = (old && old.flutter) || `flutter/${c.id.replace(/-/g, '_')}.dart`;
+    fs.mkdirSync(rel('web'), { recursive: true });
+    fs.mkdirSync(path.dirname(rel(dartFile)), { recursive: true });
+    if (c.css.trim()) { fs.writeFileSync(rel(cssFile), c.css.replace(/\s*$/, '\n')); web.css = cssFile; } else if (fs.existsSync(rel(cssFile))) fs.rmSync(rel(cssFile));
+    if (c.js.trim()) { fs.writeFileSync(rel(jsFile), c.js.replace(/\s*$/, '\n')); web.js = jsFile; } else if (fs.existsSync(rel(jsFile))) fs.rmSync(rel(jsFile));
+    fs.writeFileSync(rel(dartFile), c.dart.replace(/\s*$/, '\n'));
+    const info = { title: c.title, section: c.section, order: c.order || 100 };
+    if (c.height) info.height = c.height;
+    if (c.wide) info.wide = true;
+    Object.assign(info, { about: c.about, rules: c.rules, uses: c.uses, web, flutter: dartFile, variants: c.variants.map((v) => ({ name: v.name, html: v.html, dart: v.dart })) });
+    fs.writeFileSync(rel('info.json'), JSON.stringify(info, null, 2) + '\n');
+  } catch (e) {
+    return { ok: false, error: 'Не удалось записать файлы: ' + e.message };
+  }
+  if (!push) return { ok: true };
+  try {
+    await git(['add', '--', path.join('library', c.id)], root);
+    await git(['commit', '-m', `Студия: компонент «${c.title}» (${c.id})`, '--', path.join('library', c.id)], root);
+    await git(['push'], root);
+    return { ok: true, pushed: true };
+  } catch (e) {
+    return { ok: true, pushError: e.message };
+  }
+});
+
 app.whenReady().then(() => {
+  protocol.handle('studio', (req) => {
+    const u = new URL(req.url);
+    const base = u.hostname === 'app' ? __dirname : u.hostname === 'repo' ? source().root : null;
+    if (!base) return new Response('Not found', { status: 404 });
+    const file = path.resolve(base, '.' + decodeURIComponent(u.pathname));
+    if (file !== base && !file.startsWith(base + path.sep)) return new Response('Forbidden', { status: 403 });
+    if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return new Response('Not found', { status: 404 });
+    const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    return new Response(fs.readFileSync(file), { headers: { 'content-type': type, 'cache-control': 'no-cache' } });
+  });
+
   win = new BrowserWindow({
     width: 1360, height: 880, minWidth: 900, minHeight: 600,
     backgroundColor: '#0B0B0D', title: 'Студия', autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   });
-  win.loadFile(path.join(__dirname, 'ui', 'index.html'));
+  win.loadURL('studio://app/ui/index.html');
   // ссылки наружу — в браузер
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https:\/\//.test(url)) shell.openExternal(url); return { action: 'deny' }; });
   setTimeout(poll, 3000);

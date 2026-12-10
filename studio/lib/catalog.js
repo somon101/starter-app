@@ -2,6 +2,7 @@
 // Используется и приложением (Electron), и скриптом tools/build.js.
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { dartProgram } = require('./dart-program');
 
 const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
@@ -135,7 +136,30 @@ function loadCatalog(root) {
     try { meta = JSON.parse(read(path.join(dir, 'project.json')) || '{}'); } catch {}
     cat.projects.push({ id, name: meta.name || id, platform: meta.platform || '', uses: meta.uses || [], rules: read(path.join(dir, 'RULES.md')) || '' });
   }
+  for (const c of cat.components) c.dartHash = dartHash(cat, c);
+  let pv = null;
+  try { pv = JSON.parse(read(path.join(root, 'previews/flutter/manifest.json')) || 'null'); } catch {}
+  cat.flutterPreview = pv ? { built: pv.built, components: pv.components || {} } : null;
   return cat;
+}
+
+// Отпечаток Dart-части компонента: меняется, если поменялись токены, его Dart-код, код его uses или примеры.
+// По нему Студия понимает, что Flutter-превью устарело и его надо пересобрать.
+function dartHash(cat, comp) {
+  const h = crypto.createHash('sha1');
+  h.update(cat.tokens.dart);
+  const seen = new Set();
+  const add = (id) => {
+    if (seen.has(id)) return;
+    seen.add(id);
+    const c = cat.components.find((x) => x.id === id);
+    if (!c) return;
+    (c.uses || []).forEach(add);
+    h.update(id + '\n' + (c.flutter ? c.flutter.code : ''));
+  };
+  add(comp.id);
+  for (const v of comp.variants) h.update('\n#' + (v.dart || ''));
+  return h.digest('hex').slice(0, 16);
 }
 
 // Пишет сгенерированные токены в library/_tokens (их копируют в приложения)
@@ -146,4 +170,4 @@ function writeTokens(root, cat) {
   fs.writeFileSync(path.join(out, 'tokens.dart'), cat.tokens.dart);
 }
 
-module.exports = { loadCatalog, writeTokens, dartProgram, tokensCss, tokensDart };
+module.exports = { loadCatalog, writeTokens, dartProgram, tokensCss, tokensDart, dartHash };

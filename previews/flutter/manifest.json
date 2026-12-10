@@ -1,0 +1,15 @@
+{
+  "built": "2026-12-10T18:12:32.901Z",
+  "flutter": "Flutter 3.50.2 • channel stable • https://github.com/flutter/flutter.git",
+  "components": {
+    "bottom-nav": "3ceb21bebd0b1eb2",
+    "button": "b0acd51cc3d3d902",
+    "chip": "5cfb3137e711e093",
+    "field": "210a92294af30c0a",
+    "list": "6f4c5558d05d4de3",
+    "menu": "49d04aa9473886b5",
+    "screen-tasks": "d4c85b06666615b1",
+    "toast": "85fbb526e9024bfa",
+    "toggle": "7c13023226a7e62c"
+  }
+}

@@ -1,0 +1,1 @@
+Inter — шрифт Rasmus Andersson, лицензия SIL Open Font License 1.1 (https://openfontlicense.org). Используется только для Flutter-превью Студии.

@@ -3,6 +3,7 @@
 const desk = window.studio || null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const hl = window.highlight;
 
 const IC = {
   palette: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/>',
@@ -11,17 +12,21 @@ const IC = {
   shield: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
   check: '<path d="M5 12l5 5 9-10"/>', play: '<path d="M7 4l13 8-13 8z"/>', plus: '<path d="M12 5v14M5 12h14"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
   sync: '<path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', open: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
 };
 document.head.insertAdjacentHTML('beforeend', '<style>' + Object.entries(IC).map(([k, p]) =>
   `.ic-${k}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)}")}`).join('') + '</style>');
 const ic = (k) => `<span class="ic ic-${k}"></span>`;
+window.studioIcon = ic;
 
 const SECTION_ICON = { 'Компоненты': 'box', 'Анимации': 'motion', 'Стилизация': 'motion', 'Шаблоны': 'screen' };
 const SECTION_ORDER = ['Компоненты', 'Стилизация', 'Анимации', 'Шаблоны'];
 const pref = (k, d) => { try { return localStorage.getItem('studio.' + k) || d; } catch { return d; } };
 const setPref = (k, v) => { try { localStorage.setItem('studio.' + k, v); } catch {} };
+const FLUTTER_BASE = desk ? 'studio://repo/previews/flutter/' : new URL('../../previews/flutter/', location.href).href;
 
-const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), tab: {}, upd: null, marks: {}, running: {} };
+const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {} };
+window.Studio = S;
 
 // ---------- данные ----------
 async function load() {
@@ -36,12 +41,15 @@ async function load() {
 }
 const comps = () => S.cat.components;
 const comp = (id) => comps().find((c) => c.id === id);
+function sections() {
+  return [...new Set(comps().map((c) => c.section))].sort((a, b) => (SECTION_ORDER.indexOf(a) + 99) % 99 - (SECTION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
+}
 function pages() {
   const list = [{ id: 'colors', g: 'Основа', t: 'Цвета и размеры', i: 'palette' }];
-  const secs = [...new Set(comps().map((c) => c.section))].sort((a, b) => (SECTION_ORDER.indexOf(a) + 99) % 99 - (SECTION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
-  for (const s of secs) comps().filter((c) => c.section === s).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
+  for (const s of sections()) comps().filter((c) => c.section === s).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
     .forEach((c) => list.push({ id: c.id, g: s, t: c.title, i: SECTION_ICON[s] || 'box' }));
   list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' });
+  if (desk) list.push({ id: 'new', g: '', t: 'Новый компонент', i: 'newc', hidden: true });
   return list;
 }
 
@@ -55,59 +63,105 @@ function webParts(c, seen = new Set()) {
   if (c.web.js) js += '\n;' + c.web.js.code;
   return { css, js };
 }
-function previewDoc(c, v) {
-  const { css, js } = webParts(c);
-  return `<!DOCTYPE html><html data-theme="${S.pv}"><head><meta charset="utf-8">
+function previewDoc(c, html, theme, parts) {
+  const { css, js } = parts || webParts(c);
+  return `<!DOCTYPE html><html data-theme="${theme}"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>${S.cat.tokens.css}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
-body{min-height:100vh;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
-${css}</style></head><body>${v.html}<script>${js.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
+body{min-height:100vh;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+${css}</style></head><body>${html}<script>${js.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
+}
+window.studioPreviewDoc = previewDoc;
+
+// ---------- Flutter-превью: собрано ли ----------
+function flutterState(c) {
+  const pv = S.cat.flutterPreview;
+  if (!pv || !pv.components[c.id]) return 'none';
+  return pv.components[c.id] === c.dartHash ? 'ok' : 'stale';
 }
 
-// ---------- код карточки ----------
-function codeTabs(c, v) {
-  if (S.plat === 'html') {
-    const t = [['Пример', v.html]];
-    if (c.web.css) t.push([c.web.css.file.split('/').pop(), c.web.css.code]);
-    if (c.web.js) t.push([c.web.js.file.split('/').pop(), c.web.js.code]);
-    t.push(['tokens.css', S.cat.tokens.css]);
-    return t;
-  }
-  const t = [['Пример', v.dart]];
-  if (c.flutter) t.push([c.flutter.file.split('/').pop(), c.flutter.code]);
-  t.push(['tokens.dart', S.cat.tokens.dart]);
-  t.push(['Файл для DartPad', window.dartProgram(S.cat, c, v.dart, S.pv)]);
+// ---------- карточка ----------
+function tabsOf(c, v) {
+  const t = [['Описание', null, null], ['HTML', v.html, 'html']];
+  if (c.web.css) t.push(['CSS', c.web.css.code, 'css']);
+  if (c.web.js) t.push(['JS', c.web.js.code, 'js']);
+  t.push(['Dart', v.dart, 'dart']);
+  if (c.flutter) t.push([c.flutter.file.split('/').pop(), c.flutter.code, 'dart']);
   return t;
 }
+const stageH = (c) => (c.wide ? 720 : c.height || 252);
 
-function card(c, v, k) {
-  const key = `${c.id}:${k}:${S.plat}`;
-  const tabs = codeTabs(c, v);
-  const ti = Math.min(S.tab[key] || 0, tabs.length - 1);
-  let stage;
+function cardHtml(c, v, k) {
+  const key = `${c.id}:${k}`;
+  const t = S.open[key];
+  const tabs = tabsOf(c, v);
+  const cur = tabs.find((x) => x[0] === t) || tabs[0];
+  const head = `<div class="ch"><span class="nm">${esc(v.name)}</span>${S.plat === 'dart' && flutterState(c) === 'stale' ? '<span class="tag mod">устарело</span>' : ''}<span class="sp"></span>
+    ${t ? `${cur[1] != null ? `<button class="icb" data-copy="${key}" title="Копировать" aria-label="Копировать">${ic('copy')}</button>` : ''}<button class="icb" data-close="${key}" title="Закрыть" aria-label="Закрыть">${ic('x')}</button>`
+      : `<button class="pill sm" data-code="${key}">${ic('code')}Код</button>`}</div>`;
+  const back = t ? `<div class="back" style="height:${stageH(c)}px"><div class="tabs">${tabs.map((x) => `<button data-tab="${key}" data-t="${esc(x[0])}" class="${x[0] === cur[0] ? 'on' : ''}">${esc(x[0])}</button>`).join('')}</div>
+    <div class="pane">${cur[1] == null ? infoHtml(c) : `<pre><code>${hl(cur[1], cur[2])}</code></pre>`}</div></div>` : '';
+  return `<div class="card${c.wide ? ' wide' : ''}" data-card="${key}">${head}${back}<div class="stagebox" data-k="${k}"${t ? ' hidden' : ''}></div></div>`;
+}
+
+function infoHtml(c) {
+  const files = [c.web.css && c.web.css.file, c.web.js && c.web.js.file, c.flutter && c.flutter.file].filter(Boolean);
+  return `<div class="info"><p>${esc(c.about)}</p>
+    ${c.rules.length ? `<b>Правила</b><ul>${c.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+    ${c.uses.length ? `<p>Использует: ${c.uses.map((u) => esc((comp(u) || {}).title || u)).join(', ')}</p>` : ''}
+    <small>Файлы: library/${esc(c.id)}/info.json, ${files.map((f) => esc(f.replace(`library/${c.id}/`, ''))).join(', ')}</small></div>`;
+}
+
+// создаёт живой элемент в карточке (один раз; при открытии кода он не пересоздаётся)
+function makeStage(c, v, k) {
+  const h = stageH(c);
   if (S.plat === 'html') {
-    stage = `<iframe class="stage${S.pv === 'light' ? ' lt' : ''}" sandbox="allow-scripts" title="${esc(v.name)}" style="height:${c.wide ? 720 : c.height || 210}px" data-doc="${k}"></iframe>`;
-  } else if (S.running[key]) {
-    stage = `<iframe class="dartpad" src="https://dartpad.dev/?embed=true&theme=${S.pv}" data-dart="${k}" allow="clipboard-write" title="DartPad"></iframe>
-      <div class="hint">${ic('play')}Нажмите <b>Run</b> справа вверху в DartPad: код компонента уже вставлен. Первый запуск 10–40 с.</div>`;
-  } else {
-    stage = `<div class="dart${S.pv === 'light' ? ' lt' : ''}"><div>Настоящий Flutter-виджет соберёт DartPad (нужен интернет)</div><div><button class="pill acc" data-run="${k}">${ic('play')}Запустить во Flutter</button></div></div>`;
+    const f = document.createElement('iframe');
+    f.className = 'stage';
+    f.setAttribute('sandbox', 'allow-scripts');
+    f.title = v.name;
+    f.style.height = h + 'px';
+    f.srcdoc = previewDoc(c, v.html, S.pv);
+    return f;
   }
-  return `<div class="card${c.wide || S.plat === 'dart' ? ' wide' : ''}">
-    <div class="card-h">${esc(v.name)}<small>${esc(S.plat === 'html' ? (c.web.css ? c.web.css.file.replace(/\.css$/, '') : '') : (c.flutter ? c.flutter.file : ''))}</small></div>
-    ${stage}
-    <div class="code"><div class="code-b"><div class="tabs">${tabs.map((t, i) => `<button data-tab="${key}" data-i="${i}" class="${i === ti ? 'on' : ''}">${esc(t[0])}</button>`).join('')}</div>
-      <button class="pill sm" data-copy="${k}">${ic('copy')}<span>Копировать</span></button></div>
-      <pre><code data-code="${k}"></code></pre></div>
-  </div>`;
+  const d = document.createElement('div');
+  d.className = 'fstage';
+  d.style.height = h + 'px';
+  const st = flutterState(c);
+  if (st === 'none') {
+    d.innerHTML = `<div class="fmsg">${ic('sync')}<b>Flutter-превью ещё не собрано</b><span>Соберётся в GitHub Actions за 2–3 минуты после отправки, затем «Проверить обновления → Принять».</span></div>`;
+    return d;
+  }
+  d.innerHTML = '<div class="fmsg"><span class="spin"></span></div>';
+  queueMicrotask(() => window.StudioFlutter.mount(FLUTTER_BASE, d, { c: c.id, v: k, theme: S.pv })
+    .then(() => { const m = d.querySelector('.fmsg'); if (m) m.remove(); })
+    .catch((e) => { d.innerHTML = `<div class="fmsg"><b>Flutter-превью недоступно</b><span>${esc(desk ? e.message : 'Откройте Студию в программе для ПК.')}</span></div>`; }));
+  return d;
+}
+
+function redrawCard(key) {
+  const [id, k] = key.split(':');
+  const c = comp(id), old = document.querySelector(`[data-card="${CSS.escape(key)}"]`);
+  if (!c || !old) return;
+  const stage = old.querySelector('.stagebox');
+  const tmp = document.createElement('div');
+  tmp.innerHTML = cardHtml(c, c.variants[+k], +k);
+  const nc = tmp.firstElementChild;
+  stage.hidden = !!S.open[key];
+  nc.querySelector('.stagebox').replaceWith(stage);
+  old.replaceWith(nc);
 }
 
 // ---------- страницы ----------
 function navHtml() {
   let g = '', h = '<div class="logo"><b>S</b>Студия</div>';
   for (const p of pages()) {
-    if (p.g !== g) { g = p.g; h += `<div class="grp-t">${esc(g)}</div>`; }
+    if (p.hidden) continue;
+    if (p.g !== g) {
+      if (p.g === 'Проекты') h += newBtn();
+      g = p.g; h += `<div class="grp-t">${esc(g)}</div>`;
+    }
     const m = S.marks[p.id];
     const tag = m ? `<span class="tag ${m === 'new' ? '' : 'mod'}">${m === 'new' ? 'новое' : 'обновлено'}</span>` : '';
     h += `<button class="nv${p.id === S.page ? ' on' : ''}" data-go="${esc(p.id)}">${ic(p.i)}<span class="lb">${esc(p.t)}</span>${tag}</button>`;
@@ -117,17 +171,23 @@ function navHtml() {
   h += `<div class="src">Источник<b>${esc(where)}</b>${s.git ? `<span>ветка ${esc(s.branch)}</span>` : ''}${desk ? `<button class="pill sm" data-act="settings">${ic('gear')}Настройки</button>` : ''}</div>`;
   return h;
 }
+function newBtn() {
+  return desk && S.cat.source.kind === 'repo' ? `<button class="nv add${S.page === 'new' ? ' on' : ''}" data-go="new">${ic('newc')}<span class="lb">Новый компонент</span></button>` : '';
+}
 
 function updButton() {
   const b = $('upd');
   if (!desk || !S.cat.source.git) { b.hidden = true; return; }
   b.hidden = false;
   const n = S.upd && S.upd.ok ? S.upd.changes.length : 0;
-  b.className = 'pill' + (n ? ' acc' : '');
-  b.innerHTML = n ? `<span class="dot"></span>Обновление · ${n}` : `${ic('sync')}Проверить обновления`;
+  b.className = n ? 'pill acc' : 'icb big';
+  b.title = n ? '' : 'Проверить обновления';
+  b.setAttribute('aria-label', n ? 'Обновление' : 'Проверить обновления');
+  b.innerHTML = n ? `<span class="dot"></span>Обновление · ${n}` : ic('sync');
 }
 
 function render() {
+  window.StudioFlutter && window.StudioFlutter.sweep(true);
   const all = pages();
   if (!all.some((p) => p.id === S.page)) S.page = 'button';
   if (!all.some((p) => p.id === S.page)) S.page = all[0].id;
@@ -135,40 +195,27 @@ function render() {
   $('side').innerHTML = navHtml();
   $('ttl').textContent = p.t;
   document.title = p.t + ' · Студия';
-  const isComp = !!comp(p.id);
-  $('plat').style.display = isComp || p.id === 'colors' ? '' : 'none';
-  $('pvt').style.display = isComp ? '' : 'none';
+  const c = comp(p.id);
+  $('acts').innerHTML = c && desk && S.cat.source.kind === 'repo'
+    ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>` : '';
+  $('plat').style.display = c || p.id === 'colors' ? '' : 'none';
+  $('pvt').style.display = c ? '' : 'none';
   document.querySelectorAll('[data-plat]').forEach((b) => b.classList.toggle('on', b.dataset.plat === S.plat));
   document.querySelectorAll('[data-pv]').forEach((b) => b.classList.toggle('on', b.dataset.pv === S.pv));
   updButton();
   const B = $('body');
-  if (p.id === 'colors') B.innerHTML = colorsPage();
+  if (p.id === 'colors') { B.innerHTML = colorsPage(); B.querySelector('[data-tokcode]').innerHTML = hl(S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart, S.plat === 'html' ? 'css' : 'dart'); }
   else if (p.id === 'projects') B.innerHTML = projectsPage();
   else if (p.id === 'rules') B.innerHTML = `<p class="lead">Обязательны для каждого агента и каждого проекта. Файл <b>AGENTS.md</b> в корне Студии: дописывайте сами или просите агента.</p><div class="md">${md(S.cat.rules)}</div>`;
-  else B.innerHTML = compPage(comp(p.id));
-  fill();
+  else if (p.id === 'new') window.StudioEditor.render(B, S, desk);
+  else compPage(B, c);
 }
 
-function compPage(c) {
-  const actions = desk && S.cat.source.kind === 'repo' ? `<button class="pill sm" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>` : '';
-  return `<p class="lead">${esc(c.about)}</p>
-    <div class="bar"><ul class="rules">${c.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${actions}</div>
-    ${c.uses.length ? `<p class="note">Использует: ${c.uses.map((u) => esc((comp(u) || {}).title || u)).join(', ')}</p>` : ''}
-    <div class="grid${S.plat === 'dart' ? ' one' : ''}">${c.variants.map((v, k) => card(c, v, k)).join('') || '<div class="empty">В info.json нет вариантов</div>'}</div>`;
-}
-
-// вставляет код и превью после отрисовки (textContent — без разметки)
-function fill() {
-  const c = comp(S.page);
-  const B = $('body');
-  if (c) {
-    B.querySelectorAll('[data-doc]').forEach((f) => { f.srcdoc = previewDoc(c, c.variants[+f.dataset.doc]); });
-    B.querySelectorAll('[data-code]').forEach((el) => {
-      const k = +el.dataset.code, key = `${c.id}:${k}:${S.plat}`, tabs = codeTabs(c, c.variants[k]);
-      el.textContent = tabs[Math.min(S.tab[key] || 0, tabs.length - 1)][1];
-    });
-  }
-  B.querySelectorAll('[data-tokcode]').forEach((el) => { el.textContent = S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart; });
+function compPage(B, c) {
+  const note = S.plat === 'dart' && flutterState(c) === 'stale'
+    ? '<p class="note">Dart-код изменился, а Flutter-превью ещё старое: новое соберётся в GitHub Actions. Код во вкладках уже новый.</p>' : '';
+  B.innerHTML = `${note}<div class="grid">${c.variants.map((v, k) => cardHtml(c, v, k)).join('') || '<div class="empty">В info.json нет вариантов</div>'}</div>`;
+  B.querySelectorAll('.stagebox').forEach((box) => { const k = +box.dataset.k; box.append(makeStage(c, c.variants[k], k)); });
 }
 
 function colorsPage() {
@@ -182,8 +229,8 @@ function colorsPage() {
     <div class="kv">${Object.entries(t.radius).map(([k, v]) => `<span>Скругление ${esc(k)} <b>${esc(v)}</b></span>`).join('')}
       ${Object.entries(t.space).map(([k, v]) => `<span>Отступ ${esc(k)} <b>${esc(v)}</b></span>`).join('')}
       <span>Шрифт <b>${esc(t.font.family)}</b></span><span>Анимация <b>${esc(t.motion.normal)} мс</b></span></div>
-    <div class="card"><div class="code" style="border:0"><div class="code-b"><div class="tabs"><button class="on">${S.plat === 'html' ? 'tokens.css' : 'tokens.dart'}</button></div>
-      <button class="pill sm" data-copytok="1">${ic('copy')}<span>Копировать</span></button></div><pre><code data-tokcode="1"></code></pre></div></div>`;
+    <div class="card"><div class="ch"><span class="nm">${S.plat === 'html' ? 'tokens.css' : 'tokens.dart'}</span><span class="sp"></span><button class="icb" data-copytok="1" title="Копировать">${ic('copy')}</button></div>
+      <div class="pane" style="max-height:420px"><pre><code data-tokcode="1"></code></pre></div></div>`;
 }
 
 function projectsPage() {
@@ -211,7 +258,7 @@ function md(src) {
   const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } if (list) { out.push(`<${list.t}>${list.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${list.t}>`); list = null; } };
   for (let i = 0; i < lines.length; i++) {
     const l = lines[i];
-    if (/^```/.test(l)) { flush(); const buf = []; while (++i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i]); out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
+    if (/^```/.test(l)) { flush(); const lang = l.slice(3).trim(); const buf = []; while (++i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i]); out.push(`<pre><code>${hl(buf.join('\n'), lang)}</code></pre>`); continue; }
     let m;
     if ((m = l.match(/^(#{1,3})\s+(.*)/))) { flush(); out.push(`<h${m[1].length}>${inline(m[2])}</h${m[1].length}>`); continue; }
     if ((m = l.match(/^\s*([-*]|\d+\.)\s+(.*)/))) { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } const t = /\d/.test(m[1]) ? 'ol' : 'ul'; if (!list || list.t !== t) { flush(); list = { t, items: [] }; } list.items.push(m[2]); continue; }
@@ -225,6 +272,7 @@ function md(src) {
 
 // ---------- окна ----------
 function toast(t) { document.querySelectorAll('.stoast').forEach((x) => x.remove()); const e = document.createElement('div'); e.className = 'stoast'; e.textContent = t; document.body.append(e); setTimeout(() => e.remove(), 2600); }
+window.studioToast = toast;
 const closeLayer = () => { $('layer').innerHTML = ''; };
 const dialog = (html) => { $('layer').innerHTML = `<div class="ov" data-act="close"><div class="dlg" role="dialog">${html}</div></div>`; };
 
@@ -236,7 +284,7 @@ function updDialog() {
   dialog(`<h2>Пришли изменения · ${u.behind} ${u.behind === 1 ? 'коммит' : 'коммитов'}</h2>
     <div class="cm">${u.commits.slice(0, 6).map((c) => `<span><b>${esc(c.msg)}</b> · ${esc(c.who)}, ${esc(c.when)} · ${esc(c.hash)}</span>`).join('')}</div>
     ${u.changes.map((g) => `<div class="chg"><em class="${g.kind}">${kindName[g.kind]}</em><div><b>${esc(g.key.startsWith('c:') ? ((comp(g.title) || {}).title || g.title) : g.title)}</b><small>${esc(g.files.slice(0, 4).join(', '))}${g.files.length > 4 ? ' …' : ''}</small></div></div>`).join('')}
-    <p class="note">«Принять» скачает эти изменения в папку Студии (git merge), и они сразу появятся здесь. Dart-код показывается через DartPad.</p>
+    <p class="note">«Принять» скачает эти изменения в папку Студии (git merge), и они сразу появятся здесь.</p>
     <p class="err" id="uerr"></p>
     <div class="row-end"><button class="pill" data-act="close">Позже</button><button class="pill acc" data-act="accept">${ic('check')}Принять</button></div>`);
 }
@@ -269,18 +317,19 @@ function projDialog() {
 async function check(silent) {
   if (!desk) return;
   const b = $('upd');
-  if (!silent) { b.disabled = true; b.innerHTML = ic('sync') + 'Проверяю…'; }
+  if (!silent) { b.disabled = true; b.classList.add('busy'); }
   S.upd = await desk.check();
-  b.disabled = false;
+  b.disabled = false; b.classList.remove('busy');
   updButton();
   if (!silent) updDialog();
 }
 
 async function copy(text, btn) {
-  try { await navigator.clipboard.writeText(text); if (btn) btn.lastChild.textContent = 'Скопировано'; else toast('Скопировано'); }
-  catch { if (btn) btn.lastChild.textContent = 'Не удалось'; }
-  if (btn) setTimeout(() => { btn.lastChild.textContent = 'Копировать'; }, 1500);
+  try { await navigator.clipboard.writeText(text); if (btn) { btn.classList.add('ok'); setTimeout(() => btn.classList.remove('ok'), 1200); } else toast('Скопировано'); }
+  catch { toast('Не удалось скопировать'); }
 }
+window.studioCopy = copy;
+window.studioReload = async (page) => { S.cat = await desk.catalog(); if (page) { S.page = page; setPref('page', page); } render(); };
 
 // ---------- события ----------
 document.addEventListener('click', async (e) => {
@@ -289,16 +338,19 @@ document.addEventListener('click', async (e) => {
   let el;
   if ((el = q('[data-go]'))) { S.page = el.dataset.go; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
   if ((el = q('[data-plat]'))) { S.plat = el.dataset.plat; setPref('plat', S.plat); render(); return; }
-  if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); S.running = {}; render(); return; }
-  if ((el = q('[data-tab]'))) { S.tab[el.dataset.tab] = +el.dataset.i; render(); return; }
-  if ((el = q('[data-run]'))) { S.running[`${S.page}:${el.dataset.run}:dart`] = true; render(); return; }
+  if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); render(); return; }
+  if ((el = q('[data-code]'))) { S.open[el.dataset.code] = 'Описание'; redrawCard(el.dataset.code); return; }
+  if ((el = q('[data-close]'))) { delete S.open[el.dataset.close]; redrawCard(el.dataset.close); return; }
+  if ((el = q('[data-tab]'))) { S.open[el.dataset.tab] = el.dataset.t; redrawCard(el.dataset.tab); return; }
   if ((el = q('[data-copy]'))) {
-    const c = comp(S.page), k = +el.dataset.copy, key = `${c.id}:${k}:${S.plat}`, tabs = codeTabs(c, c.variants[k]);
-    copy(tabs[Math.min(S.tab[key] || 0, tabs.length - 1)][1], el); return;
+    const [id, k] = el.dataset.copy.split(':'), c = comp(id), tabs = tabsOf(c, c.variants[+k]);
+    const cur = tabs.find((x) => x[0] === S.open[el.dataset.copy]) || tabs[0];
+    copy(cur[1], el); return;
   }
   if ((el = q('[data-copytok]'))) { copy(S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart, el); return; }
-  if ((el = q('[data-tok]'))) { const n = el.dataset.tok; copy(S.plat === 'html' ? `var(--${n})` : `context.pal.${n}`); toast('Скопировано: ' + (S.plat === 'html' ? `var(--${n})` : `context.pal.${n}`)); return; }
+  if ((el = q('[data-tok]'))) { const n = el.dataset.tok, txt = S.plat === 'html' ? `var(--${n})` : `context.pal.${n}`; await copy(txt, el); toast('Скопировано: ' + txt); return; }
   if ((el = q('[data-open]'))) { desk && desk.openPath(el.dataset.open); return; }
+  if ((el = q('[data-edit]'))) { window.StudioEditor.edit(el.dataset.edit); S.page = 'new'; render(); return; }
   if (q('#upd')) { if (S.upd && S.upd.ok && S.upd.changes.length) updDialog(); else check(false); return; }
   if (!(el = q('[data-act]'))) return;
   const a = el.dataset.act;
@@ -336,15 +388,16 @@ document.addEventListener('click', async (e) => {
 });
 
 document.addEventListener('submit', async (e) => {
-  e.preventDefault();
   const f = e.target;
+  if (f.id !== 'pf' && !f.dataset.pr) return;
+  e.preventDefault();
   if (f.id === 'pf') {
     const name = $('pn').value.trim();
     if (!name) return;
     const r = await desk.createProject({ name, platform: f.querySelector('[name=pl]:checked').value, uses: [...f.querySelectorAll('[name=cp]:checked')].map((x) => x.value) });
     if (!r.ok) { $('perr').textContent = r.error; return; }
     closeLayer(); toast(`Проект «${name}» создан`); S.cat = await desk.catalog(); render();
-  } else if (f.dataset.pr) {
+  } else {
     const inp = f.querySelector('input'), v = inp.value.trim();
     if (!v) return;
     const r = await desk.addRule(f.dataset.pr, v);
@@ -354,18 +407,9 @@ document.addEventListener('submit', async (e) => {
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLayer(); });
 
-// DartPad: когда он готов, отправляем ему код варианта
-window.addEventListener('message', (e) => {
-  if (e.origin !== 'https://dartpad.dev' || !e.data || e.data.type !== 'ready') return;
-  const f = [...document.querySelectorAll('iframe[data-dart]')].find((x) => x.contentWindow === e.source);
-  const c = comp(S.page);
-  if (!f || !c) return;
-  f.contentWindow.postMessage({ type: 'sourceCode', sourceCode: window.dartProgram(S.cat, c, c.variants[+f.dataset.dart].dart, S.pv) }, 'https://dartpad.dev');
-});
-
 if (desk) {
-  // агент поменял файлы в папке — перечитываем сразу
-  desk.onChanged(async () => { const running = S.running; S.cat = await desk.catalog(); S.running = running; if (S.plat === 'html' || !Object.keys(running).length) render(); else $('side').innerHTML = navHtml(); });
+  // агент поменял файлы в папке — перечитываем сразу (редактор нового компонента не трогаем)
+  desk.onChanged(async () => { S.cat = await desk.catalog(); if (S.page === 'new') $('side').innerHTML = navHtml(); else render(); });
   desk.onUpdates((u) => { const had = S.upd && S.upd.changes ? S.upd.changes.length : 0; S.upd = u; updButton(); if (u.changes.length && u.changes.length !== had) toast(`Пришло обновление: ${u.changes.length}`); });
 }
 load();

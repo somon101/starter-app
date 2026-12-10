@@ -1,0 +1,36 @@
+name: Flutter preview
+
+# Собирает живые Flutter-превью для карточек Студии (previews/flutter) один раз на каждое изменение
+# компонентов и кладёт их в ту же ветку. Студия показывает их сразу, без DartPad.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['library/**', 'tokens/**', 'tools/build-flutter.js', 'tools/flutter-preview/**', 'studio/lib/catalog.js', '.github/workflows/flutter-preview.yml']
+
+concurrency:
+  group: flutter-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: node tools/build.js --check
+      - run: node tools/build-flutter.js
+      - name: Commit previews
+        run: |
+          git config user.name "studio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add previews/flutter
+          if git diff --cached --quiet; then echo "Без изменений"; exit 0; fi
+          git commit -m "Студия: Flutter-превью собраны"
+          for i in 1 2 3; do git pull --rebase --autostash && git push && exit 0; sleep 5; done
+          exit 1
