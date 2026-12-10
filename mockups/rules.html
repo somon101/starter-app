@@ -52,6 +52,8 @@ button,input,textarea,select{font:inherit;color:inherit}
 .rule.open .num{background:var(--acc);color:var(--onacc);border-color:transparent}
 .rt{flex:1;font-weight:600}
 .cnt{flex:none;font-size:12px;color:var(--mut);padding:2px 8px;border-radius:999px;background:var(--card2)}
+.ebtn{opacity:0;pointer-events:none;transition:opacity .18s}
+.rule.open .ebtn{opacity:1;pointer-events:auto}
 .chev{flex:none;color:var(--mut);transition:transform .22s var(--curve)}
 .rule.open .chev{transform:rotate(180deg)}
 .rb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .24s var(--curve)}
@@ -158,12 +160,11 @@ function ruleView(si, ri, n) {
   const body = S.edit === k ? editView(S.draft, true) : `<div class="rin">
       ${r.x ? `<p>${inl(r.x)}</p>` : ''}
       ${r.s.length ? `<ul>${r.s.map((x) => `<li><span>${inl(x)}</span></li>`).join('')}</ul>` : ''}
-      <div class="bar"><button class="pill sm" data-edit="${k}">${IC.edit}Изменить</button>
-        <span class="sp"></span>
+      <div class="bar"><span class="sp"></span>
         <button class="icb sm" data-move="${k}" data-d="-1" aria-label="Выше" title="Выше">${IC.up}</button>
         <button class="icb sm" data-move="${k}" data-d="1" aria-label="Ниже" title="Ниже">${IC.down}</button></div></div>`;
   return `<div class="rule ${open ? 'open' : ''}" data-r="${k}">
-    <button class="rh" data-tog="${k}"><span class="num">${n}</span><span class="rt">${esc(r.t)}</span>${r.s.length ? `<span class="cnt">${r.s.length} подп.</span>` : ''}${IC.chev}</button>
+    <div class="rh" data-tog="${k}" role="button" tabindex="0" aria-expanded="${open}"><span class="num">${n}</span><span class="rt">${esc(r.t)}</span>${r.s.length ? `<span class="cnt">${r.s.length} подп.</span>` : ''}${S.edit === k ? '' : `<button class="pill sm ebtn" data-edit="${k}">${IC.edit}Изменить</button>`}${IC.chev}</div>
     <div class="rb"><div>${body}</div></div></div>`;
 }
 
@@ -204,7 +205,8 @@ document.addEventListener('click', (e) => {
   const help = document.getElementById('help');
   if (q('#q')) { if (help) { help.remove(); q('#q').classList.remove('on'); } else { document.body.insertAdjacentHTML('beforeend', helpHtml); q('#q').classList.add('on'); } return; }
   if (help && !q('#help')) { help.remove(); document.getElementById('q').classList.remove('on'); }
-  if ((el = q('[data-tog]'))) { const k = el.dataset.tog; if (S.edit === k) return; S.open.has(k) ? S.open.delete(k) : S.open.add(k); el.closest('.rule').classList.toggle('open'); return; }
+  if ((el = q('[data-edit]'))) { const [si, ri] = el.dataset.edit.split('.').map(Number); S.edit = el.dataset.edit; S.draft = JSON.parse(JSON.stringify(D[si].rules[ri])); draw(); document.querySelector('.ed [name=t]').focus(); return; }
+  if ((el = q('[data-tog]'))) { const k = el.dataset.tog; if (S.edit === k) return; S.open.has(k) ? S.open.delete(k) : S.open.add(k); const rr = el.closest('.rule'); rr.classList.toggle('open'); el.setAttribute('aria-expanded', rr.classList.contains('open')); return; }
   if ((el = q('[data-edit]'))) { const [si, ri] = el.dataset.edit.split('.').map(Number); S.edit = el.dataset.edit; S.draft = JSON.parse(JSON.stringify(D[si].rules[ri])); draw(); document.querySelector('.ed [name=t]').focus(); return; }
   if ((el = q('[data-move]'))) {
     const [si, ri] = el.dataset.move.split('.').map(Number), d = +el.dataset.d, list = D[si].rules, to = ri + d;
@@ -246,7 +248,7 @@ document.addEventListener('submit', (e) => {
   }
   saved();
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeLayer(); const h = document.getElementById('help'); if (h) h.remove(); } });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; } if (e.key === 'Escape') { closeLayer(); const h = document.getElementById('help'); if (h) h.remove(); } });
 draw();
 </script>
 </body>
