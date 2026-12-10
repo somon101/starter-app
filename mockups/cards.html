@@ -41,9 +41,8 @@ button{font:inherit;color:inherit}
 .ch .sp{margin-left:auto}
 .icb{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;color:var(--mut)}
 .icb:hover{color:var(--ink)}
-.stage{flex:1;background:var(--bg);display:grid;place-items:center;padding:18px;cursor:pointer;position:relative}
-.stage::after{content:"Нажмите, чтобы открыть описание и код";position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12px;color:var(--mut);opacity:0;transition:opacity .18s}
-.stage:hover::after{opacity:1}
+.stage[hidden]{display:none}
+.stage{flex:1;background:var(--bg);display:grid;place-items:center;padding:18px;position:relative}
 .back{flex:1;display:flex;flex-direction:column;min-height:0;animation:flip .22s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes flip{from{opacity:0;transform:translateY(8px) scale(.98)}}
 .tabs{display:flex;align-items:center;gap:2px;padding:0 8px 8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
@@ -66,6 +65,12 @@ button{font:inherit;color:inherit}
 .lbl{font-size:13px;color:var(--mut);padding:0 6px 6px}
 .ttl{font-size:28px;font-weight:800;letter-spacing:-.02em}
 .mark{font-size:12px;color:var(--mut)}
+.tg{width:52px;height:32px;padding:3px;border:0;border-radius:999px;background:#3A3A40;cursor:pointer;transition:background .18s}
+.tg::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.2,.9,.3,1.1)}
+.tg.on{background:var(--acc)}.tg.on::after{transform:translateX(20px);background:var(--onacc)}
+.grp .row,.lst .row{cursor:pointer;transition:background .12s}.grp .row:active,.lst .row:active{background:var(--card2)}
+.toast{position:absolute;left:50%;bottom:14px;translate:-50% 0;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:600;white-space:nowrap;animation:flip .2s}
+.codebtn{display:inline-flex;align-items:center;gap:6px}
 @media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}}
 </style>
 </head>
@@ -79,7 +84,7 @@ button{font:inherit;color:inherit}
       <button class="pill">Открыть папку</button>
       <div class="seg"><button class="on">Тёмная</button><button>Светлая</button></div></header>
     <div class="body">
-      <p class="note">Нажмите на карточку: откроются описание и код. Крестик или ещё одно нажатие на заголовок — обратно к элементу.</p>
+      <p class="note">Элементы в карточках работают как настоящие: нажимайте, переключайте. Описание и код — кнопка «Код» в заголовке карточки, обратно — ✕.</p>
       <div class="grid" id="grid"></div>
     </div>
   </main>
@@ -97,31 +102,34 @@ const V=[
  {n:'Строки-карточки',demo:'<div class="lst"><div class="row">Оплатить хостинг</div><div class="row">Ответить клиенту</div></div>',
   html:'<div class="lst">\n  <div class="row row--card">Оплатить хостинг</div>\n  <div class="row row--card">Ответить клиенту</div>\n</div>',
   dart:"Column(children: [\n  Row2('Оплатить хостинг', card: true),\n  SizedBox(height: Space.sm),\n  Row2('Ответить клиенту', card: true),\n])"},
+ {n:'Строка с тумблером',demo:'<div class="grp"><div class="row">Звук нажатий <button class="tg" aria-label="Звук"></button></div><div class="row">Тёмная тема <button class="tg on" aria-label="Тема"></button></div></div>',
+  html:'<div class="grp">\n  <div class="row">Звук нажатий <button class="tg" role="switch"></button></div>\n  <div class="row">Тёмная тема <button class="tg tg--on" role="switch"></button></div>\n</div>',
+  dart:"Group([\n  Row2('Звук нажатий', right: Toggle(value: sound, onChanged: setSound)),\n  Row2('Тёмная тема', right: Toggle(value: dark, onChanged: setDark)),\n])"},
  {n:'Заголовок экрана',demo:'<div class="ttl">Задачи</div>',html:'<div class="top"><b>Задачи</b></div>',dart:"Top('Задачи', big: true)"}
 ];
 const TABS=['Описание','HTML','CSS','Dart'];
-const open={1:'HTML'};
+const open={};
 const grid=document.getElementById('grid');
 function paneHtml(v,t){
   if(t==='Описание')return `<div class="info"><p>${esc(ABOUT)}</p><b>Правила</b><ul>${RULES.map(r=>`<li>${esc(r)}</li>`).join('')}</ul><small>Файлы: library/list/info.json, web/list.css, flutter/list.dart</small></div>`;
   return `<pre></pre>`;
 }
 function code(v,t){return t==='HTML'?v.html:t==='CSS'?CSS:v.dart}
-function draw(){
-  grid.innerHTML=V.map((v,i)=>{const t=open[i];return `<div class="card"><div class="ch" data-i="${i}" style="cursor:${t?'pointer':'default'}">${esc(v.n)}<span class="sp"></span>${t&&t!=='Описание'?`<button class="pill sm" data-copy="${i}">Копировать</button>`:''}${t?`<button class="icb" data-close="${i}" aria-label="Закрыть">✕</button>`:''}</div>
-   ${t?`<div class="back"><div class="tabs">${TABS.map(x=>`<button data-tab="${i}" data-t="${x}" class="${x===t?'on':''}">${x}</button>`).join('')}</div><div class="pane" data-pane="${i}">${paneHtml(v,t)}</div></div>`
-      :`<div class="stage" data-open="${i}">${v.demo}</div>`}</div>`}).join('');
-  grid.querySelectorAll('[data-pane]').forEach(p=>{const i=+p.dataset.pane,pre=p.querySelector('pre');if(pre)pre.textContent=code(V[i],open[i])});
-}
+function cardHtml(v,i){const t=open[i];return `<div class="card" data-card="${i}"><div class="ch">${esc(v.n)}<span class="sp"></span>${t&&t!=='Описание'?`<button class="pill sm" data-copy="${i}">Копировать</button>`:''}${t?`<button class="icb" data-close="${i}" aria-label="Закрыть">✕</button>`:`<button class="pill sm codebtn" data-open="${i}">&lt;/&gt; Код</button>`}</div>
+   ${t?`<div class="back"><div class="tabs">${TABS.map(x=>`<button data-tab="${i}" data-t="${x}" class="${x===t?'on':''}">${x}</button>`).join('')}</div><div class="pane" data-pane="${i}">${paneHtml(v,t)}</div></div>`:''}
+   <div class="stage"${t?' hidden':''}>${v.demo}</div></div>`}
+// перерисовываем только одну карточку; живой элемент не пересоздаётся, его состояние сохраняется
+function redraw(i){const old=grid.querySelector(`[data-card="${i}"]`),stage=old.querySelector('.stage');const tmp=document.createElement('div');tmp.innerHTML=cardHtml(V[i],i);const nc=tmp.firstElementChild;nc.querySelector('.stage').replaceWith(stage);stage.hidden=!!open[i];old.replaceWith(nc);const pre=nc.querySelector('pre');if(pre)pre.textContent=code(V[i],open[i])}
+grid.innerHTML=V.map(cardHtml).join('');
 grid.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest(s);let el;
-  if((el=q('[data-close]'))){delete open[el.dataset.close];draw();return}
-  if((el=q('[data-tab]'))){open[el.dataset.tab]=el.dataset.t;draw();return}
+  if((el=q('[data-close]'))){delete open[el.dataset.close];redraw(el.dataset.close);return}
+  if((el=q('[data-tab]'))){open[el.dataset.tab]=el.dataset.t;redraw(el.dataset.tab);return}
   if((el=q('[data-copy]'))){const i=+el.dataset.copy;navigator.clipboard.writeText(code(V[i],open[i])).then(()=>el.textContent='Скопировано',()=>el.textContent='Не удалось');return}
-  if((el=q('[data-open]'))){open[el.dataset.open]='Описание';draw();return}
-  if((el=q('.ch[data-i]'))&&open[el.dataset.i]){delete open[el.dataset.i];draw()}
+  if((el=q('[data-open]'))){open[el.dataset.open]='Описание';redraw(el.dataset.open);return}
+  if((el=q('.tg'))){el.classList.toggle('on');return}
+  if((el=q('.stage .row'))){const st=el.closest('.stage');st.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent='Открыто: '+el.firstChild.textContent.trim();st.append(d);setTimeout(()=>d.remove(),1600)}
 });
-draw();
 }
 </script>
 </body>
