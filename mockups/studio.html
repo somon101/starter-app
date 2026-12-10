@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия: макет</title>
+<meta name="claude:search" content="Интерактивный макет студии дизайн-системы: слева разделы (цвета, кнопки, поля, переключатели, меню, анимации, экраны, проекты, правила), в центре живые компоненты с переключателем кода HTML или Dart и кнопкой копирования. Можно принять обновление от агента, создать проект со своими правилами. Тёмный нейтральный стиль с кнопками-таблетками, похож на Storybook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: спокойный инструмент разработчика, «полочками», как в app-starter
+   IDEA витрина-мастерская: каждый компонент лежит на своей полке, живой, с кодом под ним
+   PICTURE сама сцена компонента (stage) крупно, в ней настоящий элемент; Dart-режим в рамке телефона
+   COLOUR Midnight из app-starter: #0B0B0D фон, карточки #17171A, белый акцент; зелёный/красный/жёлтый только для статусов
+   TYPE Inter везде; Roboto только внутри Dart-превью (так рисует Flutter)
+   LAYOUT ноутбук: боковая полка 248px + рабочая зона; телефон: разделы лентой сверху, карточки в одну колонку */
+:root{color-scheme:light dark;--sbg:light-dark(#ECECEF,#0B0B0D);--scard:light-dark(#FFFFFF,#17171A);--scard2:light-dark(#F4F4F6,#1D1D21);--sink:light-dark(#0D0F12,#F4F5F7);--smut:light-dark(#6B7280,#8D929C);--sline:light-dark(#0D0F1217,#FFFFFF14);--sacc:light-dark(#0D0F12,#F4F5F7);--sonacc:light-dark(#FFFFFF,#0B0C0E);--sok:light-dark(#16A34A,#3DDC7A);--srun:light-dark(#C88A00,#FFD25F)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sbg);color:var(--sink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit}
+.ic{display:inline-block;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);height:100%}
+.side{border-right:1px solid var(--sline);padding:20px 14px;overflow-y:auto;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 16px}
+.logo b{width:30px;height:30px;border-radius:10px;background:var(--sacc);color:var(--sonacc);display:grid;place-items:center;font-size:15px}
+.grp-t{font-size:13px;color:var(--smut);padding:14px 10px 4px}
+.nv{flex:none;display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:999px;border:0;background:none;text-align:left;cursor:pointer;color:var(--sink);white-space:nowrap}
+.nv:hover{background:var(--scard2)}
+.nv.on{background:var(--sacc);color:var(--sonacc);font-weight:600}
+.nv .ic{opacity:.8}
+.nv .lb{overflow:hidden;text-overflow:ellipsis}
+.tag{flex:none;margin-left:auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--sok) 18%,transparent);color:var(--sok)}
+.nv.on .tag{background:var(--sonacc);color:var(--sacc)}
+.main{overflow-y:auto;height:100%}
+.top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px clamp(16px,3vw,36px);background:color-mix(in srgb,var(--sbg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--sline)}
+.top h1{font-size:28px;line-height:1.05;letter-spacing:-.02em;margin:0 auto 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--sline);background:var(--scard);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.pill.acc{background:var(--sacc);color:var(--sonacc);border-color:transparent}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--srun)}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--scard);border:1px solid var(--sline)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--smut)}
+.seg button.on{background:var(--sacc);color:var(--sonacc)}
+.body{padding:20px clamp(16px,3vw,36px) 60px;display:grid;gap:16px;max-width:1240px}
+.lead{color:var(--smut);margin:0;max-width:70ch}
+.rules{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.rules li{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--scard);border:1px solid var(--sline)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.card{background:var(--scard);border:1px solid var(--sline);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card-h{display:flex;align-items:center;gap:8px;padding:12px 16px;font-weight:600}
+.card-h small{color:var(--smut);font-weight:400;margin-left:auto;font-size:13px}
+.code{position:relative;border-top:1px solid var(--sline);background:var(--scard2)}
+.code-b{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 16px;font-size:12px;font-weight:600;color:var(--smut)}
+.code pre{margin:0;padding:8px 16px 14px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;color:var(--sink)}
+.copy{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--sline);background:var(--scard);cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+.note{font-size:13px;color:var(--smut);margin:0}
+/* ---------- сцена: токены приложения, как в tokens.json ---------- */
+.stage{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--off:#3A3A40;
+  position:relative;background:var(--bg);color:var(--ink);min-height:170px;padding:28px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;font-family:Inter,system-ui,sans-serif}
+.stage.lt{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--off:#C9CBD3}
+.stage.fl{font-family:Roboto,system-ui,sans-serif;padding-top:40px}
+.stage.fl::before{content:"Flutter · DartPad";position:absolute;top:10px;left:12px;font:600 11px Inter,sans-serif;color:var(--mut);padding:2px 8px;border:1px solid var(--line);border-radius:999px}
+.stage.fl *{font-family:inherit}
+.comp{position:absolute;inset:0;z-index:3;background:var(--bg);display:grid;place-content:center;gap:10px;text-align:center;color:var(--mut);font:13px Inter,sans-serif}
+.comp i{display:block;width:180px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.comp i::after{content:"";display:block;height:100%;width:0;background:var(--accent);animation:fill 1.3s ease forwards}
+@keyframes fill{to{width:100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .12s cubic-bezier(.2,.9,.3,1.1)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn--primary{background:var(--accent);color:var(--onAccent)}
+.btn--secondary{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.btn--danger{background:var(--card2);color:var(--bad);border-color:var(--line)}
+.btn--add{height:38px;padding:0 14px 0 10px;font-size:14px;gap:4px;background:var(--accent);color:var(--onAccent)}
+.btn--wide{width:100%}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.field{display:grid;gap:6px;width:min(300px,100%)}
+.field span{font-size:13px;color:var(--mut)}
+.field input{height:48px;border-radius:15px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:16px inherit;font-family:inherit;padding:0 14px;outline:0}
+.field input:focus{border-color:var(--accent)}
+.field.err input{border-color:var(--bad)}
+.field.err em{font-style:normal;font-size:13px;color:var(--bad)}
+.tg{width:52px;height:32px;border-radius:999px;border:0;padding:3px;background:var(--off);cursor:pointer;transition:background .18s}
+.tg::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s cubic-bezier(.2,.9,.3,1.1)}
+.tg.on{background:var(--accent)}
+.tg.on::after{transform:translateX(20px);background:var(--onAccent)}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.chip.ok{--c:var(--ok)}.chip.run{--c:var(--run)}.chip.bad{--c:var(--bad)}
+.mw{position:relative}
+.more{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.menu{position:absolute;top:46px;right:0;z-index:4;width:200px;padding:6px;border-radius:22px;background:var(--card2);border:1px solid var(--line);box-shadow:0 12px 32px #0006;transform-origin:top right;animation:pop .18s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+.mi{display:flex;align-items:center;gap:10px;width:100%;height:46px;padding:0 6px;border:0;border-radius:15px;background:none;color:var(--ink);cursor:pointer;font-weight:500;text-align:left}
+.mi:hover{background:var(--card)}
+.mi i{width:34px;height:34px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.mi.bad{color:var(--bad)}
+.bnav{display:flex;gap:8px;padding:8px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0004}
+.bnav button{width:46px;height:46px;border-radius:50%;border:0;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;transition:background .18s}
+.bnav button.on{background:var(--accent);color:var(--onAccent)}
+.toast{position:absolute;left:50%;bottom:16px;translate:-50% 0;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px;white-space:nowrap;animation:up .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.phone{width:290px;border-radius:38px;border:8px solid #000;background:var(--bg);padding:16px 14px 14px;display:grid;gap:12px;box-shadow:0 20px 50px #0005}
+.ph-st{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:0 6px}
+.ph-h{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.ph-h b{font-size:26px;letter-spacing:-.02em}
+.gl{font-size:13px;color:var(--mut);padding:0 6px}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px;padding:0 14px;font-size:15px}
+.row+.row{border-top:1px solid var(--line)}
+.row span{color:var(--mut)}
+.lst{display:grid;gap:8px}
+.lst .row{background:var(--card);border:1px solid var(--line);border-radius:20px}
+/* ---------- цвета, проекты, правила, окна ---------- */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.swc{border:1px solid var(--sline);border-radius:20px;overflow:hidden;background:var(--scard);cursor:pointer;text-align:left;padding:0}
+.swc .halves{display:grid;grid-template-columns:1fr 1fr;height:72px}
+.swc .halves div{display:flex;align-items:flex-end;padding:6px 8px;font:600 11px ui-monospace,monospace}
+.swc p{margin:0;padding:10px 12px 12px;display:grid;gap:2px;font-size:13px;color:var(--smut)}
+.swc p b{color:var(--sink);font-size:14px}
+.kv{display:flex;flex-wrap:wrap;gap:8px}
+.kv span{padding:8px 12px;border-radius:14px;background:var(--scard);border:1px solid var(--sline);font-size:13px}
+.kv b{font-family:ui-monospace,monospace}
+.proj{padding:16px;display:grid;gap:12px}
+.proj h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px}
+.proj h3 small{font-size:12px;font-weight:600;color:var(--smut);padding:2px 8px;border:1px solid var(--sline);border-radius:999px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;padding:4px 10px;border-radius:999px;background:var(--scard2)}
+.prl{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.addr{display:flex;gap:8px}
+.addr input,.dlg input[type=text]{flex:1;height:40px;border-radius:999px;border:1px solid var(--sline);background:var(--scard2);color:var(--sink);padding:0 14px;font:16px Inter,sans-serif}
+.rl{display:grid;gap:8px;counter-reset:r;margin:0;padding:0;list-style:none}
+.rl li{display:flex;gap:12px;align-items:baseline;padding:14px 16px;background:var(--scard);border:1px solid var(--sline);border-radius:20px}
+.rl li::before{counter-increment:r;content:counter(r);flex:none;width:26px;height:26px;border-radius:50%;background:var(--scard2);display:grid;place-items:center;font-size:13px;font-weight:700}
+.rl b{display:block}
+.rl span{color:var(--smut);font-size:14px}
+.ov{position:fixed;inset:0;z-index:20;background:#0008;display:grid;place-items:center;padding:16px}
+.dlg{width:min(520px,100%);max-height:90%;overflow:auto;background:var(--scard);border:1px solid var(--sline);border-radius:24px;padding:20px;display:grid;gap:14px;animation:pop .18s cubic-bezier(.2,.9,.3,1.1)}
+.dlg h2{margin:0;font-size:22px}
+.chg{display:flex;gap:12px;align-items:center;padding:12px;border-radius:16px;background:var(--scard2)}
+.chg em{font-style:normal;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);--c:var(--sok)}
+.chg em.mod{--c:var(--srun)}
+.chg div{display:grid}
+.chg small{color:var(--smut);font-family:ui-monospace,monospace;font-size:12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--sline);cursor:pointer;font-size:14px}
+.opts input{accent-color:var(--sacc)}
+.row-end{display:flex;justify-content:flex-end;gap:8px}
+.stoast{position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:30;padding:12px 20px;border-radius:999px;background:var(--sacc);color:var(--sonacc);font-weight:600;animation:up .22s cubic-bezier(.2,.9,.3,1.1)}
+.mark{font-size:12px;color:var(--smut);padding:0 10px 6px}
+:focus-visible{outline:2px solid var(--sok);outline-offset:2px}
+@media(max-width:760px){
+  body{overflow:auto}
+  .app{grid-template-columns:1fr;height:auto}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--sline);padding:10px 12px;gap:4px;position:sticky;top:0;z-index:6;background:var(--sbg)}
+  .logo,.grp-t,.mark{display:none}
+  .main{height:auto;overflow:visible}
+  .top{position:static}
+  .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main class="main">
+    <header class="top">
+      <h1 id="ttl">Студия</h1>
+      <div class="seg" id="plat" role="group" aria-label="Код"><button data-plat="html" class="on">HTML</button><button data-plat="dart">Dart</button></div>
+      <div class="seg" id="pvt" role="group" aria-label="Тема примеров"><button data-pv="dark" class="on">Тёмная</button><button data-pv="light">Светлая</button></div>
+      <button class="pill" id="upd"><span class="dot"></span>Обновление · 2</button>
+    </header>
+    <div class="body" id="body"></div>
+  </main>
+</div>
+<div id="layer"></div>
+<script>
+{
+const IC = {
+  plus:'<path d="M12 5v14M5 12h14"/>', dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', pin:'<path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/>',
+  home:'<path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/>', chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>', copy:'<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+  palette:'<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/>', box:'<rect x="4" y="9" width="16" height="7" rx="3.5"/>',
+  input:'<rect x="3" y="7" width="18" height="10" rx="4"/><path d="M7 10v4"/>', toggle:'<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3"/>', tag:'<rect x="3" y="8" width="18" height="8" rx="4"/>',
+  menu:'<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8 9h8M8 13h5"/>', dock:'<rect x="2" y="14" width="20" height="7" rx="3.5"/><circle cx="7" cy="17.5" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="17" cy="17.5" r="1"/>',
+  motion:'<path d="M3 12h4l3-7 4 14 3-7h4"/>', screen:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>', folder:'<path d="M3 6h6l2 2h10v11H3z"/>', shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',
+  check:'<path d="M5 12l5 5 9-10"/>'
+};
+const css = Object.entries(IC).map(([k,p]) => `.ic-${k}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)}")}`).join('');
+document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+const ic = k => `<span class="ic ic-${k}"></span>`;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const COLORS = [
+  ['bg','#0B0B0D','#ECECEF','фон экрана'],['card','#17171A','#FFFFFF','карточки, меню'],['card2','#1D1D21','#F4F4F6','вложенные поверхности'],
+  ['ink','#F4F5F7','#0D0F12','основной текст'],['mut','#8D929C','#6B7280','подписи'],['accent','#F4F5F7','#0D0F12','главная кнопка, активный пункт'],
+  ['onAccent','#0B0C0E','#FFFFFF','текст на accent'],['ok','#3DDC7A','#16A34A','успех'],['bad','#FF6B7D','#D7334A','ошибка, удаление'],['run','#FFD25F','#C88A00','идёт, ожидание']
+];
+
+const MENU = `<div class="mw">
+  <button class="more" aria-label="Ещё"><span class="ic ic-dots"></span></button>
+  <div class="menu" hidden>
+    <button class="mi"><i><span class="ic ic-edit"></span></i>Изменить</button>
+    <button class="mi"><i><span class="ic ic-pin"></span></i>Закрепить</button>
+    <button class="mi bad"><i><span class="ic ic-trash"></span></i>Удалить</button>
+  </div>
+</div>`;
+const BNAV = `<div class="bnav">
+  <button class="on" aria-label="Главная"><span class="ic ic-home"></span></button>
+  <button aria-label="Статистика"><span class="ic ic-chart"></span></button>
+  <button aria-label="Профиль"><span class="ic ic-user"></span></button>
+  <button aria-label="Настройки"><span class="ic ic-gear"></span></button>
+</div>`;
+const SCREEN = `<div class="phone">
+  <div class="ph-st"><span>9:41</span><span>●●● 100%</span></div>
+  <div class="ph-h"><b>Задачи</b><button class="btn btn--add"><span class="ic ic-plus"></span>Задача</button></div>
+  <div class="lst">
+    <div class="row">Отчёт за неделю <span class="chip run">идёт</span></div>
+    <div class="row">Оплатить хостинг <span class="chip ok">готово</span></div>
+    <div class="row">Ответить клиенту <span class="chip bad">просрочено</span></div>
+  </div>
+  <div class="gl">Оформление</div>
+  <div class="grp">
+    <div class="row">Тёмная тема <button class="tg on" role="switch" aria-checked="true"></button></div>
+    <div class="row">Звук нажатий <button class="tg" role="switch" aria-checked="false"></button></div>
+  </div>
+  <div style="display:flex;justify-content:center">${BNAV}</div>
+</div>`;
+
+// Страницы-компоненты: html = то, что показано и копируется; dart = код для Flutter
+const PAGES = [
+  {id:'colors', g:'Основа', t:'Цвета', i:'palette', kind:'colors'},
+  {id:'buttons', g:'Компоненты', t:'Кнопки', i:'box', about:'Кнопка-таблетка. Главная одна на экране; красная только для удаления и выхода; добавление только маленькой «+ Слово» вверху справа.',
+   rules:['Одна главная на экране','Красный только «Удалить» и «Выйти»','Добавить: только «+ Слово» вверху справа'],
+   items:[
+    {n:'Главная', html:'<button class="btn btn--primary">Сохранить</button>', dart:"Btn('Сохранить', onTap: save)"},
+    {n:'Второстепенная', html:'<button class="btn btn--secondary">Отмена</button>', dart:"Btn('Отмена', kind: BtnKind.secondary, onTap: close)"},
+    {n:'Удаление', html:'<button class="btn btn--danger">Удалить</button>', dart:"Btn('Удалить', kind: BtnKind.danger, onTap: remove)"},
+    {n:'Добавить', html:'<button class="btn btn--add"><span class="ic ic-plus"></span>Задача</button>', dart:"Top('Задачи', big: true,\n  right: AddBtn('Задача', openForm))"},
+    {n:'Загрузка', upd:true, html:'<button class="btn btn--primary"><span class="spin"></span>Сохраняем</button>', dart:"Btn('Сохраняем', loading: true, onTap: save)"},
+    {n:'Недоступна', html:'<button class="btn btn--primary" disabled>Сохранить</button>', dart:"Btn('Сохранить') // onTap: null = недоступна"}
+  ]},
+  {id:'fields', g:'Компоненты', t:'Поля ввода', i:'input', about:'Поле с подписью сверху. Ошибка показывается красной рамкой и одной строкой под полем.',
+   rules:['Подпись всегда сверху','Шрифт 16 (иначе телефон увеличивает экран)'],
+   items:[
+    {n:'Обычное', html:'<label class="field"><span>Название</span><input placeholder="Например, отчёт"></label>', dart:"Field('Название', hint: 'Например, отчёт', controller: name)"},
+    {n:'С ошибкой', html:'<label class="field err"><span>Почта</span><input value="somon@"><em>Проверьте адрес почты</em></label>', dart:"Field('Почта', controller: mail,\n  error: 'Проверьте адрес почты')"}
+  ]},
+  {id:'toggles', g:'Компоненты', t:'Переключатели', i:'toggle', about:'Тумблер для «вкл/выкл». Нажмите, чтобы переключить.', rules:['Для выбора из вариантов не использовать: там строка со списком'],
+   items:[
+    {n:'Включён', html:'<button class="tg on" role="switch" aria-checked="true"></button>', dart:"Toggle(value: on, onChanged: (v) => setState(() => on = v))"},
+    {n:'В строке настроек', html:'<div class="grp" style="width:280px"><div class="row">Звук нажатий <button class="tg" role="switch" aria-checked="false"></button></div></div>', dart:"Group([\n  Row2('Звук нажатий', right: Toggle(value: sound, onChanged: setSound)),\n])"}
+  ]},
+  {id:'chips', g:'Компоненты', t:'Чипы состояния', i:'tag', hidden:true, about:'Короткая метка состояния справа в строке списка. Новый компонент: пришёл обновлением от агента.', rules:['Цвет только по смыслу: ok, run, bad'],
+   items:[
+    {n:'Все состояния', html:'<span class="chip ok">готово</span> <span class="chip run">идёт</span> <span class="chip bad">просрочено</span>', dart:"Chip2('готово', tone: Tone.ok)\nChip2('идёт', tone: Tone.run)\nChip2('просрочено', tone: Tone.bad)"},
+    {n:'В строке', html:'<div class="grp" style="width:280px"><div class="row">Отчёт за неделю <span class="chip run">идёт</span></div></div>', dart:"Row2('Отчёт за неделю', right: Chip2('идёт', tone: Tone.run))"}
+  ]},
+  {id:'menu', g:'Компоненты', t:'Всплывающее меню', i:'menu', about:'Меню ⋮ вырастает из кнопки: масштаб 0,86 → 1 за 0,18 с. Закрывается нажатием вне меню или после выбора.',
+   rules:['Без подсказки (tooltip) у ⋮','Красным только «Удалить»'],
+   items:[{n:'Меню строки', html:MENU, dart:"MoreMenu(items: [\n  MenuItem(Icons.edit, 'Изменить', edit),\n  MenuItem(Icons.push_pin, 'Закрепить', pin),\n  MenuItem(Icons.delete, 'Удалить', remove, danger: true),\n])"}]},
+  {id:'bottom-nav', g:'Компоненты', t:'Нижнее меню', i:'dock', about:'Плавающее меню: круглые значки 46 px, активный белый.', rules:['Поля 28 по бокам','Нижний отступ экрана 120'],
+   items:[{n:'Плавающее', html:BNAV, dart:"BottomDock(index: tab, onTap: (i) => setState(() => tab = i), icons: [\n  Icons.home, Icons.bar_chart, Icons.person, Icons.settings,\n])"}]},
+  {id:'motion', g:'Стилизация', t:'Анимации', i:'motion', about:'Одна кривая на всё: cubic-bezier(.2, .9, .3, 1.1). Быстро 0,12 с (нажатие), обычно 0,18 с (меню, тумблер).', rules:['Никаких долгих анимаций','Сообщение снизу одно за раз, ~2 с'],
+   items:[
+    {n:'Нажатие (0,12 с)', html:'<button class="btn btn--primary">Нажмите и держите</button>', dart:"AnimatedScale(scale: down ? .96 : 1,\n  duration: Motion.fast, curve: Motion.curve, child: ...)"},
+    {n:'Сообщение снизу', html:'<button class="btn btn--secondary" data-toast="Сохранено">Показать сообщение</button>', dart:"toast(context, 'Сохранено')"},
+    {n:'Появление меню (0,18 с)', html:MENU, dart:"ScaleTransition(scale: Tween(begin: .86, end: 1.0)\n  .animate(CurvedAnimation(parent: a, curve: Motion.curve)), ...)"}
+  ]},
+  {id:'screens', g:'Шаблоны', t:'Экраны', i:'screen', about:'Готовый экран, собранный только из компонентов Студии. Всё внутри нажимается.', rules:['Экран собирается только из компонентов Студии'],
+   items:[{n:'Список задач + настройки', wide:true, html:SCREEN, dart:"Scaffold(body: ListView(padding: Space.screen, children: [\n  Top('Задачи', big: true, right: AddBtn('Задача', openForm)),\n  for (final t in tasks) Row2(t.title, right: Chip2(t.state, tone: t.tone)),\n  Label('Оформление'),\n  Group([\n    Row2('Тёмная тема', right: Toggle(value: dark, onChanged: setDark)),\n    Row2('Звук нажатий', right: Toggle(value: sound, onChanged: setSound)),\n  ]),\n]), bottomNavigationBar: BottomDock(index: 0, ...))"}]},
+  {id:'projects', g:'Проекты', t:'Проекты', i:'folder', kind:'projects'},
+  {id:'rules', g:'Проекты', t:'Правила студии', i:'shield', kind:'rules'}
+];
+
+const RULES = [
+  ['Бери только из Студии','Цвета, кнопки, меню и экраны копируются из library/. Своё не придумывать.'],
+  ['Цвета только из токенов','Нужен новый цвет: добавить токен для обеих тем, а не писать #код в компоненте.'],
+  ['Новый компонент сохраняется в двух видах','Папка компонента: web/ (HTML+CSS+JS), flutter/ (Dart одним файлом), info.json с правилами.'],
+  ['Правила проекта дополняют, а не отменяют','Если правило проекта спорит с правилом Студии, побеждает Студия.'],
+  ['Без эмодзи','Только линейные значки одной толщины.'],
+  ['Пусто: ноль и подсказка','Вместо прочерка число 0 и короткий текст, что делать.']
+];
+
+const S = {page:'buttons', plat:'html', pv:'dark', accepted:false, compiled:{}, projects:[
+  {name:'FinTrack', plat:'Flutter', comps:['Кнопки','Всплывающее меню','Поля ввода'], rules:['Суммы с пробелами: 12 500 ₽','Добавление только «+ Долг», «+ Цель»']},
+  {name:'Сайт S-ID', plat:'Сайт', comps:['Кнопки','Поля ввода'], rules:['Ширина текста не больше 70 знаков']}
+]};
+const vis = () => PAGES.filter(p => !p.hidden || S.accepted);
+const $ = id => document.getElementById(id);
+
+function nav(){
+  let g = '', h = '<div class="logo"><b>S</b>Студия</div>';
+  for (const p of vis()) {
+    if (p.g !== g) { g = p.g; h += `<div class="grp-t">${g}</div>`; }
+    const t = S.accepted && p.id === 'chips' ? '<span class="tag">новое</span>' : S.accepted && p.id === 'buttons' ? '<span class="tag">обновлено</span>' : '';
+    h += `<button class="nv${p.id === S.page ? ' on' : ''}" data-go="${p.id}">${ic(p.i)}<span class="lb">${p.t}</span>${t}</button>`;
+  }
+  $('side').innerHTML = h + '<div style="flex:1"></div><div class="mark">Макет: данные для примера</div>';
+}
+
+function compCard(p, it, k){
+  const code = S.plat === 'html' ? it.html : it.dart;
+  const comp = S.plat === 'dart' && !S.compiled[p.id] ? '<div class="comp"><i></i>DartPad компилирует…</div>' : '';
+  return `<div class="card"${it.wide ? ' style="grid-column:1/-1"' : ''}>
+    <div class="card-h">${esc(it.n)}<small>${S.plat === 'html' ? 'web/' + p.id + '.html' : 'flutter/' + p.id + '.dart'}</small></div>
+    <div class="stage${S.pv === 'light' ? ' lt' : ''}${S.plat === 'dart' ? ' fl' : ''}">${it.html}${comp}</div>
+    <div class="code"><div class="code-b">${S.plat === 'html' ? 'HTML' : 'Dart'}<button class="copy" data-copy="${k}">${ic('copy')}<span>Копировать</span></button></div><pre><code data-k="${k}"></code></pre></div>
+  </div>`;
+}
+
+function render(){
+  const p = vis().find(x => x.id === S.page) || PAGES[1];
+  S.page = p.id; nav();
+  $('ttl').textContent = p.t;
+  const showPlat = !p.kind || p.kind === 'colors';
+  $('plat').style.display = showPlat ? '' : 'none';
+  $('pvt').style.display = p.kind ? 'none' : '';
+  document.querySelectorAll('[data-plat]').forEach(b => b.classList.toggle('on', b.dataset.plat === S.plat));
+  document.querySelectorAll('[data-pv]').forEach(b => b.classList.toggle('on', b.dataset.pv === S.pv));
+  $('upd').style.display = S.accepted ? 'none' : '';
+  const B = $('body'); const codes = [];
+  if (p.kind === 'colors') {
+    B.innerHTML = `<p class="lead">Источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter). Нажмите на цвет, чтобы скопировать его имя для ${S.plat === 'html' ? 'HTML' : 'Dart'}.</p>
+      <div class="sw">${COLORS.map(c => `<button class="swc" data-tok="${c[0]}"><div class="halves"><div style="background:${c[1]};color:${c[0]==='bg'||c[0]==='card'||c[0]==='card2'||c[0]==='onAccent'?'#fff':'#000'}">${c[1]}</div><div style="background:${c[2]};color:${['ink','accent','bad','ok','mut'].includes(c[0])?'#fff':'#000'}">${c[2]}</div></div><p><b>${c[0]}</b>${c[3]}</p></button>`).join('')}</div>
+      <div class="card-h" style="padding:8px 0 0">Формы и отступы</div>
+      <div class="kv"><span>Скругление карточки <b>20</b></span><span>Пункт меню <b>15</b></span><span>Меню <b>22</b></span><span>Кнопки <b>таблетка</b></span><span>Отступы экрана <b>16</b></span><span>Между блоками <b>12</b></span><span>Шрифт <b>Inter</b></span></div>`;
+  } else if (p.kind === 'projects') {
+    B.innerHTML = `<p class="lead">Проект берёт компоненты из Студии и добавляет свои правила. Агент проекта читает сначала правила Студии, потом правила проекта.</p>
+      <div><button class="pill acc" data-act="newproj">${ic('plus')}Новый проект</button></div>
+      <div class="grid">${S.projects.map((pr, i) => `<div class="card proj"><h3>${esc(pr.name)}<small>${esc(pr.plat)}</small></h3>
+        <div class="note">Компоненты из Студии</div><div class="chips">${pr.comps.map(c => `<span>${esc(c)}</span>`).join('') || '<span>пока нет</span>'}</div>
+        <div class="note">Правила: ${RULES.length} из Студии + ${pr.rules.length} своих</div>
+        ${pr.rules.length ? `<ol class="prl">${pr.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ol>` : '<p class="note">Своих правил пока 0. Добавьте первое.</p>'}
+        <form class="addr" data-pr="${i}"><input type="text" id="r${i}" placeholder="Новое правило проекта"><button class="pill">Добавить</button></form></div>`).join('')}</div>`;
+  } else if (p.kind === 'rules') {
+    B.innerHTML = `<p class="lead">Обязательны для каждого агента и каждого проекта. Лежат в <b>AGENTS.md</b> в корне Студии; вы дописываете их сами или просите агента.</p>
+      <ol class="rl">${RULES.map(r => `<li><div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div></li>`).join('')}</ol>`;
+  } else {
+    const items = p.items.filter(it => !it.upd || S.accepted);
+    B.innerHTML = `<p class="lead">${esc(p.about)}</p><ul class="rules">${p.rules.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      ${S.plat === 'dart' ? '<p class="note">Макет: здесь Dart-превью имитируется. В Студии код уйдёт в DartPad и вернётся настоящим Flutter-виджетом.</p>' : ''}
+      <div class="grid">${items.map((it, k) => { codes.push(S.plat === 'html' ? it.html : it.dart); return compCard(p, it, k); }).join('')}</div>`;
+    B.querySelectorAll('code[data-k]').forEach(c => c.textContent = codes[c.dataset.k]);
+    B._codes = codes;
+    if (S.plat === 'dart' && !S.compiled[p.id]) { const id = p.id; setTimeout(() => { S.compiled[id] = true; if (S.page === id) B.querySelectorAll('.comp').forEach(e => e.remove()); }, 1400); }
+  }
+}
+
+function sToast(t){ const e = document.createElement('div'); e.className = 'stoast'; e.textContent = t; document.querySelectorAll('.stoast').forEach(x => x.remove()); document.body.append(e); setTimeout(() => e.remove(), 2000); }
+function closeLayer(){ $('layer').innerHTML = ''; }
+
+function updDialog(){
+  $('layer').innerHTML = `<div class="ov" data-act="close"><div class="dlg" role="dialog" aria-label="Обновление">
+    <h2>Агент прислал изменения</h2><p class="note">Коммит a3f9c21 в ветке main · 5 минут назад · пример</p>
+    <div class="chg"><em>новое</em><div><b>Чипы состояния</b><small>library/chips/ · web + flutter</small></div></div>
+    <div class="chg"><em class="mod">изменено</em><div><b>Кнопки: состояние «Загрузка»</b><small>library/button/ · web + flutter</small></div></div>
+    <p class="note">Студия скачает только эти файлы и сразу покажет их. Сайт-код появится мгновенно, Flutter-код пройдёт через DartPad.</p>
+    <div class="row-end"><button class="pill" data-act="close">Позже</button><button class="pill acc" data-act="accept">${ic('check')}Принять</button></div>
+  </div></div>`;
+}
+
+function projDialog(){
+  const comps = PAGES.filter(p => p.items && (!p.hidden || S.accepted));
+  $('layer').innerHTML = `<div class="ov" data-act="close"><form class="dlg" id="pf">
+    <h2>Новый проект</h2>
+    <input type="text" id="pn" placeholder="Название, например «Искра»" required>
+    <div class="note">Платформа</div>
+    <div class="opts">${['Flutter','Сайт','Flutter + сайт'].map((x, i) => `<label><input type="radio" name="pl" value="${x}"${i ? '' : ' checked'}>${x}</label>`).join('')}</div>
+    <div class="note">Что взять из Студии</div>
+    <div class="opts">${comps.map(c => `<label><input type="checkbox" name="cp" value="${c.t}" checked>${c.t}</label>`).join('')}</div>
+    <p class="note">Создастся папка projects/имя/ с RULES.md (свои правила) и uses.json (список компонентов). Правила Студии подключаются сами.</p>
+    <div class="row-end"><button type="button" class="pill" data-act="close">Отмена</button><button class="pill acc">Создать</button></div>
+  </form></div>`;
+  $('pn').focus();
+}
+
+document.addEventListener('click', e => {
+  const t = e.target;
+  const go = t.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
+  const pl = t.closest('[data-plat]'); if (pl) { S.plat = pl.dataset.plat; render(); return; }
+  const pv = t.closest('[data-pv]'); if (pv) { S.pv = pv.dataset.pv; render(); return; }
+  if (t.closest('#upd')) { updDialog(); return; }
+  const act = t.closest('[data-act]');
+  if (act) {
+    const a = act.dataset.act;
+    if (a === 'close' && (t === act || act.tagName === 'BUTTON')) { closeLayer(); return; }
+    if (a === 'accept') { S.accepted = true; closeLayer(); sToast('Принято 2 изменения'); location.hash = 'chips'; render(); return; }
+    if (a === 'newproj') { projDialog(); return; }
+  }
+  const cp = t.closest('[data-copy]');
+  if (cp) { const txt = $('body')._codes[cp.dataset.copy]; navigator.clipboard.writeText(txt).then(() => { cp.lastChild.textContent = 'Скопировано'; }, () => { cp.lastChild.textContent = 'Не удалось'; }); setTimeout(() => cp.lastChild.textContent = 'Копировать', 1600); return; }
+  const tok = t.closest('[data-tok]');
+  if (tok) { const n = tok.dataset.tok, txt = S.plat === 'html' ? `var(--${n})` : `context.pal.${n}`; navigator.clipboard.writeText(txt).then(() => sToast('Скопировано: ' + txt), () => sToast(txt)); return; }
+  // живые компоненты на сцене
+  const st = t.closest('.stage');
+  document.querySelectorAll('.menu:not([hidden])').forEach(m => { if (!m.parentNode.contains(t) || t.closest('.mi')) m.hidden = true; });
+  if (!st) return;
+  const tg = t.closest('.tg'); if (tg) { tg.classList.toggle('on'); tg.setAttribute('aria-checked', tg.classList.contains('on')); }
+  const mo = t.closest('.more'); if (mo) { const m = mo.nextElementSibling; m.hidden = !m.hidden; }
+  const nb = t.closest('.bnav button'); if (nb) { nb.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === nb)); }
+  const ts = t.closest('[data-toast]') || (t.closest('.btn--add') && { dataset: { toast: 'Открылась форма' } });
+  if (ts) { st.querySelectorAll('.toast').forEach(x => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = ts.dataset.toast; st.append(d); setTimeout(() => d.remove(), 2000); }
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === 'pf') {
+    const name = $('pn').value.trim(); if (!name) return;
+    S.projects.unshift({ name, plat: f.querySelector('[name=pl]:checked').value, comps: [...f.querySelectorAll('[name=cp]:checked')].map(x => x.value), rules: [] });
+    closeLayer(); sToast('Проект «' + name + '» создан'); render();
+  } else if (f.dataset.pr) {
+    const i = +f.dataset.pr, v = $('r' + i).value.trim(); if (!v) return;
+    S.projects[i].rules.push(v); render(); $('r' + i).focus();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLayer(); document.querySelectorAll('.menu').forEach(m => m.hidden = true); } });
+$('body').parentNode.addEventListener('scroll', () => document.querySelectorAll('.menu').forEach(m => m.hidden = true));
+
+function route(){ const h = location.hash.slice(1); if (h && vis().some(p => p.id === h)) S.page = h; render(); }
+window.addEventListener('hashchange', route);
+route();
+}
+</script>
+</body>
+</html>
