@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Экраны-телефоны (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* ---------- окно Студии ---------- */
+:root{color-scheme:dark;--sbg:#0B0B0D;--scard:#17171A;--scard2:#1D1D21;--sink:#F4F5F7;--smut:#8D929C;--sline:#FFFFFF14}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--sbg);color:var(--sink);font:15px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100%}
+.side{border-right:1px solid var(--sline);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 14px}
+.logo b{width:30px;height:30px;border-radius:10px;background:var(--sink);color:#0B0C0E;display:grid;place-items:center;font-size:15px}
+.grp-t{font-size:13px;color:var(--smut);padding:14px 10px 4px}
+.nv{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:999px;color:var(--sink);font-size:15px}
+.nv.on{background:var(--sink);color:#0B0C0E;font-weight:600}
+.nv svg{flex:none}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 28px;background:#0B0B0De6;backdrop-filter:blur(10px);border-bottom:1px solid var(--sline)}
+.top h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 auto 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--sline);background:var(--scard);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.pill.sm{height:32px;padding:0 12px;font-size:13px}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--scard);border:1px solid var(--sline)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:600;font-size:14px;color:var(--smut)}
+.seg button.on{background:var(--sink);color:#0B0C0E}
+.body{padding:20px 24px 60px;display:grid;gap:16px}
+.lead{color:var(--smut);margin:0;max-width:80ch;font-size:14px}
+.lead b{color:var(--sink)}
+
+/* ---------- карточка-телефон ---------- */
+.phones{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pcard{width:372px;background:var(--scard);border:1px solid var(--sline);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .18s}
+.pcard:hover{border-color:#ffffff30}
+.ch{display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;font-weight:600;flex:none}
+.ch .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:auto}
+.icb{width:32px;height:32px;border-radius:50%;border:1px solid var(--sline);background:var(--scard2);display:grid;place-items:center;cursor:pointer;color:var(--smut);padding:0}
+.icb:hover{color:var(--sink)}
+.pstage{padding:0 12px 12px;display:grid;place-items:center}
+.back{height:692px;display:flex;flex-direction:column;animation:flip .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes flip{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.tabs{display:flex;gap:2px;padding:0 8px 8px;border-bottom:1px solid var(--sline)}
+.tabs button{height:30px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--smut);font-size:13px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--scard2);color:var(--sink)}
+.pane{flex:1;overflow:auto;background:var(--scard2)}
+.pane pre{margin:0;padding:12px 14px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.info{padding:14px 16px;display:grid;gap:10px;font-size:14px}
+.info p{margin:0;color:var(--smut)}
+.info ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.k-tag{color:#7AB7FF}.k-attr{color:#C9A7FF}.k-str{color:#8BD99E}.k-kw{color:#FF8FB1}.k-type{color:#FFD27A}.k-num{color:#FFB077}.k-p{color:#8D929C}
+
+/* ---------- токены приложения (как library/_tokens/tokens.css) ---------- */
+.ph{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--info:#6FB0FF;--off:#3A3A40;--curve:cubic-bezier(.2,.9,.3,1.1)}
+.ph.light{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--info:#2F6BFF;--off:#C9CBD3}
+
+/* телефон */
+.ph{position:relative;width:346px;height:680px;border-radius:44px;border:7px solid #000;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Inter,system-ui,sans-serif;box-shadow:0 0 0 1px #ffffff1a;transition:background .25s}
+.ph .notch{position:absolute;top:8px;left:50%;translate:-50% 0;width:96px;height:26px;border-radius:999px;background:#000;z-index:9}
+.ph .sb{height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 4px;font-size:13px;font-weight:700}
+.ph .scr{position:absolute;inset:44px 0 0;overflow-y:auto;padding:8px 16px 120px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.ph .scr::-webkit-scrollbar{display:none}
+
+/* компоненты библиотеки */
+.top2{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 4px}
+.top2 b{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.top2 small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:700 15px/1 Inter,sans-serif;transition:transform .12s var(--curve);user-select:none}
+.btn:active{transform:scale(.96)}
+.btn--primary{background:var(--accent);color:var(--onAccent)}
+.btn--secondary{background:var(--card2);color:var(--ink);border-color:var(--line)}
+.btn--danger{background:var(--card2);color:var(--bad);border-color:var(--line)}
+.btn--add{height:38px;padding:0 14px 0 10px;gap:4px;font-size:14px;background:var(--accent);color:var(--onAccent)}
+.btn--wide{width:100%}
+.label{padding:8px 6px 0;font-size:13px;color:var(--mut);display:flex;justify-content:space-between}
+.grp{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 14px;font-size:15px;color:var(--ink);background:none;border:0;width:100%;text-align:left;cursor:pointer;transition:background .12s}
+.row:active{background:var(--card2)}
+.row + .row{border-top:1px solid var(--line)}
+.row .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:color .18s}
+.row .m{color:var(--mut);font-size:14px}
+.lst{display:grid;gap:8px}
+.row--card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.lst .row + .row{border-top:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;font:700 13px Inter,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);white-space:nowrap;transition:color .18s,background .18s}
+.chip--ok{--c:var(--ok)}.chip--run{--c:var(--run)}.chip--bad{--c:var(--bad)}.chip--info{--c:var(--info)}
+.tg{flex:none;width:52px;height:32px;padding:3px;border:0;border-radius:999px;background:var(--off);cursor:pointer;transition:background .18s}
+.tg::after{content:"";display:block;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .18s var(--curve)}
+.tg--on{background:var(--accent)}
+.tg--on::after{transform:translateX(20px);background:var(--onAccent)}
+.ck{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;transition:background .18s,border-color .18s}
+.ck svg{opacity:0;transform:scale(.5);transition:.18s var(--curve)}
+.done .ck{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.done .ck svg{opacity:1;transform:none}
+.done .t{color:var(--mut);text-decoration:line-through}
+.bnav{position:absolute;left:50%;bottom:22px;translate:-50% 0;display:inline-flex;gap:8px;padding:8px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 24px #0004;z-index:5}
+.bnav button{width:46px;height:46px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;transition:background .18s,color .18s}
+.bnav button.on{background:var(--accent);color:var(--onAccent)}
+.toast{position:absolute;left:50%;bottom:96px;translate:-50% 0;padding:10px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 14px Inter,sans-serif;white-space:nowrap;z-index:20;animation:tin .18s var(--curve)}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}}
+.field{height:52px;border-radius:15px;border:1px solid var(--line);background:var(--card2);padding:0 14px;font:15px Inter,sans-serif;color:var(--ink);outline:0;width:100%}
+.field:focus{border-color:var(--mut)}
+.sheet-bg{position:absolute;inset:0;background:#0008;z-index:10;animation:fade .18s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:11;background:var(--card);border-radius:28px 28px 0 0;padding:10px 16px 28px;display:grid;gap:12px;animation:sup .24s var(--curve)}
+@keyframes sup{from{transform:translateY(100%)}}
+.sheet .grab{width:40px;height:5px;border-radius:9px;background:var(--off);margin:0 auto 4px}
+.sheet h3{margin:0;font-size:20px}
+.opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+.opt.on{background:var(--accent);color:var(--onAccent);border-color:transparent}
+.empty{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:40px 20px;color:var(--mut)}
+.empty .big{font-size:56px;font-weight:800;color:var(--ink);line-height:1}
+.empty .ic{width:64px;height:64px;border-radius:22px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:2px;cursor:pointer;transition:transform .12s var(--curve)}
+.st:active{transform:scale(.97)}
+.st b{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.st span{font-size:13px;color:var(--mut)}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 14px 12px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:170px}
+.bar{display:grid;gap:6px;justify-items:center;cursor:pointer;height:100%;align-content:end}
+.bar i{display:block;width:100%;max-width:26px;border-radius:9px;background:var(--off);transition:height .3s var(--curve),background .18s}
+.bar.on i{background:var(--accent)}
+.bar span{font-size:12px;color:var(--mut)}
+.prog{height:10px;border-radius:9px;background:var(--off);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .3s var(--curve)}
+.hd{display:flex;align-items:center;gap:8px}
+.circ{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0}
+.ttl{font-size:24px;font-weight:800;letter-spacing:-.02em;margin:6px 4px 0;line-height:1.2}
+.sub{display:flex;gap:8px;align-items:center;padding:0 4px;color:var(--mut);font-size:14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;color:var(--mut);font-size:14px;line-height:1.5}
+.menu{position:absolute;right:16px;top:100px;z-index:12;width:210px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 16px 40px #0006;transform-origin:top right;animation:pop .18s var(--curve)}
+@keyframes pop{from{opacity:0;transform:scale(.86)}}
+.mi{display:flex;align-items:center;gap:10px;width:100%;height:44px;padding:0 12px;border:0;border-radius:15px;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;text-align:left}
+.mi:active{background:var(--card2)}
+.mi--bad{color:var(--bad)}
+.avatar{width:72px;height:72px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:26px;font-weight:800}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <div class="logo"><b>S</b>Студия</div>
+    <div class="grp-t">Компоненты</div>
+    <div class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="7" rx="3.5"/></svg>Кнопки</div>
+    <div class="nv"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="9" width="16" height="7" rx="3.5"/></svg>Строки и группы</div>
+    <div class="grp-t">Шаблоны</div>
+    <div class="nv on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Экран: задачи</div>
+  </nav>
+  <main>
+    <header class="top">
+      <h1>Экран: задачи</h1>
+      <span class="pill">Изменить</span><span class="pill">Открыть папку</span>
+      <div class="seg"><button class="on">HTML</button><button>Dart</button></div>
+      <div class="seg" id="theme"><button data-th="dark" class="on">Тёмная</button><button data-th="light">Светлая</button></div>
+    </header>
+    <div class="body">
+      <p class="lead">Макет. Шаблон экрана показывается <b>телефоном</b>: карточка ровно по размеру телефона, в ряд по 2–3. Внутри всё работает: отмечайте задачи, добавляйте, переключайте вкладки, меню, тумблеры. Кнопка «Код» как у обычных карточек.</p>
+      <div class="phones" id="phones"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+const I = {
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  home: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg>',
+  stat: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7"/></svg>',
+  user: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>',
+  check: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+  back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  more: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>',
+  list: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+  code: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  copy: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+  x: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  edit: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/></svg>',
+  trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  pin: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></svg>',
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ST = { run: ['идёт', 'chip--run'], ok: ['готово', 'chip--ok'], bad: ['просрочено', 'chip--bad'] };
+const nav = (on) => `<nav class="bnav">${['home', 'stat', 'user'].map((k, i) => `<button data-nav="${i}" class="${i === on ? 'on' : ''}" aria-label="${['Главная', 'Статистика', 'Профиль'][i]}">${I[k]}</button>`).join('')}</nav>`;
+
+// ---------- 5 экранов: у каждого своё состояние и отрисовка ----------
+const SCREENS = [
+  { name: 'Список с чипами', about: 'Главный экран: задачи-карточки с состоянием и группа настроек. Нажмите на задачу, чтобы сменить состояние. «+ Задача» открывает форму снизу.',
+    state: () => ({ tasks: [['Отчёт за неделю', 'run'], ['Оплатить хостинг', 'ok'], ['Ответить клиенту', 'bad']], dark: true, sound: false }),
+    view: (s) => `<div class="top2"><b>Задачи</b><button class="btn btn--add" data-add>${I.plus}Задача</button></div>
+      <div class="lst">${s.tasks.map(([t, st], i) => `<button class="row row--card" data-cycle="${i}"><span class="t">${esc(t)}</span><span class="chip ${ST[st][1]}">${ST[st][0]}</span></button>`).join('')}</div>
+      <div class="label">Оформление</div>
+      <div class="grp"><div class="row">Тёмная тема<span class="t"></span><button class="tg ${s.dark ? 'tg--on' : ''}" data-dark role="switch" aria-checked="${s.dark}"></button></div>
+      <div class="row">Звук нажатий<span class="t"></span><button class="tg ${s.sound ? 'tg--on' : ''}" data-sw="sound" role="switch" aria-checked="${s.sound}"></button></div></div>`, nav: 0 },
+  { name: 'Пусто', about: 'Пустое состояние: ноль и подсказка, что делать. Добавьте задачу, и список появится.',
+    state: () => ({ tasks: [] }),
+    view: (s) => `<div class="top2"><b>Задачи</b><button class="btn btn--add" data-add>${I.plus}Задача</button></div>
+      ${s.tasks.length ? `<div class="lst">${s.tasks.map(([t], i) => `<button class="row row--card" data-del="${i}"><span class="t">${esc(t)}</span><span class="chip chip--run">идёт</span></button>`).join('')}</div><div class="label">Нажмите на задачу, чтобы убрать её</div>`
+        : `<div class="empty"><div class="big">0</div><b style="color:var(--ink);font-size:17px">Задач пока нет</b><span>Нажмите «+ Задача» вверху справа, чтобы добавить первую.</span></div>`}`, nav: 0 },
+  { name: 'По дням с отметками', about: 'Задачи по дням с круглыми отметками и прогрессом. Нажмите на строку, чтобы отметить выполненной.',
+    state: () => ({ days: [['Сегодня', [['Зарядка', 1], ['Купить продукты', 0], ['Позвонить маме', 0]]], ['Завтра', [['Встреча в 10:00', 0], ['Сдать отчёт', 0]]]] }),
+    view: (s) => { const all = s.days.flatMap((d) => d[1]); const done = all.filter((x) => x[1]).length;
+      return `<div class="top2"><span><b>Мой день</b><small>${done} из ${all.length} выполнено</small></span><button class="btn btn--add" data-add>${I.plus}Задача</button></div>
+      <div class="prog"><i style="width:${all.length ? done / all.length * 100 : 0}%"></i></div>
+      ${s.days.map(([d, list], di) => `<div class="label"><span>${d}</span><span>${list.filter((x) => x[1]).length}/${list.length}</span></div>
+        <div class="grp">${list.map(([t, ok], i) => `<button class="row ${ok ? 'done' : ''}" data-tick="${di}.${i}"><span class="ck">${I.check}</span><span class="t">${esc(t)}</span></button>`).join('')}</div>`).join('')}`; }, nav: 0 },
+  { name: 'Карточка задачи', about: 'Экран одной задачи: состояние переключается сверху, настройки в группе, одна главная кнопка внизу. «Удалить» спрятано в меню «⋮».',
+    state: () => ({ st: 'run', remind: true, repeat: false, menu: false }),
+    view: (s) => `<div class="hd"><button class="circ" data-toast="Назад к списку" aria-label="Назад">${I.back}</button><span style="flex:1"></span><button class="circ" data-menu aria-label="Ещё">${I.more}</button></div>
+      <div class="ttl">Отчёт за неделю</div>
+      <div class="sub"><span class="chip ${ST[s.st][1]}">${ST[s.st][0]}</span>до пятницы, 18:00</div>
+      <div class="opts">${Object.entries(ST).map(([k, v]) => `<button class="opt ${k === s.st ? 'on' : ''}" data-st="${k}">${v[0][0].toUpperCase() + v[0].slice(1)}</button>`).join('')}</div>
+      <div class="grp"><div class="row">Напомнить за час<span class="t"></span><button class="tg ${s.remind ? 'tg--on' : ''}" data-sw="remind" role="switch"></button></div>
+        <div class="row">Повторять каждую неделю<span class="t"></span><button class="tg ${s.repeat ? 'tg--on' : ''}" data-sw="repeat" role="switch"></button></div>
+        <button class="row" data-toast="Выбор проекта"><span class="t">Проект</span><span class="m">Работа ›</span></button></div>
+      <div class="note">Собрать цифры по продажам и отправить руководителю. Таблица в общей папке.</div>
+      <div style="margin-top:auto"><button class="btn btn--primary btn--wide" data-st="ok">${s.st === 'ok' ? 'Готово' : 'Отметить готовой'}</button></div>
+      ${s.menu ? `<div class="menu"><button class="mi" data-toast="Изменить">${I.edit}Изменить</button><button class="mi" data-toast="Закреплено">${I.pin}Закрепить</button><button class="mi mi--bad" data-toast="Задача удалена">${I.trash}Удалить</button></div>` : ''}`,
+    nav: -1, pad: '8px 16px 24px' },
+  { name: 'Статистика', about: 'Итоги недели: счётчики и столбики по дням. Нажмите на день, чтобы увидеть число. Нижнее меню на «Статистике».',
+    state: () => ({ day: 3, vals: [3, 5, 2, 6, 4, 1, 0] }),
+    view: (s) => { const D = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']; const max = Math.max(...s.vals, 1);
+      return `<div class="top2"><b>Статистика</b></div>
+      <div class="stat"><div class="st" data-toast="21 задача за неделю"><b>21</b><span>выполнено за неделю</span></div><div class="st" data-toast="Подряд 4 дня"><b>4</b><span>дня подряд</span></div>
+        <div class="st" data-toast="2 задачи в работе"><b>2</b><span>в работе</span></div><div class="st" data-toast="Просроченных нет"><b>0</b><span>просрочено</span></div></div>
+      <div class="label"><span>По дням</span><span>${D[s.day]}: ${s.vals[s.day]}</span></div>
+      <div class="bars">${s.vals.map((v, i) => `<div class="bar ${i === s.day ? 'on' : ''}" data-day="${i}"><i style="height:${Math.max(v / max * 110, 6)}px"></i><span>${D[i]}</span></div>`).join('')}</div>`; }, nav: 1 },
+];
+
+// профиль — общая третья вкладка нижнего меню
+const PROFILE = () => `<div class="top2"><b>Профиль</b></div>
+  <div style="display:grid;justify-items:center;gap:6px;padding:8px 0"><div class="avatar">А</div><b style="font-size:18px">Алия</b><span style="color:var(--mut);font-size:14px">21 задача за неделю</span></div>
+  <div class="grp"><button class="row" data-toast="Аккаунт"><span class="t">Аккаунт</span><span class="m">›</span></button><button class="row" data-toast="Уведомления"><span class="t">Уведомления</span><span class="m">›</span></button></div>
+  <div class="grp"><button class="row" data-toast="Выход" style="color:var(--bad)"><span class="t">Выйти</span></button></div>`;
+
+const P = SCREENS.map((sc) => ({ sc, s: sc.state(), tab: sc.nav < 0 ? -1 : sc.nav, sheet: false, light: false, open: null, toast: null }));
+const theme = { v: 'dark' };
+
+function phoneInner(i) {
+  const p = P[i], sc = p.sc;
+  let body;
+  if (p.tab === -1 || p.tab === sc.nav) body = sc.view(p.s);
+  else if (p.tab === 2) body = PROFILE();
+  else if (p.tab === 1) body = SCREENS[4].view(SCREENS[4].state());
+  else body = SCREENS[0].view(SCREENS[0].state());
+  return `<div class="notch"></div><div class="sb"><span>9:41</span><span>5G ▪▪▪</span></div>
+    <div class="scr" style="${sc.pad ? 'padding:' + sc.pad : ''}">${body}</div>
+    ${sc.nav >= 0 ? nav(p.tab) : ''}
+    ${p.sheet ? `<div class="sheet-bg" data-sheetclose></div><form class="sheet" data-sheet><div class="grab"></div><h3>Новая задача</h3><input class="field" placeholder="Что нужно сделать" autofocus><button class="btn btn--primary btn--wide">Добавить</button></form>` : ''}`;
+}
+
+function codeOf(i) {
+  const tmp = document.createElement('div'); tmp.innerHTML = phoneInner(i);
+  return `<div class="phone">${tmp.querySelector('.scr').innerHTML.replace(/\s+data-[a-z]+(="[^"]*")?/g, '').replace(/></g, '>\n<')}</div>`;
+}
+const DART = ['TasksScreen()', 'TasksScreen(tasks: [])', 'DayTasksScreen()', 'TaskDetailScreen(task)', 'StatsScreen()'];
+function hl(src, lang) {
+  if (lang === 'html') return esc(src).replace(/(&lt;\/?)([\w-]+)/g, '$1<span class="k-tag">$2</span>').replace(/([\w-]+)=(&quot;[^&]*&quot;|"[^"]*")/g, '<span class="k-attr">$1</span>=<span class="k-str">$2</span>');
+  return esc(src).replace(/\b(const|final|class|return|extends|Widget)\b/g, '<span class="k-kw">$1</span>').replace(/\b([A-Z]\w*)\b/g, '<span class="k-type">$1</span>');
+}
+
+function card(i) {
+  const p = P[i];
+  const head = `<div class="ch"><span class="nm">${esc(p.sc.name)}</span>${p.open ? `${p.open !== 'Описание' ? `<button class="icb" data-copy="${i}" title="Копировать">${I.copy}</button>` : ''}<button class="icb" data-close="${i}" title="Закрыть">${I.x}</button>`
+    : `<button class="pill sm" data-code="${i}">${I.code}Код</button>`}</div>`;
+  const back = p.open ? `<div class="back"><div class="tabs">${['Описание', 'HTML', 'Dart'].map((t) => `<button data-tab="${i}" data-t="${t}" class="${t === p.open ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="pane">${p.open === 'Описание' ? `<div class="info"><p>${esc(p.sc.about)}</p><b>Правила</b><ul><li>Экран собирается только из компонентов Студии</li><li>Отступы экрана 16, между блоками 12, снизу 120 под меню</li></ul></div>`
+      : `<pre><code>${p.open === 'HTML' ? hl(codeOf(i), 'html') : hl(`const SizedBox(width: 360, height: 640, child: ${DART[i]})`, 'dart')}</code></pre>`}</div></div>` : '';
+  return `<div class="pcard" data-card="${i}">${head}${back}<div class="pstage"${p.open ? ' hidden' : ''}><div class="ph ${theme.v === 'light' ? 'light' : ''}" data-ph="${i}">${phoneInner(i)}</div></div></div>`;
+}
+function draw(i) {
+  const old = document.querySelector(`[data-card="${i}"]`);
+  const ph = old.querySelector('.ph');
+  const y = ph.querySelector('.scr').scrollTop;
+  const t = document.createElement('div'); t.innerHTML = card(i);
+  const nc = t.firstElementChild; old.replaceWith(nc);
+  nc.querySelector('.scr').scrollTop = y;
+  const f = nc.querySelector('.sheet input'); if (f) f.focus();
+}
+function drawAll() { document.getElementById('phones').innerHTML = P.map((_, i) => card(i)).join(''); }
+function toast(i, txt) {
+  const ph = document.querySelector(`[data-ph="${i}"]`); if (!ph) return;
+  ph.querySelectorAll('.toast').forEach((x) => x.remove());
+  const e = document.createElement('div'); e.className = 'toast'; e.textContent = txt; ph.append(e);
+  setTimeout(() => e.remove(), 1800);
+}
+
+document.addEventListener('click', (e) => {
+  const q = (s) => e.target.closest(s); let el;
+  if ((el = q('[data-th]'))) { theme.v = el.dataset.th; P.forEach((p) => { p.s.dark !== undefined && (p.s.dark = theme.v === 'dark'); }); document.querySelectorAll('[data-th]').forEach((b) => b.classList.toggle('on', b === el)); drawAll(); return; }
+  if ((el = q('[data-code]'))) { P[+el.dataset.code].open = 'Описание'; draw(+el.dataset.code); return; }
+  if ((el = q('[data-close]'))) { P[+el.dataset.close].open = null; draw(+el.dataset.close); return; }
+  if ((el = q('[data-tab]'))) { P[+el.dataset.tab].open = el.dataset.t; draw(+el.dataset.tab); return; }
+  if ((el = q('[data-copy]'))) { const i = +el.dataset.copy; navigator.clipboard && navigator.clipboard.writeText(P[i].open === 'HTML' ? codeOf(i) : DART[i]); el.style.color = '#3DDC7A'; setTimeout(() => (el.style.color = ''), 1000); return; }
+  const phEl = q('[data-ph]'); if (!phEl) return;
+  const i = +phEl.dataset.ph, p = P[i], s = p.s;
+  if (p.s.menu && !q('[data-menu]') && !q('.menu')) { s.menu = false; draw(i); return; }
+  if ((el = q('[data-nav]'))) { p.tab = +el.dataset.nav; draw(i); return; }
+  if (q('[data-add]')) { p.sheet = true; draw(i); return; }
+  if (q('[data-sheetclose]')) { p.sheet = false; draw(i); return; }
+  if ((el = q('[data-cycle]'))) { const t = s.tasks[+el.dataset.cycle]; t[1] = { run: 'ok', ok: 'bad', bad: 'run' }[t[1]]; draw(i); return; }
+  if ((el = q('[data-del]'))) { s.tasks.splice(+el.dataset.del, 1); draw(i); toast(i, 'Задача убрана'); return; }
+  if ((el = q('[data-tick]'))) { const [d, k] = el.dataset.tick.split('.').map(Number); const t = s.days[d][1][k]; t[1] = t[1] ? 0 : 1; draw(i); return; }
+  if ((el = q('[data-dark]'))) { s.dark = !s.dark; const ph = phEl; ph.classList.toggle('light', !s.dark); el.classList.toggle('tg--on', s.dark); return; }
+  if ((el = q('[data-sw]'))) { s[el.dataset.sw] = !s[el.dataset.sw]; el.classList.toggle('tg--on'); return; }
+  if ((el = q('[data-st]'))) { s.st = el.dataset.st; draw(i); if (s.st === 'ok') toast(i, 'Задача выполнена'); return; }
+  if (q('[data-menu]')) { s.menu = !s.menu; draw(i); return; }
+  if ((el = q('[data-day]'))) { s.day = +el.dataset.day; draw(i); return; }
+  if ((el = q('[data-toast]'))) { if (s.menu) { s.menu = false; draw(i); } toast(i, el.dataset.toast); }
+});
+document.addEventListener('submit', (e) => {
+  const f = e.target.closest('[data-sheet]'); if (!f) return;
+  e.preventDefault();
+  const i = +f.closest('[data-ph]').dataset.ph, p = P[i], v = f.querySelector('input').value.trim();
+  if (!v) { f.querySelector('input').focus(); return; }
+  if (p.s.days) p.s.days[0][1].push([v, 0]); else p.s.tasks.push([v, 'run']);
+  p.sheet = false; draw(i); toast(i, 'Задача добавлена');
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') P.forEach((p, i) => { if (p.sheet || p.s.menu) { p.sheet = false; p.s.menu = false; draw(i); } }); });
+drawAll();
+</script>
+</body>
+</html>
