@@ -1,6 +1,7 @@
 // Читает репозиторий Студии и собирает каталог: токены, компоненты, правила, проекты.
 // Используется и приложением (Electron), и скриптом tools/build.js.
 const fs = require('fs');
+const { parseRules } = require('./rules');
 const path = require('path');
 const crypto = require('crypto');
 const { dartProgram } = require('./dart-program');
@@ -118,7 +119,7 @@ function loadCatalog(root) {
       const rel = (f) => (f ? { file: `library/${id}/${f}`, code: read(path.join(dir, f)) || '' } : null);
       cat.components.push({
         id, title: info.title || id, section: info.section || 'Компоненты', order: info.order ?? 100,
-        about: info.about || '', rules: info.rules || [], uses: info.uses || [], wide: !!info.wide, height: info.height || 0,
+        about: info.about || '', rules: info.rules || [], uses: info.uses || [], wide: !!info.wide, phone: !!info.phone, height: info.height || 0,
         variants: info.variants || [],
         web: { css: rel(info.web && info.web.css), js: rel(info.web && info.web.js) },
         flutter: rel(info.flutter),
@@ -136,6 +137,22 @@ function loadCatalog(root) {
     try { meta = JSON.parse(read(path.join(dir, 'project.json')) || '{}'); } catch {}
     cat.projects.push({ id, name: meta.name || id, platform: meta.platform || '', uses: meta.uses || [], rules: read(path.join(dir, 'RULES.md')) || '' });
   }
+  cat.rulesDoc = parseRules(cat.rules);
+  cat.mockups = [];
+  const mk = path.join(root, 'mockups');
+  for (const id of fs.existsSync(mk) ? fs.readdirSync(mk) : []) {
+    const dir = path.join(mk, id);
+    if (id.startsWith('_') || !fs.statSync(dir).isDirectory() || !fs.existsSync(path.join(dir, 'index.html'))) continue;
+    let m = {};
+    try { m = JSON.parse(read(path.join(dir, 'info.json')) || '{}'); } catch {}
+    const mtime = fs.statSync(path.join(dir, 'index.html')).mtimeMs;
+    cat.mockups.push({
+      id, title: m.title || id, about: m.about || '', status: ['ok', 'run', 'bad'].includes(m.status) ? m.status : 'run',
+      devices: Array.isArray(m.devices) && m.devices.length ? m.devices : ['pc'], date: m.date || new Date(mtime).toISOString().slice(0, 10),
+      chat: /^https:\/\//.test(m.chat || '') ? m.chat : '', note: m.note || '', versions: m.versions || [],
+    });
+  }
+  cat.mockups.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
   for (const c of cat.components) c.dartHash = dartHash(cat, c);
   let pv = null;
   try { pv = JSON.parse(read(path.join(root, 'previews/flutter/manifest.json')) || 'null'); } catch {}

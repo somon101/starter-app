@@ -1,0 +1,17 @@
+{
+  "title": "Студия: первый вид",
+  "about": "Первый макет Студии в стиле app-starter: меню слева, цвета и размеры, компоненты, проекты, обновления.",
+  "status": "ok",
+  "devices": [
+    "pc",
+    "tablet",
+    "phone"
+  ],
+  "date": "2026-12-08",
+  "chat": "https://claude.ai/artifact/B491sB22rvBsfaFQrfaWvF",
+  "note": "",
+  "versions": [
+    "Адаптация под телефон",
+    "Первая версия"
+  ]
+}

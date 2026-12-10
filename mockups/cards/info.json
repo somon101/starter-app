@@ -1,0 +1,17 @@
+{
+  "title": "Компактные карточки",
+  "about": "Карточка показывает только живой элемент. «Код» открывает вкладки Описание / HTML / CSS / Dart с подсветкой и копированием.",
+  "status": "ok",
+  "devices": [
+    "pc",
+    "tablet",
+    "phone"
+  ],
+  "date": "2026-12-09",
+  "chat": "https://claude.ai/artifact/UFJR4JfxZK3EYKDDWzEiRP",
+  "note": "",
+  "versions": [
+    "Адаптация под телефон",
+    "Первая версия"
+  ]
+}

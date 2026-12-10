@@ -64,11 +64,14 @@ class _Preview extends StatelessWidget {
     final index = int.tryParse('${data['v'] ?? 0}') ?? 0;
     final light = data['theme'] == 'light';
     final list = variants[id];
+    final phone = data['phone'] == true;
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: studioTheme(light ? Brightness.light : Brightness.dark),
       home: Scaffold(
-        body: Center(
+        body: phone && list != null && index < list.length
+            ? Builder(builder: list[index])
+            : Center(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: list == null || index >= list.length

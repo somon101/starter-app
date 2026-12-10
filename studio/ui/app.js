@@ -12,12 +12,16 @@ const IC = {
   shield: '<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
   check: '<path d="M5 12l5 5 9-10"/>', play: '<path d="M7 4l13 8-13 8z"/>', plus: '<path d="M12 5v14M5 12h14"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
   sync: '<path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', open: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
-  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+  mock: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 9v11"/>', chev: '<path d="M6 9l6 6 6-6"/>', chevu: '<path d="M6 15l6-6 6 6"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', back: '<path d="M15 5l-7 7 7 7"/>', pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  tablet: '<rect x="4" y="3" width="16" height="18" rx="2"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
 };
 document.head.insertAdjacentHTML('beforeend', '<style>' + Object.entries(IC).map(([k, p]) =>
   `.ic-${k}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)}")}`).join('') + '</style>');
 const ic = (k) => `<span class="ic ic-${k}"></span>`;
 window.studioIcon = ic;
+document.getElementById('helpb').innerHTML = ic('help');
 
 const SECTION_ICON = { 'Компоненты': 'box', 'Анимации': 'motion', 'Стилизация': 'motion', 'Шаблоны': 'screen' };
 const SECTION_ORDER = ['Компоненты', 'Стилизация', 'Анимации', 'Шаблоны'];
@@ -48,7 +52,8 @@ function pages() {
   const list = [{ id: 'colors', g: 'Основа', t: 'Цвета и размеры', i: 'palette' }];
   for (const s of sections()) comps().filter((c) => c.section === s).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
     .forEach((c) => list.push({ id: c.id, g: s, t: c.title, i: SECTION_ICON[s] || 'box' }));
-  list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' });
+  list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' },
+    { id: 'mockups', g: 'Проекты', t: 'Макеты', i: 'mock' });
   if (desk) list.push({ id: 'new', g: '', t: 'Новый компонент', i: 'newc', hidden: true });
   return list;
 }
@@ -70,6 +75,7 @@ function previewDoc(c, html, theme, parts) {
 <style>${S.cat.tokens.css}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{min-height:100vh;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+${c.phone ? 'body{display:block;padding:0;scrollbar-width:none}body::-webkit-scrollbar{display:none}' : ''}
 ${css}</style></head><body>${html}<script>${js.replace(/<\/script/gi, '<\\/script')}<\/script></body></html>`;
 }
 window.studioPreviewDoc = previewDoc;
@@ -90,7 +96,7 @@ function tabsOf(c, v) {
   if (c.flutter) t.push([c.flutter.file.split('/').pop(), c.flutter.code, 'dart']);
   return t;
 }
-const stageH = (c) => (c.wide ? 720 : c.height || 252);
+const stageH = (c) => (c.phone ? 692 : c.wide ? 720 : c.height || 252);
 
 function cardHtml(c, v, k) {
   const key = `${c.id}:${k}`;
@@ -102,7 +108,7 @@ function cardHtml(c, v, k) {
       : `<button class="pill sm" data-code="${key}">${ic('code')}Код</button>`}</div>`;
   const back = t ? `<div class="back" style="height:${stageH(c)}px"><div class="tabs">${tabs.map((x) => `<button data-tab="${key}" data-t="${esc(x[0])}" class="${x[0] === cur[0] ? 'on' : ''}">${esc(x[0])}</button>`).join('')}</div>
     <div class="pane">${cur[1] == null ? infoHtml(c) : `<pre><code>${hl(cur[1], cur[2])}</code></pre>`}</div></div>` : '';
-  return `<div class="card${c.wide ? ' wide' : ''}" data-card="${key}">${head}${back}<div class="stagebox" data-k="${k}"${t ? ' hidden' : ''}></div></div>`;
+  return `<div class="card${c.wide ? ' wide' : ''}${c.phone ? ' phone' : ''}" data-card="${key}">${head}${back}<div class="stagebox" data-k="${k}"${t ? ' hidden' : ''}></div></div>`;
 }
 
 function infoHtml(c) {
@@ -115,7 +121,17 @@ function infoHtml(c) {
 
 // создаёт живой элемент в карточке (один раз; при открытии кода он не пересоздаётся)
 function makeStage(c, v, k) {
-  const h = stageH(c);
+  if (c.phone) {
+    const fr = document.createElement('div');
+    fr.className = 'pframe';
+    const bg = S.cat.tokens.json.color.bg[S.pv], ink = S.cat.tokens.json.color.ink[S.pv];
+    fr.innerHTML = `<div class="notch"></div><div class="psb" style="background:${bg};color:${ink}"><span>9:41</span><span>5G</span></div>`;
+    fr.append(makeScreen(c, v, k, 626));
+    return fr;
+  }
+  return makeScreen(c, v, k, stageH(c));
+}
+function makeScreen(c, v, k, h) {
   if (S.plat === 'html') {
     const f = document.createElement('iframe');
     f.className = 'stage';
@@ -134,7 +150,7 @@ function makeStage(c, v, k) {
     return d;
   }
   d.innerHTML = '<div class="fmsg"><span class="spin"></span></div>';
-  queueMicrotask(() => window.StudioFlutter.mount(FLUTTER_BASE, d, { c: c.id, v: k, theme: S.pv })
+  queueMicrotask(() => window.StudioFlutter.mount(FLUTTER_BASE, d, { c: c.id, v: k, theme: S.pv, phone: !!c.phone })
     .then(() => { const m = d.querySelector('.fmsg'); if (m) m.remove(); })
     .catch((e) => { d.innerHTML = `<div class="fmsg"><b>Flutter-превью недоступно</b><span>${esc(desk ? e.message : 'Откройте Студию в программе для ПК.')}</span></div>`; }));
   return d;
@@ -163,7 +179,8 @@ function navHtml() {
       g = p.g; h += `<div class="grp-t">${esc(g)}</div>`;
     }
     const m = S.marks[p.id];
-    const tag = m ? `<span class="tag ${m === 'new' ? '' : 'mod'}">${m === 'new' ? 'новое' : 'обновлено'}</span>` : '';
+    const disc = p.id === 'mockups' ? (S.cat.mockups || []).filter((x) => x.status === 'run').length : 0;
+    const tag = disc && !m ? `<span class="tag mod" title="Обсуждаем">${disc}</span>` : m ? `<span class="tag ${m === 'new' ? '' : 'mod'}">${m === 'new' ? 'новое' : 'обновлено'}</span>` : '';
     h += `<button class="nv${p.id === S.page ? ' on' : ''}" data-go="${esc(p.id)}">${ic(p.i)}<span class="lb">${esc(p.t)}</span>${tag}</button>`;
   }
   const s = S.cat.source;
@@ -196,8 +213,12 @@ function render() {
   $('ttl').textContent = p.t;
   document.title = p.t + ' · Студия';
   const c = comp(p.id);
-  $('acts').innerHTML = c && desk && S.cat.source.kind === 'repo'
-    ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>` : '';
+  const repo = desk && S.cat.source.kind === 'repo';
+  $('acts').innerHTML = c && repo
+    ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>`
+    : p.id === 'rules' && repo ? `<button class="pill acc add" data-rnew="1">${ic('plus')}Правило</button>` : '';
+  $('helpb').dataset.page = p.id;
+  closeHelp();
   $('plat').style.display = c || p.id === 'colors' ? '' : 'none';
   $('pvt').style.display = c ? '' : 'none';
   document.querySelectorAll('[data-plat]').forEach((b) => b.classList.toggle('on', b.dataset.plat === S.plat));
@@ -206,7 +227,8 @@ function render() {
   const B = $('body');
   if (p.id === 'colors') { B.innerHTML = colorsPage(); B.querySelector('[data-tokcode]').innerHTML = hl(S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart, S.plat === 'html' ? 'css' : 'dart'); }
   else if (p.id === 'projects') B.innerHTML = projectsPage();
-  else if (p.id === 'rules') B.innerHTML = `<p class="lead">Обязательны для каждого агента и каждого проекта. Файл <b>AGENTS.md</b> в корне Студии: дописывайте сами или просите агента.</p><div class="md">${md(S.cat.rules)}</div>`;
+  else if (p.id === 'rules') rulesPage(B);
+  else if (p.id === 'mockups') mockupsPage(B);
   else if (p.id === 'new') window.StudioEditor.render(B, S, desk);
   else compPage(B, c);
 }
@@ -214,7 +236,7 @@ function render() {
 function compPage(B, c) {
   const note = S.plat === 'dart' && flutterState(c) === 'stale'
     ? '<p class="note">Dart-код изменился, а Flutter-превью ещё старое: новое соберётся в GitHub Actions. Код во вкладках уже новый.</p>' : '';
-  B.innerHTML = `${note}<div class="grid">${c.variants.map((v, k) => cardHtml(c, v, k)).join('') || '<div class="empty">В info.json нет вариантов</div>'}</div>`;
+  B.innerHTML = `${note}<div class="grid${c.phone ? ' phones' : ''}">${c.variants.map((v, k) => cardHtml(c, v, k)).join('') || '<div class="empty">В info.json нет вариантов</div>'}</div>`;
   B.querySelectorAll('.stagebox').forEach((box) => { const k = +box.dataset.k; box.append(makeStage(c, c.variants[k], k)); });
 }
 
@@ -268,6 +290,136 @@ function md(src) {
   }
   flush();
   return out.join('');
+}
+
+// ---------- подсказки «?» ----------
+const HELP = {
+  colors: ['Цвета и размеры', 'Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).', ['Нажмите на цвет: скопируется его имя для HTML или Dart.', 'Слева тёмная тема, справа светлая.', 'Новый цвет добавляется в tokens.json сразу для обеих тем.']],
+  comp: ['Компонент', 'Каждая карточка — настоящий живой элемент: нажимайте, переключайте, вводите.', ['<b>Код</b> в карточке: Описание, HTML, CSS, JS и Dart с подсветкой и копированием.', '<b>HTML / Dart</b> вверху: один и тот же компонент на сайте и во Flutter.', '<b>Изменить</b> открывает компонент в редакторе, <b>Открыть папку</b> — его файлы.', 'Устарело: Dart-код изменился, новое Flutter-превью соберётся в GitHub за 2–3 минуты.']],
+  phone: ['Экран', 'Шаблон экрана показывается телефоном. Внутри всё работает как в настоящем приложении.', ['Нижнее меню переключает вкладки, задачи отмечаются и добавляются.', '<b>Код</b> в карточке: HTML и Dart этого экрана.', 'HTML и Dart рисуют один и тот же экран.']],
+  projects: ['Проекты', 'Проект берёт компоненты из Студии и добавляет свои правила.', ['Агент проекта читает правила Студии, потом <b>projects/имя/RULES.md</b>.', 'Правила проекта только дополняют правила Студии.']],
+  rules: ['Правила студии', 'Правила, которые <b>обязан</b> прочитать каждый агент перед работой со Студией и любым проектом.', ['Хранятся в <b>AGENTS.md</b> в корне Студии. Всё, что меняете здесь, сразу пишется туда.', 'Нажмите на правило: раскроется пояснение и подпункты. <b>Изменить</b> правит каждую деталь.', '<b>+ Правило</b> вверху: раздел, заголовок, пояснение, подпункты.', 'Чтобы агенты увидели правку, отправьте изменения в GitHub (кнопка в окне правила).']],
+  mockups: ['Макеты', 'Все макеты, которые агент делает в чате, сохраняются в репозиторий Студии и видны здесь живыми.', ['Каждый макет: <b>mockups/имя/index.html</b> и <b>info.json</b>.', 'Новый макет приходит как обычное «Обновление».', 'Нажмите на карточку: макет откроется целиком, его можно нажимать и смотреть как ПК, планшет или телефон.', '<b>Статус</b> и <b>заметка</b> пишутся в info.json. Агент читает их перед правкой.']],
+  new: ['Новый компонент', 'Компонент сохраняется сразу в двух видах: HTML и Dart.', ['HTML-превью видно сразу.', '<b>Компилировать</b> проверяет Dart в DartPad (нужен интернет), там нажмите Run.', '<b>Сохранить</b> пишет папку library/имя и отправляет её в GitHub, там один раз соберётся Flutter-превью.']],
+};
+function closeHelp() { const h = document.getElementById('helpbox'); if (h) h.remove(); const b = $('helpb'); if (b) b.classList.remove('on'); }
+function openHelp() {
+  const id = $('helpb').dataset.page, c = comp(id);
+  const h = HELP[c ? (c.phone ? 'phone' : 'comp') : id] || HELP.comp;
+  document.body.insertAdjacentHTML('beforeend', `<div class="helpbox" id="helpbox" role="dialog"><h4>${h[0]}</h4><span>${h[1]}</span><ul>${h[2].map((x) => `<li>${x}</li>`).join('')}</ul></div>`);
+  $('helpb').classList.add('on');
+}
+
+// ---------- правила студии ----------
+const R = { open: new Set(['0.0']), edit: null, draft: null, dirty: false };
+const rkey = (si, ri) => `${si}.${ri}`;
+const inl = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const canEdit = () => desk && S.cat.source.kind === 'repo';
+
+function rulesPage(B) {
+  const doc = S.cat.rulesDoc;
+  if (!doc || !doc.sections.length) { B.innerHTML = `<div class="md">${md(S.cat.rules)}</div>`; return; }
+  let n = 0;
+  B.innerHTML = `<div class="rules">${doc.sections.map((sec, si) => `<div class="rsec">${esc(sec.name)}<span>${sec.rules.length}</span></div>
+    ${sec.intro.length ? `<p class="note">${inl(sec.intro.join(' '))}</p>` : ''}
+    ${sec.rules.map((r, ri) => ruleHtml(si, ri, ++n)).join('') || '<div class="empty">0 правил в разделе. Нажмите «+ Правило» вверху справа.</div>'}`).join('')}
+    ${R.dirty && S.cat.source.git ? `<div class="rpush"><span>Правила изменены. Агенты в GitHub увидят их после отправки.</span><button class="pill acc" data-rpush="1">${ic('up')}Отправить в GitHub</button></div>` : ''}</div>`;
+}
+function ruleHtml(si, ri, n) {
+  const r = S.cat.rulesDoc.sections[si].rules[ri], k = rkey(si, ri), editing = R.edit === k, open = R.open.has(k) || editing;
+  const body = editing ? ruleForm(R.draft, true) : `<div class="rin">
+      ${r.x ? `<p>${inl(r.x)}</p>` : ''}
+      ${r.s.length ? `<ul>${r.s.map((x) => `<li>${inl(x)}</li>`).join('')}</ul>` : ''}
+      ${canEdit() ? `<div class="bar end"><button class="icb" data-rmove="${k}" data-d="-1" title="Выше" aria-label="Выше">${ic('chevu')}</button><button class="icb" data-rmove="${k}" data-d="1" title="Ниже" aria-label="Ниже">${ic('chev')}</button></div>` : ''}</div>`;
+  return `<div class="rule${open ? ' open' : ''}" data-r="${k}">
+    <div class="rh" data-rtog="${k}" role="button" tabindex="0" aria-expanded="${open}"><span class="num">${n}</span><span class="rt">${esc(r.t)}</span>
+      ${r.s.length ? `<span class="cnt">${r.s.length} подп.</span>` : ''}
+      ${canEdit() && !editing ? `<button class="pill sm ebtn" data-redit="${k}">${ic('edit')}Изменить</button>` : ''}<span class="chev">${ic('chev')}</span></div>
+    <div class="rb"><div>${body}</div></div></div>`;
+}
+function ruleForm(d, inline) {
+  const secs = S.cat.rulesDoc.sections;
+  return `<form class="red" data-rform="${inline ? 'inline' : 'new'}">
+    ${inline ? '' : `<label class="fl"><span>Раздел</span><select name="sec">${secs.map((x, i) => `<option value="${i}">${esc(x.name)}</option>`).join('')}<option value="new">Новый раздел…</option></select></label>
+      <label class="fl" data-newsec hidden><span>Название раздела</span><input type="text" name="secname" placeholder="Например, Анимации"></label>`}
+    <label class="fl"><span>Заголовок правила</span><input type="text" name="t" value="${esc(d.t)}" placeholder="Коротко, например «Кнопки не шире экрана»" required></label>
+    <label class="fl"><span>Пояснение</span><textarea name="x" rows="3" placeholder="Что именно и почему">${esc(d.x)}</textarea></label>
+    <div class="fl"><span>Подпункты</span><div class="subs">${d.s.map((x, i) => `<div class="sub"><input type="text" data-sub="${i}" value="${esc(x)}" placeholder="Подпункт"><button type="button" class="icb" data-subdel="${i}" aria-label="Убрать подпункт">${ic('x')}</button></div>`).join('')}
+      <div><button type="button" class="pill sm" data-subadd="1">${ic('plus')}Подпункт</button></div></div></div>
+    <p class="err" data-rerr></p>
+    <div class="bar">${inline ? '<button type="button" class="pill sm bad" data-rdel="1">Удалить правило</button>' : ''}<span class="sp"></span>
+      <button type="button" class="pill" data-rcancel="1">Отмена</button><button class="pill acc">Сохранить</button></div></form>`;
+}
+function readRuleForm(f) {
+  R.draft.t = f.querySelector('[name=t]').value;
+  R.draft.x = f.querySelector('[name=x]').value;
+  R.draft.s = [...f.querySelectorAll('[data-sub]')].map((x) => x.value);
+}
+function redrawRuleForm(f) {
+  const sec = f.querySelector('[name=sec]'), secv = sec && sec.value, secn = f.querySelector('[name=secname]'), secnv = secn && secn.value;
+  const t = document.createElement('div'); t.innerHTML = ruleForm(R.draft, f.dataset.rform === 'inline');
+  const nf = t.firstElementChild; f.replaceWith(nf);
+  if (sec) { nf.querySelector('[name=sec]').value = secv; nf.querySelector('[name=secname]').value = secnv; nf.querySelector('[data-newsec]').hidden = secv !== 'new'; }
+  return nf;
+}
+async function saveRules(doc, msg) {
+  const r = await desk.saveRules(doc);
+  if (!r.ok) { toast('Не сохранилось: ' + r.error); return false; }
+  S.cat = await desk.catalog(); R.dirty = true; S.busy = false; render(); if (msg) toast(msg);
+  return true;
+}
+const cloneDoc = () => JSON.parse(JSON.stringify(S.cat.rulesDoc));
+
+// ---------- макеты ----------
+const MOCK_BASE = desk ? 'studio://repo/mockups/' : new URL('../../mockups/', location.href).href;
+const STN = { run: 'Обсуждаем', ok: 'Одобрен', bad: 'Отклонён' };
+const DEV = { pc: ['ПК', '100%', '100%'], tablet: ['Планшет', '820px', '1100px'], phone: ['Телефон', '390px', '800px'] };
+const MK = { flt: 'all', open: null, dev: 'pc', code: false };
+function mockupsPage(B) {
+  const all = S.cat.mockups || [];
+  const n = (k) => all.filter((m) => k === 'all' || m.status === k).length;
+  const list = all.filter((m) => MK.flt === 'all' || m.status === MK.flt);
+  B.innerHTML = `<div class="bar"><div class="seg">${[['all', 'Все'], ['run', 'Обсуждаем'], ['ok', 'Одобрены'], ['bad', 'Отклонены']].map(([k, t]) => `<button data-mflt="${k}" class="${MK.flt === k ? 'on' : ''}">${t} <b>${n(k)}</b></button>`).join('')}</div></div>
+    ${list.length ? `<div class="grid mgrid">${list.map((m) => `<button class="mc" data-mopen="${esc(m.id)}">
+      <div class="thumb">${S.marks['m:' + m.id] ? '<span class="tag mnew">новое</span>' : ''}<iframe src="${MOCK_BASE}${encodeURIComponent(m.id)}/index.html" loading="lazy" tabindex="-1" title="" sandbox="allow-scripts allow-same-origin"></iframe></div>
+      <div class="mi"><div class="mt"><span>${esc(m.title)}</span><em class="st ${m.status}">${STN[m.status]}</em></div>
+        <div class="md2">${esc(m.about)}</div>
+        <div class="meta"><span>${esc(m.date)}</span><span>версий: ${m.versions.length || 1}</span><span>mockups/${esc(m.id)}/</span></div></div></button>`).join('')}</div>`
+      : `<div class="empty">0 макетов${MK.flt === 'all' ? '. Попросите агента: каждый макет он сохраняет в mockups/имя/ и отправляет в GitHub.' : ' в этом фильтре.'}</div>`}`;
+  fitThumbs();
+}
+function fitThumbs() { document.querySelectorAll('.thumb iframe').forEach((f) => { f.style.transform = `scale(${f.parentElement.clientWidth / 1440})`; }); }
+addEventListener('resize', fitThumbs);
+async function mockView() {
+  const m = (S.cat.mockups || []).find((x) => x.id === MK.open);
+  if (!m) { closeLayer(); return; }
+  delete S.marks['m:' + m.id];
+  if (!m.devices.includes(MK.dev)) MK.dev = m.devices[0];
+  const url = `${MOCK_BASE}${encodeURIComponent(m.id)}/index.html`;
+  let code = '';
+  if (MK.code) { try { code = await (await fetch(url)).text(); } catch { code = '<!-- Код не загрузился -->'; } }
+  const [, w, h] = DEV[MK.dev];
+  $('layer').innerHTML = `<div class="mview">
+    <div class="vbar"><button class="icb" data-mclose="1" title="Назад" aria-label="Назад">${ic('back')}</button><h2>${esc(m.title)}</h2><em class="st ${m.status}">${STN[m.status]}</em><span class="sp"></span>
+      <div class="seg">${m.devices.filter((d) => DEV[d]).map((d) => `<button data-mdev="${d}" class="${MK.dev === d && !MK.code ? 'on' : ''}">${ic(d)}${DEV[d][0]}</button>`).join('')}<button data-mcode="1" class="${MK.code ? 'on' : ''}">${ic('code')}Код</button></div>
+      ${MK.code ? `<button class="pill sm" data-mcopy="1">${ic('copy')}Копировать</button>` : ''}</div>
+    <div class="vwrap">
+      ${MK.code ? `<div class="vcode"><pre><code>${hl(code, 'html')}</code></pre></div>`
+        : `<div class="vstage"><iframe src="${url}" title="${esc(m.title)}" style="width:${w};height:${h}"></iframe></div>`}
+      <aside class="vside">
+        <div><h4>Что это</h4><p>${esc(m.about) || 'Описания нет'}</p></div>
+        <div><h4>Статус</h4><div class="sts">${Object.entries(STN).map(([k, t]) => `<button class="stb ${k}${m.status === k ? ' on' : ''}" data-mstatus="${k}"${canEdit() ? '' : ' disabled'}>${t}</button>`).join('')}</div></div>
+        <div><h4>Заметка для агента</h4><textarea class="mnote" data-mnote="1" rows="4" placeholder="Что поправить. Агент прочитает это вместе с макетом."${canEdit() ? '' : ' disabled'}>${esc(m.note)}</textarea></div>
+        ${m.versions.length ? `<div><h4>Версии</h4><div class="hist">${m.versions.map((v, i) => `<div class="hv${i ? '' : ' on'}">${esc(v)}<span>${i ? 'раньше' : 'сейчас'}</span></div>`).join('')}</div></div>` : ''}
+        <div><h4>Файлы</h4><div class="files"><b>mockups/${esc(m.id)}/</b><span>index.html</span><span>info.json</span></div></div>
+        <div class="bar">${desk ? `<button class="pill sm" data-open="mockups/${esc(m.id)}">${ic('folder')}Открыть папку</button>` : ''}${m.chat ? `<button class="pill sm" data-url="${esc(m.chat)}">${ic('chat')}В чате</button>` : ''}</div>
+      </aside></div></div>`;
+  $('side').innerHTML = navHtml();
+}
+async function mockMeta(patch) {
+  const r = await desk.mockupMeta(MK.open, patch);
+  if (!r.ok) { toast('Не сохранилось: ' + r.error); return; }
+  S.cat = await desk.catalog();
 }
 
 // ---------- окна ----------
@@ -331,11 +483,65 @@ async function copy(text, btn) {
 window.studioCopy = copy;
 window.studioReload = async (page) => { S.cat = await desk.catalog(); if (page) { S.page = page; setPref('page', page); } render(); };
 
+// ---------- события: правила и макеты ----------
+async function rulesClick(q, t) {
+  let el;
+  if ((el = q('[data-redit]'))) { const [si, ri] = el.dataset.redit.split('.').map(Number); R.edit = el.dataset.redit; R.draft = JSON.parse(JSON.stringify(S.cat.rulesDoc.sections[si].rules[ri])); S.busy = true; render(); const f = document.querySelector('.red [name=t]'); if (f) f.focus(); return true; }
+  if ((el = q('[data-rtog]'))) { const k = el.dataset.rtog; if (R.edit === k) return true; R.open.has(k) ? R.open.delete(k) : R.open.add(k); const rr = el.closest('.rule'); rr.classList.toggle('open'); el.setAttribute('aria-expanded', rr.classList.contains('open')); return true; }
+  if ((el = q('[data-rmove]'))) {
+    const [si, ri] = el.dataset.rmove.split('.').map(Number), to = ri + +el.dataset.d, doc = cloneDoc(), list = doc.sections[si].rules;
+    if (to < 0 || to >= list.length) return true;
+    [list[ri], list[to]] = [list[to], list[ri]];
+    R.open.delete(rkey(si, ri)); R.open.add(rkey(si, to));
+    await saveRules(doc); return true;
+  }
+  if (q('[data-rnew]')) { R.draft = { t: '', x: '', s: [] }; S.busy = true; dialog(`<h2>Новое правило</h2>${ruleForm(R.draft, false)}`); $('layer').querySelector('[name=t]').focus(); return true; }
+  const f = q('form.red');
+  if (f && q('[data-subadd]')) { readRuleForm(f); R.draft.s.push(''); redrawRuleForm(f).querySelector(`[data-sub="${R.draft.s.length - 1}"]`).focus(); return true; }
+  if (f && (el = q('[data-subdel]'))) { readRuleForm(f); R.draft.s.splice(+el.dataset.subdel, 1); redrawRuleForm(f); return true; }
+  if (f && q('[data-rcancel]')) { R.edit = null; R.draft = null; S.busy = false; if (f.dataset.rform === 'new') closeLayer(); else render(); return true; }
+  if (f && q('[data-rdel]')) {
+    const [si, ri] = R.edit.split('.').map(Number), doc = cloneDoc(), t2 = doc.sections[si].rules[ri].t;
+    if (!confirm(`Удалить правило «${t2}»?`)) return true;
+    doc.sections[si].rules.splice(ri, 1); R.edit = null; R.open.clear();
+    await saveRules(doc, `Правило «${t2}» удалено`); return true;
+  }
+  if ((el = q('[data-rpush]'))) {
+    el.disabled = true;
+    const r = await desk.pushRules();
+    el.disabled = false;
+    if (r.ok) { R.dirty = false; render(); toast(r.nothing ? 'Нечего отправлять: всё уже в GitHub' : 'Правила отправлены в GitHub'); } else toast('Ошибка: ' + r.error);
+    return true;
+  }
+  return false;
+}
+async function mockClick(q) {
+  let el;
+  if ((el = q('[data-mflt]'))) { MK.flt = el.dataset.mflt; render(); return true; }
+  if ((el = q('[data-mopen]'))) { MK.open = el.dataset.mopen; MK.code = false; mockView(); return true; }
+  if (q('[data-mclose]')) { MK.open = null; closeLayer(); render(); return true; }
+  if ((el = q('[data-mdev]'))) { MK.dev = el.dataset.mdev; MK.code = false; mockView(); return true; }
+  if (q('[data-mcode]')) { MK.code = !MK.code; mockView(); return true; }
+  if ((el = q('[data-mcopy]'))) { copy(document.querySelector('.vcode pre').textContent, el); return true; }
+  if ((el = q('[data-mstatus]'))) { await mockMeta({ status: el.dataset.mstatus }); mockView(); toast('Статус: ' + STN[el.dataset.mstatus]); return true; }
+  if ((el = q('[data-url]'))) { if (desk) desk.openUrl(el.dataset.url); else window.open(el.dataset.url, '_blank', 'noopener'); return true; }
+  return false;
+}
+document.addEventListener('change', async (e) => {
+  const t = e.target;
+  if (t.name === 'sec' && t.closest('form.red')) { const n = t.form.querySelector('[data-newsec]'); n.hidden = t.value !== 'new'; if (!n.hidden) n.querySelector('input').focus(); }
+  if (t.dataset.mnote && MK.open) { await mockMeta({ note: t.value }); toast('Заметка сохранена'); }
+});
+
 // ---------- события ----------
 document.addEventListener('click', async (e) => {
   const t = e.target;
   const q = (s) => t.closest(s);
   let el;
+  if (q('#helpb')) { if ($('helpbox')) closeHelp(); else openHelp(); return; }
+  if ($('helpbox') && !q('#helpbox')) closeHelp();
+  if (await rulesClick(q, t)) return;
+  if (await mockClick(q)) return;
   if ((el = q('[data-go]'))) { S.page = el.dataset.go; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
   if ((el = q('[data-plat]'))) { S.plat = el.dataset.plat; setPref('plat', S.plat); render(); return; }
   if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); render(); return; }
@@ -354,7 +560,7 @@ document.addEventListener('click', async (e) => {
   if (q('#upd')) { if (S.upd && S.upd.ok && S.upd.changes.length) updDialog(); else check(false); return; }
   if (!(el = q('[data-act]'))) return;
   const a = el.dataset.act;
-  if (a === 'close') { if (t === el || el.tagName === 'BUTTON') closeLayer(); return; }
+  if (a === 'close') { if (t === el || el.tagName === 'BUTTON') { closeLayer(); S.busy = false; R.draft = null; } return; }
   if (a === 'settings') return settingsDialog();
   if (a === 'newproj') return projDialog();
   if (a === 'accept') {
@@ -366,6 +572,7 @@ document.addEventListener('click', async (e) => {
     S.upd = null; closeLayer();
     S.cat = await desk.catalog();
     for (const g of changes) if (g.key.startsWith('c:')) S.marks[g.title] = before.has(g.title) ? 'mod' : 'new';
+    for (const g of changes) if (g.key.startsWith('m:')) { S.marks['m:' + g.title] = 'new'; S.marks.mockups = 'new'; }
     const first = changes.find((g) => g.key.startsWith('c:') && comp(g.title));
     if (first) S.page = first.title;
     render(); toast('Изменения приняты');
@@ -389,6 +596,18 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('submit', async (e) => {
   const f = e.target;
+  if (f.dataset.rform) {
+    e.preventDefault(); readRuleForm(f);
+    const r = { t: R.draft.t.trim(), x: R.draft.x.trim(), s: R.draft.s.map((x) => x.trim()).filter(Boolean) };
+    if (!r.t) { f.querySelector('[data-rerr]').textContent = 'Нужен заголовок.'; return; }
+    const doc = cloneDoc();
+    if (f.dataset.rform === 'inline') { const [si, ri] = R.edit.split('.').map(Number); doc.sections[si].rules[ri] = r; R.edit = null; await saveRules(doc, 'Правило сохранено'); return; }
+    let si = f.querySelector('[name=sec]').value;
+    if (si === 'new') { const name = f.querySelector('[name=secname]').value.trim(); if (!name) { f.querySelector('[data-rerr]').textContent = 'Нужно название раздела.'; return; } doc.sections.push({ name, intro: [], rules: [] }); si = doc.sections.length - 1; } else si = +si;
+    doc.sections[si].rules.push(r); R.open.add(rkey(si, doc.sections[si].rules.length - 1)); closeLayer();
+    if (await saveRules(doc, 'Правило добавлено')) { const el = document.querySelector(`[data-r="${rkey(si, doc.sections[si].rules.length - 1)}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+    return;
+  }
   if (f.id !== 'pf' && !f.dataset.pr) return;
   e.preventDefault();
   if (f.id === 'pf') {
@@ -405,11 +624,18 @@ document.addEventListener('submit', async (e) => {
     S.cat = await desk.catalog(); render();
   }
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLayer(); });
+document.addEventListener('keydown', (e) => {
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; }
+  if (e.key !== 'Escape') return;
+  if ($('helpbox')) { closeHelp(); return; }
+  if (MK.open) { MK.open = null; closeLayer(); render(); return; }
+  if (R.draft && $('layer').innerHTML) { R.draft = null; S.busy = false; }
+  closeLayer();
+});
 
 if (desk) {
   // агент поменял файлы в папке — перечитываем сразу (редактор нового компонента не трогаем)
-  desk.onChanged(async () => { S.cat = await desk.catalog(); if (S.page === 'new') $('side').innerHTML = navHtml(); else render(); });
+  desk.onChanged(async () => { S.cat = await desk.catalog(); if (S.page === 'new' || S.busy || MK.open) $('side').innerHTML = navHtml(); else render(); });
   desk.onUpdates((u) => { const had = S.upd && S.upd.changes ? S.upd.changes.length : 0; S.upd = u; updButton(); if (u.changes.length && u.changes.length !== had) toast(`Пришло обновление: ${u.changes.length}`); });
 }
 load();

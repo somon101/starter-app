@@ -46,6 +46,14 @@
         "to": "studio-data/previews"
       },
       {
+        "from": "../mockups",
+        "to": "studio-data/mockups"
+      },
+      {
+        "from": "../docs",
+        "to": "studio-data/docs"
+      },
+      {
         "from": "../AGENTS.md",
         "to": "studio-data/AGENTS.md"
       }

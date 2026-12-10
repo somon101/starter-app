@@ -5,6 +5,7 @@ const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const { loadCatalog } = require('./lib/catalog');
+const { serializeRules } = require('./lib/rules');
 
 // Своя папка настроек: %APPDATA%/Studio (Windows), ~/.config/Studio (Linux)
 app.setName('Studio');
@@ -95,6 +96,7 @@ async function checkUpdates() {
       if ((m = file.match(/^library\/([^/]+)\//)) && !m[1].startsWith('_')) put('c:' + m[1], m[1], file.endsWith('info.json') ? kindOf : 'mod', file);
       else if (file.startsWith('tokens/')) put('tokens', 'Токены (цвета, размеры)', 'mod', file);
       else if (file === 'AGENTS.md') put('rules', 'Правила студии', 'mod', file);
+      else if ((m = file.match(/^mockups\/([^/]+)\//))) put('m:' + m[1], m[1], file.endsWith('index.html') ? kindOf : 'mod', file);
       else if ((m = file.match(/^projects\/([^/]+)\//))) put('p:' + m[1], 'Проект ' + m[1], file.endsWith('project.json') ? kindOf : 'mod', file);
       else if (file.startsWith('studio/')) put('app', 'Программа Студии (нужна новая сборка)', 'mod', file);
       else put('other', 'Прочие файлы', 'mod', file);
@@ -163,6 +165,53 @@ ipcMain.handle('project:rule', (_e, id, text) => {
   if (!fs.existsSync(f)) return { ok: false, error: 'Нет файла правил проекта.' };
   fs.appendFileSync(f, `- ${String(text).replace(/\n/g, ' ').trim()}\n`);
   return { ok: true };
+});
+// Правила студии: редактор присылает разделы, пишем AGENTS.md (вступление файла сохраняем)
+ipcMain.handle('rules:save', (_e, doc) => {
+  const { root, kind } = source();
+  if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория в настройках.' };
+  try {
+    const f = path.join(root, 'AGENTS.md');
+    const { parseRules } = require('./lib/rules');
+    const cur = parseRules(fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '# Правила Студии (обязательны для всех агентов)');
+    const sections = (doc.sections || []).map((s) => ({
+      name: String(s.name || 'Раздел').trim(), intro: (s.intro || []).map(String),
+      rules: (s.rules || []).map((r) => ({ t: String(r.t || '').trim(), x: String(r.x || ''), s: (r.s || []).map(String) })).filter((r) => r.t),
+    }));
+    fs.writeFileSync(f, serializeRules({ preamble: cur.preamble, sections }));
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+});
+ipcMain.handle('rules:push', async () => {
+  const { root } = source();
+  try {
+    const st = (await git(['status', '--porcelain', '--', 'AGENTS.md'], root)).trim();
+    if (!st) return { ok: true, nothing: true };
+    await git(['add', '--', 'AGENTS.md'], root);
+    await git(['commit', '-m', 'Студия: правила обновлены', '--', 'AGENTS.md'], root);
+    await git(['push'], root);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
+});
+// Макет: статус и заметка владельца пишутся в mockups/<id>/info.json
+ipcMain.handle('mockup:meta', (_e, id, patch) => {
+  const { root, kind } = source();
+  if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория в настройках.' };
+  if (!/^[\w.-]+$/.test(id || '')) return { ok: false, error: 'Неверное имя макета.' };
+  const f = path.join(root, 'mockups', id, 'info.json');
+  try {
+    const cur = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { title: id };
+    if (patch.status && ['ok', 'run', 'bad'].includes(patch.status)) cur.status = patch.status;
+    if (typeof patch.note === 'string') cur.note = patch.note;
+    fs.writeFileSync(f, JSON.stringify(cur, null, 2) + '\n');
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: e.message };
+  }
 });
 ipcMain.handle('projects:push', async () => {
   const { root } = source();
