@@ -1,0 +1,27 @@
+{
+  "title": "Сообщение снизу",
+  "section": "Анимации",
+  "order": 10,
+  "height": 200,
+  "about": "Короткое сообщение внизу экрана. Одно за раз: новое заменяет старое. Появляется снизу вверх за 0,18 с, исчезает через 2 с.",
+  "rules": [
+    "Системные SnackBar не использовать",
+    "Одно сообщение за раз",
+    "Кривая всех анимаций: cubic-bezier(.2, .9, .3, 1.1)"
+  ],
+  "uses": [
+    "button"
+  ],
+  "web": {
+    "css": "web/toast.css",
+    "js": "web/toast.js"
+  },
+  "flutter": "flutter/toast.dart",
+  "variants": [
+    {
+      "name": "Показать сообщение",
+      "html": "<button class=\"btn btn--secondary\" data-toast=\"Сохранено\">Показать сообщение</button>",
+      "dart": "Btn('Показать сообщение', kind: BtnKind.secondary, onTap: () => toast(context, 'Сохранено'))"
+    }
+  ]
+}

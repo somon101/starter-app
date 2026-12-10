@@ -1,0 +1,7 @@
+/* Тумблер. Нужен tokens.css */
+.tg { width: 52px; height: 32px; padding: 3px; border: 0; border-radius: var(--radius-pill); background: var(--off); cursor: pointer;
+  transition: background var(--motion-normal); }
+.tg::after { content: ""; display: block; width: 26px; height: 26px; border-radius: 50%; background: #fff;
+  transition: transform var(--motion-normal) var(--motion-curve); }
+.tg--on { background: var(--accent); }
+.tg--on::after { transform: translateX(20px); background: var(--onAccent); }

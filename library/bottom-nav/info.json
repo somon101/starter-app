@@ -1,0 +1,12 @@
+{
+  "title": "Нижнее меню",
+  "section": "Компоненты",
+  "order": 60,
+  "about": "Плавающее меню: круглые значки 46 px, активный — белый (в светлой теме тёмный).",
+  "rules": ["Поля 28 по бокам экрана", "Нижний отступ содержимого 120, чтобы меню ничего не закрывало"],
+  "web": { "css": "web/bottom-nav.css", "js": "web/bottom-nav.js" },
+  "flutter": "flutter/bottom_nav.dart",
+  "variants": [
+    { "name": "Плавающее", "html": "<nav class=\"bnav\">\n  <button class=\"bnav--on\" aria-label=\"Главная\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 11l9-7 9 7v9h-6v-6H9v6H3z\"/></svg></button>\n  <button aria-label=\"Статистика\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M4 20V10M10 20V4M16 20v-7\"/></svg></button>\n  <button aria-label=\"Профиль\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c1-4 4-6 8-6s7 2 8 6\"/></svg></button>\n  <button aria-label=\"Настройки\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2\"/></svg></button>\n</nav>", "dart": "Live<int>(0, (i, set) => BottomDock(index: i, onTap: set, icons: const [\n  Icons.home_rounded, Icons.bar_chart_rounded, Icons.person_rounded, Icons.settings_rounded,\n]))" }
+  ]
+}

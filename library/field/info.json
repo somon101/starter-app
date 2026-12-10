@@ -1,0 +1,13 @@
+{
+  "title": "Поля ввода",
+  "section": "Компоненты",
+  "order": 20,
+  "about": "Поле с подписью сверху. Ошибка: красная рамка и одна строка под полем.",
+  "rules": ["Подпись всегда сверху, не внутри поля", "Шрифт ввода 16 (иначе телефон увеличивает экран)"],
+  "web": { "css": "web/field.css" },
+  "flutter": "flutter/field.dart",
+  "variants": [
+    { "name": "Обычное", "html": "<label class=\"field\"><span>Название</span><input placeholder=\"Например, отчёт\"></label>", "dart": "SizedBox(width: 300, child: Field('Название', hint: 'Например, отчёт'))" },
+    { "name": "С ошибкой", "html": "<label class=\"field field--err\"><span>Почта</span><input value=\"somon@\"><em>Проверьте адрес почты</em></label>", "dart": "SizedBox(width: 300, child: Field('Почта', hint: 'name@mail.com', error: 'Проверьте адрес почты'))" }
+  ]
+}

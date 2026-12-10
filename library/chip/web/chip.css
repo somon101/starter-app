@@ -1,0 +1,6 @@
+/* Чип состояния. Нужен tokens.css */
+.chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--radius-pill);
+  font: 700 var(--font-small) var(--font-family); color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); white-space: nowrap; }
+.chip--ok { --c: var(--ok); }
+.chip--run { --c: var(--run); }
+.chip--bad { --c: var(--bad); }

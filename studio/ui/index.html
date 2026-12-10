@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <main class="main" id="main">
+    <header class="top">
+      <h1 id="ttl">Студия</h1>
+      <div class="seg" id="plat" role="group" aria-label="Код"><button data-plat="html">HTML</button><button data-plat="dart">Dart</button></div>
+      <div class="seg" id="pvt" role="group" aria-label="Тема примеров"><button data-pv="dark">Тёмная</button><button data-pv="light">Светлая</button></div>
+      <button class="pill" id="upd" hidden></button>
+    </header>
+    <div class="body" id="body"><p class="lead">Загрузка…</p></div>
+  </main>
+</div>
+<div id="layer"></div>
+<script src="../lib/dart-program.js"></script>
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

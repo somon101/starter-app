@@ -1,0 +1,5 @@
+/* Сообщение снизу. Нужен tokens.css */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; translate: -50% 0; padding: 10px 18px; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--bg); font: 600 14px var(--font-family); white-space: nowrap;
+  animation: toast-in var(--motion-normal) var(--motion-curve); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }

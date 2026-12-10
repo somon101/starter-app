@@ -1,0 +1,14 @@
+{
+  "title": "Строки и группы",
+  "section": "Компоненты",
+  "order": 35,
+  "about": "Заголовок экрана, подпись группы, группа строк (настройки) и отдельные строки-карточки (списки).",
+  "rules": ["Настройки: строки внутри одной группы", "Списки: отдельные карточки с промежутком, не сплошной блок", "Нажатие на строку списка не открывает редактирование: действия в ⋮"],
+  "web": { "css": "web/list.css" },
+  "flutter": "flutter/list.dart",
+  "variants": [
+    { "name": "Группа настроек", "html": "<div style=\"width:300px\">\n  <div class=\"label\">Аккаунт</div>\n  <div class=\"grp\">\n    <div class=\"row\">Профиль <span>›</span></div>\n    <div class=\"row\">Безопасность <span>›</span></div>\n  </div>\n</div>", "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [\n  const Label('Аккаунт'),\n  Group([\n    Row2('Профиль', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n    Row2('Безопасность', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n  ]),\n]))" },
+    { "name": "Строки-карточки", "html": "<div class=\"lst\" style=\"width:300px\">\n  <div class=\"row row--card\">Оплатить хостинг</div>\n  <div class=\"row row--card\">Ответить клиенту</div>\n</div>", "dart": "const SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  Row2('Оплатить хостинг', card: true),\n  SizedBox(height: Space.sm),\n  Row2('Ответить клиенту', card: true),\n]))" },
+    { "name": "Заголовок экрана", "html": "<div class=\"top\" style=\"width:320px\"><b>Задачи</b></div>", "dart": "const SizedBox(width: 320, child: Top('Задачи', big: true))" }
+  ]
+}

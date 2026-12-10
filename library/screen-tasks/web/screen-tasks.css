@@ -1,0 +1,4 @@
+/* Рамка телефона для шаблона экрана. Нужны tokens.css и css компонентов. */
+.phone { position: relative; width: 360px; height: 640px; padding: 16px 16px 120px; overflow: hidden; border-radius: 36px;
+  border: 8px solid #000; background: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+.phone__nav { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; }

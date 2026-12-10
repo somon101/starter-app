@@ -1,4 +1,4 @@
-// Кнопка. Требует tokens.dart (context.pal, Radii).
+// Кнопки. Нужен tokens.dart.
 import 'package:flutter/material.dart';
 import 'tokens.dart';
 

@@ -1,0 +1,14 @@
+{
+  "title": "Чипы состояния",
+  "section": "Компоненты",
+  "order": 40,
+  "about": "Короткая метка состояния справа в строке списка.",
+  "rules": ["Цвет только по смыслу: ok — готово, run — идёт, bad — ошибка или просрочено"],
+  "uses": ["list"],
+  "web": { "css": "web/chip.css" },
+  "flutter": "flutter/chip.dart",
+  "variants": [
+    { "name": "Все состояния", "html": "<span class=\"chip chip--ok\">готово</span>\n<span class=\"chip chip--run\">идёт</span>\n<span class=\"chip chip--bad\">просрочено</span>", "dart": "const Wrap(spacing: 8, children: [\n  Chip2('готово', tone: Tone.ok),\n  Chip2('идёт', tone: Tone.run),\n  Chip2('просрочено', tone: Tone.bad),\n])" },
+    { "name": "В строке", "html": "<div class=\"grp\" style=\"width:300px\"><div class=\"row\">Отчёт за неделю <span class=\"chip chip--run\">идёт</span></div></div>", "dart": "const SizedBox(width: 300, child: Group([\n  Row2('Отчёт за неделю', right: Chip2('идёт', tone: Tone.run)),\n]))" }
+  ]
+}

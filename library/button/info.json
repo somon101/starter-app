@@ -1,0 +1,17 @@
+{
+  "title": "Кнопки",
+  "section": "Компоненты",
+  "order": 10,
+  "about": "Кнопка-таблетка. Главная одна на экране; красная только для удаления и выхода; добавление только маленькой «+ Слово» вверху справа.",
+  "rules": ["Одна главная кнопка на экране", "Красный только «Удалить» и «Выйти»", "Добавить: только «+ Слово» вверху справа, не широкой кнопкой внизу"],
+  "web": { "css": "web/button.css" },
+  "flutter": "flutter/button.dart",
+  "variants": [
+    { "name": "Главная", "html": "<button class=\"btn btn--primary\">Сохранить</button>", "dart": "Btn('Сохранить', onTap: () {})" },
+    { "name": "Второстепенная", "html": "<button class=\"btn btn--secondary\">Отмена</button>", "dart": "Btn('Отмена', kind: BtnKind.secondary, onTap: () {})" },
+    { "name": "Удаление", "html": "<button class=\"btn btn--danger\">Удалить</button>", "dart": "Btn('Удалить', kind: BtnKind.danger, onTap: () {})" },
+    { "name": "Добавить", "html": "<button class=\"btn btn--add\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Задача</button>", "dart": "AddBtn('Задача', () {})" },
+    { "name": "Загрузка", "html": "<button class=\"btn btn--primary\"><span class=\"btn__spin\"></span>Сохраняем</button>", "dart": "Btn('Сохраняем', loading: true, onTap: () {})" },
+    { "name": "Недоступна", "html": "<button class=\"btn btn--primary\" disabled>Сохранить</button>", "dart": "const Btn('Сохранить') // onTap: null = недоступна" }
+  ]
+}

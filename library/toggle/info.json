@@ -1,0 +1,14 @@
+{
+  "title": "Переключатели",
+  "section": "Компоненты",
+  "order": 30,
+  "about": "Тумблер «вкл/выкл». Нажмите, чтобы переключить.",
+  "rules": ["Для выбора из нескольких вариантов не использовать: там строка со списком"],
+  "uses": ["list"],
+  "web": { "css": "web/toggle.css", "js": "web/toggle.js" },
+  "flutter": "flutter/toggle.dart",
+  "variants": [
+    { "name": "Тумблер", "html": "<button class=\"tg tg--on\" role=\"switch\" aria-checked=\"true\" aria-label=\"Звук\"></button>", "dart": "Live<bool>(true, (v, set) => Toggle(value: v, onChanged: set))" },
+    { "name": "В строке настроек", "html": "<div class=\"grp\" style=\"width:300px\"><div class=\"row\">Звук нажатий <button class=\"tg\" role=\"switch\" aria-checked=\"false\"></button></div></div>", "dart": "SizedBox(width: 300, child: Group([\n  Row2('Звук нажатий', right: Live<bool>(false, (v, set) => Toggle(value: v, onChanged: set))),\n]))" }
+  ]
+}

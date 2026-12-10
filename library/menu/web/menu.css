@@ -1,0 +1,14 @@
+/* Всплывающее меню. Нужен tokens.css */
+.mw { position: relative; display: inline-block; }
+.more { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line);
+  background: var(--card2); color: var(--ink); cursor: pointer; }
+.menu { position: absolute; top: 46px; right: 0; z-index: 10; width: 210px; padding: 6px; border-radius: var(--radius-menu);
+  background: var(--card2); border: 1px solid var(--line); box-shadow: 0 12px 32px #0006;
+  transform-origin: top right; animation: menu-in var(--motion-normal) var(--motion-curve); }
+.menu.menu--up { top: auto; bottom: 46px; transform-origin: bottom right; }
+@keyframes menu-in { from { opacity: 0; transform: scale(.86); } }
+.mi { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 6px; border: 0; border-radius: var(--radius-item);
+  background: none; color: var(--ink); font: 500 var(--font-body) var(--font-family); text-align: left; cursor: pointer; }
+.mi:hover { background: var(--card); }
+.mi i { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--card); }
+.mi--bad { color: var(--bad); }

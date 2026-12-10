@@ -1,0 +1,149 @@
+// Читает репозиторий Студии и собирает каталог: токены, компоненты, правила, проекты.
+// Используется и приложением (Electron), и скриптом tools/build.js.
+const fs = require('fs');
+const path = require('path');
+const { dartProgram } = require('./dart-program');
+
+const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
+const hex = (h) => h.replace('#', '');
+
+// ---------- токены → CSS и Dart ----------
+function tokensCss(t) {
+  const vars = (mode) => Object.entries(t.color).map(([k, v]) => `  --${k}: ${v[mode]};`).join('\n');
+  const misc = [
+    ...Object.entries(t.radius).map(([k, v]) => `  --radius-${k}: ${v}px;`),
+    ...Object.entries(t.space).map(([k, v]) => `  --space-${k}: ${v}px;`),
+    `  --font-family: ${t.font.family}, system-ui, sans-serif;`,
+    ...Object.entries(t.font).filter(([k]) => k !== 'family').map(([k, v]) => `  --font-${k}: ${v}px;`),
+    `  --motion-fast: ${t.motion.fast}ms;`,
+    `  --motion-normal: ${t.motion.normal}ms;`,
+    `  --motion-curve: cubic-bezier(${t.motion.curve.join(', ')});`,
+  ].join('\n');
+  return `/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+${vars('dark')}
+${misc}
+}
+[data-theme="light"] {
+${vars('light')}
+}
+`;
+}
+
+function dartColor(h) {
+  const x = hex(h);
+  const argb = x.length === 8 ? x.slice(6) + x.slice(0, 6) : 'FF' + x;
+  return `Color(0x${argb.toUpperCase()})`;
+}
+
+function tokensDart(t) {
+  const names = Object.keys(t.color);
+  const inst = (mode) => names.map((k) => `    ${k}: ${dartColor(t.color[k][mode])},`).join('\n');
+  const c = t.motion.curve;
+  return `// Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js
+import 'package:flutter/material.dart';
+
+class Pal extends ThemeExtension<Pal> {
+  const Pal({${names.map((k) => `required this.${k}`).join(', ')}});
+${names.map((k) => `  final Color ${k}; // ${t.color[k].use}`).join('\n')}
+
+  static const dark = Pal(
+${inst('dark')}
+  );
+  static const light = Pal(
+${inst('light')}
+  );
+
+  @override
+  Pal copyWith() => this;
+
+  @override
+  Pal lerp(ThemeExtension<Pal>? other, double t) => t < .5 || other is! Pal ? this : other;
+}
+
+extension PalX on BuildContext {
+  Pal get pal => Theme.of(this).extension<Pal>() ?? Pal.dark;
+}
+
+class Radii {
+${Object.entries(t.radius).map(([k, v]) => `  static const double ${k} = ${v};`).join('\n')}
+}
+
+class Space {
+${Object.entries(t.space).map(([k, v]) => `  static const double ${k} = ${v};`).join('\n')}
+}
+
+class FontSize {
+${Object.entries(t.font).filter(([k]) => k !== 'family').map(([k, v]) => `  static const double ${k} = ${v};`).join('\n')}
+}
+
+class Motion {
+  static const fast = Duration(milliseconds: ${t.motion.fast});
+  static const normal = Duration(milliseconds: ${t.motion.normal});
+  static const curve = Cubic(${c.join(', ')});
+}
+
+/// Тема приложения: Theme(data: studioTheme(Brightness.dark))
+ThemeData studioTheme(Brightness b) {
+  final p = b == Brightness.dark ? Pal.dark : Pal.light;
+  return ThemeData(
+    brightness: b,
+    scaffoldBackgroundColor: p.bg,
+    fontFamily: '${t.font.family}',
+    colorScheme: ColorScheme.fromSeed(seedColor: p.accent, brightness: b),
+    extensions: [p],
+  );
+}
+`;
+}
+
+// ---------- чтение репозитория ----------
+function loadCatalog(root) {
+  const tokensJson = JSON.parse(read(path.join(root, 'tokens/tokens.json')));
+  const cat = {
+    root,
+    tokens: { json: tokensJson, css: tokensCss(tokensJson), dart: tokensDart(tokensJson) },
+    components: [],
+    rules: read(path.join(root, 'AGENTS.md')) || '',
+    projects: [],
+  };
+  const lib = path.join(root, 'library');
+  for (const id of fs.existsSync(lib) ? fs.readdirSync(lib).sort() : []) {
+    const dir = path.join(lib, id);
+    const infoFile = path.join(dir, 'info.json');
+    if (id.startsWith('_') || !fs.existsSync(infoFile)) continue;
+    try {
+      const info = JSON.parse(read(infoFile));
+      const rel = (f) => (f ? { file: `library/${id}/${f}`, code: read(path.join(dir, f)) || '' } : null);
+      cat.components.push({
+        id, title: info.title || id, section: info.section || 'Компоненты', order: info.order ?? 100,
+        about: info.about || '', rules: info.rules || [], uses: info.uses || [], wide: !!info.wide, height: info.height || 0,
+        variants: info.variants || [],
+        web: { css: rel(info.web && info.web.css), js: rel(info.web && info.web.js) },
+        flutter: rel(info.flutter),
+      });
+    } catch (e) {
+      cat.components.push({ id, title: id, section: 'Ошибки', about: 'info.json не читается: ' + e.message, rules: [], variants: [], web: {}, flutter: null });
+    }
+  }
+  const pr = path.join(root, 'projects');
+  for (const id of fs.existsSync(pr) ? fs.readdirSync(pr).sort() : []) {
+    if (id.startsWith('_')) continue;
+    const dir = path.join(pr, id);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    let meta = {};
+    try { meta = JSON.parse(read(path.join(dir, 'project.json')) || '{}'); } catch {}
+    cat.projects.push({ id, name: meta.name || id, platform: meta.platform || '', uses: meta.uses || [], rules: read(path.join(dir, 'RULES.md')) || '' });
+  }
+  return cat;
+}
+
+// Пишет сгенерированные токены в library/_tokens (их копируют в приложения)
+function writeTokens(root, cat) {
+  const out = path.join(root, 'library/_tokens');
+  fs.mkdirSync(out, { recursive: true });
+  fs.writeFileSync(path.join(out, 'tokens.css'), cat.tokens.css);
+  fs.writeFileSync(path.join(out, 'tokens.dart'), cat.tokens.dart);
+}
+
+module.exports = { loadCatalog, writeTokens, dartProgram, tokensCss, tokensDart };

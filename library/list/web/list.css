@@ -1,0 +1,11 @@
+/* Строки, группы, заголовок. Нужен tokens.css */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px; font-family: var(--font-family); }
+.top b { font-size: var(--font-title); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.label { padding: 16px 6px 8px; font: var(--font-small) var(--font-family); color: var(--mut); }
+.grp { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 14px;
+  font: var(--font-body) var(--font-family); color: var(--ink); }
+.row + .row { border-top: 1px solid var(--line); }
+.row > span { color: var(--mut); }
+.lst { display: grid; gap: var(--space-sm); }
+.row--card, .lst .row + .row { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }

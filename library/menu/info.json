@@ -1,0 +1,24 @@
+{
+  "title": "Всплывающее меню",
+  "section": "Компоненты",
+  "order": 50,
+  "height": 300,
+  "about": "Меню ⋮ вырастает из своей кнопки: масштаб 0,86 → 1 и прозрачность 0 → 1 за 0,18 с. Закрывается нажатием вне меню, прокруткой, Esc или после выбора.",
+  "rules": [
+    "Без подсказки (tooltip) у ⋮",
+    "Красным только «Удалить»",
+    "Значки линейные, без эмодзи"
+  ],
+  "web": {
+    "css": "web/menu.css",
+    "js": "web/menu.js"
+  },
+  "flutter": "flutter/menu.dart",
+  "variants": [
+    {
+      "name": "Меню строки",
+      "html": "<div class=\"mw\">\n  <button class=\"more\" aria-label=\"Ещё\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"12\" cy=\"5\" r=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"1.8\"/><circle cx=\"12\" cy=\"19\" r=\"1.8\"/></svg></button>\n  <div class=\"menu\" hidden>\n    <button class=\"mi\"><i><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4\"/></svg></i>Изменить</button>\n    <button class=\"mi\"><i><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 17v5M8 3h8l-1 6 3 4H6l3-4z\"/></svg></i>Закрепить</button>\n    <button class=\"mi mi--bad\"><i><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg></i>Удалить</button>\n  </div>\n</div>",
+      "dart": "MoreMenu(items: [\n  MenuItem(Icons.edit_outlined, 'Изменить', () {}),\n  MenuItem(Icons.push_pin_outlined, 'Закрепить', () {}),\n  MenuItem(Icons.delete_outline, 'Удалить', () {}, danger: true),\n])"
+    }
+  ]
+}
