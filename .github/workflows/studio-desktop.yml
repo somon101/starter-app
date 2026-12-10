@@ -17,6 +17,8 @@ jobs:
   windows:
     needs: check
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,3 +31,17 @@ jobs:
         with:
           name: Studio-windows
           path: studio/dist/*.exe
+      # Публичная ссылка без входа в GitHub: релиз studio-latest, файлы с постоянными именами
+      - name: Publish release
+        shell: bash
+        working-directory: studio/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOTES="Студия для Windows. Установщик: Studio-Setup.exe, без установки: Studio-portable.exe. Сборка ${GITHUB_SHA::7}, ветка ${GITHUB_REF_NAME}."
+          if ! gh release view studio-latest >/dev/null 2>&1; then
+            gh release create studio-latest --target "$GITHUB_SHA" --title "Студия для Windows" --notes "$NOTES" --latest
+          fi
+          gh release upload studio-latest Studio-Setup.exe Studio-portable.exe --clobber
+          gh release edit studio-latest --notes "$NOTES" --latest
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/studio-latest" -f sha="$GITHUB_SHA" -F force=true >/dev/null

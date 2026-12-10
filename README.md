@@ -17,7 +17,7 @@ tools/build-flutter.js  сборка живых Flutter-превью в previews
 
 ## Программа для ПК
 
-- **Скачать для Windows:** GitHub → Actions → «Studio desktop» → последний запуск → Artifacts → `Studio-windows` (установщик `Studio-Setup-*.exe` и переносная `Studio-*-portable.exe`). Сборка запускается сама при изменениях в `studio/`, `library/`, `tokens/`, или вручную кнопкой «Run workflow».
+- **Скачать для Windows (без входа в GitHub):** [Studio-Setup.exe](https://github.com/somon101/starter-app/releases/latest/download/Studio-Setup.exe) (установщик) или [Studio-portable.exe](https://github.com/somon101/starter-app/releases/latest/download/Studio-portable.exe) (без установки). Каждая сборка в GitHub Actions («Studio desktop») сама обновляет эти файлы.
 - При первом запуске: **Настройки → Скачать** (или «Выбрать папку», если репозиторий уже скачан). Нужен установленный git.
 - **Проверить обновления** — Студия спрашивает GitHub, что изменилось, и показывает список. **Принять** — изменения скачиваются и сразу видны.
 - Изменения в папке (например, агент сохранил компонент у вас на компьютере) появляются сразу, без кнопок.

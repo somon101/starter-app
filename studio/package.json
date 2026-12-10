@@ -77,10 +77,10 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "artifactName": "Studio-Setup-${version}.exe"
+      "artifactName": "Studio-Setup.exe"
     },
     "portable": {
-      "artifactName": "Studio-${version}-portable.exe"
+      "artifactName": "Studio-portable.exe"
     },
     "linux": {
       "target": [
