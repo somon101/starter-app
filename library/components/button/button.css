@@ -1,0 +1,22 @@
+/* Кнопка. Требует tokens.css */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 52px; padding: 0 24px; border-radius: var(--radius-pill);
+  font: 700 var(--font-button)/1 var(--font-family), system-ui, sans-serif;
+  border: 1px solid transparent; cursor: pointer; user-select: none;
+  transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast);
+}
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--primary   { background: var(--accent); color: var(--onAccent); }
+.btn--secondary { background: var(--card2); color: var(--ink); border-color: var(--line); }
+.btn--danger    { background: var(--card2); color: var(--bad); border-color: var(--line); }
+.btn--add       { height: 38px; padding: 0 14px 0 10px; font-size: 14px; gap: 4px;
+                  background: var(--accent); color: var(--onAccent); }
+.btn--wide      { width: 100%; }
+.btn__spin {
+  width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: btn-spin .7s linear infinite;
+}
+@keyframes btn-spin { to { transform: rotate(360deg); } }
