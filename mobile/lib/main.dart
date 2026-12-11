@@ -8,13 +8,22 @@ import 'chat.dart';
 import 'library_page.dart';
 import 'mockups.dart';
 import 'other.dart';
+import 'desk/repo.dart';
+import 'desk/mockups_page.dart';
+import 'desk/rules_page.dart';
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final cat = await Catalog.load();
   final store = await Store.open(cat);
+  if (isDesk) await Desk.i.init(cat);
   runApp(StoreScope(store: store, child: const StudioApp()));
 }
+
+/// Программа для ПК (Windows/macOS/Linux): разделы как в старой версии и работа с папкой репозитория.
+final isDesk = !kIsWeb && (Platform.isWindows || Platform.isMacOS || Platform.isLinux);
 
 /// Куда переключаться и что передать в чат из других разделов.
 class Nav {
@@ -77,6 +86,7 @@ class Shell extends StatelessWidget {
     final s = StoreScope.of(context);
     final disc = s.cat.mockups.where((m) => s.statusOf(m) == 'run').length;
     const pages = [ChatPage(), LibraryPage(), MockupsPage(), ProjectsPage(), RulesPage()];
+    const deskPages = [ChatPage(), LibraryPage(), DeskMockupsPage(), ProjectsPage(), DeskRulesPage()];
     if (isWide(context)) {
       return ValueListenableBuilder<int>(
         valueListenable: Nav.tab,
@@ -143,7 +153,7 @@ class Shell extends StatelessWidget {
                 ),
               ]),
             ),
-            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: IndexedStack(index: tab, children: pages))),
+            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && (tab == 2 || tab == 4) ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
           ]),
         ),
       );
