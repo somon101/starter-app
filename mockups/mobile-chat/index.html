@@ -175,12 +175,24 @@ svg{width:20px;height:20px;flex:none}
 .mini i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#FB7185,#A78BFA,#60A5FA);display:block}
 .ai.cmp2 .hs{padding:0;margin:0 -14px;padding:0 14px}
 .hl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px}
+/* поле как в программе, компактно */
+.cbox{border-radius:22px;padding:1px;background:linear-gradient(120deg,#FB7185,#A78BFA 45%,#60A5FA)}
+.cbox .in{background:var(--card);border-radius:21px;padding:4px 6px 6px;display:flex;flex-direction:column}
+.cbox textarea{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;resize:none;height:40px;max-height:110px;padding:10px 10px 4px;line-height:22px}
+.cbox textarea::placeholder{color:var(--mut)}
+.cbox .ir{display:flex;align-items:center;gap:2px}
+.cbox .ir .sp{flex:1}
+.cbox .ib{width:34px;height:34px}
+.cbox .send{width:34px;height:34px}
+.accsw{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 4px;margin-left:-6px;border-radius:19px;border:1px solid var(--line);background:var(--card);min-width:0;max-width:70%}
+.accsw b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accsw svg{color:var(--mut)}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="side"><h1>A · Мессенджер</h1><p>Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
+<div class="side"><h1>A · Мессенджер</h1><p>Сверху вместо «Чат» — переключатель аккаунтов. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
 <div class="dev"><div class="app" id="app"></div></div>
 <script>
 const I={
@@ -225,6 +237,7 @@ const C=[
 {id:'shell',t:'Оболочка приложения',s:'Шаблоны',wide:1,v:[['Окно','shell'],['Простое','shell']]}
 ];
 const V='a';
+const WAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>';
 const MK=[{id:'level-slider',t:'Ползунок уровня',st:'ok',p:'lvl',ab:'Ползунок из 6 уровней: значок-мозг, заливка, точки, отметка «Рекомендуем». Последний уровень «Галактика» с мерцающими пикселями.',v:['Новый значок: контур, заливка, искра','Первая версия']},{id:'navigation',t:'Навигация: чат',st:'run',p:'shell',ab:'Сверху Чат, Компоненты, Макеты, Проекты, Правила; справа аккаунт.',v:['Чат отдельным разделом','Поле внизу','Аккаунт справа','Первая версия','Пастель','Плитки','Свечение','Цвета внутри','Самая первая']},{id:'card-head',t:'Шапка карточки',st:'ok',p:'chips',ab:'Варианты в шапке не вылезают: список при 5+, иконка «Код».',v:['Первая версия']},{id:'screens',t:'Экраны задач',st:'ok',p:'phone',ab:'5 экранов задач HTML+Dart.',v:['Первая версия']},{id:'mobile',t:'Студия на телефоне',st:'run',p:'tg',ab:'Отдельный вид для APK.',v:['Экран макета','Первая версия']}];
 const STN={ok:'Одобрен',run:'Обсуждаем',no:'Отклонён'};
 const DV={pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'};
@@ -234,6 +247,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const vn=n=>n+' '+(n%10==1&&n%100!=11?'вариант':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'варианта':'вариантов');
 const TABS=[['chat','Чат',I.chat],['lib','Компоненты',I.lib],['mock','Макеты',I.mock],['proj','Проекты',I.fold],['rules','Правила',I.shield]];
 function hd(){
+  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="accsw" data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span><b>${esc(S.acc)}</b>${I.chev}</button><span style="flex:1"></span>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}</div>`;
   if(S.tab==='chat'&&V!=='a'&&!S.comp&&!S.mk)return `<div class="hd">${V==='b'?`<button class="ib back" data-sheet="hist">${I.mock}</button>`:''}<h2>Чат</h2>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}${V==='c'?`<button class="ib" data-sheet="hist" title="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
   if(S.mk){const m=MK.find(x=>x.id===S.mk);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(m.t)}</h2><span class="stc st-${m.st}">${STN[m.st]}</span></div>`}
   if(S.comp){const c=C.find(x=>x.id===S.comp);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(c.t)}</h2><button class="ib" data-sheet="code">${I.code}</button></div>`}
@@ -247,7 +261,7 @@ function chat(){
   const h=hits(S.q);
   const feed=S.msgs.length?`<div class="feed" id="feed">${S.msgs.map(m=>m.me?`<div class="me">${esc(m.me)}</div>`:m.res.length?`<div class="ai"><small>Нашёл ${m.res.length}</small><div class="grid" style="padding:0">${m.res.map(card).join('')}</div></div>`:`<div class="ai"><small>Студия ИИ · скоро</small>Пойму, что нужно, соберу HTML и Dart из токенов Студии и покажу карточку с вариантами.</div>`).join('')}</div>`:`<div class="hello"><h3>Что соберём <em>сегодня?</em></h3><p>Найти, поправить или создать компонент — просто напишите</p></div>`;
   return `<div class="chat">${feed}<div class="dock">${h.length?`<div class="sug">${h.map(c=>`<button data-comp="${c.id}"><span class="th">${P[c.v[0][1]]}</span><span style="flex:1;min-width:0"><b>${esc(c.t)}</b><small>${c.s} · ${vn(c.v.length)}</small></span></button>`).join('')}</div>`:''}
-  <div class="cmp${S.q?' glow':''}"><div style="flex:1;min-width:0;display:flex;flex-direction:column">${S.files?`<div class="att">${'<span></span>'.repeat(S.files)}</div>`:''}<div style="display:flex;align-items:flex-end;gap:2px"><button class="ib" data-att>${I.plus}</button><textarea id="q" rows="1" placeholder="Найти или создать…">${esc(S.q)}</textarea>${S.q||S.files?`<button class="send" data-send>${I.up}</button>`:`<button class="ib" data-toast="Голос — скоро">${I.mic}</button>`}</div></div></div></div></div>`;
+  <div class="cbox"><div class="in">${S.files?`<div class="att" style="padding:6px 6px 0">${'<span></span>'.repeat(S.files)}</div>`:''}<textarea id="q" rows="1" placeholder="Напишите, что найти или создать…">${esc(S.q)}</textarea><div class="ir"><button class="ib" data-att>${I.plus}</button><span class="sp"></span><button class="ib" data-toast="Голос — скоро">${I.mic}</button>${S.q||S.files?`<button class="send" data-send>${I.up}</button>`:`<button class="send" data-toast="Голосовой режим — скоро">${WAVE}</button>`}</div></div></div></div></div>`;
 }
 
 const REC=['buttons','rows','tasks','fields','toggles'];
