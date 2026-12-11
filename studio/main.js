@@ -18,6 +18,12 @@ app.commandLine.appendSwitch('js-flags', '--experimental-wasm-exnref');
 protocol.registerSchemesAsPrivileged([{ scheme: 'studio', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true } }]);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.png': 'image/png', '.svg': 'image/svg+xml', '.ttf': 'font/ttf', '.otf': 'font/otf', '.woff2': 'font/woff2', '.bin': 'application/octet-stream', '.map': 'application/json', '.symbols': 'text/plain' };
 
+// Макеты тянут шрифты с fonts.googleapis.com. Обычная <link rel=stylesheet> блокирует отрисовку:
+// если Google недоступен или медленный, макет остаётся пустым. Грузим шрифты в фоне — страница видна сразу.
+const softFonts = (html) => html
+  .replace(/<link rel="preconnect"[^>]*fonts\.g[^>]*>/g, '')
+  .replace(/<link([^>]*fonts\.googleapis\.com[^>]*)>/g, (m, a) => (/rel="stylesheet"/.test(a) ? `<link${a} media="print" onload="this.media='all'">` : m));
+
 const DEFAULT_URL = 'https://github.com/somon101/starter-app.git';
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');
 const loadSettings = () => { try { return JSON.parse(fs.readFileSync(settingsFile(), 'utf8')); } catch { return {}; } };
@@ -307,6 +313,7 @@ app.whenReady().then(() => {
     if (file !== base && !file.startsWith(base + path.sep)) return new Response('Forbidden', { status: 403 });
     if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) return new Response('Not found', { status: 404 });
     const type = MIME[path.extname(file).toLowerCase()] || 'application/octet-stream';
+    if (type === 'text/html') return new Response(softFonts(fs.readFileSync(file, 'utf8')), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
     return new Response(fs.readFileSync(file), { headers: { 'content-type': type, 'cache-control': 'no-cache' } });
   });
 
