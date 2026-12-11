@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Цвета и Размеры (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--ok:#3DDC7A;--curve:cubic-bezier(.2,.9,.3,1.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 14px}
+.logo b{width:30px;height:30px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:15px}
+.grp-t{font-size:13px;color:var(--mut);padding:14px 10px 4px}
+.nv{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:999px;white-space:nowrap}
+.nv.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 28px;background:#0B0B0De6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 auto 0 0}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.icb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mut);padding:0;font-weight:700}
+.icb:hover,.icb.on{color:var(--ink);background:var(--card2)}
+.body{padding:20px 28px 80px;display:grid;gap:12px}
+.h{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut);font-weight:600;padding:12px 4px 0}
+.h:first-child{padding-top:0}
+.h i{font-style:normal;font-weight:500}
+
+/* цвета */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.t{position:relative;text-align:left;padding:0;border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .12s var(--curve),border-color .18s}
+.t:hover{border-color:#ffffff30}
+.t:active{transform:scale(.97)}
+.halves{display:grid;grid-template-columns:1fr 1fr;height:84px}
+.halves div{display:flex;align-items:flex-end;padding:8px 10px;font:600 11px ui-monospace,monospace}
+.t p{margin:0;padding:10px 14px 12px;display:grid;font-size:13px;color:var(--mut)}
+.t p b{font-size:16px;color:var(--ink)}
+.t code{position:absolute;right:10px;bottom:12px;font:600 11px ui-monospace,monospace;color:var(--mut);opacity:0;transition:opacity .15s}
+.t:hover code,.t:focus-visible code{opacity:1}
+
+/* размеры */
+.sz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sz .t{padding:14px;display:grid;gap:10px}
+.sz .t p{padding:0}
+.demo{height:64px;display:grid;place-items:center;background:var(--card2);border-radius:14px}
+.rad{width:84px;height:44px;background:var(--acc);opacity:.9}
+.gap{display:flex;align-items:center}
+.gap span{width:18px;height:30px;border-radius:6px;background:var(--acc)}
+.gap em{height:2px;background:var(--ok)}
+.fnt{font-weight:700;letter-spacing:-.01em}
+.mot{width:100%;height:100%;position:relative;overflow:hidden;border-radius:14px}
+.mot span{position:absolute;top:22px;left:12px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
+.t:hover .mot span{animation:mv 1.2s var(--curve) infinite}
+@keyframes mv{0%,20%{left:12px}60%,100%{left:calc(100% - 32px)}}
+
+/* код */
+.code{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.code summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-weight:600}
+.code summary::-webkit-details-marker{display:none}
+.code summary small{color:var(--mut);font-weight:500;margin-right:auto}
+.code pre{margin:0;padding:0 16px 16px;max-height:260px;overflow:auto;font:12.5px/1.6 ui-monospace,monospace;color:var(--mut)}
+.code pre b{color:#B99DFF;font-weight:500}
+
+.help{position:fixed;z-index:20;top:66px;right:28px;width:360px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 16px 40px #0008;display:grid;gap:10px;font-size:14px;color:var(--mut);animation:pop .18s var(--curve)}
+.help b{color:var(--ink)}.help h4{margin:0;color:var(--ink);font-size:16px}.help ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.help[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s var(--curve);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast code{font:600 13px ui-monospace,monospace}
+
+button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.body[hidden]{display:none}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.e{position:relative;text-align:left;padding:14px;border:1px solid var(--line);background:var(--card);border-radius:20px;cursor:pointer;display:grid;gap:12px;transition:border-color .18s}
+.e:hover{border-color:#ffffff30}
+.e .st{height:120px;border-radius:14px;background:var(--bg);display:grid;place-items:center;padding:12px;overflow:hidden}
+.e p{margin:0;display:grid;font-size:13px;color:var(--mut)}
+.e p b{font-size:16px;color:var(--ink)}
+.e code{position:absolute;right:14px;top:14px;font:600 11px ui-monospace,monospace;color:var(--mut);background:var(--card);padding:2px 6px;border-radius:6px;opacity:0;transition:opacity .15s}
+.e:hover code{opacity:1}
+.btn{height:40px;padding:0 18px;display:inline-flex;align-items:center;border-radius:15px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px;border:0}
+.mc{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.mc b{color:var(--ink);font-size:15px}
+.mm{width:170px;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:6px;display:grid;font-size:14px;box-shadow:0 10px 24px #0008}
+.mm span{padding:7px 10px;border-radius:15px}.mm span:first-child{background:#ffffff10}
+.chip{height:34px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}
+.gap-row{display:flex;align-items:center}
+.gp{align-self:stretch;background:repeating-linear-gradient(45deg,#3DDC7A55 0 3px,#3DDC7A22 3px 6px);border-left:1px solid var(--ok);border-right:1px solid var(--ok)}
+.pad{border:1px solid var(--line);border-radius:20px;background:repeating-linear-gradient(45deg,#3DDC7A55 0 3px,#3DDC7A22 3px 6px)}
+.pad div{background:var(--card);border-radius:8px;padding:6px 10px;font-size:13px}
+.ico{width:18px;height:18px;border-radius:5px;background:var(--onacc);opacity:.7}
+.mbtn:active{transform:scale(.94)}
+
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.pill:hover{background:var(--card2)}.pill.sm{height:32px;padding:0 12px;font-size:13px}
+.mono{font:700 13px ui-monospace,monospace;color:var(--mut)}
+.icb.sm{width:32px;height:32px}
+.t{cursor:default}.t:active{transform:none}
+.hx{position:relative;border:0;padding:8px 10px;display:flex;align-items:flex-end;justify-content:space-between;font:600 11px ui-monospace,monospace;cursor:pointer}
+.hx em{font-style:normal;font-size:13px;opacity:0;transition:opacity .15s}
+.hx:hover em,.hx:focus-visible em{opacity:.9}
+.hx:hover{filter:brightness(1.06)}
+.hx:active,.nmb:active{transform:scale(.97)}
+.nmb{display:flex;width:100%;align-items:flex-end;justify-content:space-between;gap:8px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;transition:transform .12s var(--curve)}
+.nmb:hover{background:var(--card2)}
+.nmb code{position:static;padding:0 12px 12px 0;white-space:nowrap}
+.nmb:hover code,.nmb:focus-visible code{opacity:1;color:var(--ink)}
+.cm{position:fixed;inset:0;z-index:30;background:#000a;display:grid;place-items:center;padding:24px;animation:fd .15s}
+.cm[hidden]{display:none}
+@keyframes fd{from{opacity:0}}
+.cw{width:min(760px,100%);max-height:min(640px,100%);display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000c;animation:pop .18s var(--curve)}
+.cbar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.cbar .sp{flex:1}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.tab{font-weight:600;font-size:14px;color:var(--ink);height:32px;display:inline-flex;align-items:center;padding:0 12px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin-left:6px}
+.cbody{display:flex;overflow:auto;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--card2);margin:10px;border-radius:15px}
+.cbody pre{margin:0;padding:14px 0}
+.ln{color:#ffffff33;text-align:right;padding:14px 12px 14px 16px!important;user-select:none;position:sticky;left:0;background:var(--card2)}
+.cs{color:var(--ink);padding-right:20px!important}
+.k-c{color:var(--mut)}.k-s{color:#FFD25F}.k-p{color:#6FB0FF}.k-v{color:#3DDC7A}.k-n{color:#FFD25F}.k-k{color:#B99DFF}.k-t{color:#6FB0FF}
+.sw-i{display:inline-block;width:11px;height:11px;border-radius:4px;border:1px solid #fff3;margin:0 5px 0 0;vertical-align:-1px}
+@media (max-width:600px){.cm{padding:0;place-items:end stretch}.cw{max-height:85vh;border-radius:22px 22px 0 0}.cbody{margin:8px}#cb span.mono{display:none}}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
+  .grp-t{display:none}.logo{padding:0 8px 0 0;white-space:nowrap;flex:none}.nv{flex:none}
+  .top{padding:12px 16px;top:0}.top h1{font-size:22px}
+  .body{padding:16px 16px 80px}
+}
+@media (max-width:480px){
+  .sw{grid-template-columns:1fr 1fr;gap:8px}
+  .halves{height:64px}.halves div{font-size:9.5px;padding:6px}
+  .t p{padding:8px 10px 10px}.t p b{font-size:14px}
+  .sz{grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{padding:0 10px}
+  .help{top:auto;bottom:12px;right:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <div class="logo"><b>С</b>Студия</div>
+    <div class="grp-t">Основа</div>
+    <div class="nv">Правила</div>
+    <button class="nv on" data-pg="c">Цвета</button>
+    <button class="nv" data-pg="s">Размеры</button>
+    <div class="grp-t">Компоненты</div>
+    <div class="nv">Кнопка</div><div class="nv">Поле</div><div class="nv">Список</div>
+  </nav>
+  <main>
+    <div class="top">
+      <h1 id="ttl">Цвета</h1>
+      <button class="pill" id="cb" title="Показать код файла"><span class="mono">&lt;/&gt;</span> Код</button>
+      <button class="icb" id="hb" title="Подсказка">?</button>
+      <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
+    </div>
+    <div class="body" id="pc">
+      <div class="sw" id="cols"></div>
+    </div>
+    <div class="body" id="ps" hidden>
+      <div class="h">Скругления <i>· насколько закруглены углы</i></div>
+      <div class="ex" id="exr"></div>
+      <div class="h">Отступы <i>· зелёным показано расстояние</i></div>
+      <div class="ex" id="exg"></div>
+      <div class="h">Текст</div>
+      <div class="ex" id="exf"></div>
+      <div class="h">Анимация <i>· нажмите на кнопку</i></div>
+      <div class="ex" id="exm"></div>
+    </div>
+  </main>
+</div>
+<div class="help" id="help" hidden>
+  <h4>Цвета</h4>
+  <div>Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).</div>
+  <ul><li>Нажмите на тёмную или светлую половину: скопируется этот цвет (#…). На имя внизу: скопируется имя для кода.</li><li>Кнопка «Код» показывает весь файл: colors или sizes.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
+</div>
+<div class="cm" id="cm" hidden><div class="cw" role="dialog" aria-label="Код файла">
+  <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="tab" id="cf">colors.css</span><span class="sp"></span>
+    <button class="pill sm" id="cc">⧉ Копировать всё</button><button class="icb sm" id="cx" title="Закрыть">✕</button></div>
+  <div class="cbody"><pre class="ln" id="ln"></pre><pre class="cs" id="cs"></pre></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const C={bg:['#0B0B0D','#ECECEF','фон экрана'],card:['#17171A','#FFFFFF','карточки, меню'],card2:['#1D1D21','#F4F4F6','вложенные поверхности'],ink:['#F4F5F7','#0D0F12','основной текст'],mut:['#8D929C','#6B7280','второстепенный текст'],line:['#FFFFFF14','#0D0F1217','рамки, разделители'],accent:['#F4F5F7','#0D0F12','главная кнопка'],onAccent:['#0B0C0E','#FFFFFF','текст на accent'],ok:['#3DDC7A','#16A34A','успех'],bad:['#FF6B7D','#D7334A','ошибка, удаление'],run:['#FFD25F','#C88A00','идёт, ожидание'],info:['#6FB0FF','#2F6BFF','данные (графики)'],plan:['#B99DFF','#7C5CFF','данные (метки)'],off:['#3A3A40','#C9CBD3','выключенный тумблер']};
+const R={item:[15,'строки, кнопки'],card:[20,'карточки'],menu:[22,'меню, листы'],pill:[999,'круглые края']};
+const G={xs:4,sm:8,md:12,lg:16,xl:24};
+let P='html';const $=s=>document.querySelector(s);
+const light=h=>{const n=parseInt(h.slice(1,7),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>140};
+const nm={c:k=>P=='html'?`var(--${k})`:`context.pal.${k}`,r:k=>P=='html'?`var(--radius-${k})`:`Radii.${k}`,g:k=>P=='html'?`var(--space-${k})`:`Space.${k}`,f:()=>P=='html'?'var(--font-family)':`'Inter'`,m:()=>P=='html'?'var(--motion-normal)':'Motion.normal'};
+function draw(){
+  $('#cols').innerHTML=Object.entries(C).map(([k,[d,l,u]])=>`<div class="t"><div class="halves"><button class="hx" data-n="${d}" data-w="тёмная тема" style="background:${d};color:${light(d)?'#000':'#fff'}"><span>${d}</span><em>⧉</em></button><button class="hx" data-n="${l}" data-w="светлая тема" style="background:${l};color:${light(l)?'#000':'#fff'}"><span>${l}</span><em>⧉</em></button></div><button class="nmb" data-n="${nm.c(k)}" data-w="имя для кода"><p><b>${k}</b>${u}</p><code>${nm.c(k)} ⧉</code></button></div>`).join('');
+}
+let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+document.addEventListener('click',e=>{
+  const pg=e.target.closest('[data-pg]');if(pg){document.querySelectorAll('[data-pg]').forEach(x=>x.classList.toggle('on',x==pg));$('#pc').hidden=pg.dataset.pg!='c';$('#ps').hidden=pg.dataset.pg!='s';$('#ttl').textContent=pg.textContent;$('#help h4').textContent=pg.textContent;return}
+  const b=e.target.closest('[data-n]');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано${b.dataset.w?' ('+b.dataset.w+')':''}: <code>${b.dataset.n}</code>`);return}
+  const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();drawS();return}
+  if(e.target.closest('#cb')){openCode();return}
+  if(e.target.closest('#cx')||e.target.id=='cm'){$('#cm').hidden=true;return}
+  if(e.target.closest('#cc')){navigator.clipboard?.writeText(CODE).catch(()=>{});toast('Скопирован весь файл <code>'+$('#cf').textContent+'</code>');return}
+  if(e.target.closest('#hb')){$('#help').hidden=!$('#help').hidden;$('#hb').classList.toggle('on');return}
+  if(!e.target.closest('#help')){$('#help').hidden=true;$('#hb').classList.remove('on')}
+});
+
+const GW={xs:['иконка и текст в кнопке',`<span class="btn" style="padding:0 14px"><span class="ico"></span><span class="gp" style="width:4px;margin:0"></span>Добавить</span>`],
+ sm:['между чипами',`<div class="gap-row"><span class="chip">Все</span><span class="gp" style="width:8px"></span><span class="chip">Готово</span></div>`],
+ md:['между карточками',`<div class="gap-row" style="width:100%"><div class="mc" style="padding:10px"><b>Задача</b></div><span class="gp" style="width:12px;flex:none"></span><div class="mc" style="padding:10px"><b>Задача</b></div></div>`],
+ lg:['внутри карточки, от края до текста',`<div class="pad" style="padding:16px;width:100%"><div><b>Заголовок</b></div></div>`],
+ xl:['между разделами экрана',`<div style="width:100%;display:grid"><div class="mc" style="padding:8px"><b>Раздел 1</b></div><span class="gp" style="height:24px;border:0;border-top:1px solid var(--ok);border-bottom:1px solid var(--ok)"></span><div class="mc" style="padding:8px"><b>Раздел 2</b></div></div>`]};
+function drawS(){
+  const n=(css,dart)=>P=='html'?css:dart;
+  $('#exr').innerHTML=[
+   ['item',15,'кнопки, поля, строки',`<span class="btn">Сохранить</span>`],
+   ['card',20,'карточки',`<div class="mc"><b>Купить молоко</b>Сегодня, 18:00</div>`],
+   ['menu',22,'меню и нижние листы',`<div class="mm"><span>Изменить</span><span>Удалить</span></div>`],
+   ['pill',999,'чипы и переключатели: полностью круглые края',`<span class="chip">Готово</span>`]
+  ].map(([k,v,u,h])=>{const c=n(`var(--radius-${k})`,`Radii.${k}`);return `<button class="e" data-n="${c}"><div class="st">${h}</div><p><b>${k} · ${v}</b>${u}</p><code>${c}</code></button>`}).join('');
+  $('#exg').innerHTML=Object.entries(G).map(([k,v])=>{const c=n(`var(--space-${k})`,`Space.${k}`);return `<button class="e" data-n="${c}"><div class="st">${GW[k][1]}</div><p><b>${k} · ${v}</b>${GW[k][0]}</p><code>${c}</code></button>`}).join('');
+  $('#exf').innerHTML=[['title',28,'заголовок экрана','font-size:28px;font-weight:800;letter-spacing:-.02em','Задачи'],['body',15,'обычный текст','font-size:15px','Купить молоко и хлеб'],['button',15,'текст на кнопках','font-size:15px;font-weight:600','Сохранить'],['small',13,'подписи, время','font-size:13px;color:var(--mut)','Сегодня, 18:00']]
+   .map(([k,v,u,st,t])=>{const c=n(`var(--font-${k})`,`FontSize.${k}`);return `<button class="e" data-n="${c}"><div class="st" style="height:80px"><span style="${st}">${t}</span></div><p><b>${k} · ${v}</b>${u}, шрифт Inter</p><code>${c}</code></button>`}).join('');
+  $('#exm').innerHTML=[['fast',120,'нажатие на кнопку'],['normal',180,'открытие меню, переключение']]
+   .map(([k,v,u])=>{const c=n(`var(--motion-${k})`,`Motion.${k}`);return `<button class="e" data-n="${c}"><div class="st" style="height:80px"><span class="btn mbtn" style="transition:transform ${v}ms var(--curve)">Нажми</span></div><p><b>${k} · ${v} мс</b>${u}</p><code>${c}</code></button>`}).join('');
+}
+
+let CODE='';
+const e2=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function openCode(){
+  const sizes=!$('#ps').hidden, dart=P=='dart';
+  const file=(sizes?'sizes':'colors')+(dart?'.dart':'.css');
+  let L=[];
+  if(!dart&&!sizes){L.push('/* Сгенерировано из tokens/tokens.json */');L.push(':root, [data-theme="dark"] {');for(const[k,[d]]of Object.entries(C))L.push(`  --${k}: ${d};`);L.push('}');L.push('[data-theme="light"] {');for(const[k,[,l]]of Object.entries(C))L.push(`  --${k}: ${l};`);L.push('}')}
+  else if(!dart){L.push('/* Сгенерировано из tokens/tokens.json */');L.push(':root {');for(const[k,[v]]of Object.entries(R))L.push(`  --radius-${k}: ${v}px;`);for(const[k,v]of Object.entries(G))L.push(`  --space-${k}: ${v}px;`);L.push('  --font-family: Inter, system-ui, sans-serif;');for(const[k,v]of[['title',28],['body',15],['button',15],['small',13]])L.push(`  --font-${k}: ${v}px;`);L.push('  --motion-fast: 120ms;','  --motion-normal: 180ms;');L.push('}')}
+  else if(!sizes){L.push('// Сгенерировано из tokens/tokens.json');L.push("import 'package:flutter/material.dart';",'');L.push('class Pal {');L.push('  static const dark = Pal(');for(const[k,[d]]of Object.entries(C))L.push(`    ${k}: Color(0x${(d.slice(7)||'FF')+d.slice(1,7)}),`);L.push('  );');L.push('  static const light = Pal(');for(const[k,[,l]]of Object.entries(C))L.push(`    ${k}: Color(0x${(l.slice(7)||'FF')+l.slice(1,7)}),`);L.push('  );','}')}
+  else{L.push('// Сгенерировано из tokens/tokens.json','');L.push('class Radii {');for(const[k,[v]]of Object.entries(R))L.push(`  static const double ${k} = ${v};`);L.push('}','','class Space {');for(const[k,v]of Object.entries(G))L.push(`  static const double ${k} = ${v};`);L.push('}','','class FontSize {');for(const[k,v]of[['title',28],['body',15],['button',15],['small',13]])L.push(`  static const double ${k} = ${v};`);L.push('}','','class Motion {','  static const fast = Duration(milliseconds: 120);','  static const normal = Duration(milliseconds: 180);','}')}
+  CODE=L.join('\n');
+  const RX=/(\/\*.*\*\/|\/\/.*$)|(--[\w-]+)(?=:)|(#[0-9A-Fa-f]{6,8})|\b(static|const|class|import|double)\b|\b(Pal|Color|Duration|Radii|Space|FontSize|Motion)\b|(0x[0-9A-Fa-f]{8}|\b\d+(?:px|ms)?\b)|('[^']*')|(:root|\[data-theme="\w+"\])/g;
+  const hl=l=>{let o='',i=0;l.replace(RX,(m,c,p,x,k,t,n,v,sel,at)=>{o+=e2(l.slice(i,at));i=at+m.length;
+    o+=c?`<span class="k-c">${e2(m)}</span>`:p?`<span class="k-p">${m}</span>`:x?`<span class="sw-i" style="background:${m}"></span><span class="k-v">${m}</span>`:k?`<span class="k-k">${m}</span>`:t?`<span class="k-t">${m}</span>`:n?`<span class="k-n">${m}</span>`:v?`<span class="k-v">${e2(m)}</span>`:`<span class="k-s">${e2(m)}</span>`;return m});
+    return o+e2(l.slice(i))};
+  $('#cf').textContent=file;$('#ln').textContent=L.map((_,i)=>i+1).join('\n');$('#cs').innerHTML=L.map(hl).join('\n');
+  $('#cm').hidden=false;
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#cm').hidden=true});
+draw();drawS();
+</script>
+</body>
+</html>

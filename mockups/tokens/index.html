@@ -127,6 +127,26 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
 .sw-i{display:inline-block;width:11px;height:11px;border-radius:4px;border:1px solid #fff3;margin:0 5px 0 0;vertical-align:-1px}
 @media (max-width:600px){.cm{padding:0;place-items:end stretch}.cw{max-height:85vh;border-radius:22px 22px 0 0}.cbody{margin:8px}#cb span.mono{display:none}}
 
+.xr{height:46px;display:flex;align-items:center;justify-content:center;gap:8px;background:#0B0B0D;border-top:1px solid #ffffff10;border-bottom:1px solid #ffffff10;font-size:13px;padding:0 10px}
+.xbox{padding:5px 10px;border-radius:9px;color:#F4F5F7;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.xbox i{font-style:normal;padding:3px 8px;border-radius:7px}
+.xchip{height:24px;padding:0 9px 0 7px;display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:12px;font-weight:600}
+.xchip:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.xbtn{height:26px;padding:0 12px;border-radius:9px;display:inline-flex;align-items:center;font-size:12px;font-weight:600}
+.xbars{display:flex;align-items:flex-end;gap:4px;height:26px}.xbars i{width:8px;border-radius:3px}
+.xtg{width:34px;height:20px;border-radius:999px;background:#3A3A40;padding:2px}.xtg i{display:block;width:16px;height:16px;border-radius:50%;background:#fff}
+.xrows{display:grid;width:130px;font-size:11px;color:#8D929C}.xrows span{padding:2px 0}.xrows span+span{border-top:1px solid #FFFFFF14}
+.t.new{border-color:#3DDC7A66}
+.t .badge{z-index:2;position:absolute;top:8px;right:8px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#0B0B0Dcc;color:#3DDC7A}
+.fr{display:flex;align-items:center;gap:8px;padding:10px 12px 12px}
+.fr p{padding:0!important;flex:1}
+.take{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;flex:none}
+.take:hover{background:#ffffff14}
+.ask{display:flex;gap:6px;padding:0 12px 12px}
+.ask input{flex:1;height:34px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 10px;font:inherit;font-size:13px;outline:none}
+.ask input:focus{border-color:var(--mut)}
+.ask button{height:34px;padding:0 12px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:13px;cursor:pointer}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
@@ -163,7 +183,10 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
       <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
     </div>
     <div class="body" id="pc">
+      <div class="h">Используются <i id="nu"></i></div>
       <div class="sw" id="cols"></div>
+      <div class="h">Доступные <i>· ещё ни для чего не используются, можно взять</i></div>
+      <div class="sw" id="free"></div>
     </div>
     <div class="body" id="ps" hidden>
       <div class="h">Скругления <i>· насколько закруглены углы</i></div>
@@ -180,7 +203,7 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
 <div class="help" id="help" hidden>
   <h4>Цвета</h4>
   <div>Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).</div>
-  <ul><li>Нажмите на тёмную или светлую половину: скопируется этот цвет (#…). На имя внизу: скопируется имя для кода.</li><li>Кнопка «Код» показывает весь файл: colors или sizes.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
+  <ul><li>«Используются»: под каждым цветом пример, где он стоит. «Доступные»: свободные цвета, «Взять» — указать, для чего.</li><li>Нажмите на тёмную или светлую половину: скопируется этот цвет (#…). На имя внизу: скопируется имя для кода.</li><li>Кнопка «Код» показывает весь файл: colors или sizes.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
 </div>
 <div class="cm" id="cm" hidden><div class="cw" role="dialog" aria-label="Код файла">
   <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="tab" id="cf">colors.css</span><span class="sp"></span>
@@ -196,17 +219,19 @@ let P='html';const $=s=>document.querySelector(s);
 const light=h=>{const n=parseInt(h.slice(1,7),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>140};
 const nm={c:k=>P=='html'?`var(--${k})`:`context.pal.${k}`,r:k=>P=='html'?`var(--radius-${k})`:`Radii.${k}`,g:k=>P=='html'?`var(--space-${k})`:`Space.${k}`,f:()=>P=='html'?'var(--font-family)':`'Inter'`,m:()=>P=='html'?'var(--motion-normal)':'Motion.normal'};
 function draw(){
-  $('#cols').innerHTML=Object.entries(C).map(([k,[d,l,u]])=>`<div class="t"><div class="halves"><button class="hx" data-n="${d}" data-w="тёмная тема" style="background:${d};color:${light(d)?'#000':'#fff'}"><span>${d}</span><em>⧉</em></button><button class="hx" data-n="${l}" data-w="светлая тема" style="background:${l};color:${light(l)?'#000':'#fff'}"><span>${l}</span><em>⧉</em></button></div><button class="nmb" data-n="${nm.c(k)}" data-w="имя для кода"><p><b>${k}</b>${u}</p><code>${nm.c(k)} ⧉</code></button></div>`).join('');
+  drawC();
 }
 let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pg]');if(pg){document.querySelectorAll('[data-pg]').forEach(x=>x.classList.toggle('on',x==pg));$('#pc').hidden=pg.dataset.pg!='c';$('#ps').hidden=pg.dataset.pg!='s';$('#ttl').textContent=pg.textContent;$('#help h4').textContent=pg.textContent;return}
+  const tk=e.target.closest('[data-take]');if(tk){ASK=tk.dataset.take;drawC();return}
   const b=e.target.closest('[data-n]');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано${b.dataset.w?' ('+b.dataset.w+')':''}: <code>${b.dataset.n}</code>`);return}
   const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();drawS();return}
   if(e.target.closest('#cb')){openCode();return}
   if(e.target.closest('#cx')||e.target.id=='cm'){$('#cm').hidden=true;return}
   if(e.target.closest('#cc')){navigator.clipboard?.writeText(CODE).catch(()=>{});toast('Скопирован весь файл <code>'+$('#cf').textContent+'</code>');return}
   if(e.target.closest('#hb')){$('#help').hidden=!$('#help').hidden;$('#hb').classList.toggle('on');return}
+  if(ASK&&!e.target.closest('.ask')&&!e.target.closest('[data-take]')){ASK=null;drawC()}
   if(!e.target.closest('#help')){$('#help').hidden=true;$('#hb').classList.remove('on')}
 });
 
@@ -249,6 +274,34 @@ function openCode(){
   $('#cm').hidden=false;
 }
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#cm').hidden=true});
+
+const EX={
+ bg:`<span class="xbox" style="background:#0B0B0D;border:1px solid #ffffff1a">весь экран</span>`,
+ card:`<span class="xbox" style="background:#17171A;border:1px solid #ffffff14">Карточка</span>`,
+ card2:`<span class="xbox" style="background:#17171A">карточка <i style="background:#1D1D21">внутри</i></span>`,
+ ink:`<b style="color:#F4F5F7;font-size:14px">Купить молоко</b>`,
+ mut:`<span style="color:#8D929C">Сегодня, 18:00</span>`,
+ line:`<span class="xrows"><span>Строка 1</span><span>Строка 2</span></span>`,
+ accent:`<span class="xbtn" style="background:#F4F5F7;color:#0B0C0E">Сохранить</span>`,
+ onAccent:`<span class="xbtn" style="background:#F4F5F7;color:#0B0C0E">текст на кнопке</span>`,
+ ok:`<span class="xchip" style="background:#3DDC7A22;color:#3DDC7A">готово</span>`,
+ bad:`<span class="xchip" style="background:#FF6B7D22;color:#FF6B7D">просрочено</span><span style="color:#FF6B7D;font-weight:600;font-size:12px">Удалить</span>`,
+ run:`<span class="xchip" style="background:#FFD25F22;color:#FFD25F">идёт</span><span class="xchip" style="background:#FFD25F22;color:#FFD25F">ожидание</span>`,
+ info:`<span class="xbars"><i style="height:10px;background:#6FB0FF88"></i><i style="height:18px;background:#6FB0FF"></i><i style="height:14px;background:#6FB0FFaa"></i><i style="height:24px;background:#6FB0FF"></i></span>`,
+ plan:`<span class="xchip" style="background:#B99DFF22;color:#B99DFF">работа</span><span class="xchip" style="background:#B99DFF22;color:#B99DFF">дом</span>`,
+ off:`<span class="xtg"><i></i></span><span style="color:#8D929C">выкл</span>`
+};
+const FREE={pink:['#FF7AB6','#D6337A'],orange:['#FF9F45','#D9730D'],teal:['#2DD4BF','#0F9488'],lime:['#B5E853','#5E9E0D'],cyan:['#5CE1E6','#0E9AA7'],indigo:['#8B93FF','#4F46E5'],brown:['#D4A373','#9C6B3C']};
+const NEW={};let ASK=null;
+const halves=(d,l)=>`<div class="halves"><button class="hx" data-n="${d}" data-w="тёмная тема" style="background:${d};color:${light(d)?'#000':'#fff'}"><span>${d}</span><em>⧉</em></button><button class="hx" data-n="${l}" data-w="светлая тема" style="background:${l};color:${light(l)?'#000':'#fff'}"><span>${l}</span><em>⧉</em></button></div>`;
+function drawC(){
+  const used=Object.entries(C).map(([k,[d,l,u]])=>`<div class="t${NEW[k]?' new':''}">${NEW[k]?'<span class="badge">новый</span>':''}${halves(d,l)}<div class="xr">${EX[k]||`<span class="xchip" style="background:${d}22;color:${d}">${u}</span>`}</div><button class="nmb" data-n="${nm.c(k)}" data-w="имя для кода"><p><b>${k}</b>${u}</p><code>${nm.c(k)} ⧉</code></button></div>`).join('');
+  $('#cols').innerHTML=used;$('#nu').textContent='· '+Object.keys(C).length+' цветов, у каждого пример, где он стоит';
+  const fr=Object.entries(FREE).filter(([k])=>!C[k]);
+  $('#free').innerHTML=fr.map(([k,[d,l]])=>`<div class="t">${halves(d,l)}<div class="fr"><p><b>${k}</b>свободен</p>${ASK===k?'':`<button class="take" data-take="${k}">Взять</button>`}</div>${ASK===k?`<form class="ask" data-ask="${k}"><input placeholder="Для чего? например: важное" maxlength="40" required><button>Добавить</button></form>`:''}</div>`).join('')||'<p style="color:var(--mut);margin:0">Все свободные цвета разобраны.</p>';
+  if(ASK){const i=document.querySelector('.ask input');i&&i.focus()}
+}
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-ask]');if(!f)return;e.preventDefault();const k=f.dataset.ask,u=f.querySelector('input').value.trim();if(!u)return;C[k]=[...FREE[k],u];NEW[k]=1;ASK=null;drawC();toast(`<b>${k}</b> теперь «${e2(u)}». После «делаем» агент добавит его в tokens.json`)});
 draw();drawS();
 </script>
 </body>
