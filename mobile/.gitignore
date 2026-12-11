@@ -1,0 +1,16 @@
+# Генерируется: node tools/build-mobile.js
+lib/gen/
+assets/
+fonts/
+pubspec.yaml
+pubspec.lock
+# Flutter
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+android/local.properties
+android/.gradle/
+android/app/debug
+*.iml
+.idea/

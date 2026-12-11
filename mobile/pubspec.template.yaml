@@ -1,0 +1,31 @@
+name: studio_mobile
+description: Студия для телефона — живая библиотека компонентов
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  webview_flutter: ^4.10.0
+  image_picker: ^1.1.2
+dev_dependencies:
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
+  assets:
+#ASSETS#
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/Inter-400.ttf
+          weight: 400
+        - asset: fonts/Inter-500.ttf
+          weight: 500
+        - asset: fonts/Inter-600.ttf
+          weight: 600
+        - asset: fonts/Inter-700.ttf
+          weight: 700
+        - asset: fonts/Inter-800.ttf
+          weight: 800
