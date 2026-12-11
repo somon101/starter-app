@@ -29,7 +29,7 @@ const pref = (k, d) => { try { return localStorage.getItem('studio.' + k) || d; 
 const setPref = (k, v) => { try { localStorage.setItem('studio.' + k, v); } catch {} };
 const FLUTTER_BASE = desk ? 'studio://repo/previews/flutter/' : new URL('../../previews/flutter/', location.href).href;
 
-const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null, vsel: {} };
+const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null, vsel: {}, cs: 'u', ask: null };
 try { S.marks = JSON.parse(sessionStorage.getItem('studio.marks') || '{}'); sessionStorage.removeItem('studio.marks'); } catch {}
 // Flutter-движок грузится один раз. Пришла новая сборка превью — перезапускаем окно, иначе новые экраны не появятся.
 function flutterFresh() {
@@ -59,7 +59,7 @@ function sections() {
   return [...new Set(comps().map((c) => c.section))].sort((a, b) => (SECTION_ORDER.indexOf(a) + 99) % 99 - (SECTION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
 }
 function pages() {
-  const list = [{ id: 'colors', g: 'Основа', t: 'Цвета и размеры', i: 'palette' }];
+  const list = [{ id: 'colors', g: 'Основа', t: 'Цвета', i: 'palette' }, { id: 'sizes', g: 'Основа', t: 'Размеры', i: 'box' }];
   for (const s of sections()) comps().filter((c) => c.section === s).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
     .forEach((c) => list.push({ id: c.id, g: s, t: c.title, i: SECTION_ICON[s] || 'box' }));
   list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' },
@@ -250,16 +250,18 @@ function render() {
   const repo = desk && S.cat.source.kind === 'repo';
   $('acts').innerHTML = c && repo
     ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>`
-    : p.id === 'rules' && repo ? `<button class="pill acc add" data-rnew="1">${ic('plus')}Правило</button>` : '';
+    : p.id === 'rules' && repo ? `<button class="pill acc add" data-rnew="1">${ic('plus')}Правило</button>`
+    : p.id === 'colors' || p.id === 'sizes' ? `<button class="pill" data-tcode="${p.id}">${ic('code')}Код</button>` : '';
   $('helpb').dataset.page = p.id;
   closeHelp();
-  $('plat').style.display = c || p.id === 'colors' ? '' : 'none';
+  $('plat').style.display = c || p.id === 'colors' || p.id === 'sizes' ? '' : 'none';
   $('pvt').style.display = c ? '' : 'none';
   document.querySelectorAll('[data-plat]').forEach((b) => b.classList.toggle('on', b.dataset.plat === S.plat));
   document.querySelectorAll('[data-pv]').forEach((b) => b.classList.toggle('on', b.dataset.pv === S.pv));
   updButton();
   const B = $('body');
-  if (p.id === 'colors') { B.innerHTML = colorsPage(); B.querySelector('[data-tokcode]').innerHTML = hl(S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart, S.plat === 'html' ? 'css' : 'dart'); }
+  if (p.id === 'colors') B.innerHTML = colorsPage();
+  else if (p.id === 'sizes') B.innerHTML = sizesPage();
   else if (p.id === 'projects') B.innerHTML = projectsPage();
   else if (p.id === 'rules') rulesPage(B);
   else if (p.id === 'mockups') mockupsPage(B);
@@ -276,19 +278,91 @@ function compPage(B, c) {
   B.querySelectorAll('.stagebox').forEach((box) => { const k = +box.dataset.k; box.append(makeStage(c, c.variants[k], k)); });
 }
 
-function colorsPage() {
-  const t = S.cat.tokens.json;
-  const light = (h) => { const x = h.replace('#', ''); const n = parseInt(x.slice(0, 6), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140; };
-  return `<div class="sw">${Object.entries(t.color).map(([k, v]) => `<button class="swc" data-tok="${esc(k)}"><div class="halves">
-      <div style="background:${esc(v.dark)};color:${light(v.dark) ? '#000' : '#fff'}">${esc(v.dark)}</div>
-      <div style="background:${esc(v.light)};color:${light(v.light) ? '#000' : '#fff'}">${esc(v.light)}</div></div>
-      <p><b>${esc(k)}</b>${esc(v.use || '')}</p></button>`).join('')}</div>
-    <div class="kv">${Object.entries(t.radius).map(([k, v]) => `<span>Скругление ${esc(k)} <b>${esc(v)}</b></span>`).join('')}
-      ${Object.entries(t.space).map(([k, v]) => `<span>Отступ ${esc(k)} <b>${esc(v)}</b></span>`).join('')}
-      <span>Шрифт <b>${esc(t.font.family)}</b></span><span>Анимация <b>${esc(t.motion.normal)} мс</b></span></div>
-    <div class="card"><div class="ch"><span class="nm">${S.plat === 'html' ? 'tokens.css' : 'tokens.dart'}</span><span class="sp"></span><button class="icb" data-copytok="1" title="Копировать">${ic('copy')}</button></div>
-      <div class="pane" style="max-height:420px"><pre><code data-tokcode="1"></code></pre></div></div>`;
+// ---------- цвета и размеры ----------
+const isLight = (h) => { const x = h.replace('#', ''); const n = parseInt(x.slice(0, 6), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140; };
+const colorName = (k) => (S.plat === 'html' ? `var(--${k})` : `context.pal.${k}`);
+function halvesHtml(d, l) {
+  const h = (c, w) => `<button class="hx" data-n="${esc(c)}" data-w="${w}" style="background:${esc(c)};color:${isLight(c) ? '#000' : '#fff'}"><span>${esc(c)}</span>${ic('copy')}</button>`;
+  return `<div class="halves">${h(d, 'тёмная тема')}${h(l, 'светлая тема')}</div>`;
 }
+// живой пример, где стоит цвет (в тёмной теме)
+function colorExample(k, t) {
+  const c = (n) => (t.color[n] || {}).dark || '#888';
+  const chip = (txt, col) => `<span class="xchip" style="background:${col}22;color:${col}">${esc(txt)}</span>`;
+  const E = {
+    bg: `<span class="xbox" style="background:${c('bg')};border:1px solid ${c('line')}">весь экран</span>`,
+    card: `<span class="xbox" style="background:${c('card')};border:1px solid ${c('line')}">Карточка</span>`,
+    card2: `<span class="xbox" style="background:${c('card')}">карточка <i style="background:${c('card2')}">внутри</i></span>`,
+    ink: `<b style="color:${c('ink')};font-size:14px">Купить молоко</b>`,
+    mut: `<span style="color:${c('mut')}">Сегодня, 18:00</span>`,
+    line: `<span class="xrows" style="color:${c('mut')}"><span>Строка 1</span><span style="border-color:${c('line')}">Строка 2</span></span>`,
+    accent: `<span class="xbtn" style="background:${c('accent')};color:${c('onAccent')}">Сохранить</span>`,
+    onAccent: `<span class="xbtn" style="background:${c('accent')};color:${c('onAccent')}">текст на кнопке</span>`,
+    ok: chip('готово', c('ok')),
+    bad: chip('просрочено', c('bad')) + `<span style="color:${c('bad')};font-weight:600;font-size:12px">Удалить</span>`,
+    run: chip('идёт', c('run')) + chip('ожидание', c('run')),
+    info: `<span class="xbars">${[10, 18, 14, 24].map((h, i) => `<i style="height:${h}px;background:${c('info')};opacity:${i % 2 ? 1 : 0.6}"></i>`).join('')}</span>`,
+    plan: chip('работа', c('plan')) + chip('дом', c('plan')),
+    off: `<span class="xtg" style="background:${c('off')}"><i></i></span><span style="color:${c('mut')}">выкл</span>`,
+  };
+  return E[k] || chip(t.color[k].use || k, c(k));
+}
+function colorsPage() {
+  const t = S.cat.tokens.json, free = Object.entries(t.free || {}).filter(([k]) => !t.color[k]);
+  const used = Object.entries(t.color).map(([k, v]) => `<div class="swc">${halvesHtml(v.dark, v.light)}
+      <div class="xr">${colorExample(k, t)}</div>
+      <button class="nmb" data-n="${esc(colorName(k))}" data-w="имя для кода"><p><b>${esc(k)}</b>${esc(v.use || '')}</p><code>${esc(colorName(k))}</code>${ic('copy')}</button></div>`).join('');
+  const can = canEdit();
+  const fr = free.map(([k, v]) => `<div class="swc">${halvesHtml(v.dark, v.light)}
+      <div class="fr"><p><b>${esc(k)}</b>свободен</p>${can && S.ask !== k ? `<button class="pill sm" data-take="${esc(k)}">Взять</button>` : ''}</div>
+      ${S.ask === k ? `<form class="ask" data-ask="${esc(k)}"><input placeholder="Для чего? например: важное" maxlength="40" required><button class="pill sm acc">Добавить</button></form>` : ''}</div>`).join('');
+  const f = S.cs === 'f';
+  return `<div class="cseg"><div class="seg"><button data-cs="u" class="${f ? '' : 'on'}">Используются <b>${Object.keys(t.color).length}</b></button><button data-cs="f" class="${f ? 'on' : ''}">Доступные <b>${free.length}</b></button></div>
+      <span>${f ? (can ? 'Свободные цвета: «Взять» и написать, для чего' : 'Свободные цвета. Взять можно в программе с папкой репозитория') : 'У каждого цвета пример, где он стоит'}</span></div>
+    ${f ? (fr ? `<div class="sw">${fr}</div>` : '<div class="empty">Все свободные цвета разобраны. Новые добавляются в tokens.json, раздел free.</div>') : `<div class="sw">${used}</div>`}`;
+}
+
+function sizesPage() {
+  const t = S.cat.tokens.json, h = S.plat === 'html';
+  const tile = (n, k, v, u, demo, extra = '') => `<button class="ezc" data-n="${esc(n)}" data-w="имя для кода"><div class="est"${extra}>${demo}</div><p><b>${esc(k)} · ${esc(v)}</b>${esc(u)}</p><code>${esc(n)}</code></button>`;
+  const gp = (w, vert) => `<span class="gp" style="${vert ? `height:${w}px;align-self:stretch` : `width:${w}px`}"></span>`;
+  const RU = { item: ['кнопки, поля, строки', '<span class="zbtn">Сохранить</span>'], card: ['карточки', '<div class="emc"><b>Купить молоко</b>Сегодня, 18:00</div>'], menu: ['меню и нижние листы', '<div class="emm"><span>Изменить</span><span>Удалить</span></div>'], pill: ['чипы, переключатели: круглые края', '<span class="echip">Готово</span>'] };
+  const GU = {
+    xs: ['иконка и текст в кнопке', (v) => `<span class="zbtn"><span class="eico"></span>${gp(v)}Добавить</span>`],
+    sm: ['между чипами', (v) => `<span class="erow"><span class="echip">Все</span>${gp(v)}<span class="echip">Готово</span></span>`],
+    md: ['между карточками', (v) => `<span class="erow" style="width:100%"><span class="emc">Задача</span>${gp(v)}<span class="emc">Задача</span></span>`],
+    lg: ['внутри карточки, от края до текста', (v) => `<div class="epad" style="padding:${v}px"><div>Заголовок</div></div>`],
+    xl: ['между разделами экрана', (v) => `<div class="ecol"><span class="emc">Раздел 1</span>${gp(v, 1)}<span class="emc">Раздел 2</span></div>`],
+  };
+  const FU = { title: ['заголовок экрана', 'font-size:28px;font-weight:800;letter-spacing:-.02em', 'Задачи'], body: ['обычный текст', 'font-size:15px', 'Купить молоко и хлеб'], button: ['текст на кнопках', 'font-size:15px;font-weight:600', 'Сохранить'], small: ['подписи, время', 'font-size:13px;color:var(--mut)', 'Сегодня, 18:00'] };
+  const MU = { fast: 'нажатие на кнопку', normal: 'открытие меню, переключение' };
+  const rad = Object.entries(t.radius).map(([k, v]) => tile(h ? `var(--radius-${k})` : `Radii.${k}`, k, v, (RU[k] || [''])[0], (RU[k] || ['', `<span class="zbtn">${k}</span>`])[1].replace(/class="(zbtn|emc|emm|echip)"/, `class="$1" style="border-radius:${v}px"`))).join('');
+  const gap = Object.entries(t.space).map(([k, v]) => tile(h ? `var(--space-${k})` : `Space.${k}`, k, v, (GU[k] || ['отступ'])[0], (GU[k] || ['', (x) => `<span class="erow"><span class="echip">А</span>${gp(x)}<span class="echip">Б</span></span>`])[1](v))).join('');
+  const font = Object.entries(t.font).filter(([k]) => k !== 'family').map(([k, v]) => tile(h ? `var(--font-${k})` : `FontSize.${k}`, k, v, `${(FU[k] || ['текст'])[0]}, шрифт ${t.font.family}`, `<span style="${(FU[k] || ['', `font-size:${v}px`])[1]}">${esc((FU[k] || ['', '', 'Текст'])[2])}</span>`, ' style="height:80px"')).join('');
+  const mot = ['fast', 'normal'].map((k) => tile(h ? `var(--motion-${k})` : `Motion.${k}`, k, t.motion[k] + ' мс', MU[k], `<span class="zbtn emove" style="transition:transform ${t.motion[k]}ms cubic-bezier(${t.motion.curve.join(',')})">Нажми</span>`, ' style="height:80px"')).join('');
+  return `<div class="szh">Скругления <i>· насколько закруглены углы</i></div><div class="ez">${rad}</div>
+    <div class="szh">Отступы <i>· зелёным показано расстояние</i></div><div class="ez">${gap}</div>
+    <div class="szh">Текст</div><div class="ez">${font}</div>
+    <div class="szh">Анимация <i>· нажмите на кнопку</i></div><div class="ez">${mot}</div>`;
+}
+
+// окно кода токенов: colors / sizes, css / dart
+function openTokCode(page) {
+  const html = S.plat === 'html', T = S.cat.tokens;
+  const file = (page === 'sizes' ? 'sizes' : 'colors') + (html ? '.css' : '.dart');
+  const code = page === 'sizes' ? (html ? T.sizesCss : T.sizesDart) : (html ? T.colorsCss : T.colorsDart);
+  const lines = code.replace(/\n+$/, '').split('\n');
+  closeTokCode();
+  const d = document.createElement('div');
+  d.className = 'tcm'; d.id = 'tcm';
+  d.innerHTML = `<div class="tcw" role="dialog" aria-label="${file}"><div class="tcb"><span class="dots"><i></i><i></i><i></i></span><span class="tcf">${file}</span><span class="sp"></span>
+      <button class="pill sm" data-tcopy="1">${ic('copy')}Копировать всё</button><button class="icb" data-tclose="1" title="Закрыть" aria-label="Закрыть">${ic('x')}</button></div>
+    <div class="tcbody"><pre class="ln">${lines.map((_, i) => i + 1).join('\n')}</pre><pre class="cs"><code>${hl(lines.join('\n'), html ? 'css' : 'dart')}</code></pre></div></div>`;
+  d.dataset.code = code;
+  document.body.append(d);
+  d.querySelector('[data-tclose]').focus();
+}
+function closeTokCode() { const d = document.getElementById('tcm'); if (d) d.remove(); }
 
 function projectsPage() {
   const can = desk && S.cat.source.kind === 'repo';
@@ -329,7 +403,8 @@ function md(src) {
 
 // ---------- подсказки «?» ----------
 const HELP = {
-  colors: ['Цвета и размеры', 'Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).', ['Нажмите на цвет: скопируется его имя для HTML или Dart.', 'Слева тёмная тема, справа светлая.', 'Новый цвет добавляется в tokens.json сразу для обеих тем.']],
+  colors: ['Цвета', 'Единый источник: <b>tokens/tokens.json</b>. Из него собираются colors.css (сайт) и colors.dart (Flutter).', ['«Используются»: под каждым цветом пример, где он стоит.', '«Доступные»: свободные цвета. «Взять» — написать, для чего, и цвет сразу попадёт в tokens.json.', 'Нажмите на тёмную или светлую половину: скопируется #цвет. На имя: имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
+  sizes: ['Размеры', 'Скругления, отступы, текст и анимация из <b>tokens/tokens.json</b>. Собираются в sizes.css и sizes.dart.', ['Каждый размер показан на живом примере.', 'Нажмите на плитку: скопируется имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
   comp: ['Компонент', 'Каждая карточка — настоящий живой элемент: нажимайте, переключайте, вводите.', ['<b>Код</b> в карточке: Описание, HTML, CSS, JS и Dart с подсветкой и копированием.', '<b>HTML / Dart</b> вверху: один и тот же компонент на сайте и во Flutter.', '<b>Изменить</b> открывает компонент в редакторе, <b>Открыть папку</b> — его файлы.', 'Устарело: Dart-код изменился, новое Flutter-превью соберётся в GitHub за 2–3 минуты.']],
   phone: ['Экран', 'Шаблон экрана показывается телефоном. Внутри всё работает как в настоящем приложении.', ['Нижнее меню переключает вкладки, задачи отмечаются и добавляются.', '<b>Код</b> в карточке: HTML и Dart этого экрана.', 'HTML и Dart рисуют один и тот же экран.']],
   projects: ['Проекты', 'Проект берёт компоненты из Студии и добавляет свои правила.', ['Агент проекта читает правила Студии, потом <b>projects/имя/RULES.md</b>.', 'Правила проекта только дополняют правила Студии.']],
@@ -593,8 +668,14 @@ document.addEventListener('click', async (e) => {
     const cur = tabs.find((x) => x[0] === S.open[el.dataset.copy]) || tabs[0];
     copy(cur[1], el); return;
   }
-  if ((el = q('[data-copytok]'))) { copy(S.plat === 'html' ? S.cat.tokens.css : S.cat.tokens.dart, el); return; }
-  if ((el = q('[data-tok]'))) { const n = el.dataset.tok, txt = S.plat === 'html' ? `var(--${n})` : `context.pal.${n}`; await copy(txt, el); toast('Скопировано: ' + txt); return; }
+  if ((el = q('[data-tcode]'))) { openTokCode(el.dataset.tcode); return; }
+  if ((el = q('[data-tclose]')) || e.target.id === 'tcm') { closeTokCode(); return; }
+  if ((el = q('[data-tcopy]'))) { await copy(document.getElementById('tcm').dataset.code, el); toast('Файл скопирован'); return; }
+  if ((el = q('[data-cs]'))) { S.cs = el.dataset.cs; S.ask = null; render(); return; }
+  if ((el = q('[data-take]'))) { S.ask = el.dataset.take; render(); const i = document.querySelector('.ask input'); if (i) i.focus(); return; }
+  if (S.ask && !q('.ask')) { S.ask = null; if (!q('[data-go]')) { render(); return; } }
+  if ((el = q('[data-n]'))) { await copy(el.dataset.n, el); toast(`Скопировано${el.dataset.w ? ' (' + el.dataset.w + ')' : ''}: ${el.dataset.n}`); return; }
+  if ((el = q('.ezc'))) return;
   if ((el = q('[data-open]'))) { desk && desk.openPath(el.dataset.open); return; }
   if ((el = q('[data-edit]'))) { window.StudioEditor.edit(el.dataset.edit); S.page = 'new'; render(); return; }
   if (q('#upd')) { if (S.upd && S.upd.ok && S.upd.changes.length) updDialog(); else check(false); return; }
@@ -636,6 +717,18 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('submit', async (e) => {
   const f = e.target;
+  if (f.dataset.ask) {
+    e.preventDefault();
+    const key = f.dataset.ask, use = f.querySelector('input').value.trim();
+    if (!use || !desk) return;
+    f.querySelector('button').disabled = true;
+    const r = await desk.takeColor(key, use);
+    if (!r.ok) { toast(r.error || 'Не получилось'); f.querySelector('button').disabled = false; return; }
+    S.ask = null; S.cs = 'u';
+    S.cat = await desk.catalog(); render();
+    toast(r.pushed ? `${key} теперь «${use}». Отправлено в GitHub` : r.pushError ? `${key} сохранён, но не отправлен: ${r.pushError}` : `${key} теперь «${use}»`);
+    return;
+  }
   if (f.dataset.rform) {
     e.preventDefault(); readRuleForm(f);
     const r = { t: R.draft.t.trim(), x: R.draft.x.trim(), s: R.draft.s.map((x) => x.trim()).filter(Boolean) };
@@ -667,6 +760,8 @@ document.addEventListener('submit', async (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; }
   if (e.key !== 'Escape') return;
+  if (document.getElementById('tcm')) { closeTokCode(); return; }
+  if (S.ask) { S.ask = null; render(); return; }
   if ($('helpbox')) { closeHelp(); return; }
   if (MK.open) { MK.open = null; closeLayer(); render(); return; }
   if (R.draft && $('layer').innerHTML) { R.draft = null; S.busy = false; }

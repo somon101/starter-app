@@ -4,7 +4,7 @@
 // Берёт tokens.dart + Dart-файлы компонента и всех, кого он использует (uses), и выражение варианта.
 function dartProgram(cat, comp, expr, theme) {
   const seen = new Set();
-  const parts = [cat.tokens.dart];
+  const parts = [cat.tokens.colorsDart || cat.tokens.dart, cat.tokens.sizesDart || ''];
   const add = (id) => {
     if (seen.has(id)) return;
     seen.add(id);

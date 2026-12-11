@@ -7,7 +7,7 @@
 ```
 tokens/tokens.json      цвета, скругления, отступы, шрифт, анимации — один источник
 library/<компонент>/    info.json + web/ (HTML, CSS, JS) + flutter/ (Dart)
-library/_tokens/        tokens.css и tokens.dart (собираются из tokens.json)
+library/_tokens/        colors.* и sizes.* (цвета и размеры), tokens.* — оба вместе; собираются из tokens.json
 projects/<проект>/      project.json + RULES.md (правила проекта)
 AGENTS.md               правила Студии, обязательные для всех агентов
 studio/                 программа Студии (Windows / macOS / Linux, Electron)

@@ -45,6 +45,8 @@ fs.copyFileSync(path.join(tpl, 'web_bootstrap.js'), path.join(work, 'web', 'flut
 
 const lib = (f, s) => fs.writeFileSync(path.join(work, 'lib', f), s);
 lib('tokens.dart', cat.tokens.dart);
+lib('colors.dart', cat.tokens.colorsDart);
+lib('sizes.dart', cat.tokens.sizesDart);
 lib('live.dart', `import 'package:flutter/widgets.dart';
 
 /// Для живых примеров: хранит одно значение.

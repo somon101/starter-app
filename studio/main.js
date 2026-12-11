@@ -4,7 +4,7 @@ const { app, BrowserWindow, ipcMain, dialog, shell, protocol } = require('electr
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
-const { loadCatalog } = require('./lib/catalog');
+const { loadCatalog, writeTokens } = require('./lib/catalog');
 const { serializeRules } = require('./lib/rules');
 
 // Своя папка настроек: %APPDATA%/Studio (Windows), ~/.config/Studio (Linux)
@@ -229,6 +229,35 @@ ipcMain.handle('projects:push', async () => {
 });
 
 // Новый компонент из окна «Новый компонент»: пишем library/<id>/ и (по желанию) отправляем в GitHub
+// «Взять» свободный цвет: из free в color с подписью «для чего», токены пересобираются, commit и push
+ipcMain.handle('tokens:take', async (_e, key, use) => {
+  const { root, kind } = source();
+  if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория в настройках.' };
+  use = String(use || '').trim().slice(0, 60);
+  if (!/^[a-z][a-zA-Z0-9]*$/.test(key || '') || !use) return { ok: false, error: 'Нужно имя цвета и подпись.' };
+  const f = path.join(root, 'tokens', 'tokens.json');
+  try {
+    const t = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const c = t.free && t.free[key];
+    if (!c || (t.color && t.color[key])) return { ok: false, error: 'Этого цвета нет среди доступных.' };
+    t.color[key] = { dark: c.dark, light: c.light, use };
+    delete t.free[key];
+    fs.writeFileSync(f, JSON.stringify(t, null, 2) + '\n');
+    writeTokens(root, loadCatalog(root));
+  } catch (e) {
+    return { ok: false, error: 'Не удалось записать: ' + e.message };
+  }
+  if (!(await isGit(root))) return { ok: true };
+  try {
+    const files = ['tokens/tokens.json', 'library/_tokens'];
+    await git(['add', '--', ...files], root);
+    await git(['commit', '-m', `Студия: цвет ${key} — ${use}`, '--', ...files], root);
+    await git(['push'], root);
+    return { ok: true, pushed: true };
+  } catch (e) {
+    return { ok: true, pushError: e.message };
+  }
+});
 ipcMain.handle('component:save', async (_e, c, push) => {
   const { root, kind } = source();
   if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория в настройках.' };

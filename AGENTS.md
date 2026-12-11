@@ -21,11 +21,11 @@
 ## Как взять компонент в приложение
 
 1. **Flutter.** Токены и файлы компонентов кладутся рядом.
-   - Скопируй `library/_tokens/tokens.dart` в `lib/ui/tokens.dart`
+   - Скопируй `library/_tokens/tokens.dart`, `colors.dart` и `sizes.dart` в `lib/ui/`: tokens.dart подключает оба
    - Нужные файлы из `library/<компонент>/flutter/` рядом
    - В `MaterialApp`: `theme: studioTheme(Brightness.dark)`, для светлой `Brightness.light`
 2. **Сайт.** Сначала токены, потом файлы компонентов.
-   - Подключи `library/_tokens/tokens.css`
+   - Подключи `library/_tokens/tokens.css` (цвета и размеры вместе) или отдельно `colors.css` и `sizes.css`
    - Затем `web/*.css` и `web/*.js` нужных компонентов
    - Тема: `<html data-theme="dark">` или `"light"`
 3. **Компонент использует другие.** Если в `info.json` есть `uses`, возьми и их.

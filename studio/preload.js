@@ -15,6 +15,7 @@ contextBridge.exposeInMainWorld('studio', {
   saveComponent: (c, push) => ipcRenderer.invoke('component:save', c, push),
   saveRules: (doc) => ipcRenderer.invoke('rules:save', doc),
   pushRules: () => ipcRenderer.invoke('rules:push'),
+  takeColor: (key, use) => ipcRenderer.invoke('tokens:take', key, use),
   mockupMeta: (id, patch) => ipcRenderer.invoke('mockup:meta', id, patch),
   pushProjects: () => ipcRenderer.invoke('projects:push'),
   onChanged: (fn) => ipcRenderer.on('changed', () => fn()),

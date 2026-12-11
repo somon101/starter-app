@@ -10,21 +10,14 @@ const read = (f) => (fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null);
 const hex = (h) => h.replace('#', '');
 
 // ---------- токены → CSS и Dart ----------
-function tokensCss(t) {
+// Цвета и размеры собираются в отдельные файлы: colors.* и sizes.*; tokens.* — оба вместе.
+const HEAD_CSS = '/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */\n';
+const HEAD_DART = '// Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js\n';
+
+function colorsCss(t) {
   const vars = (mode) => Object.entries(t.color).map(([k, v]) => `  --${k}: ${v[mode]};`).join('\n');
-  const misc = [
-    ...Object.entries(t.radius).map(([k, v]) => `  --radius-${k}: ${v}px;`),
-    ...Object.entries(t.space).map(([k, v]) => `  --space-${k}: ${v}px;`),
-    `  --font-family: ${t.font.family}, system-ui, sans-serif;`,
-    ...Object.entries(t.font).filter(([k]) => k !== 'family').map(([k, v]) => `  --font-${k}: ${v}px;`),
-    `  --motion-fast: ${t.motion.fast}ms;`,
-    `  --motion-normal: ${t.motion.normal}ms;`,
-    `  --motion-curve: cubic-bezier(${t.motion.curve.join(', ')});`,
-  ].join('\n');
-  return `/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
-:root, [data-theme="dark"] {
+  return `:root, [data-theme="dark"] {
 ${vars('dark')}
-${misc}
 }
 [data-theme="light"] {
 ${vars('light')}
@@ -32,18 +25,33 @@ ${vars('light')}
 `;
 }
 
+function sizesCss(t) {
+  return `:root {
+${[
+    ...Object.entries(t.radius).map(([k, v]) => `  --radius-${k}: ${v}px;`),
+    ...Object.entries(t.space).map(([k, v]) => `  --space-${k}: ${v}px;`),
+    `  --font-family: ${t.font.family}, system-ui, sans-serif;`,
+    ...Object.entries(t.font).filter(([k]) => k !== 'family').map(([k, v]) => `  --font-${k}: ${v}px;`),
+    `  --motion-fast: ${t.motion.fast}ms;`,
+    `  --motion-normal: ${t.motion.normal}ms;`,
+    `  --motion-curve: cubic-bezier(${t.motion.curve.join(', ')});`,
+  ].join('\n')}
+}
+`;
+}
+
+function tokensCss(t) { return HEAD_CSS + colorsCss(t) + sizesCss(t); }
+
 function dartColor(h) {
   const x = hex(h);
   const argb = x.length === 8 ? x.slice(6) + x.slice(0, 6) : 'FF' + x;
   return `Color(0x${argb.toUpperCase()})`;
 }
 
-function tokensDart(t) {
+function colorsDart(t) {
   const names = Object.keys(t.color);
   const inst = (mode) => names.map((k) => `    ${k}: ${dartColor(t.color[k][mode])},`).join('\n');
-  const c = t.motion.curve;
-  return `// Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js
-import 'package:flutter/material.dart';
+  return `${HEAD_DART}import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
   const Pal({${names.map((k) => `required this.${k}`).join(', ')}});
@@ -67,6 +75,24 @@ extension PalX on BuildContext {
   Pal get pal => Theme.of(this).extension<Pal>() ?? Pal.dark;
 }
 
+/// Тема приложения: Theme(data: studioTheme(Brightness.dark))
+ThemeData studioTheme(Brightness b) {
+  final p = b == Brightness.dark ? Pal.dark : Pal.light;
+  return ThemeData(
+    brightness: b,
+    scaffoldBackgroundColor: p.bg,
+    fontFamily: '${t.font.family}',
+    colorScheme: ColorScheme.fromSeed(seedColor: p.accent, brightness: b),
+    extensions: [p],
+  );
+}
+`;
+}
+
+function sizesDart(t) {
+  const c = t.motion.curve;
+  return `${HEAD_DART}import 'package:flutter/animation.dart';
+
 class Radii {
 ${Object.entries(t.radius).map(([k, v]) => `  static const double ${k} = ${v};`).join('\n')}
 }
@@ -84,19 +110,22 @@ class Motion {
   static const normal = Duration(milliseconds: ${t.motion.normal});
   static const curve = Cubic(${c.join(', ')});
 }
-
-/// Тема приложения: Theme(data: studioTheme(Brightness.dark))
-ThemeData studioTheme(Brightness b) {
-  final p = b == Brightness.dark ? Pal.dark : Pal.light;
-  return ThemeData(
-    brightness: b,
-    scaffoldBackgroundColor: p.bg,
-    fontFamily: '${t.font.family}',
-    colorScheme: ColorScheme.fromSeed(seedColor: p.accent, brightness: b),
-    extensions: [p],
-  );
-}
 `;
+}
+
+// tokens.dart подключает оба файла: компоненты импортируют только его.
+function tokensDart() {
+  return `${HEAD_DART}export 'colors.dart';
+export 'sizes.dart';
+`;
+}
+
+function tokenFiles(t) {
+  return {
+    css: tokensCss(t), dart: tokensDart(t),
+    colorsCss: HEAD_CSS + colorsCss(t), sizesCss: HEAD_CSS + sizesCss(t),
+    colorsDart: colorsDart(t), sizesDart: sizesDart(t),
+  };
 }
 
 // ---------- чтение репозитория ----------
@@ -104,7 +133,7 @@ function loadCatalog(root) {
   const tokensJson = JSON.parse(read(path.join(root, 'tokens/tokens.json')));
   const cat = {
     root,
-    tokens: { json: tokensJson, css: tokensCss(tokensJson), dart: tokensDart(tokensJson) },
+    tokens: { json: tokensJson, ...tokenFiles(tokensJson) },
     components: [],
     rules: read(path.join(root, 'AGENTS.md')) || '',
     projects: [],
@@ -166,7 +195,7 @@ function dartHash(cat, comp) {
   // \r\n -> \n: на Windows git может выдать файлы с CRLF, отпечаток должен совпасть со сборкой в GitHub
   const lf = (t) => String(t || '').replace(/\r\n?/g, '\n');
   const h = crypto.createHash('sha1');
-  h.update(lf(cat.tokens.dart));
+  h.update(lf(cat.tokens.colorsDart + cat.tokens.sizesDart));
   const seen = new Set();
   const add = (id) => {
     if (seen.has(id)) return;
@@ -187,6 +216,10 @@ function writeTokens(root, cat) {
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, 'tokens.css'), cat.tokens.css);
   fs.writeFileSync(path.join(out, 'tokens.dart'), cat.tokens.dart);
+  fs.writeFileSync(path.join(out, 'colors.css'), cat.tokens.colorsCss);
+  fs.writeFileSync(path.join(out, 'sizes.css'), cat.tokens.sizesCss);
+  fs.writeFileSync(path.join(out, 'colors.dart'), cat.tokens.colorsDart);
+  fs.writeFileSync(path.join(out, 'sizes.dart'), cat.tokens.sizesDart);
 }
 
-module.exports = { loadCatalog, writeTokens, dartProgram, tokensCss, tokensDart, dartHash };
+module.exports = { loadCatalog, writeTokens, dartProgram, tokensCss, tokensDart, tokenFiles, dartHash };
