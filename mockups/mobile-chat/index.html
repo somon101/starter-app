@@ -113,8 +113,8 @@ svg{width:20px;height:20px;flex:none}
 .row small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dot{width:8px;height:8px;border-radius:50%;flex:none}
 /* шторка */
-.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:5}
-.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.25s cubic-bezier(.2,.8,.2,1);z-index:6;max-height:80%;overflow:auto}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:8}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.25s cubic-bezier(.2,.8,.2,1);z-index:9;max-height:80%;overflow:auto}
 .open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
 .grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
 .sheet h4{font-size:15px;margin:0 4px 10px}
@@ -187,12 +187,40 @@ svg{width:20px;height:20px;flex:none}
 .accsw{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 14px;margin-left:-6px;border-radius:19px;border:1px solid var(--line);background:var(--card);min-width:0;max-width:70%}
 .accsw b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .accsw svg{color:var(--mut)}
+/* боковая панель чатов */
+.drw{position:absolute;top:0;bottom:0;left:0;width:84%;background:var(--bg);border-right:1px solid var(--line);z-index:7;transform:translateX(-102%);transition:.25s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.dopen .drw{transform:none}
+.dscrim{position:absolute;inset:0;background:rgba(0,0,0,.55);z-index:6;opacity:0;pointer-events:none;transition:.2s}
+.dopen .dscrim{opacity:1;pointer-events:auto}
+.dsr{margin:12px 12px 6px;height:42px;border-radius:21px;background:var(--card);display:flex;align-items:center;gap:8px;padding:0 14px;color:var(--mut);flex:none}
+.dsr input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:14.5px}
+.dsr input::placeholder{color:var(--mut)}
+.dl{flex:1;overflow-y:auto;padding:0 6px 8px}
+.dg{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--mut);padding:12px 12px 4px;font-weight:500}
+.dg .ib{width:28px;height:28px}.dg svg{width:17px;height:17px}
+.ci{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;font-size:15px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;position:relative}
+.ci span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ci.on{background:var(--card)}
+.ci:active{background:var(--card2)}
+.ci .pin{width:14px;height:14px;color:var(--mut)}
+.ck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--mut);flex:none;display:grid;place-items:center}
+.ck.on{background:var(--acc);border-color:var(--acc);color:var(--onacc)}.ck svg{width:14px;height:14px}
+.dft{flex:none;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px}
+.dft .me2{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;font-weight:600}
+.dft .me2 b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selb{flex:none;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.selb button{flex:1;height:42px;border-radius:14px;font-weight:600;background:var(--card)}
+.selb .del{background:var(--bad);color:#fff}.selb .del:disabled{opacity:.4}
+.ctx{position:absolute;z-index:9;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;min-width:170px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.ctx button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;font-weight:500}
+.ctx button:active{background:var(--card)}.ctx .red{color:var(--bad)}.ctx svg{width:18px;height:18px}
+.edge{position:absolute;left:0;top:52px;bottom:0;width:18px;z-index:4}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
 </head>
 <body>
-<div class="side"><h1>A · Мессенджер</h1><p>Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа значок «чат с плюсом» — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
+<div class="side"><h1>A · Мессенджер</h1><p>Слева значок ☰ (или свайп от левого края) — панель чатов: поиск, группы по датам, выбор нескольких и удаление, долгое нажатие — закрепить или удалить, снизу аккаунт. Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа значок «чат с плюсом» — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
 <div class="dev"><div class="app" id="app"></div></div>
 <script>
 const I={
@@ -238,6 +266,27 @@ const C=[
 ];
 const V='a';
 const WAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>';
+
+const MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 15h8"/></svg>';
+const SELI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><path d="M11 7h9M11 17h9"/></svg>';
+const PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3Z"/></svg>';
+const TRI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+const OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
+let CHATS=[['кнопки','Сегодня'],['создай карточку профиля','Сегодня'],['тёмная тема для полей','Вчера'],['поле ввода с ошибкой','Вчера'],['экран настроек по фото','7 дней'],['список задач с чипами','7 дней'],['цвета для светлой темы','7 дней'],['анимация ползунка','30 дней'],['шапка карточки','30 дней'],['оболочка приложения','30 дней']].map((x,k)=>({id:k,t:x[0],g:x[1],pin:false}));
+const D={open:false,sel:null,ctx:null,q:'',cur:null};
+function drawerHtml(){
+  const q=D.q.toLowerCase();const list=CHATS.filter(c=>!q||c.t.toLowerCase().includes(q));
+  const groups=[['Закреплённые',list.filter(c=>c.pin)],...['Сегодня','Вчера','7 дней','30 дней'].map(g=>[g,list.filter(c=>!c.pin&&c.g===g)])].filter(g=>g[1].length);
+  const item=c=>`<button class="ci${D.cur===c.id?' on':''}" data-ci="${c.id}">${D.sel?`<span class="ck${D.sel.has(c.id)?' on':''}" style="flex:none">${D.sel.has(c.id)?OKI:''}</span>`:''}<span>${esc(c.t)}</span>${c.pin&&!D.sel?`<i class="pin">${PINI}</i>`:''}</button>`;
+  return `<div class="dscrim" data-dclose></div><aside class="drw" id="drw">
+   <label class="dsr">${I.search}<input id="dq" placeholder="Поиск в чатах…" value="${esc(D.q)}"></label>
+   <div class="dl">${groups.length?groups.map((g,k)=>`<div class="dg"><span>${g[0]}</span>${k===0&&!D.sel?`<button class="ib" data-selmode title="Выбрать чаты">${SELI}</button>`:''}</div>${g[1].map(item).join('')}`).join(''):'<div class="dg">Ничего не нашлось</div>'}</div>
+   ${D.sel?`<div class="selb"><button data-selcancel>Отмена</button><button class="del" data-seldel ${D.sel.size?'':'disabled'}>Удалить${D.sel.size?' ('+D.sel.size+')':''}</button></div>`
+   :`<div class="dft"><button class="me2" data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span><b>${esc(S.acc)}</b></button><button class="ib" data-sheet="acc">···</button></div>`}
+   ${D.ctx!==null?ctxHtml():''}</aside>`;
+}
+function ctxHtml(){const c=CHATS.find(x=>x.id===D.ctx);const el=document.querySelector(`[data-ci="${D.ctx}"]`);const top=D.ctxY||120;
+  return `<div class="ctx" style="left:40px;top:${top}px"><button data-pin="${c.id}">${PINI}${c.pin?'Открепить':'Закрепить'}</button><button class="red" data-cdel="${c.id}">${TRI}Удалить</button></div>`}
 const MK=[{id:'level-slider',t:'Ползунок уровня',st:'ok',p:'lvl',ab:'Ползунок из 6 уровней: значок-мозг, заливка, точки, отметка «Рекомендуем». Последний уровень «Галактика» с мерцающими пикселями.',v:['Новый значок: контур, заливка, искра','Первая версия']},{id:'navigation',t:'Навигация: чат',st:'run',p:'shell',ab:'Сверху Чат, Компоненты, Макеты, Проекты, Правила; справа аккаунт.',v:['Чат отдельным разделом','Поле внизу','Аккаунт справа','Первая версия','Пастель','Плитки','Свечение','Цвета внутри','Самая первая']},{id:'card-head',t:'Шапка карточки',st:'ok',p:'chips',ab:'Варианты в шапке не вылезают: список при 5+, иконка «Код».',v:['Первая версия']},{id:'screens',t:'Экраны задач',st:'ok',p:'phone',ab:'5 экранов задач HTML+Dart.',v:['Первая версия']},{id:'mobile',t:'Студия на телефоне',st:'run',p:'tg',ab:'Отдельный вид для APK.',v:['Экран макета','Первая версия']}];
 const STN={ok:'Одобрен',run:'Обсуждаем',no:'Отклонён'};
 const DV={pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'};
@@ -247,7 +296,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const vn=n=>n+' '+(n%10==1&&n%100!=11?'вариант':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'варианта':'вариантов');
 const TABS=[['chat','Чат',I.chat],['lib','Компоненты',I.lib],['mock','Макеты',I.mock],['proj','Проекты',I.fold],['rules','Правила',I.shield]];
 function hd(){
-  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="accsw" data-sheet="hist"><b>${esc(S.msgs.length?S.msgs[0].me:'Чаты')}</b>${I.chev}</button><span style="flex:1"></span><button class="ib" data-newchat title="Новый чат"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 0-16.2 5.4L3.5 21l3.6-1.2A9 9 0 0 0 21 12Z\"/><path d=\"M12 8v8M8 12h8\"/></svg></button><button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
+  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="ib back" data-dopen title="Чаты">${MENU}</button><h2 style="font-size:16px;font-weight:600">${esc(D.cur!==null?(CHATS.find(c=>c.id===D.cur)||{t:''}).t:S.msgs.length?S.msgs[0].me:'')}</h2><button class="ib" data-newchat title="Новый чат"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a9 9 0 1 0-16.2 5.4L3.5 21l3.6-1.2A9 9 0 0 0 21 12Z\"/><path d=\"M12 8v8M8 12h8\"/></svg></button></div>`;
   if(S.tab==='chat'&&V!=='a'&&!S.comp&&!S.mk)return `<div class="hd">${V==='b'?`<button class="ib back" data-sheet="hist">${I.mock}</button>`:''}<h2>Чат</h2>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}${V==='c'?`<button class="ib" data-sheet="hist" title="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
   if(S.mk){const m=MK.find(x=>x.id===S.mk);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(m.t)}</h2><span class="stc st-${m.st}">${STN[m.st]}</span></div>`}
   if(S.comp){const c=C.find(x=>x.id===S.comp);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(c.t)}</h2><button class="ib" data-sheet="code">${I.code}</button></div>`}
@@ -327,8 +376,8 @@ function mkPage(){
 }
 function render(keep){
   const body=S.mk?'':S.comp?comp():S.tab==='chat'?(V==='b'?chatB():V==='c'?chatC():chat()):S.tab==='lib'?lib():plain();
-  app.className='app'+(S.light?' light':'')+(S.sheet?' open':'');
-  app.innerHTML=`${hd()}${S.mk?mkPage():`<div class="bd" id="bd">${body}</div>`}${S.comp||S.mk?'':tb()}<div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>${sheet()}</div><div class="toast" id="toast"></div>`;
+  app.className='app'+(S.light?' light':'')+(S.sheet?' open':'')+(D.open?' dopen':'');
+  app.innerHTML=`${hd()}${S.mk?mkPage():`<div class="bd" id="bd">${body}</div>`}${S.comp||S.mk?'':tb()}${S.tab==='chat'&&!S.comp&&!S.mk?'<div class="edge" id="edge"></div>'+drawerHtml():''}<div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>${sheet()}</div><div class="toast" id="toast"></div>`;
   const f=document.getElementById('feed');if(f)f.scrollTop=f.scrollHeight;
   const q=document.getElementById('q');if(q&&keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
@@ -336,7 +385,16 @@ let tt;function toast(t){const e=document.getElementById('toast');e.textContent=
 function send(){const q=S.q.trim();if(!q&&!S.files)return;S.msgs.push({me:q||'Фото'});const make=/созда|сдела|нов|добав/i.test(q)||S.files;S.msgs.push({res:make?[]:hits(q)});S.q='';S.files=0;render()}
 app.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render(true)}});
 app.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
-app.addEventListener('click',e=>{const d=e.target.closest('button,[data-close]');if(!d)return;const ds=d.dataset;
+app.addEventListener('click',e=>{if(LP){LP=false;return}const d=e.target.closest('button,[data-close],[data-dclose]');if(!d){if(D.ctx!==null){D.ctx=null;render()}return}const ds=d.dataset;
+  if(D.ctx!==null&&!ds.pin&&!ds.cdel){D.ctx=null;render();return}
+  if('dopen' in ds){D.open=true;render();return}
+  if('dclose' in ds){D.open=false;D.sel=null;render();return}
+  if('selmode' in ds){D.sel=new Set();render();return}
+  if('selcancel' in ds){D.sel=null;render();return}
+  if('seldel' in ds){const n=D.sel.size;CHATS=CHATS.filter(c=>!D.sel.has(c.id));D.sel=null;render();toast('Удалено: '+n);return}
+  if(ds.pin){const c=CHATS.find(x=>x.id===+ds.pin);c.pin=!c.pin;D.ctx=null;render();toast(c.pin?'Закреплено':'Откреплено');return}
+  if(ds.cdel){CHATS=CHATS.filter(x=>x.id!==+ds.cdel);D.ctx=null;render();toast('Чат удалён');return}
+  if(ds.ci){const id=+ds.ci;if(D.sel){D.sel.has(id)?D.sel.delete(id):D.sel.add(id);render();return}const c=CHATS.find(x=>x.id===id);D.cur=id;D.open=false;S.msgs=[{me:c.t},{res:/созда|фото/.test(c.t)?[]:hits(c.t)}];render();return}
   if('close' in ds){S.sheet=null;render();return}
   if(ds.tab){S.tab=ds.tab;S.comp=null;S.mk=null;S.sheet=null;render();return}
   if(ds.comp){S.comp=ds.comp;S.vk=0;S.sheet=null;S.q='';render();document.getElementById('bd').scrollTop=0;return}
@@ -354,10 +412,19 @@ app.addEventListener('click',e=>{const d=e.target.closest('button,[data-close]')
   if('addacc' in ds){const n='work'+(S.accs.length);S.accs.push(n);render();toast('Добавлен '+n);return}
   if('att' in ds){S.files=Math.min(3,S.files+1);render();return}
   if('send' in ds){send();return}
-  if('newchat' in ds){S.msgs=[];S.q='';S.sheet=null;render();return}
+  if('newchat' in ds){D.cur=null;D.open=false;S.msgs=[];S.q='';S.sheet=null;render();return}
   if(ds.q){S.sheet=null;S.q=ds.q;send();return}
   if(ds.toast){toast(ds.toast)}
 });
+// долгое нажатие — меню чата; свайп от левого края — панель
+let LP=false,lpT=null;
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ci]');if(!b||D.sel)return;lpT=setTimeout(()=>{LP=true;D.ctx=+b.dataset.ci;const r=b.getBoundingClientRect(),a=document.getElementById('drw').getBoundingClientRect();D.ctxY=Math.min(r.bottom-a.top+4,a.height-130);render();if(navigator.vibrate)navigator.vibrate(15)},450)});
+['pointerup','pointercancel','pointermove'].forEach(t=>app.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementY)>3)clearTimeout(lpT);if(t==='pointerup'&&LP)setTimeout(()=>{LP=false},60)}));
+app.addEventListener('contextmenu',e=>{if(e.target.closest('[data-ci]'))e.preventDefault()});
+let sx=null;
+app.addEventListener('touchstart',e=>{const x=e.touches[0].clientX-app.getBoundingClientRect().left;sx=(!D.open&&x<28&&S.tab==='chat'&&!S.comp)||D.open?e.touches[0].clientX:null},{passive:true});
+app.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(!D.open&&dx>50){D.open=true;render()}else if(D.open&&dx<-50){D.open=false;D.sel=null;render()}sx=null});
+app.addEventListener('input',e=>{if(e.target.id==='dq'){D.q=e.target.value;render();const q=document.getElementById('dq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
 render();
 </script>
 </body>
