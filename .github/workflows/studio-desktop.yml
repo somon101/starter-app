@@ -44,7 +44,7 @@ jobs:
           fi
           gh release upload studio-latest Studio-Setup.exe Studio-portable.exe --clobber
           gh release edit studio-latest --notes "$NOTES" --latest
-          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/studio-latest" -f sha="$GITHUB_SHA" -F force=true >/dev/null
+          gh api -X PATCH "repos/${GITHUB_REPOSITORY}/git/refs/tags/studio-latest" -f sha="$GITHUB_SHA" -F force=true >/dev/null || echo "Тег не перенесён (коммит меняет workflow) — файлы уже загружены"
 
   android:
     needs: check
