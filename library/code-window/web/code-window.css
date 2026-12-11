@@ -1,16 +1,16 @@
 /* Окно кода: три точки, имя файла, «Копировать всё», номера строк, подсветка. */
-.codewin{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-menu);overflow:hidden;font-family:var(--font-family)}
-.codewin__bar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.codewin{container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-menu);overflow:hidden;font-family:var(--font-family)}
+.codewin__bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
 .codewin__dots{display:flex;gap:7px}
 .codewin__dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
 .codewin__dots i:nth-child(2){background:#FEBC2E}
 .codewin__dots i:nth-child(3){background:#28C840}
 .codewin__file{height:32px;display:inline-flex;align-items:center;padding:0 12px;margin-left:6px;border-radius:var(--radius-pill);background:var(--card2);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .codewin__sp{flex:1}
-.codewin__copy{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap;transition:transform var(--motion-fast) var(--motion-curve)}
+.codewin__copy{flex:none;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap;transition:transform var(--motion-fast) var(--motion-curve)}
 .codewin__copy:active{transform:scale(.95)}
-.codewin__close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
-.codewin__body{display:flex;overflow:auto;margin:10px;border-radius:var(--radius-item);background:var(--card2);font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.codewin__close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.codewin__body{display:flex;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;margin:10px;border-radius:var(--radius-item);background:var(--card2);font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
 .codewin__body pre{margin:0;padding:14px 0}
 .codewin__ln{position:sticky;left:0;padding:14px 12px 14px 16px!important;text-align:right;color:color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card2);user-select:none}
 .codewin__code{color:var(--ink);padding-right:20px!important}
@@ -20,3 +20,10 @@
 .codewin .c-num,.codewin .c-sel{color:var(--run)}
 .codewin .c-key{color:var(--plan)}
 .codewin .c-sw{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);vertical-align:-1px}
+.codewin__copy span{display:none}
+.codewin__copy svg,.codewin__close svg{width:16px;height:16px}
+.codewin__copy:hover,.codewin__close:hover{color:var(--ink)}
+@container (min-width:420px){.codewin__copy{width:auto;padding:0 12px;border-radius:var(--radius-pill);color:var(--ink)}.codewin__copy span{display:inline}}
+.codewin__body::-webkit-scrollbar{width:8px;height:8px}
+.codewin__body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:8px}
+.codewin__body::-webkit-scrollbar-track,.codewin__body::-webkit-scrollbar-corner{background:transparent}

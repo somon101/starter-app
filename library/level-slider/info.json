@@ -16,24 +16,19 @@
   "flutter": "flutter/level_slider.dart",
   "variants": [
     {
-      "name": "Значок: заливка",
+      "name": "Заливка",
       "html": "<div class=\"lvl\" data-value=\"2\" data-icon=\"fill\"></div>",
       "dart": "Live<int>(2, (v, set) => LevelSlider(value: v, onChanged: set, icon: LevelIcon.fill))"
     },
     {
-      "name": "Значок: контур",
+      "name": "Контур",
       "html": "<div class=\"lvl\" data-value=\"3\" data-icon=\"line\"></div>",
       "dart": "Live<int>(3, (v, set) => LevelSlider(value: v, onChanged: set, icon: LevelIcon.line))"
     },
     {
-      "name": "Значок: искра",
+      "name": "Искра",
       "html": "<div class=\"lvl\" data-value=\"1\" data-icon=\"spark\"></div>",
       "dart": "Live<int>(1, (v, set) => LevelSlider(value: v, onChanged: set, icon: LevelIcon.spark))"
-    },
-    {
-      "name": "Галактика",
-      "html": "<div class=\"lvl\" data-value=\"5\" data-icon=\"fill\"></div>",
-      "dart": "Live<int>(5, (v, set) => LevelSlider(value: v, onChanged: set))"
     }
   ]
 }

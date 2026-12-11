@@ -63,7 +63,10 @@ class CodeWindow extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, box) => _build(context, box.maxWidth >= 420));
+
+  Widget _build(BuildContext context, bool wide) {
     final p = context.pal;
     final lines = code.trim().split('\n');
     const mono = TextStyle(fontFamily: 'monospace', fontSize: 13, height: 1.7);
@@ -84,16 +87,27 @@ class CodeWindow extends StatelessWidget {
             const SizedBox(width: 6),
             _Pill(child: Text(file, style: TextStyle(color: p.ink, fontSize: 14, fontWeight: FontWeight.w600))),
             const Spacer(),
-            _Pill(
-              onTap: () {
+            Builder(builder: (context) {
+              // узкое окно: только значок; широкое: значок и «Копировать всё»
+              void copy() {
                 Clipboard.setData(ClipboardData(text: code.trim()));
                 toast(context, 'Скопировано: $file');
-              },
-              child: Text('Копировать всё', style: TextStyle(color: p.ink, fontSize: 13, fontWeight: FontWeight.w600)),
-            ),
+              }
+              return _Pill(
+                onTap: copy,
+                round: !wide,
+                child: wide
+                    ? Row(mainAxisSize: MainAxisSize.min, children: [
+                        Icon(Icons.copy_rounded, size: 16, color: p.ink),
+                        const SizedBox(width: 6),
+                        Text('Копировать всё', style: TextStyle(color: p.ink, fontSize: 13, fontWeight: FontWeight.w600)),
+                      ])
+                    : Icon(Icons.copy_rounded, size: 16, color: p.mut),
+              );
+            }),
             if (onClose != null) ...[
               const SizedBox(width: 8),
-              _Pill(onTap: onClose, round: true, child: Icon(Icons.close_rounded, size: 18, color: p.mut)),
+              _Pill(onTap: onClose, round: true, child: Icon(Icons.close_rounded, size: 16, color: p.mut)),
             ],
           ]),
         ),

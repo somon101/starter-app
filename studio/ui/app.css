@@ -54,6 +54,14 @@ button,input,select{font:inherit;color:inherit}
 .ch{display:flex;align-items:center;gap:8px;height:48px;padding:0 8px 0 16px;font-weight:600;flex:none}
 .ch .sp{margin-left:auto}
 .ch .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch.multi{padding-left:8px}
+.vs{display:flex;padding:3px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.vs::-webkit-scrollbar{display:none}
+.vs button{flex:none;height:28px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .18s cubic-bezier(.2,.9,.3,1.1),color .18s}
+.vs button:hover:not(.on){color:var(--ink)}
+.vs button.on{background:var(--acc);color:var(--onacc)}
+.stagebox > *{animation:vsin .22s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes vsin{from{opacity:0}}
 .icb{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;color:var(--mut);padding:0}
 .icb:hover{color:var(--ink)}
 .icb.big{width:40px;height:40px}

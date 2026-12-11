@@ -29,7 +29,7 @@ const pref = (k, d) => { try { return localStorage.getItem('studio.' + k) || d; 
 const setPref = (k, v) => { try { localStorage.setItem('studio.' + k, v); } catch {} };
 const FLUTTER_BASE = desk ? 'studio://repo/previews/flutter/' : new URL('../../previews/flutter/', location.href).href;
 
-const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null };
+const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null, vsel: {} };
 try { S.marks = JSON.parse(sessionStorage.getItem('studio.marks') || '{}'); sessionStorage.removeItem('studio.marks'); } catch {}
 // Flutter-движок грузится один раз. Пришла новая сборка превью — перезапускаем окно, иначе новые экраны не появятся.
 function flutterFresh() {
@@ -113,7 +113,11 @@ function cardHtml(c, v, k) {
   const t = S.open[key];
   const tabs = tabsOf(c, v);
   const cur = tabs.find((x) => x[0] === t) || tabs[0];
-  const head = `<div class="ch"><span class="nm">${esc(v.name)}</span>${S.plat === 'dart' && flutterState(c) === 'stale' ? '<span class="tag mod">устарело</span>' : ''}<span class="sp"></span>
+  const multi = c.variants.length > 1;
+  const title = multi
+    ? `<div class="vs" role="tablist">${c.variants.map((x, i) => `<button role="tab" data-vsel="${esc(c.id)}" data-k="${i}" class="${i === k ? 'on' : ''}" aria-selected="${i === k}">${esc(x.name)}</button>`).join('')}</div>`
+    : `<span class="nm">${esc(v.name)}</span>`;
+  const head = `<div class="ch${multi ? ' multi' : ''}">${title}${S.plat === 'dart' && flutterState(c) === 'stale' ? '<span class="tag mod">устарело</span>' : ''}<span class="sp"></span>
     ${t ? `${cur[1] != null ? `<button class="icb" data-copy="${key}" title="Копировать" aria-label="Копировать">${ic('copy')}</button>` : ''}<button class="icb" data-close="${key}" title="Закрыть" aria-label="Закрыть">${ic('x')}</button>`
       : `<button class="pill sm" data-code="${key}">${ic('code')}Код</button>`}</div>`;
   const back = t ? `<div class="back" style="height:${stageH(c)}px"><div class="tabs">${tabs.map((x) => `<button data-tab="${key}" data-t="${esc(x[0])}" class="${x[0] === cur[0] ? 'on' : ''}">${esc(x[0])}</button>`).join('')}</div>
@@ -178,6 +182,24 @@ function redrawCard(key) {
   stage.hidden = !!S.open[key];
   nc.querySelector('.stagebox').replaceWith(stage);
   old.replaceWith(nc);
+}
+
+// переключение варианта в одной карточке: меняется только живой элемент, размер карточки тот же
+function switchVariant(id, k) {
+  const c = comp(id), old = document.querySelector(`[data-card^="${CSS.escape(id)}:"]`);
+  if (!c || !old || !c.variants[k]) return;
+  const prev = old.dataset.card;
+  S.vsel[id] = k;
+  const key = `${id}:${k}`;
+  if (S.open[prev]) { S.open[key] = S.open[prev]; delete S.open[prev]; }
+  const tmp = document.createElement('div');
+  tmp.innerHTML = cardHtml(c, c.variants[k], k);
+  const nc = tmp.firstElementChild, box = nc.querySelector('.stagebox');
+  box.append(makeStage(c, c.variants[k], k));
+  old.replaceWith(nc);
+  if (window.StudioFlutter && window.StudioFlutter.sweep) window.StudioFlutter.sweep();
+  const b = nc.querySelector(`[data-vsel][data-k="${k}"]`);
+  if (b) b.focus({ preventScroll: true });
 }
 
 // ---------- страницы ----------
@@ -248,7 +270,9 @@ function render() {
 function compPage(B, c) {
   const note = S.plat === 'dart' && flutterState(c) === 'stale'
     ? '<p class="note">Dart-код изменился, а Flutter-превью ещё старое: новое соберётся в GitHub Actions. Код во вкладках уже новый.</p>' : '';
-  B.innerHTML = `${note}<div class="grid${c.phone ? ' phones' : ''}">${c.variants.map((v, k) => cardHtml(c, v, k)).join('') || '<div class="empty">В info.json нет вариантов</div>'}</div>`;
+  const sel = Math.min(S.vsel[c.id] || 0, Math.max(0, c.variants.length - 1));
+  const card = c.variants.length ? cardHtml(c, c.variants[sel], sel) : '<div class="empty">В info.json нет вариантов</div>';
+  B.innerHTML = `${note}<div class="grid${c.phone ? ' phones' : ''}">${card}</div>`;
   B.querySelectorAll('.stagebox').forEach((box) => { const k = +box.dataset.k; box.append(makeStage(c, c.variants[k], k)); });
 }
 
@@ -556,6 +580,7 @@ document.addEventListener('click', async (e) => {
   if ((el = q('[data-go]'))) { S.page = el.dataset.go; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
   if ((el = q('[data-plat]'))) { S.plat = el.dataset.plat; setPref('plat', S.plat); render(); return; }
   if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); render(); return; }
+  if ((el = q('[data-vsel]'))) { switchVariant(el.dataset.vsel, +el.dataset.k); return; }
   if ((el = q('[data-code]'))) { S.open[el.dataset.code] = 'Описание'; redrawCard(el.dataset.code); return; }
   if ((el = q('[data-close]'))) { delete S.open[el.dataset.close]; redrawCard(el.dataset.close); return; }
   if ((el = q('[data-tab]'))) { S.open[el.dataset.tab] = el.dataset.t; redrawCard(el.dataset.tab); return; }
