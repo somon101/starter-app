@@ -97,6 +97,37 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
 .ico{width:18px;height:18px;border-radius:5px;background:var(--onacc);opacity:.7}
 .mbtn:active{transform:scale(.94)}
 
+.pill{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap}
+.pill:hover{background:var(--card2)}.pill.sm{height:32px;padding:0 12px;font-size:13px}
+.mono{font:700 13px ui-monospace,monospace;color:var(--mut)}
+.icb.sm{width:32px;height:32px}
+.t{cursor:default}.t:active{transform:none}
+.hx{position:relative;border:0;padding:8px 10px;display:flex;align-items:flex-end;justify-content:space-between;font:600 11px ui-monospace,monospace;cursor:pointer}
+.hx em{font-style:normal;font-size:13px;opacity:0;transition:opacity .15s}
+.hx:hover em,.hx:focus-visible em{opacity:.9}
+.hx:hover{filter:brightness(1.06)}
+.hx:active,.nmb:active{transform:scale(.97)}
+.nmb{display:flex;width:100%;align-items:flex-end;justify-content:space-between;gap:8px;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:inherit;transition:transform .12s var(--curve)}
+.nmb:hover{background:var(--card2)}
+.nmb code{position:static;padding:0 12px 12px 0;white-space:nowrap}
+.nmb:hover code,.nmb:focus-visible code{opacity:1;color:var(--ink)}
+.cm{position:fixed;inset:0;z-index:30;background:#000a;display:grid;place-items:center;padding:24px;animation:fd .15s}
+.cm[hidden]{display:none}
+@keyframes fd{from{opacity:0}}
+.cw{width:min(760px,100%);max-height:min(640px,100%);display:grid;grid-template-rows:auto minmax(0,1fr);background:#1E1E1E;border:1px solid #ffffff1f;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000c;animation:pop .18s var(--curve)}
+.cbar{display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;background:#252526;border-bottom:1px solid #ffffff14}
+.cbar .sp{flex:1}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.dots i:nth-child(2){background:#FEBC2E}.dots i:nth-child(3){background:#28C840}
+.tab{font:13px ui-monospace,monospace;color:#D4D4D4;background:#1E1E1E;padding:6px 12px;border-radius:8px 8px 0 0;margin-bottom:-9px;border:1px solid #ffffff14;border-bottom:0}
+.cbar .pill,.cbar .icb{background:#333;border-color:#ffffff1a}
+.cbody{display:flex;overflow:auto;font:13px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace}
+.cbody pre{margin:0;padding:14px 0}
+.ln{color:#6E7681;text-align:right;padding:14px 14px 14px 16px!important;user-select:none;position:sticky;left:0;background:#1E1E1E}
+.cs{color:#D4D4D4;padding-right:20px!important}
+.k-c{color:#6A9955}.k-s{color:#D7BA7D}.k-p{color:#9CDCFE}.k-v{color:#CE9178}.k-n{color:#B5CEA8}.k-k{color:#569CD6}.k-t{color:#4EC9B0}
+.sw-i{display:inline-block;width:10px;height:10px;border:1px solid #fff5;margin:0 4px 0 0;vertical-align:-1px}
+@media (max-width:600px){.cm{padding:0;place-items:end stretch}.cw{max-height:85vh;border-radius:18px 18px 0 0}.dots{display:none}#cb span.mono{display:none}}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
@@ -128,12 +159,12 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
   <main>
     <div class="top">
       <h1 id="ttl">Цвета</h1>
+      <button class="pill" id="cb" title="Показать код файла"><span class="mono">&lt;/&gt;</span> Код</button>
       <button class="icb" id="hb" title="Подсказка">?</button>
       <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
     </div>
     <div class="body" id="pc">
       <div class="sw" id="cols"></div>
-      <details class="code"><summary><span id="fn">tokens.css</span><small>весь файл</small><button class="icb" style="width:32px;height:32px" id="cp" title="Копировать">⧉</button></summary><pre id="src"></pre></details>
     </div>
     <div class="body" id="ps" hidden>
       <div class="h">Скругления <i>· насколько закруглены углы</i></div>
@@ -150,8 +181,13 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
 <div class="help" id="help" hidden>
   <h4>Цвета</h4>
   <div>Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).</div>
-  <ul><li>Нажмите на цвет: скопируется его имя для HTML или Dart.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
+  <ul><li>Нажмите на тёмную или светлую половину: скопируется этот цвет (#…). На имя внизу: скопируется имя для кода.</li><li>Кнопка «Код» показывает весь файл: colors или sizes.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
 </div>
+<div class="cm" id="cm" hidden><div class="cw" role="dialog" aria-label="Код файла">
+  <div class="cbar"><span class="dots"><i></i><i></i><i></i></span><span class="tab" id="cf">colors.css</span><span class="sp"></span>
+    <button class="pill sm" id="cc">⧉ Копировать всё</button><button class="icb sm" id="cx" title="Закрыть">✕</button></div>
+  <div class="cbody"><pre class="ln" id="ln"></pre><pre class="cs" id="cs"></pre></div>
+</div></div>
 <div class="toast" id="toast"></div>
 <script>
 const C={bg:['#0B0B0D','#ECECEF','фон экрана'],card:['#17171A','#FFFFFF','карточки, меню'],card2:['#1D1D21','#F4F4F6','вложенные поверхности'],ink:['#F4F5F7','#0D0F12','основной текст'],mut:['#8D929C','#6B7280','второстепенный текст'],line:['#FFFFFF14','#0D0F1217','рамки, разделители'],accent:['#F4F5F7','#0D0F12','главная кнопка'],onAccent:['#0B0C0E','#FFFFFF','текст на accent'],ok:['#3DDC7A','#16A34A','успех'],bad:['#FF6B7D','#D7334A','ошибка, удаление'],run:['#FFD25F','#C88A00','идёт, ожидание'],info:['#6FB0FF','#2F6BFF','данные (графики)'],plan:['#B99DFF','#7C5CFF','данные (метки)'],off:['#3A3A40','#C9CBD3','выключенный тумблер']};
@@ -161,16 +197,16 @@ let P='html';const $=s=>document.querySelector(s);
 const light=h=>{const n=parseInt(h.slice(1,7),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>140};
 const nm={c:k=>P=='html'?`var(--${k})`:`context.pal.${k}`,r:k=>P=='html'?`var(--radius-${k})`:`Radii.${k}`,g:k=>P=='html'?`var(--space-${k})`:`Space.${k}`,f:()=>P=='html'?'var(--font-family)':`'Inter'`,m:()=>P=='html'?'var(--motion-normal)':'Motion.normal'};
 function draw(){
-  $('#cols').innerHTML=Object.entries(C).map(([k,[d,l,u]])=>`<button class="t" data-n="${nm.c(k)}"><div class="halves"><div style="background:${d};color:${light(d)?'#000':'#fff'}">${d}</div><div style="background:${l};color:${light(l)?'#000':'#fff'}">${l}</div></div><p><b>${k}</b>${u}</p><code>${nm.c(k)}</code></button>`).join('');
-  $('#fn').textContent=P=='html'?'tokens.css':'tokens.dart';
-  $('#src').innerHTML=P=='html'?':root {\n'+Object.entries(C).map(([k,[d]])=>`  <b>--${k}</b>: ${d};`).join('\n')+'\n'+Object.entries(R).map(([k,[v]])=>`  <b>--radius-${k}</b>: ${v}px;`).join('\n')+'\n'+Object.entries(G).map(([k,v])=>`  <b>--space-${k}</b>: ${v}px;`).join('\n')+'\n}':'class Radii {\n'+Object.entries(R).map(([k,[v]])=>`  <b>static const double</b> ${k} = ${v};`).join('\n')+'\n}\nclass Space {\n'+Object.entries(G).map(([k,v])=>`  <b>static const double</b> ${k} = ${v};`).join('\n')+'\n}';
+  $('#cols').innerHTML=Object.entries(C).map(([k,[d,l,u]])=>`<div class="t"><div class="halves"><button class="hx" data-n="${d}" data-w="тёмная тема" style="background:${d};color:${light(d)?'#000':'#fff'}"><span>${d}</span><em>⧉</em></button><button class="hx" data-n="${l}" data-w="светлая тема" style="background:${l};color:${light(l)?'#000':'#fff'}"><span>${l}</span><em>⧉</em></button></div><button class="nmb" data-n="${nm.c(k)}" data-w="имя для кода"><p><b>${k}</b>${u}</p><code>${nm.c(k)} ⧉</code></button></div>`).join('');
 }
 let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pg]');if(pg){document.querySelectorAll('[data-pg]').forEach(x=>x.classList.toggle('on',x==pg));$('#pc').hidden=pg.dataset.pg!='c';$('#ps').hidden=pg.dataset.pg!='s';$('#ttl').textContent=pg.textContent;$('#help h4').textContent=pg.textContent;return}
-  const b=e.target.closest('.t,.e');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано: <code>${b.dataset.n}</code>`);return}
+  const b=e.target.closest('[data-n]');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано${b.dataset.w?' ('+b.dataset.w+')':''}: <code>${b.dataset.n}</code>`);return}
   const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();drawS();return}
-  if(e.target.closest('#cp')){e.preventDefault();toast('Файл скопирован');return}
+  if(e.target.closest('#cb')){openCode();return}
+  if(e.target.closest('#cx')||e.target.id=='cm'){$('#cm').hidden=true;return}
+  if(e.target.closest('#cc')){navigator.clipboard?.writeText(CODE).catch(()=>{});toast('Скопирован весь файл <code>'+$('#cf').textContent+'</code>');return}
   if(e.target.closest('#hb')){$('#help').hidden=!$('#help').hidden;$('#hb').classList.toggle('on');return}
   if(!e.target.closest('#help')){$('#help').hidden=true;$('#hb').classList.remove('on')}
 });
@@ -194,6 +230,26 @@ function drawS(){
   $('#exm').innerHTML=[['fast',120,'нажатие на кнопку'],['normal',180,'открытие меню, переключение']]
    .map(([k,v,u])=>{const c=n(`var(--motion-${k})`,`Motion.${k}`);return `<button class="e" data-n="${c}"><div class="st" style="height:80px"><span class="btn mbtn" style="transition:transform ${v}ms var(--curve)">Нажми</span></div><p><b>${k} · ${v} мс</b>${u}</p><code>${c}</code></button>`}).join('');
 }
+
+let CODE='';
+const e2=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function openCode(){
+  const sizes=!$('#ps').hidden, dart=P=='dart';
+  const file=(sizes?'sizes':'colors')+(dart?'.dart':'.css');
+  let L=[];
+  if(!dart&&!sizes){L.push('/* Сгенерировано из tokens/tokens.json */');L.push(':root, [data-theme="dark"] {');for(const[k,[d]]of Object.entries(C))L.push(`  --${k}: ${d};`);L.push('}');L.push('[data-theme="light"] {');for(const[k,[,l]]of Object.entries(C))L.push(`  --${k}: ${l};`);L.push('}')}
+  else if(!dart){L.push('/* Сгенерировано из tokens/tokens.json */');L.push(':root {');for(const[k,[v]]of Object.entries(R))L.push(`  --radius-${k}: ${v}px;`);for(const[k,v]of Object.entries(G))L.push(`  --space-${k}: ${v}px;`);L.push('  --font-family: Inter, system-ui, sans-serif;');for(const[k,v]of[['title',28],['body',15],['button',15],['small',13]])L.push(`  --font-${k}: ${v}px;`);L.push('  --motion-fast: 120ms;','  --motion-normal: 180ms;');L.push('}')}
+  else if(!sizes){L.push('// Сгенерировано из tokens/tokens.json');L.push("import 'package:flutter/material.dart';",'');L.push('class Pal {');L.push('  static const dark = Pal(');for(const[k,[d]]of Object.entries(C))L.push(`    ${k}: Color(0x${(d.slice(7)||'FF')+d.slice(1,7)}),`);L.push('  );');L.push('  static const light = Pal(');for(const[k,[,l]]of Object.entries(C))L.push(`    ${k}: Color(0x${(l.slice(7)||'FF')+l.slice(1,7)}),`);L.push('  );','}')}
+  else{L.push('// Сгенерировано из tokens/tokens.json','');L.push('class Radii {');for(const[k,[v]]of Object.entries(R))L.push(`  static const double ${k} = ${v};`);L.push('}','','class Space {');for(const[k,v]of Object.entries(G))L.push(`  static const double ${k} = ${v};`);L.push('}','','class FontSize {');for(const[k,v]of[['title',28],['body',15],['button',15],['small',13]])L.push(`  static const double ${k} = ${v};`);L.push('}','','class Motion {','  static const fast = Duration(milliseconds: 120);','  static const normal = Duration(milliseconds: 180);','}')}
+  CODE=L.join('\n');
+  const RX=/(\/\*.*\*\/|\/\/.*$)|(--[\w-]+)(?=:)|(#[0-9A-Fa-f]{6,8})|\b(static|const|class|import|double)\b|\b(Pal|Color|Duration|Radii|Space|FontSize|Motion)\b|(0x[0-9A-Fa-f]{8}|\b\d+(?:px|ms)?\b)|('[^']*')|(:root|\[data-theme="\w+"\])/g;
+  const hl=l=>{let o='',i=0;l.replace(RX,(m,c,p,x,k,t,n,v,sel,at)=>{o+=e2(l.slice(i,at));i=at+m.length;
+    o+=c?`<span class="k-c">${e2(m)}</span>`:p?`<span class="k-p">${m}</span>`:x?`<span class="sw-i" style="background:${m}"></span><span class="k-v">${m}</span>`:k?`<span class="k-k">${m}</span>`:t?`<span class="k-t">${m}</span>`:n?`<span class="k-n">${m}</span>`:v?`<span class="k-v">${e2(m)}</span>`:`<span class="k-s">${e2(m)}</span>`;return m});
+    return o+e2(l.slice(i))};
+  $('#cf').textContent=file;$('#ln').textContent=L.map((_,i)=>i+1).join('\n');$('#cs').innerHTML=L.map(hl).join('\n');
+  $('#cm').hidden=false;
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape')$('#cm').hidden=true});
 draw();drawS();
 </script>
 </body>
