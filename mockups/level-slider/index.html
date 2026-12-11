@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Ползунок уровня (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root,[data-theme=dark]{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--plan:#B99DFF;--info:#6FB0FF;--bad:#FF6B7D;--curve:cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light]{color-scheme:light;--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--acc:#0D0F12;--onacc:#FFFFFF;--plan:#7C5CFF;--info:#2F6BFF;--bad:#D7334A}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh;transition:background .18s}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 24px 60px;display:grid;gap:22px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{margin:0 auto 0 0;font-size:28px;letter-spacing:-.02em}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.lead{color:var(--mut);margin:-10px 0 0;font-size:14px}
+.stage{display:grid;place-items:center;padding:56px 16px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+.h{font-size:13px;color:var(--mut);font-weight:600;padding:0 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.grid .cell{display:grid;place-items:center;padding:22px 12px;border-radius:20px;background:var(--card2);border:1px solid var(--line)}
+
+/* ===== компонент: ползунок уровня ===== */
+.lvl{width:300px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px 12px;box-shadow:0 10px 30px #0004;user-select:none;-webkit-user-select:none}
+.lvl__head{display:flex;align-items:center;gap:8px;font-size:15px}
+.lvl__head span{color:var(--mut)}
+.lvl__head b{font-weight:600;transition:color .18s}
+.lvl.is-top .lvl__head b{color:var(--info)}
+.lvl__q{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);display:grid;place-items:center;font-size:12px;font-weight:700;background:none;cursor:pointer;padding:0}
+.lvl__ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 8px}
+.lvl__track{position:relative;height:24px;border-radius:999px;background:var(--card2);cursor:pointer;touch-action:none;outline:none}
+.lvl__track:focus-visible{box-shadow:0 0 0 2px var(--plan)}
+.lvl__fill{position:absolute;inset:0 auto 0 0;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--plan) 8%,transparent),color-mix(in srgb,var(--plan) 55%,transparent));transition:width .18s var(--curve)}
+.lvl.drag .lvl__fill,.lvl.drag .lvl__thumb{transition:none}
+.lvl__fill canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:999px;opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__fill{background:none}
+.lvl.is-top .lvl__fill canvas{opacity:1}
+.lvl.is-top .lvl__dot,.lvl.is-top .lvl__rec{opacity:0}
+.lvl__dot,.lvl__rec{transition:opacity .2s}
+.lvl__dot{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--mut);opacity:.6}
+.lvl__rec{position:absolute;top:50%;width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:2px;background:var(--mut)}
+.lvl__thumb{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;color:var(--plan);transition:left .18s var(--curve),color .2s;pointer-events:none}
+.lvl__thumb svg{width:24px;height:24px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--plan) 70%,transparent));position:relative;z-index:1}
+.lvl.is-top .lvl__thumb{color:var(--info)}
+.lvl.is-top .lvl__thumb svg{filter:drop-shadow(0 0 8px var(--info))}
+.lvl__rays{position:absolute;inset:-18px;opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__rays{opacity:1;animation:spin 9s linear infinite}
+.lvl__rays i{position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:var(--info);box-shadow:0 0 4px var(--info)}
+.lvl.burst .lvl__thumb{animation:pop .45s var(--curve)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{30%{transform:scale(1.35)}}
+.lvl__foot{position:relative;height:20px;margin-top:6px;font-size:13px;color:var(--mut)}
+.lvl__foot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.lvl__rays{animation:none!important}}
+@media (max-width:480px){.wrap{padding:18px 14px 40px}.top h1{font-size:22px}.stage{padding:36px 10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Ползунок уровня</h1>
+    <div class="seg" id="th"><button class="on" data-t="dark">Тёмная</button><button data-t="light">Светлая</button></div>
+  </div>
+  <p class="lead">Тяните значок, нажимайте на точки или стрелки ← →. На последнем уровне «Галактика» полоса оживает: мерцают пиксели, вокруг значка искры.</p>
+  <div class="stage"><div id="main"></div></div>
+  <div class="h">Все уровни</div>
+  <div class="grid" id="all"></div>
+</div>
+<script>
+const LEVELS=['Низкий','Средний','Высокий','Очень высокий','Максимум','Галактика'];
+const BRAIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13"/><path d="M12 5.5a3 3 0 0 0-5.2-1.6A3 3 0 0 0 4 8.2a3.2 3.2 0 0 0-.4 5.4A3 3 0 0 0 6.3 18a2.8 2.8 0 0 0 5.7.5"/><path d="M12 5.5a3 3 0 0 1 5.2-1.6A3 3 0 0 1 20 8.2a3.2 3.2 0 0 1 .4 5.4 3 3 0 0 1-2.7 4.4 2.8 2.8 0 0 1-5.7.5"/><path d="M7.5 9.5c1 0 1.8.6 2 1.5M16.5 9.5c-1 0-1.8.6-2 1.5M7 14h2M15 14h2"/></svg>';
+function Level(root,{value=2,rec=1,live=true}={}){
+  const n=LEVELS.length;
+  root.innerHTML=`<div class="lvl"><div class="lvl__head"><span>Уровень</span><b></b><button class="lvl__q" title="Что это">?</button></div>
+    <div class="lvl__ends"><span>Быстрее</span><span>Умнее</span></div>
+    <div class="lvl__track" tabindex="0" role="slider" aria-label="Уровень" aria-valuemin="0" aria-valuemax="${n-1}">
+      <div class="lvl__fill"><canvas></canvas></div>
+      ${LEVELS.map((_,i)=>i==rec?`<span class="lvl__rec" style="left:${pos(i)}%"></span>`:`<span class="lvl__dot" style="left:${pos(i)}%"></span>`).join('')}
+      <div class="lvl__thumb"><div class="lvl__rays">${Array.from({length:22},(_,k)=>{const a=k/22*Math.PI*2,r=20+(k%3)*5;return `<i style="transform:translate(${Math.cos(a)*r-1}px,${Math.sin(a)*r-1}px);opacity:${.35+(k%4)*.2}"></i>`}).join('')}</div>${BRAIN}</div>
+    </div>
+    <div class="lvl__foot"><span style="left:${pos(rec)}%">Рекомендуем</span></div></div>`;
+  const el=root.firstChild,tr=el.querySelector('.lvl__track'),fill=el.querySelector('.lvl__fill'),th=el.querySelector('.lvl__thumb'),cv=el.querySelector('canvas');
+  function pos(i){return 6+i*(88/(n-1))}
+  function set(v,anim){v=Math.max(0,Math.min(n-1,v));const was=el.classList.contains('is-top');value=v;
+    const p=pos(v);th.style.left=p+'%';fill.style.width=`calc(${p}% + 15px)`;el.querySelector('.lvl__head b').textContent=LEVELS[v];tr.setAttribute('aria-valuenow',v);tr.setAttribute('aria-valuetext',LEVELS[v]);
+    el.classList.toggle('is-top',v==n-1);if(v==n-1&&!was&&anim){el.classList.remove('burst');void el.offsetWidth;el.classList.add('burst')}}
+  function fromX(x){const r=tr.getBoundingClientRect();const f=((x-r.left)/r.width*100-6)/88;return Math.round(f*(n-1))}
+  tr.addEventListener('pointerdown',e=>{tr.setPointerCapture(e.pointerId);el.classList.add('drag');set(fromX(e.clientX),1)});
+  tr.addEventListener('pointermove',e=>{if(tr.hasPointerCapture(e.pointerId))set(fromX(e.clientX),1)});
+  tr.addEventListener('pointerup',()=>el.classList.remove('drag'));
+  tr.addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key=='ArrowUp'){set(value+1,1);e.preventDefault()}if(e.key=='ArrowLeft'||e.key=='ArrowDown'){set(value-1,1);e.preventDefault()}});
+  // мерцающие пиксели «Галактики»
+  const ctx=cv.getContext('2d');let cells=[];
+  function size(){const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);
+    cells=[];const s=4,g=1.5;for(let x=4;x<r.width;x+=s+g)for(let y=3;y<r.height-3;y+=s+g)cells.push({x,y,s,ph:Math.random()*6.3,sp:.6+Math.random()*2.2,h:Math.random()})}
+  function frame(t){if(el.classList.contains('is-top')){const w=cv.getBoundingClientRect().width,cs=getComputedStyle(el),A=cs.getPropertyValue('--plan'),B=cs.getPropertyValue('--info'),C=cs.getPropertyValue('--bad');
+      ctx.clearRect(0,0,w,40);for(const c of cells){const k=c.x/w;const tw=(Math.sin(t/1000*c.sp+c.ph)+1)/2;const a=Math.min(1,Math.pow(k,1.1)*1.3)*(.35+.65*tw);if(a<.04)continue;
+        ctx.globalAlpha=a;ctx.fillStyle=c.h<.45?A:c.h<.8?B:C;ctx.fillRect(c.x,c.y,c.s,c.s)}ctx.globalAlpha=1}
+    if(live)requestAnimationFrame(frame)}
+  new ResizeObserver(size).observe(cv);size();requestAnimationFrame(frame);
+  set(value);return {set};
+}
+Level(document.getElementById('main'),{value:2});
+const all=document.getElementById('all');LEVELS.forEach((_,i)=>{const d=document.createElement('div');d.className='cell';all.append(d);Level(d,{value:i})});
+document.getElementById('th').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('#th button').forEach(x=>x.classList.toggle('on',x==b))});
+</script>
+</body>
+</html>
