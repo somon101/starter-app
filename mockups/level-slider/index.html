@@ -44,9 +44,11 @@ button{font:inherit;color:inherit}
 .lvl__dot{position:absolute;top:50%;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;background:var(--mut);opacity:.6}
 .lvl__rec{position:absolute;top:50%;width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:2px;background:var(--mut)}
 .lvl__thumb{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;color:var(--plan);transition:left .18s var(--curve),color .2s;pointer-events:none}
+.lvl__ic{display:grid;place-items:center;position:relative;z-index:1}
 .lvl__thumb svg{width:24px;height:24px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--plan) 70%,transparent));position:relative;z-index:1}
 .lvl.is-top .lvl__thumb{color:var(--info)}
-.lvl.is-top .lvl__thumb svg{filter:drop-shadow(0 0 8px var(--info))}
+.lvl.is-top .lvl__ic{display:grid;place-items:center;position:relative;z-index:1}
+.lvl__thumb svg{filter:drop-shadow(0 0 8px var(--info))}
 .lvl__rays{position:absolute;inset:-18px;opacity:0;transition:opacity .25s}
 .lvl.is-top .lvl__rays{opacity:1;animation:spin 9s linear infinite}
 .lvl__rays i{position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:var(--info);box-shadow:0 0 4px var(--info)}
@@ -63,6 +65,7 @@ button{font:inherit;color:inherit}
 <div class="wrap">
   <div class="top">
     <h1>Ползунок уровня</h1>
+    <div class="seg" id="ic"><button data-i="line">Контур</button><button class="on" data-i="fill">Заливка</button><button data-i="spark">Искра</button></div>
     <div class="seg" id="th"><button class="on" data-t="dark">Тёмная</button><button data-t="light">Светлая</button></div>
   </div>
   <p class="lead">Тяните значок, нажимайте на точки или стрелки ← →. На последнем уровне «Галактика» полоса оживает: мерцают пиксели, вокруг значка искры.</p>
@@ -72,7 +75,11 @@ button{font:inherit;color:inherit}
 </div>
 <script>
 const LEVELS=['Низкий','Средний','Высокий','Очень высокий','Максимум','Галактика'];
-const BRAIN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.5v13"/><path d="M12 5.5a3 3 0 0 0-5.2-1.6A3 3 0 0 0 4 8.2a3.2 3.2 0 0 0-.4 5.4A3 3 0 0 0 6.3 18a2.8 2.8 0 0 0 5.7.5"/><path d="M12 5.5a3 3 0 0 1 5.2-1.6A3 3 0 0 1 20 8.2a3.2 3.2 0 0 1 .4 5.4 3 3 0 0 1-2.7 4.4 2.8 2.8 0 0 1-5.7.5"/><path d="M7.5 9.5c1 0 1.8.6 2 1.5M16.5 9.5c-1 0-1.8.6-2 1.5M7 14h2M15 14h2"/></svg>';
+const ICONS={
+ line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></svg>',
+ fill:'<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="currentColor" stroke-width="1.4"><path d="M12 4.2a3.2 3.2 0 0 0-5.6-.9A4 4 0 0 0 3.3 9a4.1 4.1 0 0 0 .6 6.6A4 4 0 0 0 8 20.6 3.9 3.9 0 0 0 12 19a3.9 3.9 0 0 0 4 1.6 4 4 0 0 0 4.1-5A4.1 4.1 0 0 0 20.7 9a4 4 0 0 0-3.1-5.7A3.2 3.2 0 0 0 12 4.2Z"/></g><g fill="none" stroke="var(--card)" stroke-width="1.6" opacity=".85"><path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/></g></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.6 2.4 7 7.5 8-5.1 1-7 3.4-7.5 8-.5-4.6-2.4-7-7.5-8 5.1-1 7-3.4 7.5-8Z"/><path d="M19 15.5c.2 1.8 1 2.6 2.5 3-1.5.4-2.3 1.2-2.5 3-.2-1.8-1-2.6-2.5-3 1.5-.4 2.3-1.2 2.5-3Z" opacity=".7"/></svg>'
+};let ICON='fill';
 function Level(root,{value=2,rec=1,live=true}={}){
   const n=LEVELS.length;
   root.innerHTML=`<div class="lvl"><div class="lvl__head"><span>Уровень</span><b></b><button class="lvl__q" title="Что это">?</button></div>
@@ -80,7 +87,7 @@ function Level(root,{value=2,rec=1,live=true}={}){
     <div class="lvl__track" tabindex="0" role="slider" aria-label="Уровень" aria-valuemin="0" aria-valuemax="${n-1}">
       <div class="lvl__fill"><canvas></canvas></div>
       ${LEVELS.map((_,i)=>i==rec?`<span class="lvl__rec" style="left:${pos(i)}%"></span>`:`<span class="lvl__dot" style="left:${pos(i)}%"></span>`).join('')}
-      <div class="lvl__thumb"><div class="lvl__rays">${Array.from({length:22},(_,k)=>{const a=k/22*Math.PI*2,r=20+(k%3)*5;return `<i style="transform:translate(${Math.cos(a)*r-1}px,${Math.sin(a)*r-1}px);opacity:${.35+(k%4)*.2}"></i>`}).join('')}</div>${BRAIN}</div>
+      <div class="lvl__thumb"><div class="lvl__rays">${Array.from({length:22},(_,k)=>{const a=k/22*Math.PI*2,r=20+(k%3)*5;return `<i style="transform:translate(${Math.cos(a)*r-1}px,${Math.sin(a)*r-1}px);opacity:${.35+(k%4)*.2}"></i>`}).join('')}</div><span class="lvl__ic">${ICONS[ICON]}</span></div>
     </div>
     <div class="lvl__foot"><span style="left:${pos(rec)}%">Рекомендуем</span></div></div>`;
   const el=root.firstChild,tr=el.querySelector('.lvl__track'),fill=el.querySelector('.lvl__fill'),th=el.querySelector('.lvl__thumb'),cv=el.querySelector('canvas');
@@ -106,6 +113,7 @@ function Level(root,{value=2,rec=1,live=true}={}){
 }
 Level(document.getElementById('main'),{value:2});
 const all=document.getElementById('all');LEVELS.forEach((_,i)=>{const d=document.createElement('div');d.className='cell';all.append(d);Level(d,{value:i})});
+document.getElementById('ic').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ICON=b.dataset.i;document.querySelectorAll('#ic button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.lvl__ic').forEach(x=>x.innerHTML=ICONS[ICON])});
 document.getElementById('th').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('#th button').forEach(x=>x.classList.toggle('on',x==b))});
 </script>
 </body>
