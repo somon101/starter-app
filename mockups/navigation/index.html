@@ -47,21 +47,34 @@ button{cursor:pointer}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow:hidden}
 .app{display:grid;grid-template-rows:64px minmax(0,1fr);height:100vh}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 22px;border-bottom:1px solid var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;border:0;background:none;padding:0;justify-self:start}
-.logo i{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center}.logo svg{width:16px;height:16px}
+.newc{justify-self:start;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border-radius:10px;border:0;background:#fff;color:#000;font-weight:600;font-size:13px;white-space:nowrap}.newc svg{width:16px;height:16px}.newc:active{transform:scale(.97)}
 .nav{display:flex;gap:4px}
 .nv{display:flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:10px;border:0;background:none;color:#bdbdbd;font-size:13px;font-weight:500;white-space:nowrap}
 .nv svg{width:15px;height:15px}
 .nv:hover{color:#fff;background:#1b1b1b}
 .nv.on{background:#262626;color:#fff}
 .right{justify-self:end;display:flex;align-items:center;gap:10px}
-.srcp{display:flex;align-items:center;gap:7px;height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:#171717;font-size:12.5px;color:#cfcfcf}
-.srcp i{width:7px;height:7px;border-radius:50%;background:var(--vio)}
-.me{width:32px;height:32px;border-radius:50%;background:linear-gradient(140deg,#ffb36b,#ff6b3d);display:grid;place-items:center;color:#111;font-weight:700;font-size:13px}
+.accb{display:flex;align-items:center;gap:9px;height:38px;padding:0 10px 0 4px;border-radius:999px;border:1px solid var(--line);background:#171717;font-size:13px;font-weight:600}
+.accb:hover{background:#1e1e1e}.accb>svg{width:14px;height:14px;color:var(--mut);transition:transform .18s}.accb.open>svg{transform:rotate(180deg)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111;font-weight:700;font-size:12.5px;flex:none}
+.am{position:absolute;right:0;top:46px;z-index:30;width:270px;padding:6px;border-radius:16px;border:1px solid var(--line);background:#1a1a1a;box-shadow:0 20px 50px #000c;display:grid;gap:2px}
+.am .me2{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;border:0;background:none;text-align:left}
+.am .me2 .av{width:38px;height:38px;font-size:15px}
+.am .me2 b{display:block;font-size:14px}.am .me2 small{display:block;color:var(--mut);font-size:12px}
+.am .me2:hover,.am .it:hover{background:#ffffff0b}
+.am hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.am .lb{font-size:11px;color:var(--mut);font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 2px}
+.am .it{display:flex;align-items:center;gap:10px;height:42px;padding:0 10px;border-radius:10px;border:0;background:none;text-align:left;font-size:13.5px;width:100%}
+.am .it .av{width:26px;height:26px;font-size:11px}
+.am .it.on::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.am .it svg{width:16px;height:16px;color:var(--mut)}
+.am .it.out{color:var(--bad)}.am .it.out svg{color:var(--bad)}
+.am form{display:flex;gap:6px;padding:4px 6px 6px}.am form input{flex:1;height:34px;border-radius:9px;border:1px solid var(--line);background:#111;padding:0 10px;outline:none;font-size:13px}.am form button{height:34px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:#000;font-weight:600;font-size:12.5px}
+.right{position:relative}
 .burger{display:none;border:0;background:none;width:36px;height:36px;place-items:center;padding:0}.burger svg{width:20px;height:20px}
 .panel{margin:10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
 .in{max-width:1000px;margin:0 auto;padding:64px 28px 60px;display:grid;gap:18px;justify-items:center}
-.hero{text-align:center;display:grid;gap:8px}
+.hero{text-align:center;display:grid;gap:8px;margin-top:20px}
 .hero h1{margin:0;font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1.15}.hero h1 span{color:#7d7d7d}
 .hero p{margin:0 auto;color:var(--mut);max-width:380px;font-size:14.5px}
 .cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;width:100%;margin-top:14px}
@@ -69,13 +82,44 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
 .cc:hover{border-color:#ffffff2a;background:#1e1e1e}
 .cc svg{width:15px;height:15px;margin-bottom:6px}
 .cc b{font-size:13px;font-weight:600}.cc span{font-size:12px;color:var(--mut);line-height:1.3}
-.box{width:min(560px,100%);margin-top:40px;border-radius:14px;background:#1A1A1A;border:1px solid var(--line);padding:12px;display:grid;gap:14px}
-.box input{border:0;background:none;outline:none;font-size:14px;padding:2px 4px}
-.box input::placeholder{color:#8a8a8a}
-.br{display:flex;align-items:center;gap:6px}
-.ib{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#222;display:grid;place-items:center;color:#bbb;padding:0}.ib svg{width:14px;height:14px}
-.br .sp{flex:1}
-.go{display:flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:9px;border:0;background:var(--vio);color:#fff;font-weight:600;font-size:13px}.go svg{width:14px;height:14px}
+.ai{width:min(600px,100%);margin-top:34px;border-radius:17px;padding:4px;background:#121212;border:1px solid #ffffff16;transition:border-color .2s,box-shadow .2s}
+.ai.glow{border:1px solid transparent;background:linear-gradient(#131313,#131313) padding-box,linear-gradient(120deg,#ff9a6b,#ff6bb0 30%,#b07cff 55%,#6fb0ff 80%,#e8e8e8) border-box;box-shadow:0 0 40px #b07cff14}
+.ban{display:flex;align-items:center;gap:8px;padding:5px 9px 8px;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#9a9a9a}
+.ban svg{width:13px;height:13px;flex:none}.ban .sp{flex:1}
+.ban button{display:flex;align-items:center;gap:6px;border:0;background:none;font:inherit;color:#eee;font-weight:600;padding:0}
+.ban button i{width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,#ff9a6b,#b07cff)}
+.inner{background:#1a1a1a;border:1px solid #ffffff12;border-radius:13px;padding:11px 11px 9px;display:grid;gap:10px}
+.inner textarea{resize:none;border:0;background:none;outline:none;font:inherit;font-size:14px;color:var(--ink);min-height:44px;max-height:160px;padding:2px 3px;caret-color:#ff8a65}
+.inner textarea::placeholder{color:#7d7d7d}
+.att{display:flex;gap:8px;flex-wrap:wrap}.att:empty{display:none}
+.att span{position:relative;width:56px;height:56px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#111}
+.att img{width:100%;height:100%;object-fit:cover;display:block}
+.att button{position:absolute;top:3px;right:3px;width:18px;height:18px;border-radius:50%;border:0;background:#000c;color:#fff;display:grid;place-items:center;padding:0}.att button svg{width:10px;height:10px}
+.ir{display:flex;align-items:center;gap:6px}.ir .sp{flex:1}
+.gh2{width:30px;height:30px;border-radius:8px;border:0;background:none;color:#bdbdbd;display:grid;place-items:center;padding:0}.gh2:hover{background:#ffffff0d;color:#fff}.gh2 svg{width:17px;height:17px}
+.send{width:32px;height:32px;border-radius:50%;border:0;background:#fff;color:#000;display:grid;place-items:center;padding:0;transition:transform .12s}.send:active{transform:scale(.92)}.send svg{width:16px;height:16px}
+.tb{display:flex;align-items:center;gap:6px;padding:6px 3px 3px;flex-wrap:wrap}.tb .sp{flex:1}
+.chp{display:flex;align-items:center;gap:7px;height:30px;padding:0 11px;border-radius:999px;border:1px solid #ffffff1c;background:none;color:#ddd;font-size:12.5px;font-weight:500;white-space:nowrap}
+.chp:hover{background:#ffffff0a}.chp svg{width:14px;height:14px}
+.chp i{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#ff9a6b,#b07cff)}
+.ci{width:30px;height:30px;border-radius:50%;border:1px solid #ffffff1c;background:none;color:#cfcfcf;display:grid;place-items:center;padding:0;position:relative}
+.ci svg{width:14px;height:14px}.ci:hover{background:#ffffff0a;color:#fff}
+.ci.on{background:#fff;color:#000;border-color:#fff}
+.ci[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:36px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#262626;border:1px solid var(--line);color:#eee;font-size:12px;font-weight:600;padding:5px 9px;border-radius:8px;z-index:5}
+.pop{position:absolute;z-index:20;width:290px;padding:6px;border-radius:14px;border:1px solid var(--line);background:#1a1a1a;box-shadow:0 20px 50px #000c;display:grid;gap:2px}
+.pop button{display:flex;align-items:center;gap:9px;text-align:left;border:0;background:none;padding:9px 10px;border-radius:9px;font-size:13px;color:#ddd}
+.pop button:hover{background:#ffffff0b;color:#fff}.pop svg{width:14px;height:14px;flex:none;color:var(--mut)}
+.pop small{display:block;color:var(--mut);font-size:11.5px}
+.wrapai{position:relative;width:min(600px,100%);display:grid;justify-items:center}
+.reply{width:min(600px,100%);border-radius:16px;border:1px solid var(--line);background:#161616;padding:16px;display:grid;gap:12px}
+.reply .who{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);font-weight:600}.reply .who i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ff9a6b,#b07cff)}
+.reply p{margin:0;font-size:14px;color:#ddd}
+.steps{display:grid;gap:8px}.steps div{display:flex;gap:10px;align-items:center;font-size:13.5px;color:#cfcfcf}.steps b{width:22px;height:22px;border-radius:50%;background:#262626;display:grid;place-items:center;font-size:11px;flex:none}
+.draft{display:flex;gap:12px;align-items:center;border:1px dashed #ffffff24;border-radius:12px;padding:10px}
+.draft .ph{width:54px;height:54px;border-radius:10px;background:#222 center/cover;flex:none}
+.draft .sk{flex:1;display:grid;gap:7px}.draft .sk i{height:9px;border-radius:5px;background:linear-gradient(90deg,#222,#2e2e2e,#222);background-size:200% 100%;animation:sh 1.4s linear infinite}.draft .sk i:nth-child(2){width:60%}
+@keyframes sh{to{background-position:-200% 0}}
+.drop-on .ai{box-shadow:0 0 0 2px #b07cff66}
 .sug{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(600px,100%)}
 .sg{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;color:#a8a8a8;font-size:12.5px}
 .sg b{color:#ddd;font-weight:600}.sg svg{width:13px;height:13px}
@@ -96,14 +140,14 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
 .in.page{justify-items:start;padding-top:28px}
 .vs button.on{background:#fff}
 .sheet{display:none}
-@media (max-width:900px){.srcp{display:none}.nv span{display:none}.nv{padding:0 10px}}
+@media (max-width:900px){.accb .nm{display:none}.nv span{display:none}.nv{padding:0 10px}.newc span{display:none}.newc{padding:0 10px}}
 @media (max-width:640px){
-  .top{grid-template-columns:auto 1fr auto;gap:6px;padding:0 10px}.burger{display:grid}.nav{display:none}.logo{justify-self:start}
+  .top{grid-template-columns:auto 1fr auto;gap:6px;padding:0 10px}.burger{display:grid}.nav{display:none}.ban .t{display:none}.am{width:min(270px,calc(100vw - 20px))}
   .sheet{position:fixed;inset:64px 10px auto 10px;z-index:20;background:#1a1a1a;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 20px 50px #000c;display:none;gap:2px}
   .sheet.open{display:grid}.sheet .nv{height:44px;font-size:14px}.sheet .nv span{display:inline}
   .panel{margin:0 6px 6px;border-radius:18px}
   .in{padding:36px 14px 40px}.hero h1{font-size:28px}
-  .cats{grid-template-columns:1fr 1fr}.cc:last-child:nth-child(odd){grid-column:span 2}.box{margin-top:20px}
+  .cats{grid-template-columns:1fr 1fr}.cc:last-child:nth-child(odd){grid-column:span 2}.ai{margin-top:20px}.tb .chp.pl span{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:8px}.pv{height:92px}.pv>*{transform:scale(.75)}
 }
 .bt .strip{width:150px;gap:5px}.szv{display:flex;align-items:flex-end;gap:8px}.szv i{display:block;background:#fff}
@@ -113,11 +157,12 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
 <body>
 <div class="app">
   <header class="top"><button class="burger" data-burger aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <button class="logo" data-go="lib"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg></i>Студия</button>
+    <button class="newc" data-new><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Новый компонент</span></button>
     <nav class="nav" id="nav"></nav>
-    <div class="right"><span class="srcp"><i></i>starter-app · main</span><span class="me">S</span></div></header>
+    <div class="right" id="acc"></div></header>
   <div class="sheet" id="sheet"></div>
   <main class="panel"><div class="in" id="in"></div></main>
+  <input type="file" id="file" accept="image/*" hidden>
 </div>
 
 <script>
@@ -197,13 +242,88 @@ const X={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>'};
 const CI={'Основа':[I.pal,'#FFB648'],'Кнопки и ввод':[X.pen,'#4D8BFF'],'Списки и карточки':[X.list,'#FF5A6E'],'Навигация':[X.nav,'#FF8A3D'],'Сообщения':[X.msg,'#B07CFF'],'Код':[I.code,'#3DDC9A'],'Экраны':[X.phone,'#F06BD3']};
 const CD={'Основа':'цвета и размеры','Кнопки и ввод':'кнопки, поля, тумблеры','Списки и карточки':'строки и чипы','Навигация':'меню и вкладки','Сообщения':'всплывающие подсказки','Код':'показ кода','Экраны':'готовые экраны'};
+
+Object.assign(X,{
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+ img:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+ spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
+ book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2Z"/><path d="M5 18a2 2 0 0 1 2-2h11"/></svg>',
+ chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+ out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg>'});
+const ACC=[{n:'somon101',m:'Личный · GitHub',c:'linear-gradient(140deg,#ffb36b,#ff6b3d)'},{n:'studio-team',m:'Команда · 3 человека',c:'linear-gradient(140deg,#8fd3ff,#6b8bff)'}];
+let A={cur:0,open:false,add:false};
 let SHEET=false;
-function onClick(e){if(e.target.closest('[data-burger]')){SHEET=!SHEET;draw();return true}if(SHEET&&!e.target.closest('.sheet')){SHEET=false;draw()}if(e.target.closest('[data-focus]')){S.page='lib';S.comp=S.base=null;S.cat='all';draw();$('#q').focus();return true}return false}
+let AI={mode:'find',files:[],sent:null,pop:null,focus:false};
+const av=(a,cl='')=>`<span class="av ${cl}" style="background:${a.c}">${a.n[0].toUpperCase()}</span>`;
+function accHtml(){const a=ACC[A.cur];
+  return `<button class="accb${A.open?' open':''}" data-acc>${av(a)}<span class="nm">${a.n}</span>${X.chev}</button>${A.open?`<div class="am">
+   <button class="me2" data-prof>${av(a)}<span><b>${a.n}</b><small>${a.m} · открыть профиль</small></span></button><hr>
+   <div class="lb">Аккаунты</div>${ACC.map((x,i)=>`<button class="it${i==A.cur?' on':''}" data-sw="${i}">${av(x)}<span>${x.n}</span></button>`).join('')}
+   ${A.add?`<form data-addf><input id="newacc" placeholder="Логин GitHub" autocomplete="off"><button>Войти</button></form>`:`<button class="it" data-add>${X.user}<span>Добавить аккаунт</span></button>`}<hr>
+   <button class="it" data-go="set">${X.gear}<span>Настройки</span></button>
+   <button class="it out" data-out>${X.out}<span>Выйти</span></button></div>`:''}`}
+const PROMPTS=[['find','Найди всё про меню','поиск по компонентам'],['find','Где используются цвета ok и bad?','поиск по коду'],['make','Создай компонент как на фото','прикрепите скриншот'],['make','Сделай карточку профиля из токенов Студии','новый компонент'],['make','Добавь кнопке вариант «Загрузка»','правка компонента']];
+function aiHtml(){const make=AI.mode=='make',has=AI.files.length||$('#q')&&$('#q').value;
+  return `<div class="wrapai"><div class="ai${AI.focus||AI.files.length?' glow':''}" id="ai">
+   <div class="ban">${X.spark}<span class="t">Скоро: ИИ сам ищет, правит и создаёт компоненты</span><span class="sp"></span><button data-mode="make"><i></i>Создать по фото</button></div>
+   <div class="inner"><div class="att">${AI.files.map((f,i)=>`<span><img src="${f}" alt=""><button data-rm="${i}" aria-label="Убрать">${X.x}</button></span>`).join('')}</div>
+    <textarea id="q" rows="2" placeholder="${make?'Опишите компонент или прикрепите фото…':'Найти компонент или спросить…'}">${esc(S.q)}</textarea>
+    <div class="ir"><button class="gh2" data-attach aria-label="Прикрепить фото" title="Прикрепить фото">${I.plus}</button><span class="sp"></span><button class="gh2" aria-label="Голос" title="Голос">${X.mic}</button><button class="send" data-send aria-label="${has?'Отправить':'Голосом'}">${has?X.send:X.wave}</button></div></div>
+   <div class="tb"><button class="chp" data-model><i></i>Студия ИИ${X.chev}</button>
+    <button class="ci${!make?' on':''}" data-mode="find" data-tip="Найти" aria-label="Найти">${I.search}</button>
+    <button class="ci${make?' on':''}" data-mode="make" data-tip="Создать" aria-label="Создать">${X.spark}</button>
+    <button class="ci" data-attach data-tip="Фото" aria-label="Фото">${X.img}</button>
+    <span class="sp"></span><button class="chp pl" data-prompts>${X.book}<span>Подсказки</span></button></div></div>
+   ${AI.pop=='prompts'?`<div class="pop" style="right:0;top:100%;margin-top:6px">${PROMPTS.map(([m,t,d])=>`<button data-prompt="${m}|${esc(t)}">${m=='make'?X.spark:I.search}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`:''}
+   ${AI.pop=='model'?`<div class="pop" style="left:0;top:100%;margin-top:6px"><button>${X.spark}<span>Студия ИИ<small>подключим позже: доступ ко всей библиотеке</small></span></button><button>${I.search}<span>Только поиск<small>работает сейчас, без ИИ</small></span></button></div>`:''}</div>`}
+function replyHtml(){const r=AI.sent;if(!r)return'';
+  return `<div class="reply"><div class="who"><i></i>Студия ИИ · скоро</div><p>${r.text?`«${esc(r.text)}» — `:''}так это будет работать, когда подключим ИИ:</p>
+   ${r.img?`<div class="draft"><span class="ph" style="background-image:url(${r.img})"></span><span class="sk"><i></i><i></i></span></div>`:''}
+   <div class="steps"><div><b>1</b>${r.img?'Разберёт фото: блоки, цвета, отступы':'Поймёт, что нужно собрать'}</div><div><b>2</b>Соберёт HTML и Dart только из токенов и компонентов Студии</div><div><b>3</b>Покажет карточку с вариантами — вы скажете «делаем»</div><div><b>4</b>Сохранит в library/ и отправит в GitHub</div></div></div>`}
+function onClick(e){const t=e.target,q=s=>t.closest(s);let el;
+  if(q('[data-burger]')){SHEET=!SHEET;draw();return true}
+  if(SHEET&&!q('.sheet')){SHEET=false;draw()}
+  if(q('[data-acc]')){A.open=!A.open;A.add=false;draw();return true}
+  if(el=q('[data-sw]')){A.cur=+el.dataset.sw;A.open=false;draw();return true}
+  if(q('[data-add]')){A.add=true;draw();setTimeout(()=>$('#newacc')&&$('#newacc').focus());return true}
+  if(q('[data-prof]')){A.open=false;S.page='prof';S.comp=S.base=null;draw();return true}
+  if(q('[data-out]')){A.open=false;draw();alert('Выход из аккаунта');return true}
+  if(A.open&&!q('.am')&&!q('[data-go]')){A.open=false;draw()}
+  if(A.open&&q('[data-go]'))A.open=false;
+  if(q('[data-attach]')){$('#file').click();return true}
+  if(el=q('[data-rm]')){AI.files.splice(+el.dataset.rm,1);draw();return true}
+  if(el=q('[data-mode]')){AI.mode=el.dataset.mode;AI.pop=null;draw();$('#q').focus();return true}
+  if(q('[data-prompts]')){AI.pop=AI.pop=='prompts'?null:'prompts';draw();return true}
+  if(q('[data-model]')){AI.pop=AI.pop=='model'?null:'model';draw();return true}
+  if(el=q('[data-prompt]')){const[m,tx]=el.dataset.prompt.split('|');AI.mode=m;AI.pop=null;S.q=m=='find'?tx.replace(/^Найди всё про |^Где используются /,'').replace(/\?$/,''):'';draw();const i=$('#q');if(m=='make')i.value=tx;i.focus();return true}
+  if(q('[data-send]')){send();return true}
+  if(AI.pop&&!q('.pop')){AI.pop=null;draw()}
+  return false}
+function send(){const v=$('#q').value.trim();
+  if(AI.mode=='make'||AI.files.length){if(!v&&!AI.files.length)return;AI.sent={text:v,img:AI.files[0]||null};AI.files=[];S.q='';draw();return}
+  S.q=v;draw()}
+document.addEventListener('submit',e=>{if(e.target.matches('[data-addf]')){e.preventDefault();const v=$('#newacc').value.trim();if(v){ACC.push({n:v,m:'GitHub',c:'linear-gradient(140deg,#9ee3c3,#3ddc9a)'});A.cur=ACC.length-1}A.add=false;A.open=false;draw()}});
+document.addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}if(e.key=='Escape'){A.open=false;AI.pop=null;SHEET=false;draw()}});
+document.addEventListener('focusin',e=>{if(e.target.id=='q'&&!AI.focus){AI.focus=true;$('#ai')&&$('#ai').classList.add('glow')}});
+document.addEventListener('focusout',e=>{if(e.target.id=='q'){AI.focus=false;if(!AI.files.length)$('#ai')&&$('#ai').classList.remove('glow')}});
+function addFiles(fs){[...fs].filter(f=>f.type.startsWith('image/')).slice(0,4).forEach(f=>{const r=new FileReader();r.onload=()=>{AI.files.push(r.result);AI.mode='make';draw()};r.readAsDataURL(f)})}
+document.getElementById('file').addEventListener('change',e=>{addFiles(e.target.files);e.target.value=''});
+document.addEventListener('dragover',e=>{if(e.target.closest&&e.target.closest('.wrapai')){e.preventDefault();document.body.classList.add('drop-on')}});
+document.addEventListener('dragleave',()=>document.body.classList.remove('drop-on'));
+document.addEventListener('drop',e=>{if(e.target.closest&&e.target.closest('.wrapai')){e.preventDefault();document.body.classList.remove('drop-on');addFiles(e.dataTransfer.files)}});
+PAGES.prof='Профиль';
 function draw(){
-  const nv=(id,ic,t,attr)=>`<button class="nv${attr?'':S.page==id&&!(id=='lib'&&false)?' on':''}" ${attr||`data-go="${id}"`}>${ic}<span>${t}</span></button>`;
-  const items=nv('new',I.plus,'Новый компонент','data-new')+nv('s',I.search,'Поиск','data-focus')+nv('lib',X.lib,'Компоненты')+nv('mock',I.mock,'Макеты')+nv('proj',I.fold,'Проекты')+nv('rules',I.shield,'Правила');
+  const nv=(id,ic,t)=>`<button class="nv${S.page==id?' on':''}" data-go="${id}">${ic}<span>${t}</span></button>`;
+  const items=nv('lib',X.lib,'Компоненты')+nv('mock',I.mock,'Макеты')+nv('proj',I.fold,'Проекты')+nv('rules',I.shield,'Правила');
   $('#nav').innerHTML=items;$('#sheet').innerHTML=items;$('#sheet').classList.toggle('open',SHEET);
+  $('#acc').innerHTML=accHtml();
   const P=$('#in');P.classList.toggle('page',S.page!='lib'||!!S.comp||!!S.base||(S.cat!='all'));
+  if(S.page=='prof'){const a=ACC[A.cur];P.innerHTML=`<div class="crumbs"><h1>Профиль</h1></div><div class="empty" style="width:100%;display:grid;justify-items:center;gap:8px">${av(a)}<b style="color:var(--ink)">${a.n}</b>${a.m}<br>Здесь будут: имя, почта GitHub, токен, проекты аккаунта.</div>`;return}
   if(S.page!='lib'){P.innerHTML=`<div class="crumbs"><h1>${PAGES[S.page]}</h1></div><div class="empty" style="width:100%">Раздел без изменений — здесь макет навигации.</div>`;return}
   if(S.comp||S.base){const c=S.comp?comp():base(),k=S.comp?c.c:'Основа';
     P.innerHTML=`<div class="crumbs"><button data-back>Компоненты</button><i>›</i><button data-cat="${k}">${k}</button><h1>${c.t}</h1></div>${S.comp?compBody(c):baseBody(c)}`;return}
@@ -211,13 +331,13 @@ function draw(){
   const btile=b=>`<button class="tile bt" data-base="${b.id}"><div class="pv">${b.art}</div><p><b>${b.t}</b>${b.d}</p></button>`;
   if(S.cat!='all'){const L=list(),B=bases();
     P.innerHTML=`<div class="crumbs"><button data-back data-cat="all">Компоненты</button><i>›</i><h1>${S.cat}</h1></div><div class="res"><div class="grid">${B.map(btile).join('')}${S.cat=='Основа'?'':L.map(tile).join('')}</div></div>`;return}
-  const q=qq(),L=list(),B=bases();
+  const q=AI.mode=='find'?qq():'',L=list(),B=bases();
   const res=q?`<div class="res"><div class="rh">Найдено: ${L.length+B.length}</div>${L.length+B.length?`<div class="grid">${B.map(btile).join('')}${L.map(tile).join('')}</div>`:`<div class="empty">Ничего не нашлось по «${esc(S.q)}»</div>`}</div>`:'';
-  const has=document.activeElement&&document.activeElement.id=='q';
-  P.innerHTML=`<div class="hero"><h1>Что соберём <span>сегодня?</span></h1><p>Студия — живая библиотека: ${C.length} компонентов на HTML и Dart, общие цвета и размеры.</p></div>
+  P.innerHTML=`<div class="hero"><h1>Что соберём <span>сегодня?</span></h1></div>
    <div class="cats">${CATS.map(k=>`<button class="cc" data-cat="${k}"><span style="color:${CI[k][1]}">${CI[k][0]}</span><b>${k}</b><span>${cnt(k)} · ${CD[k]}</span></button>`).join('')}</div>
-   <div class="box"><input id="q" placeholder="Найти компонент или описать новый…" value="${esc(S.q)}"><div class="br"><button class="ib" data-new aria-label="Новый">${I.plus}</button><button class="ib" aria-label="Обновить">${X.rot}</button><button class="ib" aria-label="Копировать">${X.copy}</button><span class="sp"></span><button class="go" data-focus>${I.search}Найти</button></div></div>
-   ${res||`<div class="sug">${[['Окно','кода','code-window'],['Ползунок','уровня','level-slider'],['Кнопки','— 6 вариантов','button'],['Экран:','задачи','screen-tasks']].map(([a,b,id])=>`<button class="sg" data-open="${id}">${I.code}<b>${a}</b> ${b}</button>`).join('')}<button class="sg" data-base="colors">${I.pal}<b>Цвета</b> палитры</button></div>`}`;
+   ${aiHtml()}${replyHtml()}
+   ${res||(AI.sent?'':`<div class="sug">${[['Окно','кода','code-window'],['Ползунок','уровня','level-slider'],['Кнопки','— 6 вариантов','button'],['Экран:','задачи','screen-tasks']].map(([a,b,id])=>`<button class="sg" data-open="${id}">${I.code}<b>${a}</b> ${b}</button>`).join('')}<button class="sg" data-base="colors">${I.pal}<b>Цвета</b> палитры</button></div>`)}`;
+  if(AI.focus){const i=$('#q');i&&i.focus()}
 }
 
 draw();
