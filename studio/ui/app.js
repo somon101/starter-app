@@ -15,13 +15,14 @@ const IC = {
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
   mock: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 9v11"/>', chev: '<path d="M6 9l6 6 6-6"/>', chevu: '<path d="M6 15l6-6 6 6"/>',
   edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', back: '<path d="M15 5l-7 7 7 7"/>', fwd: '<path d="M9 5l7 7-7 7"/>', pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
-  tablet: '<rect x="4" y="3" width="16" height="18" rx="2"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
+  tablet: '<rect x="4" y="3" width="16" height="18" rx="2"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', burger: '<path d="M4 7h16M4 12h16M4 17h16"/>', lib: '<path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1z"/>', mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', send: '<path d="M12 19V5M6 11l6-6 6 6"/>', wave: '<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/>', spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', out: '<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
 };
 document.head.insertAdjacentHTML('beforeend', '<style>' + Object.entries(IC).map(([k, p]) =>
   `.ic-${k}{--m:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`)}")}`).join('') + '</style>');
 const ic = (k) => `<span class="ic ic-${k}"></span>`;
 window.studioIcon = ic;
 document.getElementById('helpb').innerHTML = ic('help');
+document.getElementById('burger').innerHTML = ic('burger');
 
 const SECTION_ICON = { 'Компоненты': 'box', 'Анимации': 'motion', 'Стилизация': 'motion', 'Шаблоны': 'screen' };
 const SECTION_ORDER = ['Компоненты', 'Стилизация', 'Анимации', 'Шаблоны'];
@@ -29,7 +30,7 @@ const pref = (k, d) => { try { return localStorage.getItem('studio.' + k) || d; 
 const setPref = (k, v) => { try { localStorage.setItem('studio.' + k, v); } catch {} };
 const FLUTTER_BASE = desk ? 'studio://repo/previews/flutter/' : new URL('../../previews/flutter/', location.href).href;
 
-const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null, vsel: {}, cs: 'u', ask: null };
+const S = { cat: null, page: pref('page', 'chat'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null, vsel: {}, cs: 'u', ask: null };
 try { S.marks = JSON.parse(sessionStorage.getItem('studio.marks') || '{}'); sessionStorage.removeItem('studio.marks'); } catch {}
 // Flutter-движок грузится один раз. Пришла новая сборка превью — перезапускаем окно, иначе новые экраны не появятся.
 function flutterFresh() {
@@ -59,7 +60,8 @@ function sections() {
   return [...new Set(comps().map((c) => c.section))].sort((a, b) => (SECTION_ORDER.indexOf(a) + 99) % 99 - (SECTION_ORDER.indexOf(b) + 99) % 99 || a.localeCompare(b));
 }
 function pages() {
-  const list = [{ id: 'colors', g: 'Основа', t: 'Цвета', i: 'palette' }, { id: 'sizes', g: 'Основа', t: 'Размеры', i: 'box' }];
+  const list = [{ id: 'chat', g: '', t: 'Чат', i: 'chat' }, { id: 'lib', g: '', t: 'Компоненты', i: 'lib' }, { id: 'prof', g: '', t: 'Профиль', i: 'user' },
+    { id: 'colors', g: 'Основа', t: 'Цвета', i: 'palette' }, { id: 'sizes', g: 'Основа', t: 'Размеры', i: 'box' }];
   for (const s of sections()) comps().filter((c) => c.section === s).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title))
     .forEach((c) => list.push({ id: c.id, g: s, t: c.title, i: SECTION_ICON[s] || 'box' }));
   list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' },
@@ -173,9 +175,9 @@ function makeScreen(c, v, k, h) {
   return d;
 }
 
-function redrawCard(key) {
+function redrawCard(key, old = document.querySelector(`[data-card="${CSS.escape(key)}"]`)) {
   const [id, k] = key.split(':');
-  const c = comp(id), old = document.querySelector(`[data-card="${CSS.escape(key)}"]`);
+  const c = comp(id);
   if (!c || !old) return;
   const stage = old.querySelector('.stagebox');
   const tmp = document.createElement('div');
@@ -187,8 +189,8 @@ function redrawCard(key) {
 }
 
 // переключение варианта в одной карточке: меняется только живой элемент, размер карточки тот же
-function switchVariant(id, k) {
-  const c = comp(id), old = document.querySelector(`[data-card^="${CSS.escape(id)}:"]`);
+function switchVariant(id, k, old = document.querySelector(`[data-card^="${CSS.escape(id)}:"]`)) {
+  const c = comp(id);
   if (!c || !old || !c.variants[k]) return;
   const prev = old.dataset.card;
   S.vsel[id] = k;
@@ -200,7 +202,7 @@ function switchVariant(id, k) {
   box.append(makeStage(c, c.variants[k], k));
   old.replaceWith(nc);
   if (window.StudioFlutter && window.StudioFlutter.sweep) window.StudioFlutter.sweep();
-  const b = nc.querySelector(`[data-vsel][data-k="${k}"]`);
+  const b = nc.querySelector(`[data-vsel][data-k="${k}"]`) || nc.querySelector('[data-vdd]');
   if (b) b.focus({ preventScroll: true });
 }
 
@@ -221,11 +223,12 @@ function vinit() {
 new MutationObserver(() => requestAnimationFrame(vinit)).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('scroll', (e) => { if (e.target.matches && e.target.matches('.vw > .vs')) vfade(e.target); if (!(e.target.closest && e.target.closest('#vmenu'))) closeVMenu(); }, true);
 addEventListener('resize', () => { document.querySelectorAll('.vw > .vs').forEach(vfade); closeVMenu(); });
+let VMCARD = null;
 function closeVMenu() { const m = document.getElementById('vmenu'); if (m) m.remove(); document.querySelectorAll('.vddb.open').forEach((b) => b.classList.remove('open')); }
 function openVMenu(b) {
   const id = b.dataset.vdd, c = comp(id); if (!c) return;
   const k = S.vsel[id] || 0, r = b.getBoundingClientRect();
-  closeVMenu(); b.classList.add('open');
+  closeVMenu(); b.classList.add('open'); VMCARD = b.closest('.card');
   const m = document.createElement('div'); m.id = 'vmenu'; m.setAttribute('role', 'listbox');
   m.innerHTML = c.variants.map((x, i) => `<button role="option" data-vsel="${esc(id)}" data-k="${i}" class="${i === k ? 'on' : ''}" aria-selected="${i === k}">${esc(x.name)}</button>`).join('');
   document.body.append(m);
@@ -236,26 +239,169 @@ function openVMenu(b) {
 }
 
 // ---------- страницы ----------
+// ---------- шапка: разделы, аккаунт ----------
+const TOP = [['chat', 'Чат', 'chat'], ['lib', 'Компоненты', 'lib'], ['mockups', 'Макеты', 'mock'], ['projects', 'Проекты', 'folder'], ['rules', 'Правила', 'shield']];
+// к какому разделу шапки относится страница
+const area = (id) => (id === 'chat' || id === 'mockups' || id === 'projects' || id === 'rules' || id === 'prof' ? id : 'lib');
 function navHtml() {
-  let g = '', h = '<div class="logo"><b>S</b>Студия</div>';
-  for (const p of pages()) {
-    if (p.hidden) continue;
-    if (p.g !== g) {
-      if (p.g === 'Проекты') h += newBtn();
-      g = p.g; h += `<div class="grp-t">${esc(g)}</div>`;
-    }
-    const m = S.marks[p.id];
-    const disc = p.id === 'mockups' ? (S.cat.mockups || []).filter((x) => x.status === 'run').length : 0;
-    const tag = disc && !m ? `<span class="tag mod" title="Обсуждаем">${disc}</span>` : m ? `<span class="tag ${m === 'new' ? '' : 'mod'}">${m === 'new' ? 'новое' : 'обновлено'}</span>` : '';
-    h += `<button class="nv${p.id === S.page ? ' on' : ''}" data-go="${esc(p.id)}">${ic(p.i)}<span class="lb">${esc(p.t)}</span>${tag}</button>`;
-  }
-  const s = S.cat.source;
-  const where = s.kind === 'web' ? 'веб-режим (только просмотр)' : s.kind === 'bundled' ? 'копия внутри программы' : s.root;
-  h += `<div class="src">Источник<b>${esc(where)}</b>${s.git ? `<span>ветка ${esc(s.branch)}</span>` : ''}${desk ? `<button class="pill sm" data-act="settings">${ic('gear')}Настройки</button>` : ''}</div>`;
-  return h;
+  const cur = area(S.page);
+  return TOP.map(([id, t, i]) => {
+    const disc = id === 'mockups' ? (S.cat.mockups || []).filter((x) => x.status === 'run').length : 0;
+    const m = id === 'mockups' ? S.marks.mockups : id === 'lib' ? Object.keys(S.marks).some((k) => comp(k)) && 'mod' : null;
+    const tag = disc ? `<span class="tag mod" title="Обсуждаем">${disc}</span>` : m ? '<span class="ndot"></span>' : '';
+    return `<button class="nv${cur === id ? ' on' : ''}" data-go="${id}">${ic(i)}<span class="lb">${t}</span>${tag}</button>`;
+  }).join('');
 }
 function newBtn() {
-  return desk && S.cat.source.kind === 'repo' ? `<button class="nv add${S.page === 'new' ? ' on' : ''}" data-go="new">${ic('newc')}<span class="lb">Новый компонент</span></button>` : '';
+  return desk && S.cat.source.kind === 'repo' ? `<button class="newc${S.page === 'new' ? ' on' : ''}" data-go="new">${ic('plus')}<span>Новый компонент</span></button>` : '';
+}
+function drawShell() {
+  $('side').innerHTML = navHtml();
+  $('sheet').innerHTML = navHtml();
+  $('tleft').innerHTML = area(S.page) === 'lib' ? newBtn() : '';
+  $('acc').innerHTML = accHtml();
+}
+// аккаунты: пока хранятся в этой программе; вход через GitHub подключим вместе с ИИ
+const ACCT = { open: false, add: false };
+const AV = ['linear-gradient(140deg,#ffb36b,#ff6b3d)', 'linear-gradient(140deg,#8fd3ff,#6b8bff)', 'linear-gradient(140deg,#9ee3c3,#3ddc9a)', 'linear-gradient(140deg,#d7b0ff,#8b5cff)'];
+function accounts() {
+  let l = []; try { l = JSON.parse(pref('accounts', '[]')); } catch {}
+  if (!l.length) l = [S.cat.source.owner || 'somon101'];
+  const cur = Math.min(+pref('acc', '0') || 0, l.length - 1);
+  return { l, cur, name: l[cur] };
+}
+const avHtml = (n, i, cl = '') => `<span class="av ${cl}" style="background:${AV[i % AV.length]}">${esc((n || '?')[0].toUpperCase())}</span>`;
+function srcText() {
+  const s = S.cat.source;
+  return s.kind === 'web' ? 'только просмотр' : s.kind === 'bundled' ? 'копия внутри программы' : s.root;
+}
+function accHtml() {
+  const a = accounts(), s = S.cat.source;
+  if (!ACCT.open) return `<button class="accb" data-accb aria-haspopup="menu" aria-label="Аккаунт">${avHtml(a.name, a.cur)}<span class="nm">${esc(a.name)}</span>${ic('chev')}</button>`;
+  return `<button class="accb open" data-accb aria-label="Аккаунт">${avHtml(a.name, a.cur)}<span class="nm">${esc(a.name)}</span>${ic('chev')}</button>
+  <div class="am" role="menu">
+    <button class="me2" data-go="prof">${avHtml(a.name, a.cur, 'big')}<span><b>${esc(a.name)}</b><small>Открыть профиль</small></span></button><hr>
+    <div class="lbl">Аккаунты</div>
+    ${a.l.map((n, i) => `<button class="it${i === a.cur ? ' on' : ''}" data-accsw="${i}">${avHtml(n, i)}<span>${esc(n)}</span></button>`).join('')}
+    ${ACCT.add ? '<form class="addf" data-accadd><input name="n" placeholder="Логин GitHub" autocomplete="off" required><button>Войти</button></form>' : `<button class="it" data-accnew>${ic('plus')}<span>Добавить аккаунт</span></button>`}<hr>
+    <div class="srcl">${esc(srcText())}${s.git ? ` · ветка ${esc(s.branch)}` : ''}</div>
+    ${desk ? `<button class="it" data-act="settings">${ic('gear')}<span>Настройки</span></button>` : ''}
+    <button class="it out" data-accout>${ic('out')}<span>Выйти</span></button>
+  </div>`;
+}
+function profPage() {
+  const a = accounts(), s = S.cat.source;
+  return `<div class="prof">${avHtml(a.name, a.cur, 'huge')}<h2>${esc(a.name)}</h2>
+    <p class="lead">Источник: <b>${esc(srcText())}</b>${s.git ? `, ветка <b>${esc(s.branch)}</b>` : ''}.</p>
+    <p class="lead">Здесь будут: вход через GitHub, проекты аккаунта и доступ ИИ. Пока аккаунты хранятся только в этой программе.</p></div>`;
+}
+
+// ---------- чат ----------
+// Пока без ИИ: обычный текст ищет компоненты, «создай…» или фото — показывает, как это сделает ИИ.
+const CH = { msgs: [], files: [], q: '', focus: false };
+const MAKE = /(созда|сдела|добав|нарис|собер|нов[ыо][йме]|измени|поправ)/i;
+function chatHits(v) {
+  const w = v.toLowerCase().split(/\s+/).filter((x) => x.length > 1);
+  const hit = (txt) => w.length && w.every((x) => txt.includes(x.slice(0, Math.max(3, x.length - 2))));
+  const list = comps().filter((c) => c.variants.length && hit([c.title, c.id, c.section, c.about, ...c.variants.map((x) => x.name)].join(' ').toLowerCase()));
+  const base = [['colors', 'Цвета', 'цвет палитра токен color'], ['sizes', 'Размеры', 'размер отступ угол скругл шрифт анимац size']].filter((b) => hit((b[1] + ' ' + b[2]).toLowerCase()));
+  return { list, base };
+}
+function composerHtml() {
+  const has = CH.files.length || CH.q.trim();
+  return `<div class="cwrap"><div class="sugs" id="sugs"></div><div class="ai${CH.focus || CH.files.length ? ' glow' : ''}" id="ai">
+    <div class="ban">${ic('spark')}<span>Скоро здесь ИИ: сам поймёт — найти, поправить или создать компонент</span></div>
+    <div class="inner"><div class="att">${CH.files.map((f, i) => `<span><img src="${f}" alt=""><button data-chrm="${i}" aria-label="Убрать фото">${ic('x')}</button></span>`).join('')}</div>
+      <textarea id="chq" rows="2" placeholder="Напишите, что найти или создать…">${esc(CH.q)}</textarea>
+      <div class="ir"><button class="gh2" data-chatt title="Прикрепить фото" aria-label="Прикрепить фото">${ic('plus')}</button><span class="sp"></span>
+      <button class="gh2" title="Голос — скоро" aria-label="Голос">${ic('mic')}</button><button class="send" data-chsend aria-label="Отправить">${ic(has ? 'send' : 'wave')}</button></div></div></div></div>`;
+}
+function chatMsgHtml(m) {
+  if (m.who === 'me') return `<div class="msg"><div class="me">${m.img ? `<img src="${m.img}" alt="">` : ''}${m.text ? `<div class="bb">${esc(m.text)}</div>` : ''}</div></div>`;
+  if (m.who === 'ai') return `<div class="msg"><div class="reply"><div class="who"><i></i>Студия ИИ · скоро</div>
+    <p>${m.text ? `«${esc(m.text)}» — ` : ''}так это будет работать, когда подключим ИИ:</p>
+    ${m.img ? `<div class="draft"><span class="ph" style="background-image:url(${m.img})"></span><span class="sk"><i></i><i></i></span></div>` : ''}
+    <div class="steps"><div><b>1</b>${m.img ? 'Разберёт фото: блоки, цвета, отступы' : 'Поймёт, что нужно собрать'}</div><div><b>2</b>Соберёт HTML и Dart только из токенов и компонентов Студии</div><div><b>3</b>Покажет карточку с вариантами — вы скажете «делаем»</div><div><b>4</b>Сохранит в library/ и отправит в GitHub</div></div></div></div>`;
+  const list = m.ids.map(comp).filter(Boolean), n = list.length + m.base.length;
+  const base = m.base.map(([id, t]) => `<button class="pill" data-go="${id}">${ic(id === 'colors' ? 'palette' : 'box')}${t}</button>`).join('');
+  return `<div class="msg"><div class="rh"><i></i>${n ? `Нашёл ${n} по «${esc(m.q)}»` : `По «${esc(m.q)}» ничего нет`}</div>
+    ${base ? `<div class="bar">${base}</div>` : ''}${list.length ? `<div class="grid">${list.map(capCard).join('')}</div>` : n ? '' : '<div class="empty">Попробуйте другое слово или напишите, что создать</div>'}</div>`;
+}
+function chatPage(B) {
+  if (!CH.msgs.length) B.innerHTML = `<div class="hello"><h2>Что соберём <span>сегодня?</span></h2>${composerHtml()}</div>`;
+  else { B.innerHTML = `<div class="feed">${CH.msgs.map(chatMsgHtml).join('')}</div><div class="dock">${composerHtml()}</div>`; mountStages(B); }
+  chatSugs();
+}
+function chatSugs() {
+  const box = $('sugs'); if (!box) return;
+  const v = CH.q.trim();
+  if (v.length < 2 || MAKE.test(v)) { box.innerHTML = ''; return; }
+  const { list, base } = chatHits(v);
+  const it = [...base.map(([id, t]) => `<button data-go="${id}">${ic(id === 'colors' ? 'palette' : 'box')}<span><b>${t}</b><small>Основа</small></span><em>›</em></button>`),
+    ...list.map((c) => `<button data-chpick="${esc(c.id)}">${ic('code')}<span><b>${esc(c.title)}</b><small>${esc(c.section)} · ${vword(c.variants.length)}</small></span><em>›</em></button>`)].slice(0, 5);
+  box.innerHTML = it.join('');
+}
+function chatPost(text, img) {
+  if (img || MAKE.test(text)) CH.msgs.push({ who: 'me', text, img }, { who: 'ai', text, img });
+  else { const { list, base } = chatHits(text); CH.msgs.push({ who: 'me', text }, { who: 'res', q: text, ids: list.map((c) => c.id), base }); }
+  CH.q = ''; CH.files = [];
+  render();
+  requestAnimationFrame(() => { const m = $('main'); m.scrollTop = m.scrollHeight; const q = $('chq'); if (q) q.focus(); });
+}
+function chatSend() { const q = $('chq'), v = q ? q.value.trim() : ''; if (!v && !CH.files.length) return; chatPost(v, CH.files[0] || null); }
+function chatFiles(fs) {
+  [...fs].filter((f) => f.type.startsWith('image/')).slice(0, 4).forEach((f) => {
+    const r = new FileReader();
+    r.onload = () => { CH.files.push(r.result); if (S.page === 'chat') render(); };
+    r.readAsDataURL(f);
+  });
+}
+document.addEventListener('input', (e) => {
+  if (e.target.id !== 'chq') return;
+  CH.q = e.target.value;
+  const b = document.querySelector('[data-chsend]'); if (b) b.innerHTML = ic(CH.q.trim() || CH.files.length ? 'send' : 'wave');
+  chatSugs();
+});
+document.addEventListener('keydown', (e) => { if (e.target.id === 'chq' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); chatSend(); } });
+document.addEventListener('focusin', (e) => { if (e.target.id === 'chq') { CH.focus = true; const a = $('ai'); if (a) a.classList.add('glow'); } });
+document.addEventListener('focusout', (e) => { if (e.target.id === 'chq') { CH.focus = false; const a = $('ai'); if (a && !CH.files.length) a.classList.remove('glow'); } });
+$('chfile').addEventListener('change', (e) => { chatFiles(e.target.files); e.target.value = ''; });
+document.addEventListener('dragover', (e) => { if (e.target.closest && e.target.closest('.cwrap')) e.preventDefault(); });
+document.addEventListener('drop', (e) => { if (e.target.closest && e.target.closest('.cwrap')) { e.preventDefault(); chatFiles(e.dataTransfer.files); } });
+
+// ---------- каталог «Компоненты» ----------
+const CAT = { f: 'all' };
+const SEC_IC = { 'Основа': 'palette', 'Компоненты': 'box', 'Анимации': 'motion', 'Стилизация': 'motion', 'Шаблоны': 'screen' };
+const vword = (n) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'вариант' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'варианта' : 'вариантов');
+// карточка с подписью: имя компонента и «Открыть»
+function capCard(c) {
+  const sel = Math.min(S.vsel[c.id] || 0, Math.max(0, c.variants.length - 1));
+  return `<div class="kc">${cardHtml(c, c.variants[sel], sel)}<div class="kcap"><button data-go="${esc(c.id)}">${esc(c.title)}</button><span>${esc(c.section)}</span><span class="sp"></span><button class="op" data-go="${esc(c.id)}">Открыть ›</button></div></div>`;
+}
+function baseTiles() {
+  const t = S.cat.tokens.json, used = Object.keys(t.color).length, free = Object.keys(t.free || {}).length;
+  const sw = Object.values(t.color).slice(0, 12).map((v) => `<i style="background:${esc(v.dark)}"></i>`).join('');
+  return `<button class="bt" data-go="colors"><span class="tx"><b>${ic('palette')}Цвета</b><span>${used} используются · ${free} доступны</span><em>colors.css · colors.dart</em></span><span class="sw">${sw}</span></button>
+    <button class="bt" data-go="sizes"><span class="tx"><b>${ic('box')}Размеры</b><span>углы, отступы, текст, анимация</span><em>sizes.css · sizes.dart</em></span><span class="szv">${[[16, 16, 4], [24, 24, 8], [32, 32, 14], [40, 40, 20], [52, 28, 99]].map(([w, h, r]) => `<i style="width:${w}px;height:${h}px;border-radius:${r}px"></i>`).join('')}</span></button>`;
+}
+function libPage(B) {
+  const secs = sections(), f = CAT.f;
+  const chip = (k, t, n) => `<button class="cchip${f === k ? ' on' : ''}" data-cf="${esc(k)}">${k === 'all' ? '' : ic(SEC_IC[k] || 'box')}${esc(t)}<b>${n}</b></button>`;
+  let h = `<div class="cchips">${chip('all', 'Все', comps().length + 2)}${chip('Основа', 'Основа', 2)}${secs.map((k) => chip(k, k, comps().filter((c) => c.section === k).length)).join('')}</div>`;
+  if (f === 'all' || f === 'Основа') h += `<div class="gh">Основа</div><div class="base">${baseTiles()}</div>`;
+  for (const k of secs) {
+    if (f !== 'all' && f !== k) continue;
+    const list = comps().filter((c) => c.section === k && c.variants.length).sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+    h += `<div class="gh">${esc(k)}</div><div class="grid">${list.map(capCard).join('')}</div>`;
+  }
+  B.innerHTML = h;
+  mountStages(B);
+}
+function mountStages(B) {
+  B.querySelectorAll('.stagebox:empty').forEach((box) => {
+    const id = box.closest('.card').dataset.card.split(':')[0], c = comp(id), k = +box.dataset.k;
+    if (c && c.variants[k]) box.append(makeStage(c, c.variants[k], k));
+  });
 }
 
 function updButton() {
@@ -273,13 +419,16 @@ function render() {
   if (!flutterFresh()) return;
   window.StudioFlutter && window.StudioFlutter.sweep(true);
   const all = pages();
-  if (!all.some((p) => p.id === S.page)) S.page = 'button';
-  if (!all.some((p) => p.id === S.page)) S.page = all[0].id;
+  if (!all.some((p) => p.id === S.page)) S.page = 'chat';
   const p = all.find((x) => x.id === S.page);
-  $('side').innerHTML = navHtml();
-  $('ttl').textContent = p.t;
-  document.title = p.t + ' · Студия';
+  drawShell();
   const c = comp(p.id);
+  const crumbs = c ? `<button class="cb" data-go="lib">Компоненты</button><i>›</i><button class="cb" data-go="lib" data-cf="${esc(c.section)}">${esc(c.section)}</button><i>›</i>`
+    : p.id === 'colors' || p.id === 'sizes' ? '<button class="cb" data-go="lib">Компоненты</button><i>›</i><button class="cb" data-go="lib" data-cf="Основа">Основа</button><i>›</i>' : '';
+  $('ttl').innerHTML = `${crumbs ? `<span class="crumbs">${crumbs}</span>` : ''}<span class="tt">${esc(p.t)}</span>`;
+  document.title = p.t + ' · Студия';
+  $('main').classList.toggle('chatmode', p.id === 'chat');
+  $('main').classList.toggle('hellomode', p.id === 'chat' && !CH.msgs.length);
   const repo = desk && S.cat.source.kind === 'repo';
   $('acts').innerHTML = c && repo
     ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>`
@@ -287,13 +436,17 @@ function render() {
     : p.id === 'colors' || p.id === 'sizes' ? `<button class="pill" data-tcode="${p.id}">${ic('code')}Код</button>` : '';
   $('helpb').dataset.page = p.id;
   closeHelp();
-  $('plat').style.display = c || p.id === 'colors' || p.id === 'sizes' ? '' : 'none';
-  $('pvt').style.display = c ? '' : 'none';
+  const live = c || p.id === 'lib' || p.id === 'chat';
+  $('plat').style.display = live || p.id === 'colors' || p.id === 'sizes' ? '' : 'none';
+  $('pvt').style.display = live ? '' : 'none';
   document.querySelectorAll('[data-plat]').forEach((b) => b.classList.toggle('on', b.dataset.plat === S.plat));
   document.querySelectorAll('[data-pv]').forEach((b) => b.classList.toggle('on', b.dataset.pv === S.pv));
   updButton();
   const B = $('body');
-  if (p.id === 'colors') B.innerHTML = colorsPage();
+  if (p.id === 'chat') chatPage(B);
+  else if (p.id === 'lib') libPage(B);
+  else if (p.id === 'prof') B.innerHTML = profPage();
+  else if (p.id === 'colors') B.innerHTML = colorsPage();
   else if (p.id === 'sizes') B.innerHTML = sizesPage();
   else if (p.id === 'projects') B.innerHTML = projectsPage();
   else if (p.id === 'rules') rulesPage(B);
@@ -436,6 +589,9 @@ function md(src) {
 
 // ---------- подсказки «?» ----------
 const HELP = {
+  chat: ['Чат', 'Пишите, что нужно: Студия сама поймёт, найти или создать.', ['Обычный текст ищет компоненты: они появляются над полем живыми карточками.', 'При наборе над полем выходят подходящие компоненты — нажмите, чтобы показать.', '«+» прикрепляет фото. «Создай…» или фото — пока показывает, как это сделает ИИ: его подключим позже.']],
+  lib: ['Компоненты', 'Все компоненты Студии живыми карточками. Сверху — категории.', ['Основа: цвета и размеры для всех компонентов.', 'Варианты переключаются прямо в карточке, «Код» — круглая иконка.', '«Открыть» ведёт на страницу компонента. «+ Новый компонент» — слева вверху.']],
+  prof: ['Профиль', 'Аккаунт и источник Студии.', ['Аккаунты переключаются в меню справа вверху.', 'Вход через GitHub подключим вместе с ИИ.']],
   colors: ['Цвета', 'Единый источник: <b>tokens/tokens.json</b>. Из него собираются colors.css (сайт) и colors.dart (Flutter).', ['«Используются»: под каждым цветом пример, где он стоит.', '«Доступные»: свободные цвета. «Взять» — написать, для чего, и цвет сразу попадёт в tokens.json.', 'Нажмите на тёмную или светлую половину: скопируется #цвет. На имя: имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
   sizes: ['Размеры', 'Скругления, отступы, текст и анимация из <b>tokens/tokens.json</b>. Собираются в sizes.css и sizes.dart.', ['Каждый размер показан на живом примере.', 'Нажмите на плитку: скопируется имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
   comp: ['Компонент', 'Каждая карточка — настоящий живой элемент: нажимайте, переключайте, вводите.', ['<b>Код</b> в карточке: Описание, HTML, CSS, JS и Dart с подсветкой и копированием.', '<b>HTML / Dart</b> вверху: один и тот же компонент на сайте и во Flutter.', '<b>Изменить</b> открывает компонент в редакторе, <b>Открыть папку</b> — его файлы.', 'Устарело: Dart-код изменился, новое Flutter-превью соберётся в GitHub за 2–3 минуты.']],
@@ -689,16 +845,29 @@ document.addEventListener('click', async (e) => {
   if ($('helpbox') && !q('#helpbox')) closeHelp();
   if (await rulesClick(q, t)) return;
   if (await mockClick(q)) return;
-  if ((el = q('[data-go]'))) { S.page = el.dataset.go; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
+  if (q('#burger')) { $('sheet').hidden = !$('sheet').hidden; return; }
+  if (!$('sheet').hidden && !q('#sheet')) $('sheet').hidden = true;
+  if (q('[data-accb]')) { ACCT.open = !ACCT.open; ACCT.add = false; $('acc').innerHTML = accHtml(); return; }
+  if ((el = q('[data-accsw]'))) { setPref('acc', el.dataset.accsw); ACCT.open = false; $('acc').innerHTML = accHtml(); toast('Аккаунт: ' + accounts().name); return; }
+  if (q('[data-accnew]')) { ACCT.add = true; $('acc').innerHTML = accHtml(); $('acc').querySelector('input').focus(); return; }
+  if (q('[data-accout]')) { ACCT.open = false; $('acc').innerHTML = accHtml(); toast('Выход появится вместе со входом через GitHub'); return; }
+  if (ACCT.open && !q('.am')) { ACCT.open = false; $('acc').innerHTML = accHtml(); if (!q('[data-go]')) return; }
+  if (ACCT.open && q('[data-go]')) ACCT.open = false;
+  if ((el = q('[data-cf]'))) { CAT.f = el.dataset.cf; if (S.page !== 'lib') { S.page = 'lib'; setPref('page', 'lib'); } render(); $('main').scrollTop = 0; return; }
+  if ((el = q('[data-go]'))) { S.page = el.dataset.go; if (S.page === 'lib' && !el.dataset.cf && el.closest('.tbar,.sheet')) CAT.f = 'all'; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
+  if (q('[data-chatt]')) { $('chfile').click(); return; }
+  if ((el = q('[data-chrm]'))) { CH.files.splice(+el.dataset.chrm, 1); render(); return; }
+  if (q('[data-chsend]')) { chatSend(); return; }
+  if ((el = q('[data-chpick]'))) { const c = comp(el.dataset.chpick); if (c) chatPost(c.title); return; }
   if ((el = q('[data-plat]'))) { S.plat = el.dataset.plat; setPref('plat', S.plat); render(); return; }
   if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); render(); return; }
   if ((el = q('[data-vdd]'))) { if (el.classList.contains('open')) closeVMenu(); else openVMenu(el); return; }
   if ((el = q('[data-vscroll]'))) { const sc = el.closest('.vw').querySelector('.vs'); sc.scrollBy({ left: +el.dataset.vscroll * sc.clientWidth * 0.7, behavior: 'smooth' }); return; }
-  if ((el = q('[data-vsel]'))) { closeVMenu(); switchVariant(el.dataset.vsel, +el.dataset.k); const nb = document.querySelector(`[data-vdd="${CSS.escape(el.dataset.vsel)}"]`); if (nb) nb.focus({ preventScroll: true }); return; }
+  if ((el = q('[data-vsel]'))) { const card = el.closest('.card') || VMCARD; closeVMenu(); switchVariant(el.dataset.vsel, +el.dataset.k, card || undefined); return; }
   if (document.getElementById('vmenu')) closeVMenu();
-  if ((el = q('[data-code]'))) { S.open[el.dataset.code] = 'Описание'; redrawCard(el.dataset.code); return; }
-  if ((el = q('[data-close]'))) { delete S.open[el.dataset.close]; redrawCard(el.dataset.close); return; }
-  if ((el = q('[data-tab]'))) { S.open[el.dataset.tab] = el.dataset.t; redrawCard(el.dataset.tab); return; }
+  if ((el = q('[data-code]'))) { S.open[el.dataset.code] = 'Описание'; redrawCard(el.dataset.code, el.closest('.card')); return; }
+  if ((el = q('[data-close]'))) { delete S.open[el.dataset.close]; redrawCard(el.dataset.close, el.closest('.card')); return; }
+  if ((el = q('[data-tab]'))) { S.open[el.dataset.tab] = el.dataset.t; redrawCard(el.dataset.tab, el.closest('.card')); return; }
   if ((el = q('[data-copy]'))) {
     const [id, k] = el.dataset.copy.split(':'), c = comp(id), tabs = tabsOf(c, c.variants[+k]);
     const cur = tabs.find((x) => x[0] === S.open[el.dataset.copy]) || tabs[0];
@@ -753,6 +922,7 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('submit', async (e) => {
   const f = e.target;
+  if (f.dataset.accadd !== undefined) { e.preventDefault(); const n = f.n.value.trim(); if (n) { const a = accounts(); if (!a.l.includes(n)) a.l.push(n); setPref('accounts', JSON.stringify(a.l)); setPref('acc', String(a.l.indexOf(n))); } ACCT.open = false; ACCT.add = false; $('acc').innerHTML = accHtml(); return; }
   if (f.dataset.ask) {
     e.preventDefault();
     const key = f.dataset.ask, use = f.querySelector('input').value.trim();
@@ -796,6 +966,8 @@ document.addEventListener('submit', async (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; }
   if (e.key !== 'Escape') return;
+  if (ACCT.open) { ACCT.open = false; $('acc').innerHTML = accHtml(); return; }
+  if (!$('sheet').hidden) { $('sheet').hidden = true; return; }
   if (document.getElementById('vmenu')) { closeVMenu(); return; }
   if (document.getElementById('tcm')) { closeTokCode(); return; }
   if (S.ask) { S.ask = null; render(); return; }

@@ -65,9 +65,13 @@ async function catalog() {
   delete cat.root;
   let branch = '';
   const gitOk = src.kind === 'repo' && (await isGit(src.root));
-  if (gitOk) { try { branch = (await git(['rev-parse', '--abbrev-ref', 'HEAD'], src.root)).trim(); } catch {} }
+  let owner = (DEFAULT_URL.match(/github\.com[/:]([^/]+)\//) || [])[1] || '';
+  if (gitOk) {
+    try { branch = (await git(['rev-parse', '--abbrev-ref', 'HEAD'], src.root)).trim(); } catch {}
+    try { owner = ((await git(['remote', 'get-url', 'origin'], src.root)).match(/github\.com[/:]([^/]+)\//) || [])[1] || owner; } catch {}
+  }
   watch(src.root);
-  return { ...cat, source: { root: src.root, kind: src.kind, git: gitOk, branch } };
+  return { ...cat, source: { root: src.root, kind: src.kind, git: gitOk, branch, owner } };
 }
 
 // Что пришло в удалённой ветке: группируем по компонентам

@@ -9,7 +9,13 @@
 </head>
 <body>
 <div class="app">
-  <nav class="side" id="side" aria-label="Разделы"></nav>
+  <header class="tbar">
+    <button class="burger icb" id="burger" aria-label="Меню"></button>
+    <div class="tleft" id="tleft"></div>
+    <nav class="tnav" id="side" aria-label="Разделы"></nav>
+    <div class="tright" id="acc"></div>
+  </header>
+  <div class="sheet" id="sheet" hidden></div>
   <main class="main" id="main">
     <header class="top">
       <h1 id="ttl">Студия</h1>
@@ -23,6 +29,7 @@
   </main>
 </div>
 <div id="layer"></div>
+<input type="file" id="chfile" accept="image/*" multiple hidden>
 <script src="../lib/dart-program.js"></script>
 <script src="catalog.js"></script>
 <script src="highlight.js"></script>
