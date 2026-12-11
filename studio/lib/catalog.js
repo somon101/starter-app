@@ -163,8 +163,10 @@ function loadCatalog(root) {
 // Отпечаток Dart-части компонента: меняется, если поменялись токены, его Dart-код, код его uses или примеры.
 // По нему Студия понимает, что Flutter-превью устарело и его надо пересобрать.
 function dartHash(cat, comp) {
+  // \r\n -> \n: на Windows git может выдать файлы с CRLF, отпечаток должен совпасть со сборкой в GitHub
+  const lf = (t) => String(t || '').replace(/\r\n?/g, '\n');
   const h = crypto.createHash('sha1');
-  h.update(cat.tokens.dart);
+  h.update(lf(cat.tokens.dart));
   const seen = new Set();
   const add = (id) => {
     if (seen.has(id)) return;
@@ -172,10 +174,10 @@ function dartHash(cat, comp) {
     const c = cat.components.find((x) => x.id === id);
     if (!c) return;
     (c.uses || []).forEach(add);
-    h.update(id + '\n' + (c.flutter ? c.flutter.code : ''));
+    h.update(id + '\n' + lf(c.flutter ? c.flutter.code : ''));
   };
   add(comp.id);
-  for (const v of comp.variants) h.update('\n#' + (v.dart || ''));
+  for (const v of comp.variants) h.update('\n#' + lf(v.dart));
   return h.digest('hex').slice(0, 16);
 }
 

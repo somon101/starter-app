@@ -1,0 +1,6 @@
+# Одинаковые переводы строк на Windows и Linux (отпечатки Dart-кода, правила)
+* text=auto eol=lf
+*.png binary
+*.ttf binary
+*.wasm binary
+*.exe binary

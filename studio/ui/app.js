@@ -29,7 +29,17 @@ const pref = (k, d) => { try { return localStorage.getItem('studio.' + k) || d; 
 const setPref = (k, v) => { try { localStorage.setItem('studio.' + k, v); } catch {} };
 const FLUTTER_BASE = desk ? 'studio://repo/previews/flutter/' : new URL('../../previews/flutter/', location.href).href;
 
-const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {} };
+const S = { cat: null, page: pref('page', 'button'), plat: pref('plat', 'html'), pv: pref('pv', 'dark'), open: {}, upd: null, marks: {}, fBuilt: null };
+try { S.marks = JSON.parse(sessionStorage.getItem('studio.marks') || '{}'); sessionStorage.removeItem('studio.marks'); } catch {}
+// Flutter-движок грузится один раз. Пришла новая сборка превью — перезапускаем окно, иначе новые экраны не появятся.
+function flutterFresh() {
+  const built = S.cat.flutterPreview && S.cat.flutterPreview.built;
+  if (!S.fBuilt || !built || built === S.fBuilt) return true;
+  try { sessionStorage.setItem('studio.marks', JSON.stringify(S.marks)); } catch {}
+  setPref('page', S.page);
+  location.reload();
+  return false;
+}
 window.Studio = S;
 
 // ---------- данные ----------
@@ -150,6 +160,7 @@ function makeScreen(c, v, k, h) {
     return d;
   }
   d.innerHTML = '<div class="fmsg"><span class="spin"></span></div>';
+  if (!S.fBuilt) S.fBuilt = S.cat.flutterPreview.built;
   queueMicrotask(() => window.StudioFlutter.mount(FLUTTER_BASE, d, { c: c.id, v: k, theme: S.pv, phone: !!c.phone })
     .then(() => { const m = d.querySelector('.fmsg'); if (m) m.remove(); })
     .catch((e) => { d.innerHTML = `<div class="fmsg"><b>Flutter-превью недоступно</b><span>${esc(desk ? e.message : 'Откройте Студию в программе для ПК.')}</span></div>`; }));
@@ -204,6 +215,7 @@ function updButton() {
 }
 
 function render() {
+  if (!flutterFresh()) return;
   window.StudioFlutter && window.StudioFlutter.sweep(true);
   const all = pages();
   if (!all.some((p) => p.id === S.page)) S.page = 'button';

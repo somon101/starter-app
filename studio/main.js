@@ -98,6 +98,7 @@ async function checkUpdates() {
       else if (file === 'AGENTS.md') put('rules', 'Правила студии', 'mod', file);
       else if ((m = file.match(/^mockups\/([^/]+)\//))) put('m:' + m[1], m[1], file.endsWith('index.html') ? kindOf : 'mod', file);
       else if ((m = file.match(/^projects\/([^/]+)\//))) put('p:' + m[1], 'Проект ' + m[1], file.endsWith('project.json') ? kindOf : 'mod', file);
+      else if (file.startsWith('previews/')) put('previews', 'Flutter-превью (собраны в GitHub)', 'mod', file);
       else if (file.startsWith('studio/')) put('app', 'Программа Студии (нужна новая сборка)', 'mod', file);
       else put('other', 'Прочие файлы', 'mod', file);
     }
