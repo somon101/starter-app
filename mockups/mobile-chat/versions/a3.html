@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Чат · A Мессенджер</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0B0B0D;--card:#151518;--card2:#1D1D21;--line:rgba(255,255,255,.08);--ink:#F4F4F5;--mut:#8E8E96;--acc:#F4F4F5;--onacc:#0B0B0D;--ok:#34D399;--warn:#FBBF24;--bad:#FB7185;--stage:#0F0F12}
+.light{--bg:#F6F6F7;--card:#fff;--card2:#EFEFF1;--line:rgba(0,0,0,.08);--ink:#111113;--mut:#6B6B73;--acc:#111113;--onacc:#fff;--stage:#ECECEE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#050506;color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:40px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+svg{width:20px;height:20px;flex:none}
+/* рамка телефона на широком экране */
+.side{max-width:300px;color:#9a9aa3;font-size:14px}
+.side h1{color:#fff;font-size:22px;margin-bottom:10px}
+.side li{margin:6px 0 0 18px}
+.dev{width:390px;height:min(844px,calc(100vh - 40px));border-radius:46px;border:10px solid #1c1c20;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+@media (max-width:820px){.side{display:none}}
+@media (max-width:440px){body{display:block;background:var(--bg)}.dev{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+.app{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg)}
+/* шапка */
+.hd{height:52px;flex:none;display:flex;align-items:center;gap:8px;padding:0 14px 0 18px}
+.hd h2{font-size:19px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.ib:active{background:var(--card2)}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;color:#111;background:linear-gradient(135deg,#FDBA74,#F97316);flex:none}
+.av.b{background:linear-gradient(135deg,#93C5FD,#6366F1);color:#fff}
+.back{margin-left:-10px}
+/* тело */
+.bd{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.bd::-webkit-scrollbar{display:none}
+/* панель снизу */
+.tb{flex:none;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--mut);padding:2px 0;position:relative;min-width:0}
+.tab i{width:54px;height:28px;border-radius:14px;display:grid;place-items:center;transition:.2s}
+.tab.on{color:var(--ink)}.tab.on i{background:var(--card2)}
+.tab b{position:absolute;top:0;left:calc(50% + 10px);min-width:15px;height:15px;border-radius:8px;background:var(--warn);color:#111;font-size:9.5px;display:grid;place-items:center;padding:0 4px}
+.tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* чат */
+.chat{display:flex;flex-direction:column;height:100%}
+.hello{flex:1;display:grid;place-content:center;text-align:center;padding:0 30px}
+.hello h3{font-size:24px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.hello h3 em{font-style:normal;color:var(--mut)}
+.hello p{color:var(--mut);font-size:13px;margin-top:8px}
+.feed{flex:1;overflow-y:auto;padding:8px 14px 4px;display:flex;flex-direction:column;gap:12px}
+.me{align-self:flex-end;background:var(--card2);padding:8px 13px;border-radius:18px 18px 6px 18px;max-width:80%}
+.ai{font-size:13.5px;color:var(--ink)}
+.ai small{display:block;color:var(--mut);font-size:12px;margin-bottom:6px}
+.dock{flex:none;padding:6px 10px 8px;position:relative}
+.sug{position:absolute;left:10px;right:10px;bottom:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:4px;box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.sug button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 8px;border-radius:12px;text-align:left}
+.sug button:active{background:var(--card2)}
+.sug .th{width:34px;height:34px;border-radius:9px;background:var(--stage);display:grid;place-items:center;overflow:hidden;flex:none}
+.sug .th>*{zoom:.3}
+.sug b{display:block;font-size:13px;font-weight:600}.sug small{color:var(--mut);font-size:11.5px}
+.cmp{display:flex;align-items:flex-end;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:5px}
+.cmp.glow{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(90deg,#FB7185,#A78BFA,#60A5FA) border-box}
+.cmp textarea{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;resize:none;height:36px;max-height:110px;padding:8px 4px;line-height:20px}
+.cmp textarea::placeholder{color:var(--mut)}
+.cmp .ib{width:36px;height:36px}
+.send{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--onacc);display:grid;place-items:center;flex:none}
+.att{display:flex;gap:6px;padding:0 4px 6px}
+.att span{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#334155,#1e293b);position:relative}
+/* компоненты */
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 10px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;white-space:nowrap;color:var(--mut);flex:none}
+.chip em{font-style:normal;font-size:11.5px;opacity:.7}
+.chip.on{background:var(--acc);color:var(--onacc);border-color:transparent}
+.view{display:flex;gap:8px;padding:0 14px 12px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px}
+.seg button{height:28px;padding:0 11px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--card2);color:var(--ink)}
+.view .sp{flex:1}
+.gl{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:6px 16px 8px}
+.base{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 12px}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 12px;text-align:left}
+.bt b{font-size:13.5px;display:block}.bt small{color:var(--mut);font-size:11.5px}
+.dots{display:flex;gap:4px;margin-top:8px}.dots i{width:14px;height:14px;border-radius:5px;border:1px solid var(--line)}
+.szs{display:flex;gap:4px;align-items:flex-end;margin-top:8px}.szs i{background:var(--mut);opacity:.6;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px 16px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;display:flex;flex-direction:column}
+.kc:active{transform:scale(.98)}
+.st{height:112px;background:var(--stage);display:grid;place-items:center;overflow:hidden;position:relative}
+.st>.sc{transform:scale(.72)}
+.kc .cap{padding:8px 10px 9px;min-width:0}
+.kc .cap b{display:block;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kc .cap small{color:var(--mut);font-size:11.5px}
+.kc.wide{grid-column:span 2}.kc.wide .st{height:150px}
+/* экран компонента */
+.pg{padding:0 14px 16px}
+.big{height:300px;border-radius:20px;background:var(--stage);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
+.vsel{display:flex;align-items:center;gap:8px;margin:12px 0 8px}
+.dd{flex:1;min-width:0;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 12px;text-align:left}
+.dd b{font-weight:600;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dd small{color:var(--mut)}
+.icb{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.vrows{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:4px}
+.vr{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left}
+.vr+.vr{border-top:1px solid var(--line)}
+.vr .th{width:40px;height:40px;border-radius:10px;background:var(--stage);display:grid;place-items:center;overflow:hidden;flex:none}
+.vr .th>*{zoom:.3}
+.vr b{flex:1;font-weight:500;font-size:13.5px}
+.vr.on b{font-weight:700}.vr.on::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--ok)}
+/* списки */
+.list{margin:0 14px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:11px;padding:11px 12px;width:100%;text-align:left}
+.row+.row{border-top:1px solid var(--line)}
+.row .ri{width:36px;height:36px;border-radius:10px;background:var(--card2);display:grid;place-items:center;color:var(--mut);flex:none}
+.row div{flex:1;min-width:0}.row b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+/* шторка */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.2s;z-index:5}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));transform:translateY(105%);transition:.25s cubic-bezier(.2,.8,.2,1);z-index:6;max-height:80%;overflow:auto}
+.open .scrim{opacity:1;pointer-events:auto}.open .sheet{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 12px}
+.sheet h4{font-size:15px;margin:0 4px 10px}
+.sheet .row{padding:10px 4px}
+.code{background:var(--stage);border-radius:14px;padding:12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:#c7c7cf;white-space:pre;overflow-x:auto}
+.code .k{color:#c4b5fd}.code .s{color:#86efac}.code .t{color:#93c5fd}
+/* мини-превью компонентов */
+.p-btn{height:40px;padding:0 20px;border-radius:14px;background:var(--acc);color:var(--onacc);font-weight:600;display:grid;place-items:center;white-space:nowrap}
+.p-btn.o{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.p-btn.d{background:var(--bad);color:#fff}
+.p-fld{width:190px}.p-fld small{color:var(--mut);font-size:11px}.p-fld div{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-top:4px;display:flex;align-items:center;padding:0 12px;color:var(--mut);font-size:13px}
+.p-fld.err div{border-color:var(--bad)}
+.p-tg{width:50px;height:30px;border-radius:15px;background:var(--acc);padding:3px;display:flex;justify-content:flex-end}.p-tg i{width:24px;height:24px;border-radius:50%;background:var(--onacc)}
+.p-ls{width:190px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:13px}.p-ls span{display:flex;justify-content:space-between;padding:10px 12px}.p-ls span+span{border-top:1px solid var(--line)}.p-ls span::after{content:'›';color:var(--mut)}
+.p-chips{display:flex;gap:6px}.p-chips span{height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--line);display:grid;place-items:center;font-size:12.5px;white-space:nowrap}.p-chips span:first-child{background:var(--acc);color:var(--onacc)}
+.p-more{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;letter-spacing:-1px}
+.p-fab{width:54px;height:54px;border-radius:18px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:28px;font-weight:300}
+.p-code{width:200px;border-radius:12px;background:#0d0d10;border:1px solid var(--line);padding:10px;font:11px/1.6 ui-monospace,monospace;color:#9a9aa3}.p-code i{display:block;height:6px;border-radius:3px;background:#2a2a30;margin:5px 0}
+.p-menu{width:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;font-size:12.5px;box-shadow:0 10px 30px rgba(0,0,0,.3)}.p-menu span{display:block;padding:7px 9px;border-radius:9px}.p-menu span:last-child{color:var(--bad)}
+.p-lvl{width:190px}.p-lvl div{height:8px;border-radius:4px;background:var(--card2);position:relative}.p-lvl div::before{content:'';position:absolute;inset:0 40% 0 0;border-radius:4px;background:linear-gradient(90deg,#60A5FA,#A78BFA)}.p-lvl div::after{content:'';position:absolute;left:calc(60% - 11px);top:-7px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}.p-lvl small{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:10px}
+.p-phone{width:120px;height:210px;border-radius:22px;border:5px solid #222;background:var(--bg);padding:14px 8px;display:flex;flex-direction:column;gap:5px}.p-phone b{font-size:13px;margin-bottom:3px}.p-phone i{height:20px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
+.p-shell{width:250px;height:150px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;overflow:hidden}.p-shell aside{width:34px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:10px}.p-shell aside i{width:16px;height:16px;border-radius:5px;background:var(--card2)}.p-shell main{flex:1;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}.p-shell main i{height:42px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+/* экран макета */
+.mk{position:absolute;inset:52px 0 0;display:flex;flex-direction:column}
+.mkv{flex:1;min-height:0;background:var(--stage);display:grid;place-items:center;overflow:hidden;position:relative}
+.fr{background:var(--bg);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.fr.ph{width:250px;height:min(500px,92%);border-radius:30px;border:6px solid #26262b}
+.fr.tb{width:300px;height:min(400px,80%);border-radius:18px;border:6px solid #26262b}
+.fr.pc{width:340px;height:220px;border-radius:10px;border:1px solid var(--line)}
+.fr .fh{font-weight:700;padding:16px 14px 6px;font-size:17px}.fr.pc .fh{font-size:13px;padding:10px 12px 4px}
+.fr .fs{display:flex;gap:6px;padding:4px 14px 10px}.fr .fs i{height:22px;flex:1;border-radius:8px;background:var(--card2)}
+.fr .fc{flex:1;display:grid;place-items:center}.fr.pc .fc{transform:scale(.8)}
+.mkb{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mkb .dd{height:38px}
+.seg.dev3 button{width:36px;padding:0;display:grid;place-items:center}.seg.dev3 svg{width:17px;height:17px}
+.stc{height:24px;padding:0 9px;border-radius:12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;flex:none}
+.stc::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-ok{background:rgba(52,211,153,.12);color:var(--ok)}.st-run{background:rgba(251,191,36,.12);color:var(--warn)}.st-no{background:rgba(251,113,133,.12);color:var(--bad)}
+.sheet p.ab{color:var(--mut);font-size:13.5px;margin:0 4px 14px}
+.sheet .lb{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 4px 6px}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.sts button{height:34px;border-radius:11px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mut)}
+.sts button.on{border-color:transparent}
+.note{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--stage);color:var(--ink);font:inherit;font-size:13.5px;padding:9px 11px;resize:none;outline:0;margin-bottom:14px}
+.fl{font:12px/1.6 ui-monospace,monospace;color:var(--mut);background:var(--stage);border-radius:12px;padding:9px 11px;margin-bottom:12px}
+
+/* варианты чата */
+.cmpw{flex:1;min-width:0;display:flex;flex-direction:column}
+.hs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 14px}.hs::-webkit-scrollbar{display:none}
+.hs .kc{width:132px;flex:none}.hs .st{height:88px}.hs .st>.sc{transform:scale(.55)}
+.hs.sm .kc{width:112px}.hs.sm .st{height:70px}.hs.sm .st>.sc{transform:scale(.45)}
+.hs.sm .cap{padding:6px 8px 7px}.hs.sm .cap b{font-size:12px}
+.home{padding:6px 0 10px;display:flex;flex-direction:column;gap:6px;flex:1;overflow-y:auto}
+.home h3{font-size:22px;font-weight:700;letter-spacing:-.02em;padding:8px 18px 6px;line-height:1.2}.home h3 em{font-style:normal;color:var(--mut)}
+.sugc{position:absolute;left:0;right:0;bottom:100%;padding:8px 0 8px;background:linear-gradient(transparent,var(--bg) 18%)}
+.sugc .lbx{font-size:11px;color:var(--mut);padding:0 16px 6px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.mini{display:flex;align-items:center;gap:8px;justify-content:center;color:var(--mut);font-size:13px;padding:24px 0 6px}
+.mini i{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,#FB7185,#A78BFA,#60A5FA);display:block}
+.ai.cmp2 .hs{padding:0;margin:0 -14px;padding:0 14px}
+.hl{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px}
+/* поле как в программе, компактно */
+.cbox{border-radius:22px;padding:1px;background:linear-gradient(120deg,#FB7185,#A78BFA 45%,#60A5FA)}
+.cbox .in{background:var(--card);border-radius:21px;padding:4px 6px 6px;display:flex;flex-direction:column}
+.cbox textarea{width:100%;background:none;border:0;outline:0;color:var(--ink);font:inherit;font-size:15px;resize:none;height:40px;max-height:110px;padding:10px 10px 4px;line-height:22px}
+.cbox textarea::placeholder{color:var(--mut)}
+.cbox .ir{display:flex;align-items:center;gap:2px}
+.cbox .ir .sp{flex:1}
+.cbox .ib{width:34px;height:34px}
+.cbox .send{width:34px;height:34px}
+.accsw{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 14px;margin-left:-6px;border-radius:19px;border:1px solid var(--line);background:var(--card);min-width:0;max-width:70%}
+.accsw b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.accsw svg{color:var(--mut)}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="side"><h1>A · Мессенджер</h1><p>Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа карандаш — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
+<div class="dev"><div class="app" id="app"></div></div>
+<script>
+const I={
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg>',
+lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>',
+mock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>',
+fold:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>',
+shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6Z"/></svg>',
+plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="m6 9 6 6 6-6"/></svg>',
+search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>',
+sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>',
+out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>',
+gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>'
+};
+const P={
+btn:'<div class="p-btn">Сохранить</div>',btn2:'<div class="p-btn o">Отмена</div>',btn3:'<div class="p-btn d">Удалить</div>',
+fld:'<div class="p-fld"><small>Название</small><div>Например, отчёт</div></div>',fld2:'<div class="p-fld err"><small>Почта</small><div>name@</div></div>',
+tg:'<div class="p-tg"><i></i></div>',ls:'<div class="p-ls"><span>Профиль</span><span>Безопасность</span></div>',
+chips:'<div class="p-chips"><span>Все</span><span>Идёт</span><span>Готово</span></div>',more:'<div class="p-more">⋮</div>',
+fab:'<div class="p-fab">+</div>',code:'<div class="p-code">button.dart<i style="width:70%"></i><i style="width:90%"></i><i style="width:50%"></i></div>',
+menu:'<div class="p-menu"><span>Изменить</span><span>Поделиться</span><span>Удалить</span></div>',lvl:'<div class="p-lvl"><div></div><small><span>Тихо</span><span>Громко</span></small></div>',
+phone:'<div class="p-phone"><b>Задачи</b><i></i><i></i><i></i><i style="opacity:.5"></i></div>',shell:'<div class="p-shell"><aside><i></i><i></i><i></i></aside><main><i></i><i></i><i></i><i></i></main></div>'
+};
+const C=[
+{id:'buttons',t:'Кнопки',s:'Компоненты',v:[['Главная','btn'],['Обычная','btn2'],['Удаление','btn3'],['Иконка','fab'],['В строке','btn2'],['Загрузка','btn']]},
+{id:'fields',t:'Поля ввода',s:'Компоненты',v:[['Обычное','fld'],['С ошибкой','fld2']]},
+{id:'toggles',t:'Переключатели',s:'Компоненты',v:[['Тумблер','tg'],['В строке настроек','ls']]},
+{id:'rows',t:'Строки и группы',s:'Компоненты',v:[['Группа настроек','ls'],['Строки-кнопки','ls'],['С иконками','ls']]},
+{id:'chips',t:'Чипы-фильтры',s:'Компоненты',v:[['Все состояния','chips'],['В строке','chips']]},
+{id:'rowmenu',t:'Меню строки',s:'Компоненты',v:[['Меню строки','more']]},
+{id:'fab',t:'Плавающая кнопка',s:'Компоненты',v:[['Плавающее','fab']]},
+{id:'codewin',t:'Окно кода',s:'Компоненты',v:[['CSS','code'],['Dart','code'],['С закрытием','code']]},
+{id:'popup',t:'Всплывающее меню',s:'Компоненты',v:[['Обычное','menu']]},
+{id:'level',t:'Ползунок уровня',s:'Анимации',v:[['Градиент','lvl'],['Ступени','lvl']]},
+{id:'tasks',t:'Экран: задачи',s:'Шаблоны',v:[['Список с чипами','phone'],['Пустой','phone'],['Загрузка','phone'],['Ошибка','phone'],['Настройки','phone']]},
+{id:'shell',t:'Оболочка приложения',s:'Шаблоны',wide:1,v:[['Окно','shell'],['Простое','shell']]}
+];
+const V='a';
+const WAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg>';
+const MK=[{id:'level-slider',t:'Ползунок уровня',st:'ok',p:'lvl',ab:'Ползунок из 6 уровней: значок-мозг, заливка, точки, отметка «Рекомендуем». Последний уровень «Галактика» с мерцающими пикселями.',v:['Новый значок: контур, заливка, искра','Первая версия']},{id:'navigation',t:'Навигация: чат',st:'run',p:'shell',ab:'Сверху Чат, Компоненты, Макеты, Проекты, Правила; справа аккаунт.',v:['Чат отдельным разделом','Поле внизу','Аккаунт справа','Первая версия','Пастель','Плитки','Свечение','Цвета внутри','Самая первая']},{id:'card-head',t:'Шапка карточки',st:'ok',p:'chips',ab:'Варианты в шапке не вылезают: список при 5+, иконка «Код».',v:['Первая версия']},{id:'screens',t:'Экраны задач',st:'ok',p:'phone',ab:'5 экранов задач HTML+Dart.',v:['Первая версия']},{id:'mobile',t:'Студия на телефоне',st:'run',p:'tg',ab:'Отдельный вид для APK.',v:['Экран макета','Первая версия']}];
+const STN={ok:'Одобрен',run:'Обсуждаем',no:'Отклонён'};
+const DV={pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'};
+const S={mk:null,mv:0,dv:'ph',tab:'chat',f:'Все',plat:'HTML',light:false,comp:null,vk:0,msgs:[],q:'',acc:'somon101',accs:['somon101','work'],sheet:null,files:0};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const vn=n=>n+' '+(n%10==1&&n%100!=11?'вариант':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'варианта':'вариантов');
+const TABS=[['chat','Чат',I.chat],['lib','Компоненты',I.lib],['mock','Макеты',I.mock],['proj','Проекты',I.fold],['rules','Правила',I.shield]];
+function hd(){
+  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="accsw" data-sheet="hist"><b>${esc(S.msgs.length?S.msgs[0].me:'Новый чат')}</b>${I.chev}</button><span style="flex:1"></span><button class="ib" data-newchat title="Новый чат"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></svg></button><button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
+  if(S.tab==='chat'&&V!=='a'&&!S.comp&&!S.mk)return `<div class="hd">${V==='b'?`<button class="ib back" data-sheet="hist">${I.mock}</button>`:''}<h2>Чат</h2>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}${V==='c'?`<button class="ib" data-sheet="hist" title="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
+  if(S.mk){const m=MK.find(x=>x.id===S.mk);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(m.t)}</h2><span class="stc st-${m.st}">${STN[m.st]}</span></div>`}
+  if(S.comp){const c=C.find(x=>x.id===S.comp);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(c.t)}</h2><button class="ib" data-sheet="code">${I.code}</button></div>`}
+  const t=TABS.find(x=>x[0]===S.tab)[1];
+  return `<div class="hd"><h2>${t}</h2>${S.tab==='lib'?`<button class="ib" data-toast="Поиск — через Чат или по фильтрам">${I.search}</button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
+}
+function tb(){return `<nav class="tb">${TABS.map(([id,t,i])=>`<button class="tab${S.tab===id?' on':''}" data-tab="${id}"><i>${i}</i><span>${t}</span>${id==='mock'?'<b>1</b>':''}</button>`).join('')}</nav>`}
+const card=c=>`<button class="kc${c.wide?' wide':''}" data-comp="${c.id}"><div class="st"><div class="sc">${P[c.v[0][1]]}</div></div><div class="cap"><b>${esc(c.t)}</b><small>${vn(c.v.length)}</small></div></button>`;
+function hits(q){q=q.toLowerCase().trim();if(q.length<2)return[];const st=q.slice(0,Math.max(3,q.length-2));return C.filter(c=>(c.t+' '+c.s+' '+c.v.map(v=>v[0]).join(' ')).toLowerCase().includes(st)).slice(0,4)}
+function chat(){
+  const h=hits(S.q);
+  const feed=S.msgs.length?`<div class="feed" id="feed">${S.msgs.map(m=>m.me?`<div class="me">${esc(m.me)}</div>`:m.res.length?`<div class="ai"><small>Нашёл ${m.res.length}</small><div class="grid" style="padding:0">${m.res.map(card).join('')}</div></div>`:`<div class="ai"><small>Студия ИИ · скоро</small>Пойму, что нужно, соберу HTML и Dart из токенов Студии и покажу карточку с вариантами.</div>`).join('')}</div>`:`<div class="hello"><h3>Что соберём <em>сегодня?</em></h3><p>Найти, поправить или создать компонент — просто напишите</p></div>`;
+  return `<div class="chat">${feed}<div class="dock">${h.length?`<div class="sug">${h.map(c=>`<button data-comp="${c.id}"><span class="th">${P[c.v[0][1]]}</span><span style="flex:1;min-width:0"><b>${esc(c.t)}</b><small>${c.s} · ${vn(c.v.length)}</small></span></button>`).join('')}</div>`:''}
+  <div class="cbox"><div class="in">${S.files?`<div class="att" style="padding:6px 6px 0">${'<span></span>'.repeat(S.files)}</div>`:''}<textarea id="q" rows="1" placeholder="Напишите, что найти или создать…">${esc(S.q)}</textarea><div class="ir"><button class="ib" data-att>${I.plus}</button><span class="sp"></span><button class="ib" data-toast="Голос — скоро">${I.mic}</button>${S.q||S.files?`<button class="send" data-send>${I.up}</button>`:`<button class="send" data-toast="Голосовой режим — скоро">${WAVE}</button>`}</div></div></div></div></div>`;
+}
+
+const REC=['buttons','rows','tasks','fields','toggles'];
+const HIST=[['кнопки','4 найдено · сегодня'],['создай карточку профиля','черновик · сегодня'],['тёмная тема для полей','2 найдено · вчера'],['экран настроек по фото','черновик · 2 дня назад']];
+function dockHtml(sug){
+  return `<div class="dock">${sug}<div class="cmp${S.q?' glow':''}"><div class="cmpw">${S.files?`<div class="att">${'<span></span>'.repeat(S.files)}</div>`:''}<div style="display:flex;align-items:flex-end;gap:2px"><button class="ib" data-att>${I.plus}</button><textarea id="q" rows="1" placeholder="Найти или создать…">${esc(S.q)}</textarea>${S.q||S.files?`<button class="send" data-send>${I.up}</button>`:`<button class="ib" data-toast="Голос — скоро">${I.mic}</button>`}</div></div></div></div>`;
+}
+const feedHtml=(resF)=>`<div class="feed" id="feed">${S.msgs.map(m=>m.me?`<div class="me">${esc(m.me)}</div>`:m.res.length?resF(m.res):`<div class="ai"><small>Студия ИИ · скоро</small>Пойму, что нужно, соберу HTML и Dart из токенов Студии и покажу карточку с вариантами.</div>`).join('')}</div>`;
+function chatB(){
+  const h=hits(S.q);
+  const sug=h.length?`<div class="sug">${h.map(c=>`<button data-comp="${c.id}"><span class="th">${P[c.v[0][1]]}</span><span style="flex:1;min-width:0"><b>${esc(c.t)}</b><small>${c.s} · ${vn(c.v.length)}</small></span></button>`).join('')}</div>`:'';
+  const body=S.msgs.length?feedHtml(r=>`<div class="ai"><small>Нашёл ${r.length}</small><div class="grid" style="padding:0">${r.map(card).join('')}</div></div>`)
+  :`<div class="home"><h3>Что соберём <em>сегодня?</em></h3><div class="gl">Недавние компоненты</div><div class="hs">${REC.map(id=>card(C.find(c=>c.id===id))).join('')}</div><div class="gl" style="margin-top:8px">Прошлые чаты</div><div class="list" style="margin-bottom:0">${HIST.slice(0,3).map(x=>`<button class="row" data-q="${esc(x[0])}"><span class="ri">${I.chat}</span><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></button>`).join('')}</div></div>`;
+  return `<div class="chat">${body}${dockHtml(sug)}</div>`;
+}
+function chatC(){
+  const h=hits(S.q);
+  const sug=h.length?`<div class="sugc"><div class="lbx">Нашлось · ${h.length}</div><div class="hs sm">${h.map(card).join('')}</div></div>`:'';
+  const body=S.msgs.length?feedHtml(r=>`<div class="ai cmp2"><small>Нашёл ${r.length} · листайте →</small><div class="hs">${r.map(card).join('')}</div></div>`)
+  :`<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px"><div class="mini"><i></i>Студия ИИ</div><p style="text-align:center;color:var(--mut);font-size:13px;padding:0 40px 10px">Напишите, что найти или создать, или прикрепите фото экрана</p></div>`;
+  return `<div class="chat">${body}${dockHtml(sug)}</div>`;
+}
+function lib(){
+  const secs=['Все','Основа','Компоненты','Анимации','Шаблоны'];
+  const cnt=s=>s==='Все'?C.length+2:s==='Основа'?2:C.filter(c=>c.s===s).length;
+  const list=C.filter(c=>S.f==='Все'||c.s===S.f);
+  const base=`<div class="gl">Основа</div><div class="base"><button class="bt" data-toast="Откроет «Цвета»"><b>Цвета</b><small>14 используются</small><div class="dots">${['#0B0B0D','#F4F4F5','#34D399','#FB7185','#FBBF24','#60A5FA'].map(c=>`<i style="background:${c}"></i>`).join('')}</div></button><button class="bt" data-toast="Откроет «Размеры»"><b>Размеры</b><small>углы, отступы, текст</small><div class="szs">${[8,11,14,17].map(s=>`<i style="width:${s}px;height:${s}px"></i>`).join('')}<i style="width:24px;height:12px;border-radius:6px"></i></div></button></div>`;
+  const groups=[...new Set(list.map(c=>c.s))].map(s=>`<div class="gl">${s}</div><div class="grid">${list.filter(c=>c.s===s).map(card).join('')}</div>`).join('');
+  return `<div class="chips">${secs.map(s=>`<button class="chip${S.f===s?' on':''}" data-f="${s}">${s} <em>${cnt(s)}</em></button>`).join('')}</div>
+  <div class="view"><div class="seg">${['HTML','Dart'].map(p=>`<button class="${S.plat===p?'on':''}" data-plat="${p}">${p}</button>`).join('')}</div><span class="sp"></span><button class="icb" style="width:34px;height:34px;border-radius:11px" data-light>${S.light?I.sun:I.moon}</button></div>
+  ${S.f==='Все'||S.f==='Основа'?base:''}${S.f==='Основа'?'':groups}`;
+}
+function comp(){
+  const c=C.find(x=>x.id===S.comp),v=c.v[S.vk];
+  return `<div class="pg"><div class="big">${P[v[1]]}</div>
+  <div class="vsel"><button class="dd" data-sheet="vars"><b>${esc(v[0])}</b><small>${S.vk+1} из ${c.v.length}</small>${I.chev}</button><div class="seg">${['HTML','Dart'].map(p=>`<button class="${S.plat===p?'on':''}" data-plat="${p}">${p}</button>`).join('')}</div></div>
+  <div class="gl" style="padding-left:2px">Все варианты</div>
+  <div class="vrows">${c.v.map((x,k)=>`<button class="vr${k===S.vk?' on':''}" data-vk="${k}"><span class="th">${P[x[1]]}</span><b>${esc(x[0])}</b></button>`).join('')}</div>
+  <div class="list" style="margin:12px 0 0"><div class="row"><span class="ri">${I.fold}</span><div><b>library/${c.id}</b><small>info.json · web · flutter</small></div></div></div></div>`;
+}
+function plain(){
+  if(S.tab==='mock')return `<div class="list" style="margin-top:4px">${MK.map(m=>`<button class="row" data-mk="${m.id}"><span class="ri" style="background:var(--stage);overflow:hidden"><span style="zoom:.25">${P[m.p]}</span></span><div><b>${esc(m.t)}</b><small>${m.v.length} ${m.v.length===1?'версия':m.v.length<5?'версии':'версий'}</small></div><span class="stc st-${m.st}">${STN[m.st]}</span></button>`).join('')}</div>`;
+  const R={mock:[['Навигация: чат','Обсуждаем','var(--warn)'],['Шапка карточки','Одобрен','var(--ok)'],['Варианты в одной карточке','Одобрен','var(--ok)'],['Экраны задач','Одобрен','var(--ok)'],['Студия на телефоне','Обсуждаем','var(--warn)']],
+  proj:[['starter-app','ветка ccr-e98896e5-5f6yw9','var(--ok)'],['app-starter','Flutter-приложение','var(--mut)']],
+  rules:[['Варианты — в одной карточке','обязательное','var(--bad)'],['Ничего не вылезает и не обрезается','обязательное','var(--bad)'],['Только токены из tokens.json','обязательное','var(--bad)'],['Сначала макет, потом код','процесс','var(--mut)'],['HTML и Dart всегда вместе','процесс','var(--mut)']]}[S.tab];
+  const ic={mock:I.mock,proj:I.fold,rules:I.shield}[S.tab];
+  return `<div class="list" style="margin-top:4px">${R.map(r=>`<button class="row" data-toast="Откроется: ${esc(r[0])}"><span class="ri">${ic}</span><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small></div><span class="dot" style="background:${r[2]}"></span></button>`).join('')}</div>`;
+}
+function sheet(){
+  if(S.sheet==='acc')return `<h4>Аккаунт</h4>${S.accs.map(a=>`<button class="row" data-acc="${a}"><span class="av${a==='somon101'?'':' b'}">${a[0].toUpperCase()}</span><div><b>${a}</b><small>${a===S.acc?'сейчас':'переключиться'}</small></div>${a===S.acc?'<span class="dot" style="background:var(--ok)"></span>':''}</button>`).join('')}
+  <button class="row" data-addacc><span class="ri">${I.plus}</span><div><b>Добавить аккаунт</b></div></button><button class="row" data-toast="Настройки"><span class="ri">${I.gear}</span><div><b>Настройки</b></div></button><button class="row" data-toast="Выход — скоро" style="color:var(--bad)"><span class="ri" style="color:var(--bad)">${I.out}</span><div><b>Выйти</b></div></button>`;
+  if(S.sheet==='vars'){const c=C.find(x=>x.id===S.comp);return `<h4>Вариант</h4>${c.v.map((x,k)=>`<button class="row" data-vk="${k}"><span class="ri" style="background:var(--stage);overflow:hidden"><span style="zoom:.28">${P[x[1]]}</span></span><div><b>${esc(x[0])}</b></div>${k===S.vk?'<span class="dot" style="background:var(--ok)"></span>':''}</button>`).join('')}`}
+  if(S.sheet==='code'){const c=C.find(x=>x.id===S.comp);return `<h4>Код · ${S.plat}</h4><div class="code">${S.plat==='Dart'?`<span class="t">AppButton</span>(\n  label: <span class="s">'Сохранить'</span>,\n  onTap: () {},\n)`:`<span class="k">&lt;button</span> class=<span class="s">"btn"</span><span class="k">&gt;</span>\n  Сохранить\n<span class="k">&lt;/button&gt;</span>`}</div><div class="view" style="padding:12px 0 0"><div class="seg">${['HTML','Dart'].map(p=>`<button class="${S.plat===p?'on':''}" data-plat="${p}">${p}</button>`).join('')}</div><span class="sp"></span><button class="p-btn" style="height:34px;font-size:13px" data-toast="Скопировано">Копировать</button></div>`}
+  if(S.sheet==='mver'){const m=MK.find(x=>x.id===S.mk);return `<h4>Версии</h4>${m.v.map((v,k)=>`<button class="row" data-mv="${k}"><span class="ri">${m.v.length-k}</span><div><b>${esc(v)}</b><small>${k===0?'последняя':'раньше'}</small></div>${k===S.mv?'<span class="dot" style="background:var(--ok)"></span>':''}</button>`).join('')}`}
+  if(S.sheet==='mkinfo'){const m=MK.find(x=>x.id===S.mk);return `<h4>${esc(m.t)}</h4><p class="ab">${esc(m.ab)}</p><div class="lb">Статус</div><div class="sts">${['run','ok','no'].map(k=>`<button class="${m.st===k?'on st-'+k:''}" data-st="${k}">${STN[k]}</button>`).join('')}</div><div class="lb">Заметка для агента</div><textarea class="note" placeholder="Что поправить — агент прочитает вместе с макетом"></textarea><div class="lb">Файлы</div><div class="fl">mockups/${m.id}/ · index.html · info.json${m.v.length>1?' · versions/':''}</div><button class="row" data-tab="chat"><span class="ri">${I.chat}</span><div><b>Обсудить в чате</b></div></button>`}
+  if(S.sheet==='hist')return `<h4>Чаты</h4><button class="row" data-newchat><span class="ri">${I.plus}</span><div><b>Новый чат</b></div></button>${HIST.map(x=>`<button class="row" data-q="${esc(x[0])}"><span class="ri">${I.chat}</span><div><b>${esc(x[0])}</b><small>${esc(x[1])}</small></div></button>`).join('')}`;
+  return '';
+}
+function mkPage(){
+  const m=MK.find(x=>x.id===S.mk);
+  return `<div class="mk"><div class="mkv"><div class="fr ${S.dv}"><div class="fh">${esc(m.t)}</div><div class="fs"><i></i><i></i><i></i></div><div class="fc">${P[m.p]}</div></div></div>
+  <div class="mkb"><button class="dd" data-sheet="mver"><b>${esc(m.v[S.mv])}</b><small>${S.mv+1}/${m.v.length}</small>${I.chev}</button><div class="seg dev3">${['pc','tb','ph'].map(d=>`<button class="${S.dv===d?'on':''}" data-dv="${d}" title="${{pc:'Компьютер',tb:'Планшет',ph:'Телефон'}[d]}">${DV[d]}</button>`).join('')}</div><button class="icb" style="width:38px;height:38px" data-sheet="mkinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div></div>`;
+}
+function render(keep){
+  const body=S.mk?'':S.comp?comp():S.tab==='chat'?(V==='b'?chatB():V==='c'?chatC():chat()):S.tab==='lib'?lib():plain();
+  app.className='app'+(S.light?' light':'')+(S.sheet?' open':'');
+  app.innerHTML=`${hd()}${S.mk?mkPage():`<div class="bd" id="bd">${body}</div>`}${S.comp||S.mk?'':tb()}<div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>${sheet()}</div><div class="toast" id="toast"></div>`;
+  const f=document.getElementById('feed');if(f)f.scrollTop=f.scrollHeight;
+  const q=document.getElementById('q');if(q&&keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
+}
+let tt;function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1400)}
+function send(){const q=S.q.trim();if(!q&&!S.files)return;S.msgs.push({me:q||'Фото'});const make=/созда|сдела|нов|добав/i.test(q)||S.files;S.msgs.push({res:make?[]:hits(q)});S.q='';S.files=0;render()}
+app.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render(true)}});
+app.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+app.addEventListener('click',e=>{const d=e.target.closest('button,[data-close]');if(!d)return;const ds=d.dataset;
+  if('close' in ds){S.sheet=null;render();return}
+  if(ds.tab){S.tab=ds.tab;S.comp=null;S.mk=null;S.sheet=null;render();return}
+  if(ds.comp){S.comp=ds.comp;S.vk=0;S.sheet=null;S.q='';render();document.getElementById('bd').scrollTop=0;return}
+  if(ds.mk){S.mk=ds.mk;S.mv=0;S.dv='ph';render();return}
+  if(ds.dv){S.dv=ds.dv;render();return}
+  if(ds.mv){S.mv=+ds.mv;S.sheet=null;render();return}
+  if(ds.st){MK.find(x=>x.id===S.mk).st=ds.st;render();return}
+  if('back' in ds){S.comp=null;S.mk=null;render();return}
+  if(ds.f){S.f=ds.f;render();return}
+  if(ds.plat){S.plat=ds.plat;render();return}
+  if('light' in ds){S.light=!S.light;render();return}
+  if(ds.vk){S.vk=+ds.vk;S.sheet=null;render();return}
+  if(ds.sheet){S.sheet=ds.sheet;render();return}
+  if(ds.acc){S.acc=ds.acc;S.sheet=null;render();toast('Аккаунт: '+ds.acc);return}
+  if('addacc' in ds){const n='work'+(S.accs.length);S.accs.push(n);render();toast('Добавлен '+n);return}
+  if('att' in ds){S.files=Math.min(3,S.files+1);render();return}
+  if('send' in ds){send();return}
+  if('newchat' in ds){S.msgs=[];S.q='';S.sheet=null;render();return}
+  if(ds.q){S.sheet=null;S.q=ds.q;send();return}
+  if(ds.toast){toast(ds.toast)}
+});
+render();
+</script>
+</body>
+</html>
