@@ -1,0 +1,33 @@
+/* Ползунок уровня. Значок: data-icon="fill" | "line" | "spark". Последний уровень — «Галактика». */
+.lvl{width:300px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:14px 16px 12px;user-select:none;-webkit-user-select:none;font-family:var(--font-family);color:var(--ink)}
+.lvl__head{display:flex;align-items:center;gap:8px;font-size:15px}
+.lvl__head span{color:var(--mut)}
+.lvl__head b{font-weight:600;transition:color var(--motion-normal)}
+.lvl.is-top .lvl__head b{color:var(--info)}
+.lvl__q{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);display:grid;place-items:center;font:700 12px var(--font-family);background:none;cursor:pointer;padding:0}
+.lvl__ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 8px}
+.lvl__track{position:relative;height:24px;border-radius:var(--radius-pill);background:var(--card2);cursor:pointer;touch-action:none;outline:none}
+.lvl__track:focus-visible{box-shadow:0 0 0 2px var(--plan)}
+.lvl__fill{position:absolute;inset:0 auto 0 0;border-radius:var(--radius-pill);background:linear-gradient(90deg,color-mix(in srgb,var(--plan) 8%,transparent),color-mix(in srgb,var(--plan) 55%,transparent));transition:width var(--motion-normal) var(--motion-curve)}
+.lvl__fill canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-pill);opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__fill{background:none}
+.lvl.is-top .lvl__fill canvas{opacity:1}
+.lvl__dot,.lvl__rec{position:absolute;top:50%;background:var(--mut);transition:opacity .2s}
+.lvl__dot{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;opacity:.6}
+.lvl__rec{width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:2px}
+.lvl.is-top .lvl__dot,.lvl.is-top .lvl__rec{opacity:0}
+.lvl__thumb{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;color:var(--plan);transition:left var(--motion-normal) var(--motion-curve),color .2s;pointer-events:none}
+.lvl.drag .lvl__fill,.lvl.drag .lvl__thumb{transition:none}
+.lvl__ic{position:relative;z-index:1;display:grid;place-items:center}
+.lvl__ic svg{width:24px;height:24px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--plan) 70%,transparent))}
+.lvl.is-top .lvl__thumb{color:var(--info)}
+.lvl.is-top .lvl__ic svg{filter:drop-shadow(0 0 8px var(--info))}
+.lvl__rays{position:absolute;inset:-18px;opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__rays{opacity:1;animation:lvl-spin 9s linear infinite}
+.lvl__rays i{position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:var(--info);box-shadow:0 0 4px var(--info)}
+.lvl.burst .lvl__thumb{animation:lvl-pop .45s var(--motion-curve)}
+.lvl__foot{position:relative;height:20px;margin-top:6px;font-size:13px;color:var(--mut)}
+.lvl__foot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@keyframes lvl-spin{to{transform:rotate(360deg)}}
+@keyframes lvl-pop{30%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.lvl__rays{animation:none!important}}
