@@ -211,8 +211,8 @@ svg{width:20px;height:20px;flex:none}
 .selb{flex:none;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .selb button{flex:1;height:42px;border-radius:14px;font-weight:600;background:var(--card)}
 .selb .del{background:var(--bad);color:#fff}.selb .del:disabled{opacity:.4}
-.ctx{position:absolute;z-index:9;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px;min-width:170px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
-.ctx button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:10px;font-weight:500}
+.ctx{position:absolute;z-index:9;right:12px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:0;width:210px;box-shadow:0 14px 40px rgba(0,0,0,.5);overflow:hidden}.ctx button+button{border-top:1px solid var(--line)}.ci.hl{background:var(--card2)}.ren{flex:1;min-width:0;background:var(--stage);border:1px solid var(--line);border-radius:9px;color:var(--ink);font:inherit;font-size:15px;padding:6px 9px;outline:0}
+.ctx button{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;font-weight:500;font-size:15px;text-align:left}
 .ctx button:active{background:var(--card)}.ctx .red{color:var(--bad)}.ctx svg{width:18px;height:18px}
 .edge{position:absolute;left:0;top:52px;bottom:0;width:18px;z-index:4}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
@@ -220,7 +220,7 @@ svg{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
-<div class="side"><h1>A · Мессенджер</h1><p>Слева значок ☰ (или свайп от левого края) — панель чатов: поиск, группы по датам, выбор нескольких и удаление, долгое нажатие — закрепить или удалить, снизу аккаунт. Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа значок «чат с плюсом» — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
+<div class="side"><h1>A · Мессенджер</h1><p>Слева значок ☰ (или свайп от левого края) — панель чатов: поиск, группы по датам, выбор нескольких и удаление, долгое нажатие — переименовать, закрепить, выбрать несколько или удалить, снизу аккаунт. Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа значок «чат с плюсом» — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
 <div class="dev"><div class="app" id="app"></div></div>
 <script>
 const I={
@@ -269,15 +269,16 @@ const WAVE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 
 const MENU='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h16M4 15h8"/></svg>';
 const SELI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><path d="M11 7h9M11 17h9"/></svg>';
+const RENI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 20h7"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
 const PINI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5M9 3h6l-1 6 3 3v2H7v-2l3-3Z"/></svg>';
 const TRI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 const OKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>';
 let CHATS=[['кнопки','Сегодня'],['создай карточку профиля','Сегодня'],['тёмная тема для полей','Вчера'],['поле ввода с ошибкой','Вчера'],['экран настроек по фото','7 дней'],['список задач с чипами','7 дней'],['цвета для светлой темы','7 дней'],['анимация ползунка','30 дней'],['шапка карточки','30 дней'],['оболочка приложения','30 дней']].map((x,k)=>({id:k,t:x[0],g:x[1],pin:false}));
-const D={open:false,sel:null,ctx:null,q:'',cur:null};
+const D={ren:null,open:false,sel:null,ctx:null,q:'',cur:null};
 function drawerHtml(){
   const q=D.q.toLowerCase();const list=CHATS.filter(c=>!q||c.t.toLowerCase().includes(q));
   const groups=[['Закреплённые',list.filter(c=>c.pin)],...['Сегодня','Вчера','7 дней','30 дней'].map(g=>[g,list.filter(c=>!c.pin&&c.g===g)])].filter(g=>g[1].length);
-  const item=c=>`<button class="ci${D.cur===c.id?' on':''}" data-ci="${c.id}">${D.sel?`<span class="ck${D.sel.has(c.id)?' on':''}" style="flex:none">${D.sel.has(c.id)?OKI:''}</span>`:''}<span>${esc(c.t)}</span>${c.pin&&!D.sel?`<i class="pin">${PINI}</i>`:''}</button>`;
+  const item=c=>D.ren===c.id?`<form class="ci" data-renf="${c.id}"><input class="ren" id="ren" value="${esc(c.t)}"></form>`:`<button class="ci${D.cur===c.id?' on':''}${D.ctx===c.id?' hl':''}" data-ci="${c.id}">${D.sel?`<span class="ck${D.sel.has(c.id)?' on':''}" style="flex:none">${D.sel.has(c.id)?OKI:''}</span>`:''}<span>${esc(c.t)}</span>${c.pin&&!D.sel?`<i class="pin">${PINI}</i>`:''}</button>`;
   return `<div class="dscrim" data-dclose></div><aside class="drw" id="drw">
    <label class="dsr">${I.search}<input id="dq" placeholder="Поиск в чатах…" value="${esc(D.q)}"></label>
    <div class="dl">${groups.length?groups.map((g,k)=>`<div class="dg"><span>${g[0]}</span>${k===0&&!D.sel?`<button class="ib" data-selmode title="Выбрать чаты">${SELI}</button>`:''}</div>${g[1].map(item).join('')}`).join(''):'<div class="dg">Ничего не нашлось</div>'}</div>
@@ -286,7 +287,7 @@ function drawerHtml(){
    ${D.ctx!==null?ctxHtml():''}</aside>`;
 }
 function ctxHtml(){const c=CHATS.find(x=>x.id===D.ctx);const el=document.querySelector(`[data-ci="${D.ctx}"]`);const top=D.ctxY||120;
-  return `<div class="ctx" style="left:40px;top:${top}px"><button data-pin="${c.id}">${PINI}${c.pin?'Открепить':'Закрепить'}</button><button class="red" data-cdel="${c.id}">${TRI}Удалить</button></div>`}
+  return `<div class="ctx" style="top:${top}px"><button data-ren="${c.id}">${RENI}Переименовать</button><button data-pin="${c.id}">${PINI}${c.pin?'Открепить':'Закрепить'}</button><button data-selfrom="${c.id}">${SELI}Выбрать несколько</button><button class="red" data-cdel="${c.id}">${TRI}Удалить</button></div>`}
 const MK=[{id:'level-slider',t:'Ползунок уровня',st:'ok',p:'lvl',ab:'Ползунок из 6 уровней: значок-мозг, заливка, точки, отметка «Рекомендуем». Последний уровень «Галактика» с мерцающими пикселями.',v:['Новый значок: контур, заливка, искра','Первая версия']},{id:'navigation',t:'Навигация: чат',st:'run',p:'shell',ab:'Сверху Чат, Компоненты, Макеты, Проекты, Правила; справа аккаунт.',v:['Чат отдельным разделом','Поле внизу','Аккаунт справа','Первая версия','Пастель','Плитки','Свечение','Цвета внутри','Самая первая']},{id:'card-head',t:'Шапка карточки',st:'ok',p:'chips',ab:'Варианты в шапке не вылезают: список при 5+, иконка «Код».',v:['Первая версия']},{id:'screens',t:'Экраны задач',st:'ok',p:'phone',ab:'5 экранов задач HTML+Dart.',v:['Первая версия']},{id:'mobile',t:'Студия на телефоне',st:'run',p:'tg',ab:'Отдельный вид для APK.',v:['Экран макета','Первая версия']}];
 const STN={ok:'Одобрен',run:'Обсуждаем',no:'Отклонён'};
 const DV={pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'};
@@ -386,7 +387,9 @@ function send(){const q=S.q.trim();if(!q&&!S.files)return;S.msgs.push({me:q||'Ф
 app.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render(true)}});
 app.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 app.addEventListener('click',e=>{if(LP){LP=false;return}const d=e.target.closest('button,[data-close],[data-dclose]');if(!d){if(D.ctx!==null){D.ctx=null;render()}return}const ds=d.dataset;
-  if(D.ctx!==null&&!ds.pin&&!ds.cdel){D.ctx=null;render();return}
+  if(D.ctx!==null&&!ds.pin&&!ds.cdel&&!ds.ren&&!ds.selfrom){D.ctx=null;render();return}
+  if(ds.ren){D.ren=+ds.ren;D.ctx=null;render();const r=document.getElementById('ren');r.focus();r.select();return}
+  if(ds.selfrom){D.sel=new Set([+ds.selfrom]);D.ctx=null;render();return}
   if('dopen' in ds){D.open=true;render();return}
   if('dclose' in ds){D.open=false;D.sel=null;render();return}
   if('selmode' in ds){D.sel=new Set();render();return}
@@ -418,13 +421,15 @@ app.addEventListener('click',e=>{if(LP){LP=false;return}const d=e.target.closest
 });
 // долгое нажатие — меню чата; свайп от левого края — панель
 let LP=false,lpT=null;
-app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ci]');if(!b||D.sel)return;lpT=setTimeout(()=>{LP=true;D.ctx=+b.dataset.ci;const r=b.getBoundingClientRect(),a=document.getElementById('drw').getBoundingClientRect();D.ctxY=Math.min(r.bottom-a.top+4,a.height-130);render();if(navigator.vibrate)navigator.vibrate(15)},450)});
+app.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-ci]');if(!b||D.sel)return;lpT=setTimeout(()=>{LP=true;D.ctx=+b.dataset.ci;const r=b.getBoundingClientRect(),a=document.getElementById('drw').getBoundingClientRect();D.ctxY=Math.min(r.bottom-a.top+4,a.height-270);render();if(navigator.vibrate)navigator.vibrate(15)},450)});
 ['pointerup','pointercancel','pointermove'].forEach(t=>app.addEventListener(t,e=>{if(t!=='pointermove'||Math.abs(e.movementY)>3)clearTimeout(lpT);if(t==='pointerup'&&LP)setTimeout(()=>{LP=false},60)}));
 app.addEventListener('contextmenu',e=>{if(e.target.closest('[data-ci]'))e.preventDefault()});
 let sx=null;
 app.addEventListener('touchstart',e=>{const x=e.touches[0].clientX-app.getBoundingClientRect().left;sx=(!D.open&&x<28&&S.tab==='chat'&&!S.comp)||D.open?e.touches[0].clientX:null},{passive:true});
 app.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(!D.open&&dx>50){D.open=true;render()}else if(D.open&&dx<-50){D.open=false;D.sel=null;render()}sx=null});
 app.addEventListener('input',e=>{if(e.target.id==='dq'){D.q=e.target.value;render();const q=document.getElementById('dq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}});
+app.addEventListener('submit',e=>{const f=e.target.closest('[data-renf]');if(!f)return;e.preventDefault();const v=f.querySelector('input').value.trim();if(v)CHATS.find(x=>x.id===+f.dataset.renf).t=v;D.ren=null;render();toast('Переименовано')});
+app.addEventListener('focusout',e=>{if(e.target.id==='ren'&&D.ren!==null){setTimeout(()=>{if(D.ren!==null){const v=e.target.value.trim();if(v)CHATS.find(x=>x.id===D.ren).t=v;D.ren=null;render()}},0)}});
 render();
 </script>
 </body>
