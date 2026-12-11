@@ -55,7 +55,27 @@ button,input,select{font:inherit;color:inherit}
 .ch .sp{margin-left:auto}
 .ch .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch.multi{padding-left:8px}
-.vs{display:flex;padding:3px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.vs{display:flex;padding:3px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;flex:0 1 auto;max-width:100%}
+.vw{position:relative;flex:0 1 auto;display:flex;align-items:center;min-width:0}
+.vf{position:absolute;top:1px;bottom:1px;width:44px;display:flex;align-items:center;pointer-events:none;opacity:0;transition:opacity .15s}
+.vf.l{left:1px;justify-content:flex-start;border-radius:999px 0 0 999px;background:linear-gradient(270deg,transparent,var(--card2) 60%)}
+.vf.r{right:1px;justify-content:flex-end;border-radius:0 999px 999px 0;background:linear-gradient(90deg,transparent,var(--card2) 60%)}
+.vf.show{opacity:1;pointer-events:auto}
+.vf button{width:26px;height:26px;margin:0 3px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.vf .ic{width:14px;height:14px}
+.vddb{display:flex;align-items:center;gap:8px;height:34px;max-width:100%;padding:0 10px 0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-weight:600;font-size:13.5px;white-space:nowrap;cursor:pointer;min-width:0}
+.vddb span{overflow:hidden;text-overflow:ellipsis}.vddb em{font-style:normal;color:var(--mut);font-weight:500;font-size:12.5px}
+.vddb .ic{width:15px;height:15px;color:var(--mut);transition:transform .18s}.vddb.open .ic{transform:rotate(180deg)}
+#vmenu{position:fixed;z-index:60;min-width:200px;max-height:60vh;overflow:auto;padding:5px;border-radius:16px;border:1px solid var(--line);background:var(--card2);box-shadow:0 14px 40px #000a;display:grid;gap:1px}
+#vmenu button{display:flex;align-items:center;gap:8px;text-align:left;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}
+#vmenu button:hover,#vmenu button:focus-visible{background:#ffffff0d}
+#vmenu button.on::after{content:"";margin-left:auto;padding-left:0;width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.card{position:relative}
+.sdot{position:absolute;top:58px;right:10px;z-index:4;width:22px;height:22px;border-radius:50%;border:0;background:none;padding:0;display:grid;place-items:center;cursor:help}
+.sdot i{width:9px;height:9px;border-radius:50%;background:var(--run);box-shadow:0 0 0 4px color-mix(in srgb,var(--run) 15%,transparent);animation:sdot 1.6s ease-in-out infinite}
+@keyframes sdot{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--run) 7%,transparent)}}
+.sdot span{position:absolute;right:0;top:26px;white-space:nowrap;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:10px;background:var(--card2);border:1px solid var(--line);color:var(--ink);opacity:0;pointer-events:none;transform:translateY(-3px);transition:.15s}
+.sdot:hover span,.sdot:focus span{opacity:1;transform:none}
 .vs::-webkit-scrollbar{display:none}
 .vs button{flex:none;height:28px;padding:0 11px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .18s cubic-bezier(.2,.9,.3,1.1),color .18s}
 .vs button:hover:not(.on){color:var(--ink)}

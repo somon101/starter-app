@@ -14,7 +14,7 @@ const IC = {
   sync: '<path d="M20 11a8 8 0 0 0-14-5l-2 2M4 13a8 8 0 0 0 14 5l2-2M4 4v4h4M20 20v-4h-4"/>', up: '<path d="M12 19V5M6 11l6-6 6 6"/>', open: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
   code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>', help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
   mock: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 9v11"/>', chev: '<path d="M6 9l6 6 6-6"/>', chevu: '<path d="M6 15l6-6 6 6"/>',
-  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', back: '<path d="M15 5l-7 7 7 7"/>', pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16v4z"/>', back: '<path d="M15 5l-7 7 7 7"/>', fwd: '<path d="M9 5l7 7-7 7"/>', pc: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
   tablet: '<rect x="4" y="3" width="16" height="18" rx="2"/>', phone: '<rect x="7" y="2" width="10" height="20" rx="2.5"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', newc: '<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M12 8v8M8 12h8"/>',
 };
 document.head.insertAdjacentHTML('beforeend', '<style>' + Object.entries(IC).map(([k, p]) =>
@@ -114,12 +114,14 @@ function cardHtml(c, v, k) {
   const tabs = tabsOf(c, v);
   const cur = tabs.find((x) => x[0] === t) || tabs[0];
   const multi = c.variants.length > 1;
-  const title = multi
-    ? `<div class="vs" role="tablist">${c.variants.map((x, i) => `<button role="tab" data-vsel="${esc(c.id)}" data-k="${i}" class="${i === k ? 'on' : ''}" aria-selected="${i === k}">${esc(x.name)}</button>`).join('')}</div>`
-    : `<span class="nm">${esc(v.name)}</span>`;
-  const head = `<div class="ch${multi ? ' multi' : ''}">${title}${S.plat === 'dart' && flutterState(c) === 'stale' ? '<span class="tag mod">устарело</span>' : ''}<span class="sp"></span>
+  const many = c.variants.length >= 5;
+  const title = !multi ? `<span class="nm">${esc(v.name)}</span>`
+    : many ? `<button class="vddb" data-vdd="${esc(c.id)}" aria-haspopup="listbox" aria-label="Вариант"><span>${esc(v.name)}</span><em>${k + 1} из ${c.variants.length}</em>${ic('chev')}</button>`
+    : `<div class="vw"><div class="vs" role="tablist">${c.variants.map((x, i) => `<button role="tab" data-vsel="${esc(c.id)}" data-k="${i}" class="${i === k ? 'on' : ''}" aria-selected="${i === k}">${esc(x.name)}</button>`).join('')}</div><span class="vf l"><button data-vscroll="-1" aria-label="Назад">${ic('back')}</button></span><span class="vf r"><button data-vscroll="1" aria-label="Дальше">${ic('fwd')}</button></span></div>`;
+  const stale = S.plat === 'dart' && flutterState(c) === 'stale' && !t;
+  const head = `<div class="ch${multi ? ' multi' : ''}">${title}<span class="sp"></span>
     ${t ? `${cur[1] != null ? `<button class="icb" data-copy="${key}" title="Копировать" aria-label="Копировать">${ic('copy')}</button>` : ''}<button class="icb" data-close="${key}" title="Закрыть" aria-label="Закрыть">${ic('x')}</button>`
-      : `<button class="pill sm" data-code="${key}">${ic('code')}Код</button>`}</div>`;
+      : `<button class="icb" data-code="${key}" title="Код" aria-label="Код">${ic('code')}</button>`}</div>${stale ? '<button class="sdot" title="Flutter-превью обновляется" aria-label="Flutter-превью обновляется"><i></i><span>Flutter-превью обновляется</span></button>' : ''}`;
   const back = t ? `<div class="back" style="height:${stageH(c)}px"><div class="tabs">${tabs.map((x) => `<button data-tab="${key}" data-t="${esc(x[0])}" class="${x[0] === cur[0] ? 'on' : ''}">${esc(x[0])}</button>`).join('')}</div>
     <div class="pane">${cur[1] == null ? infoHtml(c) : `<pre><code>${hl(cur[1], cur[2])}</code></pre>`}</div></div>` : '';
   return `<div class="card${c.wide ? ' wide' : ''}${c.phone ? ' phone' : ''}" data-card="${key}">${head}${back}<div class="stagebox" data-k="${k}"${t ? ' hidden' : ''}></div></div>`;
@@ -200,6 +202,37 @@ function switchVariant(id, k) {
   if (window.StudioFlutter && window.StudioFlutter.sweep) window.StudioFlutter.sweep();
   const b = nc.querySelector(`[data-vsel][data-k="${k}"]`);
   if (b) b.focus({ preventScroll: true });
+}
+
+// полоска вариантов: затемнение края и стрелки, выбранный — по центру
+function vfade(sc) {
+  const w = sc.parentElement;
+  w.querySelector('.vf.l').classList.toggle('show', sc.scrollLeft > 2);
+  w.querySelector('.vf.r').classList.toggle('show', sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 2);
+}
+function vinit() {
+  document.querySelectorAll('.vw > .vs:not([data-ok])').forEach((sc) => {
+    sc.dataset.ok = '1';
+    const on = sc.querySelector('.on');
+    if (on) sc.scrollLeft = Math.max(0, on.offsetLeft - sc.clientWidth / 2 + on.offsetWidth / 2);
+    vfade(sc);
+  });
+}
+new MutationObserver(() => requestAnimationFrame(vinit)).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('scroll', (e) => { if (e.target.matches && e.target.matches('.vw > .vs')) vfade(e.target); if (!(e.target.closest && e.target.closest('#vmenu'))) closeVMenu(); }, true);
+addEventListener('resize', () => { document.querySelectorAll('.vw > .vs').forEach(vfade); closeVMenu(); });
+function closeVMenu() { const m = document.getElementById('vmenu'); if (m) m.remove(); document.querySelectorAll('.vddb.open').forEach((b) => b.classList.remove('open')); }
+function openVMenu(b) {
+  const id = b.dataset.vdd, c = comp(id); if (!c) return;
+  const k = S.vsel[id] || 0, r = b.getBoundingClientRect();
+  closeVMenu(); b.classList.add('open');
+  const m = document.createElement('div'); m.id = 'vmenu'; m.setAttribute('role', 'listbox');
+  m.innerHTML = c.variants.map((x, i) => `<button role="option" data-vsel="${esc(id)}" data-k="${i}" class="${i === k ? 'on' : ''}" aria-selected="${i === k}">${esc(x.name)}</button>`).join('');
+  document.body.append(m);
+  const h = m.offsetHeight, below = innerHeight - r.bottom - 8;
+  m.style.left = Math.min(r.left, innerWidth - m.offsetWidth - 8) + 'px';
+  m.style.top = (below >= h || below > r.top ? r.bottom + 6 : r.top - h - 6) + 'px';
+  const on = m.querySelector('.on'); if (on) on.focus({ preventScroll: true });
 }
 
 // ---------- страницы ----------
@@ -659,7 +692,10 @@ document.addEventListener('click', async (e) => {
   if ((el = q('[data-go]'))) { S.page = el.dataset.go; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
   if ((el = q('[data-plat]'))) { S.plat = el.dataset.plat; setPref('plat', S.plat); render(); return; }
   if ((el = q('[data-pv]'))) { S.pv = el.dataset.pv; setPref('pv', S.pv); render(); return; }
-  if ((el = q('[data-vsel]'))) { switchVariant(el.dataset.vsel, +el.dataset.k); return; }
+  if ((el = q('[data-vdd]'))) { if (el.classList.contains('open')) closeVMenu(); else openVMenu(el); return; }
+  if ((el = q('[data-vscroll]'))) { const sc = el.closest('.vw').querySelector('.vs'); sc.scrollBy({ left: +el.dataset.vscroll * sc.clientWidth * 0.7, behavior: 'smooth' }); return; }
+  if ((el = q('[data-vsel]'))) { closeVMenu(); switchVariant(el.dataset.vsel, +el.dataset.k); const nb = document.querySelector(`[data-vdd="${CSS.escape(el.dataset.vsel)}"]`); if (nb) nb.focus({ preventScroll: true }); return; }
+  if (document.getElementById('vmenu')) closeVMenu();
   if ((el = q('[data-code]'))) { S.open[el.dataset.code] = 'Описание'; redrawCard(el.dataset.code); return; }
   if ((el = q('[data-close]'))) { delete S.open[el.dataset.close]; redrawCard(el.dataset.close); return; }
   if ((el = q('[data-tab]'))) { S.open[el.dataset.tab] = el.dataset.t; redrawCard(el.dataset.tab); return; }
@@ -760,6 +796,7 @@ document.addEventListener('submit', async (e) => {
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; }
   if (e.key !== 'Escape') return;
+  if (document.getElementById('vmenu')) { closeVMenu(); return; }
   if (document.getElementById('tcm')) { closeTokCode(); return; }
   if (S.ask) { S.ask = null; render(); return; }
   if ($('helpbox')) { closeHelp(); return; }
