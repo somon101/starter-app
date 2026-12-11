@@ -854,7 +854,7 @@ document.addEventListener('click', async (e) => {
   if (ACCT.open && !q('.am')) { ACCT.open = false; $('acc').innerHTML = accHtml(); if (!q('[data-go]')) return; }
   if (ACCT.open && q('[data-go]')) ACCT.open = false;
   if ((el = q('[data-cf]'))) { CAT.f = el.dataset.cf; if (S.page !== 'lib') { S.page = 'lib'; setPref('page', 'lib'); } render(); $('main').scrollTop = 0; return; }
-  if ((el = q('[data-go]'))) { S.page = el.dataset.go; if (S.page === 'lib' && !el.dataset.cf && el.closest('.tbar,.sheet')) CAT.f = 'all'; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
+  if ((el = q('[data-go]'))) { $('sheet').hidden = true; S.page = el.dataset.go; if (S.page === 'lib' && !el.dataset.cf && el.closest('.tbar,.sheet')) CAT.f = 'all'; setPref('page', S.page); render(); $('main').scrollTop = 0; return; }
   if (q('[data-chatt]')) { $('chfile').click(); return; }
   if ((el = q('[data-chrm]'))) { CH.files.splice(+el.dataset.chrm, 1); render(); return; }
   if (q('[data-chsend]')) { chatSend(); return; }
@@ -965,17 +965,31 @@ document.addEventListener('submit', async (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.rh')) { e.preventDefault(); e.target.click(); return; }
-  if (e.key !== 'Escape') return;
-  if (ACCT.open) { ACCT.open = false; $('acc').innerHTML = accHtml(); return; }
-  if (!$('sheet').hidden) { $('sheet').hidden = true; return; }
-  if (document.getElementById('vmenu')) { closeVMenu(); return; }
-  if (document.getElementById('tcm')) { closeTokCode(); return; }
-  if (S.ask) { S.ask = null; render(); return; }
-  if ($('helpbox')) { closeHelp(); return; }
-  if (MK.open) { MK.open = null; closeLayer(); render(); return; }
-  if (R.draft && $('layer').innerHTML) { R.draft = null; S.busy = false; }
-  closeLayer();
+  if (e.key === 'Escape') escClose();
 });
+// Закрывает верхнее открытое окно/меню; true — если что-то было открыто
+function escClose() {
+  if (ACCT.open) { ACCT.open = false; $('acc').innerHTML = accHtml(); return true; }
+  if (!$('sheet').hidden) { $('sheet').hidden = true; return true; }
+  if (document.getElementById('vmenu')) { closeVMenu(); return true; }
+  if (document.getElementById('tcm')) { closeTokCode(); return true; }
+  if (S.ask) { S.ask = null; render(); return true; }
+  if ($('helpbox')) { closeHelp(); return true; }
+  if (MK.open) { MK.open = null; closeLayer(); render(); return true; }
+  const had = !!$('layer').innerHTML;
+  if (R.draft && had) { R.draft = null; S.busy = false; }
+  closeLayer();
+  return had;
+}
+// Кнопка «Назад» на телефоне: окно → раздел → Чат → выход (false)
+window.studioBack = () => {
+  if (escClose()) return true;
+  const up = area(S.page) !== S.page ? area(S.page) : S.page === 'lib' && CAT.f !== 'all' ? 'lib' : S.page !== 'chat' ? 'chat' : null;
+  if (!up) return false;
+  if (up === 'lib') CAT.f = 'all';
+  S.page = up; setPref('page', up); render(); $('main').scrollTop = 0;
+  return true;
+};
 
 if (desk) {
   // агент поменял файлы в папке — перечитываем сразу (редактор нового компонента не трогаем)
