@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Переключатель вариантов (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+}
+
+/* Сообщение снизу. Нужен tokens.css */
+.toast { position: fixed; left: 50%; bottom: 24px; z-index: 100; translate: -50% 0; padding: 10px 18px; border-radius: var(--radius-pill);
+  background: var(--ink); color: var(--bg); font: 600 14px var(--font-family); white-space: nowrap;
+  animation: toast-in var(--motion-normal) var(--motion-curve); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* Ползунок уровня. Значок: data-icon="fill" | "line" | "spark". Последний уровень — «Галактика». */
+.lvl{width:300px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:14px 16px 12px;user-select:none;-webkit-user-select:none;font-family:var(--font-family);color:var(--ink)}
+.lvl__head{display:flex;align-items:center;gap:8px;font-size:15px}
+.lvl__head span{color:var(--mut)}
+.lvl__head b{font-weight:600;transition:color var(--motion-normal)}
+.lvl.is-top .lvl__head b{color:var(--info)}
+.lvl__q{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);color:var(--mut);display:grid;place-items:center;font:700 12px var(--font-family);background:none;cursor:pointer;padding:0}
+.lvl__ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin:14px 0 8px}
+.lvl__track{position:relative;height:24px;border-radius:var(--radius-pill);background:var(--card2);cursor:pointer;touch-action:none;outline:none}
+.lvl__track:focus-visible{box-shadow:0 0 0 2px var(--plan)}
+.lvl__fill{position:absolute;inset:0 auto 0 0;border-radius:var(--radius-pill);background:linear-gradient(90deg,color-mix(in srgb,var(--plan) 8%,transparent),color-mix(in srgb,var(--plan) 55%,transparent));transition:width var(--motion-normal) var(--motion-curve)}
+.lvl__fill canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:var(--radius-pill);opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__fill{background:none}
+.lvl.is-top .lvl__fill canvas{opacity:1}
+.lvl__dot,.lvl__rec{position:absolute;top:50%;background:var(--mut);transition:opacity .2s}
+.lvl__dot{width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;opacity:.6}
+.lvl__rec{width:2px;height:10px;margin:-5px 0 0 -1px;border-radius:2px}
+.lvl.is-top .lvl__dot,.lvl.is-top .lvl__rec{opacity:0}
+.lvl__thumb{position:absolute;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;display:grid;place-items:center;color:var(--plan);transition:left var(--motion-normal) var(--motion-curve),color .2s;pointer-events:none}
+.lvl.drag .lvl__fill,.lvl.drag .lvl__thumb{transition:none}
+.lvl__ic{position:relative;z-index:1;display:grid;place-items:center}
+.lvl__ic svg{width:24px;height:24px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--plan) 70%,transparent))}
+.lvl.is-top .lvl__thumb{color:var(--info)}
+.lvl.is-top .lvl__ic svg{filter:drop-shadow(0 0 8px var(--info))}
+.lvl__rays{position:absolute;inset:-18px;opacity:0;transition:opacity .25s}
+.lvl.is-top .lvl__rays{opacity:1;animation:lvl-spin 9s linear infinite}
+.lvl__rays i{position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;background:var(--info);box-shadow:0 0 4px var(--info)}
+.lvl.burst .lvl__thumb{animation:lvl-pop .45s var(--motion-curve)}
+.lvl__foot{position:relative;height:20px;margin-top:6px;font-size:13px;color:var(--mut)}
+.lvl__foot span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+@keyframes lvl-spin{to{transform:rotate(360deg)}}
+@keyframes lvl-pop{30%{transform:scale(1.35)}}
+@media (prefers-reduced-motion:reduce){.lvl__rays{animation:none!important}}
+
+/* Окно кода: три точки, имя файла, «Копировать всё», номера строк, подсветка. */
+.codewin{display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-menu);overflow:hidden;font-family:var(--font-family)}
+.codewin__bar{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.codewin__dots{display:flex;gap:7px}
+.codewin__dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.codewin__dots i:nth-child(2){background:#FEBC2E}
+.codewin__dots i:nth-child(3){background:#28C840}
+.codewin__file{height:32px;display:inline-flex;align-items:center;padding:0 12px;margin-left:6px;border-radius:var(--radius-pill);background:var(--card2);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codewin__sp{flex:1}
+.codewin__copy{height:32px;padding:0 12px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap;transition:transform var(--motion-fast) var(--motion-curve)}
+.codewin__copy:active{transform:scale(.95)}
+.codewin__close{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.codewin__body{display:flex;overflow:auto;margin:10px;border-radius:var(--radius-item);background:var(--card2);font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.codewin__body pre{margin:0;padding:14px 0}
+.codewin__ln{position:sticky;left:0;padding:14px 12px 14px 16px!important;text-align:right;color:color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card2);user-select:none}
+.codewin__code{color:var(--ink);padding-right:20px!important}
+.codewin .c-com{color:var(--mut)}
+.codewin .c-prop,.codewin .c-type{color:var(--info)}
+.codewin .c-str{color:var(--ok)}
+.codewin .c-num,.codewin .c-sel{color:var(--run)}
+.codewin .c-key{color:var(--plan)}
+.codewin .c-sw{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);vertical-align:-1px}
+
+/* исправленная шапка окна кода: аккуратные круглые кнопки */
+.codewin{container-type:inline-size}
+.codewin__bar{gap:8px}
+.codewin__copy{width:32px;padding:0;justify-content:center;border-radius:50%}
+.codewin__copy span{display:none}
+@container (min-width:420px){.codewin__copy{width:auto;padding:0 12px;border-radius:var(--radius-pill)}.codewin__copy span{display:inline}}
+.codewin__copy svg,.codewin__close svg{width:16px;height:16px}
+.codewin__copy,.codewin__close{flex:none;color:var(--mut)}
+.codewin__copy:hover,.codewin__close:hover{color:var(--ink)}
+.codewin__body{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent}
+.codewin__body::-webkit-scrollbar{height:8px;width:8px}
+.codewin__body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:8px}
+.codewin__body::-webkit-scrollbar-track{background:transparent}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 28px;border-bottom:1px solid var(--line)}
+.top h1{margin:0 auto 0 0;font-size:28px;letter-spacing:-.02em}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+.body{padding:20px 28px 60px;display:grid;gap:14px}
+.h{font-size:13px;color:var(--mut);font-weight:600;padding:8px 4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 8px 8px 10px;border-bottom:1px solid var(--line)}
+.ch .sp{margin-left:auto}
+/* переключатель вариантов в шапке карточки */
+.vs{display:flex;padding:3px;border-radius:999px;background:var(--card2);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.vs button{height:30px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .18s var(--motion-curve),color .18s}
+.vs button.on{background:var(--accent);color:var(--onAccent)}
+.vs button:hover:not(.on){color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);cursor:pointer;font-weight:600;font-size:13px;white-space:nowrap;flex:none}
+.stage{min-height:300px;display:grid;place-items:center;padding:20px;background:var(--bg);overflow:hidden}
+.stage > *{animation:sw .22s var(--motion-curve)}
+@keyframes sw{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.note{color:var(--mut);font-size:14px;margin:0}
+@media (max-width:600px){.top{padding:12px 16px}.top h1{font-size:22px}.body{padding:16px}.grid{grid-template-columns:1fr}.stage{padding:14px}}
+</style>
+</head>
+<body>
+<div class="top"><h1>Варианты в одной карточке</h1>
+  <div class="seg" id="th"><button class="on" data-t="dark">Тёмная</button><button data-t="light">Светлая</button></div></div>
+<div class="body">
+  <p class="note">Было: по карточке на каждый вариант. Стало: одна карточка, варианты переключаются в шапке — нажали, и сразу поменялось.</p>
+  <div class="grid">
+    <div class="card"><div class="ch">
+      <div class="vs" data-vs="lvl"><button class="on" data-v="fill">Заливка</button><button data-v="line">Контур</button><button data-v="spark">Искра</button></div>
+      <span class="sp"></span><button class="pill">&lt;/&gt; Код</button></div>
+      <div class="stage" id="lvl"></div></div>
+    <div class="card"><div class="ch">
+      <div class="vs" data-vs="cw"><button class="on" data-v="css">CSS</button><button data-v="dart">Dart</button><button data-v="close">С закрытием</button></div>
+      <span class="sp"></span><button class="pill">&lt;/&gt; Код</button></div>
+      <div class="stage" id="cw"></div></div>
+  </div>
+  <div class="h">Окно кода в узкой карточке: кнопки ровные, круглые</div>
+  <div style="max-width:360px" id="narrow"></div>
+</div>
+<script>// toast('Текст') — сообщение снизу. Кнопки с data-toast="Текст" показывают его сами.
+function toast(text) {
+  document.querySelectorAll('.toast').forEach((t) => t.remove());
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  document.body.append(t);
+  setTimeout(() => t.remove(), 2000);
+}
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-toast]');
+  if (b) toast(b.dataset.toast);
+});
+</script>
+<script>// Ползунок уровня. Разметка: <div class="lvl" data-value="2" data-rec="1" data-icon="fill"></div>
+// data-icon: fill (мозг с заливкой) | line (мозг контуром) | spark (искра).
+// data-levels="А,Б,В" — свои уровни (последний — «Галактика» с мерцанием).
+// Событие 'change' с detail = номер уровня; el.lvl.set(n) — выставить уровень.
+(function () {
+  const LEVELS = ['Низкий', 'Средний', 'Высокий', 'Очень высокий', 'Максимум', 'Галактика'];
+  const P = '<path d="M12 18V5"/><path d="M15 13a4.17 4.17 0 0 1-3-4 4.17 4.17 0 0 1-3 4"/><path d="M17.598 6.5A3 3 0 1 0 12 5a3 3 0 1 0-5.598 1.5"/><path d="M17.997 5.125a4 4 0 0 1 2.526 5.77"/><path d="M18 18a4 4 0 0 0 2-7.464"/><path d="M19.967 17.483A4 4 0 1 1 12 18a4 4 0 1 1-7.967-.517"/><path d="M6 18a4 4 0 0 1-2-7.464"/><path d="M6.003 5.125a4 4 0 0 0-2.526 5.77"/>';
+  const S = '<path d="M12 4.2a3.2 3.2 0 0 0-5.6-.9A4 4 0 0 0 3.3 9a4.1 4.1 0 0 0 .6 6.6A4 4 0 0 0 8 20.6 3.9 3.9 0 0 0 12 19a3.9 3.9 0 0 0 4 1.6 4 4 0 0 0 4.1-5A4.1 4.1 0 0 0 20.7 9a4 4 0 0 0-3.1-5.7A3.2 3.2 0 0 0 12 4.2Z"/>';
+  const ICONS = {
+    line: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P}</svg>`,
+    fill: `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><g fill="currentColor" stroke="currentColor" stroke-width="1.4">${S}</g><g fill="none" stroke="var(--card)" stroke-width="1.6" opacity=".85">${P}</g></svg>`,
+    spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c.5 4.6 2.4 7 7.5 8-5.1 1-7 3.4-7.5 8-.5-4.6-2.4-7-7.5-8 5.1-1 7-3.4 7.5-8Z"/><path d="M19 15.5c.2 1.8 1 2.6 2.5 3-1.5.4-2.3 1.2-2.5 3-.2-1.8-1-2.6-2.5-3 1.5-.4 2.3-1.2 2.5-3Z" opacity=".7"/></svg>',
+  };
+  function mount(el) {
+    if (el.lvl) return;
+    const L = el.dataset.levels ? el.dataset.levels.split(',').map((x) => x.trim()) : LEVELS;
+    const n = L.length, rec = +(el.dataset.rec ?? 1);
+    let value = +(el.dataset.value ?? 2);
+    const pos = (i) => 6 + i * (88 / (n - 1));
+    el.innerHTML = `<div class="lvl__head"><span>Уровень</span><b></b><button class="lvl__q" type="button" aria-label="Что это">?</button></div>
+      <div class="lvl__ends"><span>Быстрее</span><span>Умнее</span></div>
+      <div class="lvl__track" tabindex="0" role="slider" aria-label="Уровень" aria-valuemin="0" aria-valuemax="${n - 1}">
+        <div class="lvl__fill"><canvas></canvas></div>
+        ${L.map((_, i) => `<span class="${i === rec ? 'lvl__rec' : 'lvl__dot'}" style="left:${pos(i)}%"></span>`).join('')}
+        <div class="lvl__thumb"><div class="lvl__rays">${Array.from({ length: 22 }, (_, k) => { const a = (k / 22) * Math.PI * 2, r = 20 + (k % 3) * 5; return `<i style="transform:translate(${Math.cos(a) * r - 1}px,${Math.sin(a) * r - 1}px);opacity:${0.35 + (k % 4) * 0.2}"></i>`; }).join('')}</div>
+        <span class="lvl__ic">${ICONS[el.dataset.icon] || ICONS.fill}</span></div>
+      </div>
+      <div class="lvl__foot"><span style="left:${pos(rec)}%">Рекомендуем</span></div>`;
+    const tr = el.querySelector('.lvl__track'), fill = el.querySelector('.lvl__fill'), th = el.querySelector('.lvl__thumb'), cv = el.querySelector('canvas');
+    function set(v, user) {
+      v = Math.max(0, Math.min(n - 1, v));
+      const changed = v !== value, wasTop = el.classList.contains('is-top');
+      value = v;
+      const p = pos(v);
+      th.style.left = p + '%';
+      fill.style.width = `calc(${p}% + 15px)`;
+      el.querySelector('.lvl__head b').textContent = L[v];
+      tr.setAttribute('aria-valuenow', v); tr.setAttribute('aria-valuetext', L[v]);
+      el.classList.toggle('is-top', v === n - 1);
+      if (v === n - 1 && !wasTop && user) { el.classList.remove('burst'); void el.offsetWidth; el.classList.add('burst'); }
+      if (changed && user) el.dispatchEvent(new CustomEvent('change', { detail: v }));
+    }
+    const fromX = (x) => { const r = tr.getBoundingClientRect(); return Math.round((((x - r.left) / r.width) * 100 - 6) / 88 * (n - 1)); };
+    tr.addEventListener('pointerdown', (e) => { tr.setPointerCapture(e.pointerId); el.classList.add('drag'); set(fromX(e.clientX), 1); });
+    tr.addEventListener('pointermove', (e) => { if (tr.hasPointerCapture(e.pointerId)) set(fromX(e.clientX), 1); });
+    tr.addEventListener('pointerup', () => el.classList.remove('drag'));
+    tr.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { set(value + 1, 1); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { set(value - 1, 1); e.preventDefault(); }
+    });
+    // Мерцающие пиксели «Галактики».
+    const ctx = cv.getContext('2d'); let cells = [];
+    function size() {
+      const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1;
+      cv.width = r.width * d; cv.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+      cells = [];
+      for (let x = 4; x < r.width; x += 5.5) for (let y = 3; y < r.height - 3; y += 5.5) cells.push({ x, y, ph: Math.random() * 6.3, sp: 0.6 + Math.random() * 2.2, h: Math.random() });
+    }
+    function frame(t) {
+      if (!el.isConnected) return;
+      if (el.classList.contains('is-top')) {
+        const w = cv.getBoundingClientRect().width, cs = getComputedStyle(el);
+        const C = [cs.getPropertyValue('--plan'), cs.getPropertyValue('--info'), cs.getPropertyValue('--bad')];
+        ctx.clearRect(0, 0, w, 40);
+        for (const c of cells) {
+          const k = c.x / w, tw = (Math.sin((t / 1000) * c.sp + c.ph) + 1) / 2;
+          const a = Math.min(1, Math.pow(k, 1.1) * 1.3) * (0.35 + 0.65 * tw);
+          if (a < 0.04) continue;
+          ctx.globalAlpha = a; ctx.fillStyle = c.h < 0.45 ? C[0] : c.h < 0.8 ? C[1] : C[2]; ctx.fillRect(c.x, c.y, 4, 4);
+        }
+        ctx.globalAlpha = 1;
+      }
+      requestAnimationFrame(frame);
+    }
+    new ResizeObserver(size).observe(cv); size(); requestAnimationFrame(frame);
+    set(value);
+    el.lvl = { set: (v) => set(v), get value() { return value; } };
+  }
+  const all = () => document.querySelectorAll('.lvl').forEach(mount);
+  window.levelSlider = all;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script>
+<script>// Окно кода. Разметка: <div class="codewin" data-file="colors.css"><pre>код</pre></div>
+// Скрипт сам добавит точки, имя файла, «Копировать всё», номера строк и подсветку.
+// Закрытие (необязательно): добавьте data-close — появится ✕, окно шлёт событие 'close'.
+(function () {
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const RX = /(\/\*.*?\*\/|\/\/.*$)|(--[\w-]+)(?=\s*:)|(#[0-9A-Fa-f]{6,8}\b)|\b(static|const|final|class|import|return|double|int|void|var|let|function)\b|\b([A-Z][A-Za-z0-9]+)\b|(0x[0-9A-Fa-f]+|\b\d+(?:\.\d+)?(?:px|ms|s|%)?\b)|('[^']*'|"[^"]*")|(^\s*[:.\[\w][^{]*(?=\{\s*$))/g;
+  function line(l) {
+    let o = '', i = 0;
+    l.replace(RX, (m, com, prop, hex, key, type, num, str, sel, at) => {
+      o += esc(l.slice(i, at)); i = at + m.length;
+      if (com) o += `<span class="c-com">${esc(m)}</span>`;
+      else if (prop) o += `<span class="c-prop">${m}</span>`;
+      else if (hex) o += `<span class="c-sw" style="background:${m}"></span><span class="c-str">${m}</span>`;
+      else if (key) o += `<span class="c-key">${m}</span>`;
+      else if (type) o += `<span class="c-type">${m}</span>`;
+      else if (num) o += `<span class="c-num">${m}</span>`;
+      else if (str) o += `<span class="c-str">${esc(m)}</span>`;
+      else o += `<span class="c-sel">${esc(m)}</span>`;
+      return m;
+    });
+    return o + esc(l.slice(i));
+  }
+  function mount(w) {
+    if (w.dataset.ready) return; w.dataset.ready = '1';
+    const src = (w.querySelector('pre') || w).textContent.replace(/^\n+|\s+$/g, '');
+    const L = src.split('\n');
+    w.innerHTML = `<div class="codewin__bar"><span class="codewin__dots"><i></i><i></i><i></i></span>
+      <span class="codewin__file">${esc(w.dataset.file || 'код')}</span><span class="codewin__sp"></span>
+      <button class="codewin__copy" type="button">Копировать всё</button>${w.hasAttribute('data-close') ? '<button class="codewin__close" type="button" aria-label="Закрыть">✕</button>' : ''}</div>
+      <div class="codewin__body"><pre class="codewin__ln">${L.map((_, k) => k + 1).join('\n')}</pre><pre class="codewin__code">${L.map(line).join('\n')}</pre></div>`;
+    w.querySelector('.codewin__copy').onclick = () => {
+      navigator.clipboard && navigator.clipboard.writeText(src).catch(() => {});
+      if (window.toast) window.toast('Скопировано: ' + (w.dataset.file || 'код'));
+    };
+    const x = w.querySelector('.codewin__close');
+    if (x) x.onclick = () => w.dispatchEvent(new Event('close'));
+  }
+  const all = () => document.querySelectorAll('.codewin').forEach(mount);
+  window.codeWindow = all;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script>
+<script>
+const CSS_HTML="<div class=\"codewin\" data-file=\"colors.css\"><pre>\n:root, [data-theme=\"dark\"] {\n  --ok: #3DDC7A;\n  --bad: #FF6B7D;\n  --run: #FFD25F;\n}\n[data-theme=\"light\"] {\n  --ok: #16A34A;\n}\n</pre></div>", DART_HTML="<div class=\"codewin\" data-file=\"sizes.dart\"><pre>\nclass Radii {\n  static const double item = 15;\n  static const double card = 20;\n}\n\nclass Motion {\n  static const normal = Duration(milliseconds: 180);\n}\n</pre></div>";
+const COPY='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+const X='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function polish(root){root.querySelectorAll('.codewin__copy').forEach(b=>b.innerHTML=COPY+'<span>Копировать всё</span>');root.querySelectorAll('.codewin__close').forEach(b=>b.innerHTML=X)}
+let lv=2;
+function show(id,v){const s=document.getElementById(id);
+  if(id=='lvl'){const cur=s.querySelector('.lvl');if(cur)lv=cur.lvl.value;s.innerHTML=`<div class="lvl" data-value="${lv}" data-icon="${v}"></div>`;levelSlider()}
+  else{s.innerHTML=(v=='css'?CSS_HTML:v=='dart'?DART_HTML:DART_HTML.replace('class="codewin"','class="codewin" data-close'));codeWindow();polish(s);s.querySelector('.codewin').style.maxWidth='460px'}}
+document.addEventListener('click',e=>{const b=e.target.closest('.vs button');if(b){const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));show(g.dataset.vs,b.dataset.v);return}
+  const t=e.target.closest('#th button');if(t){document.documentElement.dataset.theme=t.dataset.t;document.querySelectorAll('#th button').forEach(x=>x.classList.toggle('on',x==t))}});
+show('lvl','fill');show('cw','css');
+const n=document.getElementById('narrow');n.innerHTML=DART_HTML.replace('class="codewin"','class="codewin" data-close');codeWindow();polish(n);
+</script>
+</body>
+</html>
