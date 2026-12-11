@@ -137,6 +137,29 @@ svg{width:20px;height:20px;flex:none}
 .p-lvl{width:190px}.p-lvl div{height:8px;border-radius:4px;background:var(--card2);position:relative}.p-lvl div::before{content:'';position:absolute;inset:0 40% 0 0;border-radius:4px;background:linear-gradient(90deg,#60A5FA,#A78BFA)}.p-lvl div::after{content:'';position:absolute;left:calc(60% - 11px);top:-7px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}.p-lvl small{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin-top:10px}
 .p-phone{width:120px;height:210px;border-radius:22px;border:5px solid #222;background:var(--bg);padding:14px 8px;display:flex;flex-direction:column;gap:5px}.p-phone b{font-size:13px;margin-bottom:3px}.p-phone i{height:20px;border-radius:7px;background:var(--card);border:1px solid var(--line)}
 .p-shell{width:250px;height:150px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;overflow:hidden}.p-shell aside{width:34px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:10px}.p-shell aside i{width:16px;height:16px;border-radius:5px;background:var(--card2)}.p-shell main{flex:1;padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}.p-shell main i{height:42px;border-radius:9px;background:var(--card);border:1px solid var(--line)}
+/* экран макета */
+.mk{position:absolute;inset:52px 0 0;display:flex;flex-direction:column}
+.mkv{flex:1;min-height:0;background:var(--stage);display:grid;place-items:center;overflow:hidden;position:relative}
+.fr{background:var(--bg);overflow:hidden;display:flex;flex-direction:column;transition:.25s}
+.fr.ph{width:250px;height:min(500px,92%);border-radius:30px;border:6px solid #26262b}
+.fr.tb{width:300px;height:min(400px,80%);border-radius:18px;border:6px solid #26262b}
+.fr.pc{width:340px;height:220px;border-radius:10px;border:1px solid var(--line)}
+.fr .fh{font-weight:700;padding:16px 14px 6px;font-size:17px}.fr.pc .fh{font-size:13px;padding:10px 12px 4px}
+.fr .fs{display:flex;gap:6px;padding:4px 14px 10px}.fr .fs i{height:22px;flex:1;border-radius:8px;background:var(--card2)}
+.fr .fc{flex:1;display:grid;place-items:center}.fr.pc .fc{transform:scale(.8)}
+.mkb{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.mkb .dd{height:38px}
+.seg.dev3 button{width:36px;padding:0;display:grid;place-items:center}.seg.dev3 svg{width:17px;height:17px}
+.stc{height:24px;padding:0 9px;border-radius:12px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;flex:none}
+.stc::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.st-ok{background:rgba(52,211,153,.12);color:var(--ok)}.st-run{background:rgba(251,191,36,.12);color:var(--warn)}.st-no{background:rgba(251,113,133,.12);color:var(--bad)}
+.sheet p.ab{color:var(--mut);font-size:13.5px;margin:0 4px 14px}
+.sheet .lb{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 4px 6px}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+.sts button{height:34px;border-radius:11px;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--mut)}
+.sts button.on{border-color:transparent}
+.note{width:100%;min-height:64px;border-radius:12px;border:1px solid var(--line);background:var(--stage);color:var(--ink);font:inherit;font-size:13.5px;padding:9px 11px;resize:none;outline:0;margin-bottom:14px}
+.fl{font:12px/1.6 ui-monospace,monospace;color:var(--mut);background:var(--stage);border-radius:12px;padding:9px 11px;margin-bottom:12px}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
 .toast.on{opacity:1}
 </style>
@@ -198,12 +221,16 @@ const C=[
 {id:'tasks',t:'Экран: задачи',s:'Шаблоны',v:[['Список с чипами','phone'],['Пустой','phone'],['Загрузка','phone'],['Ошибка','phone'],['Настройки','phone']]},
 {id:'shell',t:'Оболочка приложения',s:'Шаблоны',wide:1,v:[['Окно','shell'],['Простое','shell']]}
 ];
-const S={tab:'chat',f:'Все',plat:'HTML',light:false,comp:null,vk:0,msgs:[],q:'',acc:'somon101',accs:['somon101','work'],sheet:null,files:0};
+const MK=[{id:'level-slider',t:'Ползунок уровня',st:'ok',p:'lvl',ab:'Ползунок из 6 уровней: значок-мозг, заливка, точки, отметка «Рекомендуем». Последний уровень «Галактика» с мерцающими пикселями.',v:['Новый значок: контур, заливка, искра','Первая версия']},{id:'navigation',t:'Навигация: чат',st:'run',p:'shell',ab:'Сверху Чат, Компоненты, Макеты, Проекты, Правила; справа аккаунт.',v:['Чат отдельным разделом','Поле внизу','Аккаунт справа','Первая версия','Пастель','Плитки','Свечение','Цвета внутри','Самая первая']},{id:'card-head',t:'Шапка карточки',st:'ok',p:'chips',ab:'Варианты в шапке не вылезают: список при 5+, иконка «Код».',v:['Первая версия']},{id:'screens',t:'Экраны задач',st:'ok',p:'phone',ab:'5 экранов задач HTML+Dart.',v:['Первая версия']},{id:'mobile',t:'Студия на телефоне',st:'run',p:'tg',ab:'Отдельный вид для APK.',v:['Экран макета','Первая версия']}];
+const STN={ok:'Одобрен',run:'Обсуждаем',no:'Отклонён'};
+const DV={pc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',tb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>',ph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>'};
+const S={mk:null,mv:0,dv:'ph',tab:'chat',f:'Все',plat:'HTML',light:false,comp:null,vk:0,msgs:[],q:'',acc:'somon101',accs:['somon101','work'],sheet:null,files:0};
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const vn=n=>n+' '+(n%10==1&&n%100!=11?'вариант':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'варианта':'вариантов');
 const TABS=[['chat','Чат',I.chat],['lib','Компоненты',I.lib],['mock','Макеты',I.mock],['proj','Проекты',I.fold],['rules','Правила',I.shield]];
 function hd(){
+  if(S.mk){const m=MK.find(x=>x.id===S.mk);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(m.t)}</h2><span class="stc st-${m.st}">${STN[m.st]}</span></div>`}
   if(S.comp){const c=C.find(x=>x.id===S.comp);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(c.t)}</h2><button class="ib" data-sheet="code">${I.code}</button></div>`}
   const t=TABS.find(x=>x[0]===S.tab)[1];
   return `<div class="hd"><h2>${t}</h2>${S.tab==='lib'?`<button class="ib" data-toast="Поиск — через Чат или по фильтрам">${I.search}</button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
@@ -236,6 +263,7 @@ function comp(){
   <div class="list" style="margin:12px 0 0"><div class="row"><span class="ri">${I.fold}</span><div><b>library/${c.id}</b><small>info.json · web · flutter</small></div></div></div></div>`;
 }
 function plain(){
+  if(S.tab==='mock')return `<div class="list" style="margin-top:4px">${MK.map(m=>`<button class="row" data-mk="${m.id}"><span class="ri" style="background:var(--stage);overflow:hidden"><span style="zoom:.25">${P[m.p]}</span></span><div><b>${esc(m.t)}</b><small>${m.v.length} ${m.v.length===1?'версия':m.v.length<5?'версии':'версий'}</small></div><span class="stc st-${m.st}">${STN[m.st]}</span></button>`).join('')}</div>`;
   const R={mock:[['Навигация: чат','Обсуждаем','var(--warn)'],['Шапка карточки','Одобрен','var(--ok)'],['Варианты в одной карточке','Одобрен','var(--ok)'],['Экраны задач','Одобрен','var(--ok)'],['Студия на телефоне','Обсуждаем','var(--warn)']],
   proj:[['starter-app','ветка ccr-e98896e5-5f6yw9','var(--ok)'],['app-starter','Flutter-приложение','var(--mut)']],
   rules:[['Варианты — в одной карточке','обязательное','var(--bad)'],['Ничего не вылезает и не обрезается','обязательное','var(--bad)'],['Только токены из tokens.json','обязательное','var(--bad)'],['Сначала макет, потом код','процесс','var(--mut)'],['HTML и Dart всегда вместе','процесс','var(--mut)']]}[S.tab];
@@ -247,12 +275,19 @@ function sheet(){
   <button class="row" data-addacc><span class="ri">${I.plus}</span><div><b>Добавить аккаунт</b></div></button><button class="row" data-toast="Настройки"><span class="ri">${I.gear}</span><div><b>Настройки</b></div></button><button class="row" data-toast="Выход — скоро" style="color:var(--bad)"><span class="ri" style="color:var(--bad)">${I.out}</span><div><b>Выйти</b></div></button>`;
   if(S.sheet==='vars'){const c=C.find(x=>x.id===S.comp);return `<h4>Вариант</h4>${c.v.map((x,k)=>`<button class="row" data-vk="${k}"><span class="ri" style="background:var(--stage);overflow:hidden"><span style="zoom:.28">${P[x[1]]}</span></span><div><b>${esc(x[0])}</b></div>${k===S.vk?'<span class="dot" style="background:var(--ok)"></span>':''}</button>`).join('')}`}
   if(S.sheet==='code'){const c=C.find(x=>x.id===S.comp);return `<h4>Код · ${S.plat}</h4><div class="code">${S.plat==='Dart'?`<span class="t">AppButton</span>(\n  label: <span class="s">'Сохранить'</span>,\n  onTap: () {},\n)`:`<span class="k">&lt;button</span> class=<span class="s">"btn"</span><span class="k">&gt;</span>\n  Сохранить\n<span class="k">&lt;/button&gt;</span>`}</div><div class="view" style="padding:12px 0 0"><div class="seg">${['HTML','Dart'].map(p=>`<button class="${S.plat===p?'on':''}" data-plat="${p}">${p}</button>`).join('')}</div><span class="sp"></span><button class="p-btn" style="height:34px;font-size:13px" data-toast="Скопировано">Копировать</button></div>`}
+  if(S.sheet==='mver'){const m=MK.find(x=>x.id===S.mk);return `<h4>Версии</h4>${m.v.map((v,k)=>`<button class="row" data-mv="${k}"><span class="ri">${m.v.length-k}</span><div><b>${esc(v)}</b><small>${k===0?'последняя':'раньше'}</small></div>${k===S.mv?'<span class="dot" style="background:var(--ok)"></span>':''}</button>`).join('')}`}
+  if(S.sheet==='mkinfo'){const m=MK.find(x=>x.id===S.mk);return `<h4>${esc(m.t)}</h4><p class="ab">${esc(m.ab)}</p><div class="lb">Статус</div><div class="sts">${['run','ok','no'].map(k=>`<button class="${m.st===k?'on st-'+k:''}" data-st="${k}">${STN[k]}</button>`).join('')}</div><div class="lb">Заметка для агента</div><textarea class="note" placeholder="Что поправить — агент прочитает вместе с макетом"></textarea><div class="lb">Файлы</div><div class="fl">mockups/${m.id}/ · index.html · info.json${m.v.length>1?' · versions/':''}</div><button class="row" data-tab="chat"><span class="ri">${I.chat}</span><div><b>Обсудить в чате</b></div></button>`}
   return '';
 }
+function mkPage(){
+  const m=MK.find(x=>x.id===S.mk);
+  return `<div class="mk"><div class="mkv"><div class="fr ${S.dv}"><div class="fh">${esc(m.t)}</div><div class="fs"><i></i><i></i><i></i></div><div class="fc">${P[m.p]}</div></div></div>
+  <div class="mkb"><button class="dd" data-sheet="mver"><b>${esc(m.v[S.mv])}</b><small>${S.mv+1}/${m.v.length}</small>${I.chev}</button><div class="seg dev3">${['pc','tb','ph'].map(d=>`<button class="${S.dv===d?'on':''}" data-dv="${d}" title="${{pc:'Компьютер',tb:'Планшет',ph:'Телефон'}[d]}">${DV[d]}</button>`).join('')}</div><button class="icb" style="width:38px;height:38px" data-sheet="mkinfo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div></div>`;
+}
 function render(keep){
-  const body=S.comp?comp():S.tab==='chat'?chat():S.tab==='lib'?lib():plain();
+  const body=S.mk?'':S.comp?comp():S.tab==='chat'?chat():S.tab==='lib'?lib():plain();
   app.className='app'+(S.light?' light':'')+(S.sheet?' open':'');
-  app.innerHTML=`${hd()}<div class="bd" id="bd">${body}</div>${S.comp?'':tb()}<div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>${sheet()}</div><div class="toast" id="toast"></div>`;
+  app.innerHTML=`${hd()}${S.mk?mkPage():`<div class="bd" id="bd">${body}</div>`}${S.comp||S.mk?'':tb()}<div class="scrim" data-close></div><div class="sheet"><div class="grab"></div>${sheet()}</div><div class="toast" id="toast"></div>`;
   const f=document.getElementById('feed');if(f)f.scrollTop=f.scrollHeight;
   const q=document.getElementById('q');if(q&&keep){q.focus();q.setSelectionRange(q.value.length,q.value.length)}
 }
@@ -262,9 +297,13 @@ app.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;render
 app.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
 app.addEventListener('click',e=>{const d=e.target.closest('button,[data-close]');if(!d)return;const ds=d.dataset;
   if('close' in ds){S.sheet=null;render();return}
-  if(ds.tab){S.tab=ds.tab;S.comp=null;S.sheet=null;render();return}
+  if(ds.tab){S.tab=ds.tab;S.comp=null;S.mk=null;S.sheet=null;render();return}
   if(ds.comp){S.comp=ds.comp;S.vk=0;S.sheet=null;S.q='';render();document.getElementById('bd').scrollTop=0;return}
-  if('back' in ds){S.comp=null;render();return}
+  if(ds.mk){S.mk=ds.mk;S.mv=0;S.dv='ph';render();return}
+  if(ds.dv){S.dv=ds.dv;render();return}
+  if(ds.mv){S.mv=+ds.mv;S.sheet=null;render();return}
+  if(ds.st){MK.find(x=>x.id===S.mk).st=ds.st;render();return}
+  if('back' in ds){S.comp=null;S.mk=null;render();return}
   if(ds.f){S.f=ds.f;render();return}
   if(ds.plat){S.plat=ds.plat;render();return}
   if('light' in ds){S.light=!S.light;render();return}
