@@ -1,0 +1,25 @@
+{
+  "title": "Чат на телефоне: 3 варианта",
+  "about": "Только APK. A «Мессенджер»: крупный вопрос по центру, список подсказок над полем, результаты 2 колонками. B «Недавние»: на пустом экране недавние компоненты лентой и прошлые чаты, все чаты — шторкой слева. C «Компактный»: без заголовка, подсказки и результаты — лентой маленьких карточек, история — значок часов.",
+  "status": "run",
+  "devices": [
+    "phone"
+  ],
+  "date": "2026-12-11",
+  "versions": [
+    {
+      "name": "A · Мессенджер",
+      "file": "index.html"
+    },
+    {
+      "name": "B · Недавние",
+      "file": "versions/b.html"
+    },
+    {
+      "name": "C · Компактный",
+      "file": "versions/c.html"
+    }
+  ],
+  "chat": "https://claude.ai/artifact/FgnNnRaqsg7oHrxQx5W8Kg",
+  "note": "Отдельные артефакты: A https://claude.ai/artifact/FgnNnRaqsg7oHrxQx5W8Kg · B https://claude.ai/artifact/NbonQgW93YeQgtqLTmKuYD · C https://claude.ai/artifact/2zUkALSp3bjBN7p5d4BEgv"
+}
