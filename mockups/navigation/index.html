@@ -72,8 +72,46 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
 .am form{display:flex;gap:6px;padding:4px 6px 6px}.am form input{flex:1;height:34px;border-radius:9px;border:1px solid var(--line);background:#111;padding:0 10px;outline:none;font-size:13px}.am form button{height:34px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:#000;font-weight:600;font-size:12.5px}
 .right{position:relative}
 .burger{display:none;border:0;background:none;width:36px;height:36px;place-items:center;padding:0}.burger svg{width:20px;height:20px}
-.panel{margin:10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
-.in{max-width:1000px;margin:0 auto;padding:64px 28px 60px;display:grid;gap:18px;justify-items:center}
+.panel{margin:10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.feed{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent}
+.dock{flex:none;display:grid;justify-items:center;padding:8px 16px 16px;background:linear-gradient(180deg,transparent,var(--panel) 30%)}
+.dock:empty{display:none}
+.ai{margin-top:0!important}
+.msg{width:min(760px,100%);display:grid;gap:10px}
+.me3{justify-self:end;max-width:80%;display:grid;gap:6px;justify-items:end}
+.me3 .bb{padding:9px 14px;border-radius:16px 16px 4px 16px;background:#262626;font-size:14px}
+.me3 img{width:120px;height:90px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+.rh2{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mut);font-weight:600}.rh2 i{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#ff9a6b,#b07cff)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kc{display:grid;gap:6px}
+.kcap{display:flex;align-items:center;gap:8px;padding:0 4px;font-size:12.5px;color:var(--mut)}
+.kcap button{border:0;background:none;padding:0;font-weight:600;font-size:13.5px;color:var(--ink)}.kcap button:hover{text-decoration:underline}
+.kcap .sp{flex:1}.kcap .op{color:var(--mut);font-weight:500;font-size:12.5px}
+.card2{position:relative;border:1px solid #ffffff14;background:#17171A;border-radius:20px;overflow:hidden;display:grid;grid-template-rows:auto 220px}
+.hd2{display:flex;align-items:center;gap:8px;height:52px;padding:0 8px;border-bottom:1px solid #ffffff14}
+.hd2 .nm{padding-left:8px;font-weight:600;font-size:14px}
+.hd2 .sp{flex:1}
+.vw{position:relative;flex:0 1 auto;display:flex;align-items:center;min-width:0}
+.vs3{display:flex;padding:3px;border-radius:999px;background:#1D1D21;border:1px solid #ffffff14;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.vs3::-webkit-scrollbar{display:none}
+.vs3 button{flex:none;height:30px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;font-size:13.5px;white-space:nowrap}
+.vs3 button.on{background:#F4F5F7;color:#0B0C0E}
+.vf{position:absolute;top:1px;bottom:1px;width:44px;display:flex;align-items:center;pointer-events:none;opacity:0;transition:opacity .15s}
+.vf.l{left:1px;justify-content:flex-start;border-radius:999px 0 0 999px;background:linear-gradient(270deg,transparent,#1D1D21 60%)}
+.vf.r{right:1px;justify-content:flex-end;border-radius:0 999px 999px 0;background:linear-gradient(90deg,transparent,#1D1D21 60%)}
+.vf.show{opacity:1;pointer-events:auto}
+.vf button{width:26px;height:26px;margin:0 3px;border-radius:50%;border:0;background:#2A2A30;display:grid;place-items:center;padding:0}.vf svg{width:14px;height:14px}
+.vdd{position:relative;min-width:0}
+.vddb{display:flex;align-items:center;gap:8px;height:36px;max-width:100%;padding:0 12px 0 14px;border-radius:999px;border:1px solid #ffffff14;background:#1D1D21;font-weight:600;font-size:14px;white-space:nowrap}
+.vddb em{font-style:normal;color:var(--mut);font-weight:500;font-size:12.5px}.vddb svg{width:15px;height:15px;color:var(--mut)}
+.vmn{position:absolute;left:0;top:42px;z-index:10;min-width:200px;padding:5px;border-radius:16px;border:1px solid #ffffff14;background:#1D1D21;box-shadow:0 14px 40px #000a;display:grid}
+.vmn button{display:flex;align-items:center;text-align:left;height:36px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:14px}
+.vmn button:hover{background:#ffffff0d}.vmn button.on::after{content:"";margin-left:auto;width:7px;height:7px;border-radius:50%;background:#3DDC7A}
+.icc{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff14;background:#1D1D21;display:grid;place-items:center;padding:0}.icc svg{width:16px;height:16px}
+.stg{display:grid;place-items:center;background:#0B0B0D;overflow:hidden}
+.hero.small{margin-top:auto}
+.in.chat{min-height:100%;align-content:end;padding-top:28px;padding-bottom:16px}
+.in{max-width:1000px;margin:0 auto;padding:48px 28px 24px;display:grid;gap:18px;justify-items:center}
 .hero{text-align:center;display:grid;gap:8px;margin-top:20px}
 .hero h1{margin:0;font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1.15}.hero h1 span{color:#7d7d7d}
 .hero p{margin:0 auto;color:var(--mut);max-width:380px;font-size:14.5px}
@@ -120,7 +158,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
 .draft .sk{flex:1;display:grid;gap:7px}.draft .sk i{height:9px;border-radius:5px;background:linear-gradient(90deg,#222,#2e2e2e,#222);background-size:200% 100%;animation:sh 1.4s linear infinite}.draft .sk i:nth-child(2){width:60%}
 @keyframes sh{to{background-position:-200% 0}}
 .drop-on .ai{box-shadow:0 0 0 2px #b07cff66}
-.sug{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(600px,100%)}
+.sug-off{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(600px,100%)}
 .sg{display:flex;align-items:center;gap:7px;height:32px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;color:#a8a8a8;font-size:12.5px}
 .sg b{color:#ddd;font-weight:600}.sg svg{width:13px;height:13px}
 .sg:hover{color:#fff;border-color:#ffffff2a}
@@ -145,12 +183,13 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
   .top{grid-template-columns:auto 1fr auto;gap:6px;padding:0 10px}.burger{display:grid}.nav{display:none}.ban .t{display:none}.am{width:min(270px,calc(100vw - 20px))}
   .sheet{position:fixed;inset:64px 10px auto 10px;z-index:20;background:#1a1a1a;border:1px solid var(--line);border-radius:16px;padding:6px;box-shadow:0 20px 50px #000c;display:none;gap:2px}
   .sheet.open{display:grid}.sheet .nv{height:44px;font-size:14px}.sheet .nv span{display:inline}
-  .panel{margin:0 6px 6px;border-radius:18px}
+  .panel{margin:0 6px 6px;border-radius:18px}.dock{padding:6px 8px 8px}.cards{grid-template-columns:1fr}
   .in{padding:36px 14px 40px}.hero h1{font-size:28px}
   .cats{grid-template-columns:1fr 1fr}.cc:last-child:nth-child(odd){grid-column:span 2}.ai{margin-top:20px}.tb .chp.pl span{display:none}
   .grid{grid-template-columns:1fr 1fr;gap:8px}.pv{height:92px}.pv>*{transform:scale(.75)}
 }
 .bt .strip{width:150px;gap:5px}.szv{display:flex;align-items:flex-end;gap:8px}.szv i{display:block;background:#fff}
+.stg>*{transform:scale(1.3)}
 
 </style>
 </head>
@@ -161,7 +200,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",In
     <nav class="nav" id="nav"></nav>
     <div class="right" id="acc"></div></header>
   <div class="sheet" id="sheet"></div>
-  <main class="panel"><div class="in" id="in"></div></main>
+  <main class="panel"><div class="feed"><div class="in" id="in"></div></div><div class="dock" id="dock"></div></main>
   <input type="file" id="file" accept="image/*" hidden>
 </div>
 
@@ -229,7 +268,7 @@ document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let el;
   if(q('[data-new]')){alert('Откроется редактор нового компонента');return}
 });
 document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;S.comp=null;S.base=null;S.page='lib';const p=e.target.selectionStart;draw();const i=$('#q');if(i){i.focus();i.setSelectionRange(p,p)}}});
-const SCROLLER='.panel';
+const SCROLLER='.feed';
 const X={star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>',
  lib:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v14H4zM10 5h5v14h-5zM16 6l4 1-3 13-4-1"/></svg>',
  burger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -279,8 +318,8 @@ function aiHtml(){const make=AI.mode=='make',has=AI.files.length||$('#q')&&$('#q
     <button class="ci${make?' on':''}" data-mode="make" data-tip="Создать" aria-label="Создать">${X.spark}</button>
     <button class="ci" data-attach data-tip="Фото" aria-label="Фото">${X.img}</button>
     <span class="sp"></span><button class="chp pl" data-prompts>${X.book}<span>Подсказки</span></button></div></div>
-   ${AI.pop=='prompts'?`<div class="pop" style="right:0;top:100%;margin-top:6px">${PROMPTS.map(([m,t,d])=>`<button data-prompt="${m}|${esc(t)}">${m=='make'?X.spark:I.search}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`:''}
-   ${AI.pop=='model'?`<div class="pop" style="left:0;top:100%;margin-top:6px"><button>${X.spark}<span>Студия ИИ<small>подключим позже: доступ ко всей библиотеке</small></span></button><button>${I.search}<span>Только поиск<small>работает сейчас, без ИИ</small></span></button></div>`:''}</div>`}
+   ${AI.pop=='prompts'?`<div class="pop" style="right:0;bottom:100%;margin-bottom:6px">${PROMPTS.map(([m,t,d])=>`<button data-prompt="${m}|${esc(t)}">${m=='make'?X.spark:I.search}<span>${t}<small>${d}</small></span></button>`).join('')}</div>`:''}
+   ${AI.pop=='model'?`<div class="pop" style="left:0;bottom:100%;margin-bottom:6px"><button>${X.spark}<span>Студия ИИ<small>подключим позже: доступ ко всей библиотеке</small></span></button><button>${I.search}<span>Только поиск<small>работает сейчас, без ИИ</small></span></button></div>`:''}</div>`}
 function replyHtml(){const r=AI.sent;if(!r)return'';
   return `<div class="reply"><div class="who"><i></i>Студия ИИ · скоро</div><p>${r.text?`«${esc(r.text)}» — `:''}так это будет работать, когда подключим ИИ:</p>
    ${r.img?`<div class="draft"><span class="ph" style="background-image:url(${r.img})"></span><span class="sk"><i></i><i></i></span></div>`:''}
@@ -300,13 +339,32 @@ function onClick(e){const t=e.target,q=s=>t.closest(s);let el;
   if(el=q('[data-mode]')){AI.mode=el.dataset.mode;AI.pop=null;draw();$('#q').focus();return true}
   if(q('[data-prompts]')){AI.pop=AI.pop=='prompts'?null:'prompts';draw();return true}
   if(q('[data-model]')){AI.pop=AI.pop=='model'?null:'model';draw();return true}
-  if(el=q('[data-prompt]')){const[m,tx]=el.dataset.prompt.split('|');AI.mode=m;AI.pop=null;S.q=m=='find'?tx.replace(/^Найди всё про |^Где используются /,'').replace(/\?$/,''):'';draw();const i=$('#q');if(m=='make')i.value=tx;i.focus();return true}
+  if(el=q('[data-prompt]')){const[m,tx]=el.dataset.prompt.split('|');AI.mode=m;AI.pop=null;S.q=m=='find'?tx.replace(/^Найди всё про |^Где используются /,'').replace(/\?$/,''):tx;draw();const i=$('#q');i.focus();return true}
   if(q('[data-send]')){send();return true}
+  if(el=q('[data-cv]')){const[k,i]=el.dataset.cv.split('|');CV[k]=+i;OPENDD=null;const f=$('.feed'),y=f.scrollTop;draw();f.scrollTop=y;return true}
+  if(el=q('[data-dd]')){OPENDD=OPENDD==el.dataset.dd?null:el.dataset.dd;const f=$('.feed'),y=f.scrollTop;draw();f.scrollTop=y;return true}
+  if(el=q('[data-sr],[data-sl]')){const sc=el.closest('.vw').querySelector('[data-sc]');sc.scrollBy({left:(el.matches('[data-sr]')?1:-1)*sc.clientWidth*.7,behavior:'smooth'});return true}
+  if(OPENDD&&!q('.vdd')){OPENDD=null;const f=$('.feed'),y=f.scrollTop;draw();f.scrollTop=y}
   if(AI.pop&&!q('.pop')){AI.pop=null;draw()}
   return false}
-function send(){const v=$('#q').value.trim();
-  if(AI.mode=='make'||AI.files.length){if(!v&&!AI.files.length)return;AI.sent={text:v,img:AI.files[0]||null};AI.files=[];S.q='';draw();return}
-  S.q=v;draw()}
+let MSGS=[];const CV={};let OPENDD=null;
+function send(){const ta=$('#q'),v=ta.value.trim();
+  if(AI.mode=='make'||AI.files.length){if(!v&&!AI.files.length)return;MSGS.push({who:'me',text:v,img:AI.files[0]||null},{who:'ai',text:v,img:AI.files[0]||null})}
+  else{if(!v)return;const save=S.q;S.q=v;const L=list(),B=bases();S.q=save;MSGS.push({who:'me',text:v},{who:'res',q:v,ids:L.map(x=>x.id),bids:B.map(x=>x.id)})}
+  AI.files=[];S.q='';S.cat='all';S.comp=S.base=null;S.page='lib';draw();
+  requestAnimationFrame(()=>{const f=$('.feed');f.scrollTop=f.scrollHeight;$('#q').focus()})}
+function card2(c,key){const k=CV[key]||0,n=c.v.length;
+  const sw=n<2?`<span class="nm">${c.v[0]}</span>`:n>=5?`<div class="vdd"><button class="vddb" data-dd="${key}"><span>${c.v[k]}</span><em>${k+1} из ${n}</em>${X.chev}</button>${OPENDD==key?`<div class="vmn">${c.v.map((x,i)=>`<button class="${i==k?'on':''}" data-cv="${key}|${i}">${x}</button>`).join('')}</div>`:''}</div>`
+   :`<div class="vw"><div class="vs3" data-sc>${c.v.map((x,i)=>`<button class="${i==k?'on':''}" data-cv="${key}|${i}">${x}</button>`).join('')}</div><span class="vf l"><button data-sl>${'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg>'}</button></span><span class="vf r"><button data-sr><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>`;
+  return `<div class="kc"><div class="card2"><div class="hd2">${sw}<span class="sp"></span><button class="icc" aria-label="Код" title="Код">${I.code}</button></div><div class="stg">${c.pv}</div></div><div class="kcap"><button data-open="${c.id}">${c.t}</button><span>${c.c}</span><span class="sp"></span><button class="op" data-open="${c.id}">Открыть ›</button></div></div>`}
+function bcard(b){return `<div class="kc"><div class="card2"><div class="hd2"><span class="nm">${b.t}</span><span class="sp"></span><button class="icc" aria-label="Код">${I.code}</button></div><div class="stg">${b.art}</div></div><div class="kcap"><button data-base="${b.id}">${b.t}</button><span>Основа</span><span class="sp"></span><button class="op" data-base="${b.id}">Открыть ›</button></div></div>`}
+function feedHtml(){return MSGS.map((m,i)=>{
+  if(m.who=='me')return `<div class="msg"><div class="me3">${m.img?`<img src="${m.img}" alt="">`:''}${m.text?`<div class="bb">${esc(m.text)}</div>`:''}</div></div>`;
+  if(m.who=='ai'){AI.sent={text:m.text,img:m.img};const h=replyHtml();AI.sent=null;return `<div class="msg">${h}</div>`}
+  const cs=m.ids.map(id=>C.find(x=>x.id==id)),bs=m.bids.map(id=>BASE.find(x=>x.id==id)),n=cs.length+bs.length;
+  return `<div class="msg"><div class="rh2"><i></i>${n?`Нашёл ${n} по «${esc(m.q)}»`:`По «${esc(m.q)}» ничего нет`}</div>${n?`<div class="cards">${bs.map(bcard).join('')}${cs.map(c=>card2(c,i+':'+c.id)).join('')}</div>`:`<div class="empty">Попробуйте другое слово или переключитесь на «Создать»</div>`}</div>`}).join('')}
+function vf(){document.querySelectorAll('[data-sc]').forEach(sc=>{const w=sc.parentElement;w.querySelector('.vf.l').classList.toggle('show',sc.scrollLeft>2);w.querySelector('.vf.r').classList.toggle('show',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2);if(!sc.dataset.ok){sc.dataset.ok=1;sc.addEventListener('scroll',vf,{passive:true});const on=sc.querySelector('.on');if(on)sc.scrollLeft=Math.max(0,on.offsetLeft-sc.clientWidth/2+on.offsetWidth/2)}})}
+document.addEventListener('input',e=>{if(e.target.id=='q'){S.q=e.target.value;const b=$('[data-send]');if(b)b.innerHTML=(e.target.value.trim()||AI.files.length)?X.send:X.wave;e.stopImmediatePropagation()}},true);
 document.addEventListener('submit',e=>{if(e.target.matches('[data-addf]')){e.preventDefault();const v=$('#newacc').value.trim();if(v){ACC.push({n:v,m:'GitHub',c:'linear-gradient(140deg,#9ee3c3,#3ddc9a)'});A.cur=ACC.length-1}A.add=false;A.open=false;draw()}});
 document.addEventListener('keydown',e=>{if(e.target.id=='q'&&e.key=='Enter'&&!e.shiftKey){e.preventDefault();send()}if(e.key=='Escape'){A.open=false;AI.pop=null;SHEET=false;draw()}});
 document.addEventListener('focusin',e=>{if(e.target.id=='q'&&!AI.focus){AI.focus=true;$('#ai')&&$('#ai').classList.add('glow')}});
@@ -322,21 +380,19 @@ function draw(){
   const items=nv('lib',X.lib,'Компоненты')+nv('mock',I.mock,'Макеты')+nv('proj',I.fold,'Проекты')+nv('rules',I.shield,'Правила');
   $('#nav').innerHTML=items;$('#sheet').innerHTML=items;$('#sheet').classList.toggle('open',SHEET);
   $('#acc').innerHTML=accHtml();
-  const P=$('#in');P.classList.toggle('page',S.page!='lib'||!!S.comp||!!S.base||(S.cat!='all'));
+  $('#dock').innerHTML='';const P=$('#in');P.classList.remove('chat');P.classList.toggle('page',S.page!='lib'||!!S.comp||!!S.base||(S.cat!='all'));
   if(S.page=='prof'){const a=ACC[A.cur];P.innerHTML=`<div class="crumbs"><h1>Профиль</h1></div><div class="empty" style="width:100%;display:grid;justify-items:center;gap:8px">${av(a)}<b style="color:var(--ink)">${a.n}</b>${a.m}<br>Здесь будут: имя, почта GitHub, токен, проекты аккаунта.</div>`;return}
   if(S.page!='lib'){P.innerHTML=`<div class="crumbs"><h1>${PAGES[S.page]}</h1></div><div class="empty" style="width:100%">Раздел без изменений — здесь макет навигации.</div>`;return}
   if(S.comp||S.base){const c=S.comp?comp():base(),k=S.comp?c.c:'Основа';
-    P.innerHTML=`<div class="crumbs"><button data-back>Компоненты</button><i>›</i><button data-cat="${k}">${k}</button><h1>${c.t}</h1></div>${S.comp?compBody(c):baseBody(c)}`;return}
+    P.innerHTML=`<div class="crumbs"><button data-back>Компоненты</button><i>›</i><button data-cat="${k}">${k}</button><h1>${c.t}</h1></div>${S.comp?`<div style="width:min(380px,100%)">${card2(c,'page:'+c.id)}</div>`+(C.filter(x=>x.c==c.c&&x.id!=c.id).length?`<div class="nbh">Ещё в «${c.c}»</div><div class="nb">${C.filter(x=>x.c==c.c&&x.id!=c.id).map(x=>`<button class="cbtn" data-open="${x.id}">${x.t}</button>`).join('')}</div>`:''):baseBody(c)}`;requestAnimationFrame(vf);return}
   const tile=x=>`<button class="tile" data-open="${x.id}">${x.nw?'<span class="nw">новое</span>':''}<div class="pv">${x.pv}</div><p><b>${x.t}</b>${vn(x.v.length)}</p></button>`;
   const btile=b=>`<button class="tile bt" data-base="${b.id}"><div class="pv">${b.art}</div><p><b>${b.t}</b>${b.d}</p></button>`;
   if(S.cat!='all'){const L=list(),B=bases();
     P.innerHTML=`<div class="crumbs"><button data-back data-cat="all">Компоненты</button><i>›</i><h1>${S.cat}</h1></div><div class="res"><div class="grid">${B.map(btile).join('')}${S.cat=='Основа'?'':L.map(tile).join('')}</div></div>`;return}
-  const q=AI.mode=='find'?qq():'',L=list(),B=bases();
-  const res=q?`<div class="res"><div class="rh">Найдено: ${L.length+B.length}</div>${L.length+B.length?`<div class="grid">${B.map(btile).join('')}${L.map(tile).join('')}</div>`:`<div class="empty">Ничего не нашлось по «${esc(S.q)}»</div>`}</div>`:'';
-  P.innerHTML=`<div class="hero"><h1>Что соберём <span>сегодня?</span></h1></div>
-   <div class="cats">${CATS.map(k=>`<button class="cc" data-cat="${k}"><span style="color:${CI[k][1]}">${CI[k][0]}</span><b>${k}</b><span>${cnt(k)} · ${CD[k]}</span></button>`).join('')}</div>
-   ${aiHtml()}${replyHtml()}
-   ${res||(AI.sent?'':`<div class="sug">${[['Окно','кода','code-window'],['Ползунок','уровня','level-slider'],['Кнопки','— 6 вариантов','button'],['Экран:','задачи','screen-tasks']].map(([a,b,id])=>`<button class="sg" data-open="${id}">${I.code}<b>${a}</b> ${b}</button>`).join('')}<button class="sg" data-base="colors">${I.pal}<b>Цвета</b> палитры</button></div>`)}`;
+  P.classList.add('chat');
+  P.innerHTML=(MSGS.length?'':`<div class="hero"><h1>Что соберём <span>сегодня?</span></h1></div>
+   <div class="cats">${CATS.map(k=>`<button class="cc" data-cat="${k}"><span style="color:${CI[k][1]}">${CI[k][0]}</span><b>${k}</b><span>${cnt(k)} · ${CD[k]}</span></button>`).join('')}</div>`)+feedHtml();
+  $('#dock').innerHTML=aiHtml();requestAnimationFrame(vf);
   if(AI.focus){const i=$('#q');i&&i.focus()}
 }
 
