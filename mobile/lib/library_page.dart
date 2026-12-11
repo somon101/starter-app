@@ -97,7 +97,7 @@ class _LibraryPageState extends State<LibraryPage> {
           if ((_f == 'Все' || _f == 'Основа') && _q.isEmpty) ...[
             const Label('Основа'),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: EdgeInsets.fromLTRB(14, 0, isWide(context) ? (MediaQuery.sizeOf(context).width - 680).clamp(14, 2000) : 14, 0),
               child: Row(children: [
                 Expanded(child: _baseTile('Цвета', '${(s.cat.tokens['color'] as Map).length} цветов', _dots(s, p), () => _push(const ColorsPage()))),
                 const SizedBox(width: 8),
@@ -195,14 +195,8 @@ class _CompPageState extends State<CompPage> {
             ]),
           ),
           Expanded(
-            child: ListView(padding: const EdgeInsets.fromLTRB(14, 0, 14, 24), children: [
-              Container(
-                height: stage,
-                clipBehavior: Clip.antiAlias,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: p.line)),
-                child: Preview(c, variant: _k, key: ValueKey('${c.id}$_k${s.previewLight}')),
-              ),
-              const SizedBox(height: 12),
+            child: Builder(builder: (context) {
+              final info = <Widget>[
               Row(children: [
                 Expanded(
                   child: Material(
@@ -259,7 +253,34 @@ class _CompPageState extends State<CompPage> {
               Group([
                 RowItem(icon: Icons.folder_outlined, title: 'library/${c.id}', sub: c.files.map((f) => f.split('/').last).join(' · ')),
               ], margin: EdgeInsets.zero),
-            ]),
+              ];
+              if (isWide(context)) {
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(14, 0, 14, 16),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Expanded(
+                      child: Container(
+                        clipBehavior: Clip.antiAlias,
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: p.line)),
+                        child: Preview(c, variant: _k, key: ValueKey('${c.id}$_k${s.previewLight}w')),
+                      ),
+                    ),
+                    const SizedBox(width: 18),
+                    SizedBox(width: 380, child: ListView(padding: EdgeInsets.zero, children: info)),
+                  ]),
+                );
+              }
+              return ListView(padding: const EdgeInsets.fromLTRB(14, 0, 14, 24), children: [
+                Container(
+                height: stage,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), border: Border.all(color: p.line)),
+                child: Preview(c, variant: _k, key: ValueKey('${c.id}$_k${s.previewLight}')),
+              ),
+                const SizedBox(height: 12),
+                ...info,
+              ]);
+            }),
           ),
         ]),
       ),

@@ -100,6 +100,13 @@ class _ChatPageState extends State<ChatPage> {
     final p = pal(context);
     final c = chat;
     final hits = s.cat.search(_q.text).take(4).toList();
+    final wide = isWide(context);
+    final dock = Stack(clipBehavior: Clip.none, children: [
+      _composer(p),
+      if (hits.isNotEmpty && _focus.hasFocus)
+        Positioned(left: 10, right: 10, bottom: '\n'.allMatches(_q.text).length * 22 + 104, child: _suggest(hits, p)),
+    ]);
+    final empty = c == null || c.msgs.isEmpty;
     return Scaffold(
       key: _scaffold,
       drawerEdgeDragWidth: 32,
@@ -123,47 +130,58 @@ class _ChatPageState extends State<ChatPage> {
               const SizedBox(width: 4),
             ]),
           ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => _focus.unfocus(),
-              behavior: HitTestBehavior.translucent,
-              child: c == null || c.msgs.isEmpty
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 30),
-                        child: Column(mainAxisSize: MainAxisSize.min, children: [
-                          Text.rich(
-                              TextSpan(children: [
-                                const TextSpan(text: 'Что соберём '),
-                                TextSpan(text: 'сегодня?', style: TextStyle(color: p.mut)),
-                              ]),
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: -.4)),
-                          const SizedBox(height: 8),
-                          Text('Найти, поправить или создать компонент — просто напишите',
-                              textAlign: TextAlign.center, style: TextStyle(color: p.mut, fontSize: 13)),
-                        ]),
-                      ),
-                    )
-                  : ListView.separated(
-                      controller: _scroll,
-                      padding: const EdgeInsets.fromLTRB(14, 8, 14, 16),
-                      itemCount: c.msgs.length,
-                      separatorBuilder: (_, __) => const SizedBox(height: 14),
-                      itemBuilder: (_, i) => _msg(c.msgs[i]),
-                    ),
-            ),
-          ),
-          Stack(clipBehavior: Clip.none, children: [
-            _composer(p),
-            if (hits.isNotEmpty && _focus.hasFocus)
-              Positioned(
-                left: 10,
-                right: 10,
-                bottom: '\n'.allMatches(_q.text).length * 22 + 104,
-                child: _suggest(hits, p),
+          if (wide && empty) ...[
+            const Spacer(),
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 760),
+                child: Column(children: [
+                  Text.rich(
+                      TextSpan(children: [const TextSpan(text: 'Что соберём '), TextSpan(text: 'сегодня?', style: TextStyle(color: p.mut))]),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(fontSize: 34, fontWeight: FontWeight.w700, letterSpacing: -.6)),
+                  const SizedBox(height: 22),
+                  dock,
+                ]),
               ),
-          ]),
+            ),
+            const Spacer(flex: 2),
+          ] else ...[
+            Expanded(
+              child: GestureDetector(
+                onTap: () => _focus.unfocus(),
+                behavior: HitTestBehavior.translucent,
+                child: empty
+                    ? Center(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 30),
+                          child: Column(mainAxisSize: MainAxisSize.min, children: [
+                            Text.rich(
+                                TextSpan(children: [const TextSpan(text: 'Что соберём '), TextSpan(text: 'сегодня?', style: TextStyle(color: p.mut))]),
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700, letterSpacing: -.4)),
+                            const SizedBox(height: 8),
+                            Text('Найти, поправить или создать компонент — просто напишите',
+                                textAlign: TextAlign.center, style: TextStyle(color: p.mut, fontSize: 13)),
+                          ]),
+                        ),
+                      )
+                    : Center(
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(maxWidth: wide ? 860 : double.infinity),
+                          child: ListView.separated(
+                            controller: _scroll,
+                            padding: const EdgeInsets.fromLTRB(14, 8, 14, 16),
+                            itemCount: c.msgs.length,
+                            separatorBuilder: (_, __) => const SizedBox(height: 14),
+                            itemBuilder: (_, i) => _msg(c.msgs[i]),
+                          ),
+                        ),
+                      ),
+              ),
+            ),
+            Center(child: ConstrainedBox(constraints: BoxConstraints(maxWidth: wide ? 860 : double.infinity), child: dock)),
+          ],
         ]),
       ),
     );

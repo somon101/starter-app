@@ -1,5 +1,8 @@
 // Макеты: список и экран макета (превью на весь экран, детали шторкой).
+import 'dart:io' show Platform, File;
 import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as pth;
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'data.dart';
@@ -54,7 +57,7 @@ class _MockupPageState extends State<MockupPage> {
   @override
   void initState() {
     super.initState();
-    if (!kIsWeb) {
+    if (!kIsWeb && (Platform.isAndroid || Platform.isIOS)) {
       _web = WebViewController()
         ..setJavaScriptMode(JavaScriptMode.unrestricted)
         ..setBackgroundColor(const Color(0xFF0B0B0D))
@@ -67,6 +70,20 @@ class _MockupPageState extends State<MockupPage> {
         ));
       _load();
     }
+  }
+
+  /// ПК: HTML-файл макета лежит рядом с программой (data/flutter_assets) — открываем в браузере.
+  Future<void> _openBrowser() async {
+    final m = widget.m;
+    final rel = 'assets/mockups/${m.id}/${m.versions.isEmpty ? 'index.html' : m.versions[_v].file}';
+    Uri u;
+    if (kIsWeb) {
+      u = Uri.base.resolve('assets/$rel');
+    } else {
+      final f = File(pth.join(pth.dirname(Platform.resolvedExecutable), 'data', 'flutter_assets', rel));
+      u = Uri.file(f.path);
+    }
+    if (!await launchUrl(u) && mounted) toast(context, 'Не удалось открыть: $rel');
   }
 
   void _load() => _web?.loadFlutterAsset('assets/mockups/${widget.m.id}/${widget.m.versions.isEmpty ? 'index.html' : widget.m.versions[_v].file}');
@@ -101,7 +118,20 @@ class _MockupPageState extends State<MockupPage> {
             child: Stack(children: [
               Positioned.fill(
                 child: _web == null
-                    ? Center(child: Text('Макет откроется в приложении на телефоне', style: TextStyle(color: p.mut)))
+                    ? Center(
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [
+                          Icon(Icons.open_in_browser_rounded, size: 40, color: p.mut),
+                          const SizedBox(height: 10),
+                          Text('На компьютере макет открывается в браузере', style: TextStyle(color: p.mut)),
+                          const SizedBox(height: 14),
+                          FilledButton.icon(
+                            style: FilledButton.styleFrom(backgroundColor: p.accent, foregroundColor: p.onAccent),
+                            onPressed: _openBrowser,
+                            icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                            label: const Text('Открыть в браузере'),
+                          ),
+                        ]),
+                      )
                     : WebViewWidget(controller: _web!),
               ),
               if (_loading && _web != null) const Center(child: SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 2.5))),

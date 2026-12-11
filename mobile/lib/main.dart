@@ -76,6 +76,78 @@ class Shell extends StatelessWidget {
     final p = pal(context);
     final s = StoreScope.of(context);
     final disc = s.cat.mockups.where((m) => s.statusOf(m) == 'run').length;
+    const pages = [ChatPage(), LibraryPage(), MockupsPage(), ProjectsPage(), RulesPage()];
+    if (isWide(context)) {
+      return ValueListenableBuilder<int>(
+        valueListenable: Nav.tab,
+        builder: (context, tab, _) => Scaffold(
+          body: Column(children: [
+            Container(
+              height: 60,
+              padding: const EdgeInsets.symmetric(horizontal: 18),
+              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
+              child: Row(children: [
+                const Expanded(child: SizedBox()),
+                for (var i = 0; i < tabs.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 2),
+                    child: Material(
+                      color: i == tab ? p.card2 : Colors.transparent,
+                      borderRadius: BorderRadius.circular(12),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(12),
+                        onTap: () => Nav.tab.value = i,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+                          child: Row(children: [
+                            Icon(i == tab ? tabs[i].$2 : tabs[i].$1, size: 18, color: i == tab ? p.ink : p.mut),
+                            const SizedBox(width: 7),
+                            Text(tabs[i].$3, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: i == tab ? p.ink : p.mut)),
+                            if (i == 2 && disc > 0) ...[
+                              const SizedBox(width: 6),
+                              Container(
+                                constraints: const BoxConstraints(minWidth: 18),
+                                height: 18,
+                                alignment: Alignment.center,
+                                padding: const EdgeInsets.symmetric(horizontal: 5),
+                                decoration: BoxDecoration(color: p.run.withValues(alpha: .18), borderRadius: BorderRadius.circular(9)),
+                                child: Text('$disc', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.run)),
+                              ),
+                            ],
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Material(
+                      color: p.card,
+                      shape: StadiumBorder(side: BorderSide(color: p.line)),
+                      child: InkWell(
+                        customBorder: const StadiumBorder(),
+                        onTap: () => accountSheet(context),
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                            Avatar(s.account, size: 30),
+                            const SizedBox(width: 9),
+                            Text(s.account, style: const TextStyle(fontWeight: FontWeight.w600)),
+                            Icon(Icons.expand_more_rounded, color: p.mut, size: 20),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ]),
+            ),
+            Expanded(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: IndexedStack(index: tab, children: pages))),
+          ]),
+        ),
+      );
+    }
     return ValueListenableBuilder<int>(
       valueListenable: Nav.tab,
       builder: (context, tab, _) => PopScope(
@@ -84,7 +156,7 @@ class Shell extends StatelessWidget {
           if (!did) Nav.tab.value = 0;
         },
         child: Scaffold(
-          body: IndexedStack(index: tab, children: const [ChatPage(), LibraryPage(), MockupsPage(), ProjectsPage(), RulesPage()]),
+          body: IndexedStack(index: tab, children: pages),
           bottomNavigationBar: Container(
             decoration: BoxDecoration(color: p.bg, border: Border(top: BorderSide(color: p.line))),
             child: SafeArea(
@@ -156,10 +228,11 @@ class TopBar extends StatelessWidget {
         height: 52,
         child: Row(children: [
           const SizedBox(width: 18),
-          Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700))),
+          Expanded(
+              child: Text(title,
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: isWide(context) ? 24 : 19, fontWeight: FontWeight.w700))),
           ...actions,
-          if (avatar)
-            IconButton(onPressed: () => accountSheet(context), icon: Avatar(s.account)),
+          if (avatar && !isWide(context)) IconButton(onPressed: () => accountSheet(context), icon: Avatar(s.account)),
           const SizedBox(width: 6),
         ]),
       ),

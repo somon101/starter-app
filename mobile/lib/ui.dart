@@ -7,6 +7,9 @@ import 'gen/registry.dart' as reg;
 
 Pal pal(BuildContext c) => Theme.of(c).extension<Pal>()!;
 
+/// Широкое окно (ПК, планшет боком): компьютерная раскладка.
+bool isWide(BuildContext c) => MediaQuery.sizeOf(c).width >= 900;
+
 void toast(BuildContext c, String text) {
   final m = ScaffoldMessenger.of(c);
   m.hideCurrentSnackBar();
@@ -294,9 +297,12 @@ class CompGrid extends StatelessWidget {
     return Padding(
       padding: pad,
       child: LayoutBuilder(builder: (context, box) {
-        final w = (box.maxWidth - 10) / 2;
-        return Wrap(spacing: 10, runSpacing: 10, children: [
-          for (final c in comps) CompCard(c, width: c.wide ? box.maxWidth : w, onTap: () => open(c)),
+        final cols = box.maxWidth >= 600 ? (box.maxWidth / 250).floor() : 2;
+        final w = (box.maxWidth - 10 * (cols - 1)) / cols;
+        final big = cols > 2;
+        return Wrap(spacing: big ? 14 : 10, runSpacing: big ? 14 : 10, children: [
+          for (final c in comps)
+            CompCard(c, width: c.wide ? (big ? w * 2 + 14 : box.maxWidth) : (big ? (box.maxWidth - 14 * (cols - 1)) / cols : w), stage: big ? 170 : 112, onTap: () => open(c)),
         ]);
       }),
     );

@@ -72,3 +72,31 @@ jobs:
         run: |
           for i in 1 2 3 4 5 6 7 8 9 10; do gh release view studio-latest >/dev/null 2>&1 && break; sleep 30; done
           gh release upload studio-latest Studio.apk --clobber
+
+  windows-flutter:
+    needs: check
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      # То же Flutter-приложение (mobile/), собранное под Windows: папка с Studio.exe в архиве
+      - run: node tools/build-mobile.js
+      - run: flutter pub get && flutter build windows --release
+        working-directory: mobile
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path mobile/build/windows/x64/runner/Release/* -DestinationPath Studio-Flutter-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: Studio-flutter-windows, path: Studio-Flutter-Windows.zip }
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do gh release view studio-latest >/dev/null 2>&1 && break; sleep 30; done
+          gh release upload studio-latest Studio-Flutter-Windows.zip --clobber
