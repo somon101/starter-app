@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Студия · Цвета (макет)</title>
+<title>Студия · Цвета и Размеры (макет)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--ok:#3DDC7A;--curve:cubic-bezier(.2,.9,.3,1.1)}
@@ -74,6 +74,29 @@ button{font:inherit;color:inherit}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast code{font:600 13px ui-monospace,monospace}
 
+button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
+.body[hidden]{display:none}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.e{position:relative;text-align:left;padding:14px;border:1px solid var(--line);background:var(--card);border-radius:20px;cursor:pointer;display:grid;gap:12px;transition:border-color .18s}
+.e:hover{border-color:#ffffff30}
+.e .st{height:120px;border-radius:14px;background:var(--bg);display:grid;place-items:center;padding:12px;overflow:hidden}
+.e p{margin:0;display:grid;font-size:13px;color:var(--mut)}
+.e p b{font-size:16px;color:var(--ink)}
+.e code{position:absolute;right:14px;top:14px;font:600 11px ui-monospace,monospace;color:var(--mut);background:var(--card);padding:2px 6px;border-radius:6px;opacity:0;transition:opacity .15s}
+.e:hover code{opacity:1}
+.btn{height:40px;padding:0 18px;display:inline-flex;align-items:center;border-radius:15px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px;border:0}
+.mc{width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.mc b{color:var(--ink);font-size:15px}
+.mm{width:170px;background:var(--card2);border:1px solid var(--line);border-radius:22px;padding:6px;display:grid;font-size:14px;box-shadow:0 10px 24px #0008}
+.mm span{padding:7px 10px;border-radius:15px}.mm span:first-child{background:#ffffff10}
+.chip{height:34px;padding:0 14px;display:inline-flex;align-items:center;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}
+.gap-row{display:flex;align-items:center}
+.gp{align-self:stretch;background:repeating-linear-gradient(45deg,#3DDC7A55 0 3px,#3DDC7A22 3px 6px);border-left:1px solid var(--ok);border-right:1px solid var(--ok)}
+.pad{border:1px solid var(--line);border-radius:20px;background:repeating-linear-gradient(45deg,#3DDC7A55 0 3px,#3DDC7A22 3px 6px)}
+.pad div{background:var(--card);border-radius:8px;padding:6px 10px;font-size:13px}
+.ico{width:18px;height:18px;border-radius:5px;background:var(--onacc);opacity:.7}
+.mbtn:active{transform:scale(.94)}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
@@ -97,26 +120,37 @@ button{font:inherit;color:inherit}
     <div class="logo"><b>С</b>Студия</div>
     <div class="grp-t">Основа</div>
     <div class="nv">Правила</div>
-    <div class="nv on">Цвета</div>
+    <button class="nv on" data-pg="c">Цвета</button>
+    <button class="nv" data-pg="s">Размеры</button>
     <div class="grp-t">Компоненты</div>
     <div class="nv">Кнопка</div><div class="nv">Поле</div><div class="nv">Список</div>
   </nav>
   <main>
     <div class="top">
-      <h1>Цвета</h1>
+      <h1 id="ttl">Цвета</h1>
       <button class="icb" id="hb" title="Подсказка">?</button>
       <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
     </div>
-    <div class="body">
-            <div class="sw" id="cols"></div>
+    <div class="body" id="pc">
+      <div class="sw" id="cols"></div>
       <details class="code"><summary><span id="fn">tokens.css</span><small>весь файл</small><button class="icb" style="width:32px;height:32px" id="cp" title="Копировать">⧉</button></summary><pre id="src"></pre></details>
+    </div>
+    <div class="body" id="ps" hidden>
+      <div class="h">Скругления <i>· насколько закруглены углы</i></div>
+      <div class="ex" id="exr"></div>
+      <div class="h">Отступы <i>· зелёным показано расстояние</i></div>
+      <div class="ex" id="exg"></div>
+      <div class="h">Текст</div>
+      <div class="ex" id="exf"></div>
+      <div class="h">Анимация <i>· нажмите на кнопку</i></div>
+      <div class="ex" id="exm"></div>
     </div>
   </main>
 </div>
 <div class="help" id="help" hidden>
   <h4>Цвета</h4>
   <div>Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).</div>
-  <ul><li>Нажмите на цвет: скопируется его имя для HTML или Dart.</li><li>Слева тёмная тема, справа светлая.</li><li>Скругления, отступы, шрифт и анимация тоже в tokens.json: их используют агенты в коде, на странице они не нужны.</li></ul>
+  <ul><li>Нажмите на цвет: скопируется его имя для HTML или Dart.</li><li>Слева тёмная тема, справа светлая.</li><li>Размеры (скругления, отступы, текст, анимация) на отдельной странице «Размеры».</li></ul>
 </div>
 <div class="toast" id="toast"></div>
 <script>
@@ -133,13 +167,34 @@ function draw(){
 }
 let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
-  const b=e.target.closest('.t');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано: <code>${b.dataset.n}</code>`);return}
-  const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();return}
+  const pg=e.target.closest('[data-pg]');if(pg){document.querySelectorAll('[data-pg]').forEach(x=>x.classList.toggle('on',x==pg));$('#pc').hidden=pg.dataset.pg!='c';$('#ps').hidden=pg.dataset.pg!='s';$('#ttl').textContent=pg.textContent;$('#help h4').textContent=pg.textContent;return}
+  const b=e.target.closest('.t,.e');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано: <code>${b.dataset.n}</code>`);return}
+  const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();drawS();return}
   if(e.target.closest('#cp')){e.preventDefault();toast('Файл скопирован');return}
   if(e.target.closest('#hb')){$('#help').hidden=!$('#help').hidden;$('#hb').classList.toggle('on');return}
   if(!e.target.closest('#help')){$('#help').hidden=true;$('#hb').classList.remove('on')}
 });
-draw();
+
+const GW={xs:['иконка и текст в кнопке',`<span class="btn" style="padding:0 14px"><span class="ico"></span><span class="gp" style="width:4px;margin:0"></span>Добавить</span>`],
+ sm:['между чипами',`<div class="gap-row"><span class="chip">Все</span><span class="gp" style="width:8px"></span><span class="chip">Готово</span></div>`],
+ md:['между карточками',`<div class="gap-row" style="width:100%"><div class="mc" style="padding:10px"><b>Задача</b></div><span class="gp" style="width:12px;flex:none"></span><div class="mc" style="padding:10px"><b>Задача</b></div></div>`],
+ lg:['внутри карточки, от края до текста',`<div class="pad" style="padding:16px;width:100%"><div><b>Заголовок</b></div></div>`],
+ xl:['между разделами экрана',`<div style="width:100%;display:grid"><div class="mc" style="padding:8px"><b>Раздел 1</b></div><span class="gp" style="height:24px;border:0;border-top:1px solid var(--ok);border-bottom:1px solid var(--ok)"></span><div class="mc" style="padding:8px"><b>Раздел 2</b></div></div>`]};
+function drawS(){
+  const n=(css,dart)=>P=='html'?css:dart;
+  $('#exr').innerHTML=[
+   ['item',15,'кнопки, поля, строки',`<span class="btn">Сохранить</span>`],
+   ['card',20,'карточки',`<div class="mc"><b>Купить молоко</b>Сегодня, 18:00</div>`],
+   ['menu',22,'меню и нижние листы',`<div class="mm"><span>Изменить</span><span>Удалить</span></div>`],
+   ['pill',999,'чипы и переключатели: полностью круглые края',`<span class="chip">Готово</span>`]
+  ].map(([k,v,u,h])=>{const c=n(`var(--radius-${k})`,`Radii.${k}`);return `<button class="e" data-n="${c}"><div class="st">${h}</div><p><b>${k} · ${v}</b>${u}</p><code>${c}</code></button>`}).join('');
+  $('#exg').innerHTML=Object.entries(G).map(([k,v])=>{const c=n(`var(--space-${k})`,`Space.${k}`);return `<button class="e" data-n="${c}"><div class="st">${GW[k][1]}</div><p><b>${k} · ${v}</b>${GW[k][0]}</p><code>${c}</code></button>`}).join('');
+  $('#exf').innerHTML=[['title',28,'заголовок экрана','font-size:28px;font-weight:800;letter-spacing:-.02em','Задачи'],['body',15,'обычный текст','font-size:15px','Купить молоко и хлеб'],['button',15,'текст на кнопках','font-size:15px;font-weight:600','Сохранить'],['small',13,'подписи, время','font-size:13px;color:var(--mut)','Сегодня, 18:00']]
+   .map(([k,v,u,st,t])=>{const c=n(`var(--font-${k})`,`FontSize.${k}`);return `<button class="e" data-n="${c}"><div class="st" style="height:80px"><span style="${st}">${t}</span></div><p><b>${k} · ${v}</b>${u}, шрифт Inter</p><code>${c}</code></button>`}).join('');
+  $('#exm').innerHTML=[['fast',120,'нажатие на кнопку'],['normal',180,'открытие меню, переключение']]
+   .map(([k,v,u])=>{const c=n(`var(--motion-${k})`,`Motion.${k}`);return `<button class="e" data-n="${c}"><div class="st" style="height:80px"><span class="btn mbtn" style="transition:transform ${v}ms var(--curve)">Нажми</span></div><p><b>${k} · ${v} мс</b>${u}</p><code>${c}</code></button>`}).join('');
+}
+draw();drawS();
 </script>
 </body>
 </html>
