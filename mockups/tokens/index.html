@@ -147,6 +147,11 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
 .ask input:focus{border-color:var(--mut)}
 .ask button{height:34px;padding:0 12px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc);font-weight:600;font-size:13px;cursor:pointer}
 
+.cseg{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cseg span{color:var(--mut);font-size:13px}
+.seg button b{font-weight:600;opacity:.55;margin-left:4px}
+.sw[hidden]{display:none}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr}
   .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
@@ -183,10 +188,9 @@ button.nv{border:0;background:none;text-align:left;cursor:pointer;font:inherit}
       <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
     </div>
     <div class="body" id="pc">
-      <div class="h">Используются <i id="nu"></i></div>
+      <div class="cseg"><div class="seg" id="cs"><button class="on" data-cs="u">Используются <b id="nu"></b></button><button data-cs="f">Доступные <b id="nf"></b></button></div><span id="ch">У каждого цвета пример, где он стоит</span></div>
       <div class="sw" id="cols"></div>
-      <div class="h">Доступные <i>· ещё ни для чего не используются, можно взять</i></div>
-      <div class="sw" id="free"></div>
+      <div class="sw" id="free" hidden></div>
     </div>
     <div class="body" id="ps" hidden>
       <div class="h">Скругления <i>· насколько закруглены углы</i></div>
@@ -224,6 +228,7 @@ function draw(){
 let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pg]');if(pg){document.querySelectorAll('[data-pg]').forEach(x=>x.classList.toggle('on',x==pg));$('#pc').hidden=pg.dataset.pg!='c';$('#ps').hidden=pg.dataset.pg!='s';$('#ttl').textContent=pg.textContent;$('#help h4').textContent=pg.textContent;return}
+  const cb=e.target.closest('[data-cs]');if(cb){const f=cb.dataset.cs=='f';document.querySelectorAll('#cs button').forEach(x=>x.classList.toggle('on',x==cb));$('#cols').hidden=f;$('#free').hidden=!f;$('#ch').textContent=f?'Свободные цвета: «Взять» и написать, для чего':'У каждого цвета пример, где он стоит';ASK=null;drawC();return}
   const tk=e.target.closest('[data-take]');if(tk){ASK=tk.dataset.take;drawC();return}
   const b=e.target.closest('[data-n]');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано${b.dataset.w?' ('+b.dataset.w+')':''}: <code>${b.dataset.n}</code>`);return}
   const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();drawS();return}
@@ -296,12 +301,13 @@ const NEW={};let ASK=null;
 const halves=(d,l)=>`<div class="halves"><button class="hx" data-n="${d}" data-w="тёмная тема" style="background:${d};color:${light(d)?'#000':'#fff'}"><span>${d}</span><em>⧉</em></button><button class="hx" data-n="${l}" data-w="светлая тема" style="background:${l};color:${light(l)?'#000':'#fff'}"><span>${l}</span><em>⧉</em></button></div>`;
 function drawC(){
   const used=Object.entries(C).map(([k,[d,l,u]])=>`<div class="t${NEW[k]?' new':''}">${NEW[k]?'<span class="badge">новый</span>':''}${halves(d,l)}<div class="xr">${EX[k]||`<span class="xchip" style="background:${d}22;color:${d}">${u}</span>`}</div><button class="nmb" data-n="${nm.c(k)}" data-w="имя для кода"><p><b>${k}</b>${u}</p><code>${nm.c(k)} ⧉</code></button></div>`).join('');
-  $('#cols').innerHTML=used;$('#nu').textContent='· '+Object.keys(C).length+' цветов, у каждого пример, где он стоит';
+  $('#cols').innerHTML=used;$('#nu').textContent=Object.keys(C).length;
   const fr=Object.entries(FREE).filter(([k])=>!C[k]);
+  $('#nf').textContent=fr.length;
   $('#free').innerHTML=fr.map(([k,[d,l]])=>`<div class="t">${halves(d,l)}<div class="fr"><p><b>${k}</b>свободен</p>${ASK===k?'':`<button class="take" data-take="${k}">Взять</button>`}</div>${ASK===k?`<form class="ask" data-ask="${k}"><input placeholder="Для чего? например: важное" maxlength="40" required><button>Добавить</button></form>`:''}</div>`).join('')||'<p style="color:var(--mut);margin:0">Все свободные цвета разобраны.</p>';
   if(ASK){const i=document.querySelector('.ask input');i&&i.focus()}
 }
-document.addEventListener('submit',e=>{const f=e.target.closest('[data-ask]');if(!f)return;e.preventDefault();const k=f.dataset.ask,u=f.querySelector('input').value.trim();if(!u)return;C[k]=[...FREE[k],u];NEW[k]=1;ASK=null;drawC();toast(`<b>${k}</b> теперь «${e2(u)}». После «делаем» агент добавит его в tokens.json`)});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-ask]');if(!f)return;e.preventDefault();const k=f.dataset.ask,u=f.querySelector('input').value.trim();if(!u)return;C[k]=[...FREE[k],u];NEW[k]=1;ASK=null;drawC();toast(`<b>${k}</b> теперь «${e2(u)}». Он в «Используются»`)});
 draw();drawS();
 </script>
 </body>
