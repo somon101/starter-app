@@ -255,8 +255,7 @@ function compPage(B, c) {
 function colorsPage() {
   const t = S.cat.tokens.json;
   const light = (h) => { const x = h.replace('#', ''); const n = parseInt(x.slice(0, 6), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140; };
-  return `<p class="lead">Источник: <b>tokens/tokens.json</b>. Из него собираются <b>tokens.css</b> (сайт) и <b>tokens.dart</b> (Flutter) в library/_tokens/. Нажмите на цвет, чтобы скопировать его имя для ${S.plat === 'html' ? 'HTML' : 'Dart'}. Слева тёмная тема, справа светлая.</p>
-    <div class="sw">${Object.entries(t.color).map(([k, v]) => `<button class="swc" data-tok="${esc(k)}"><div class="halves">
+  return `<div class="sw">${Object.entries(t.color).map(([k, v]) => `<button class="swc" data-tok="${esc(k)}"><div class="halves">
       <div style="background:${esc(v.dark)};color:${light(v.dark) ? '#000' : '#fff'}">${esc(v.dark)}</div>
       <div style="background:${esc(v.light)};color:${light(v.light) ? '#000' : '#fff'}">${esc(v.light)}</div></div>
       <p><b>${esc(k)}</b>${esc(v.use || '')}</p></button>`).join('')}</div>
