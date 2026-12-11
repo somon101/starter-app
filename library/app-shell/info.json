@@ -1,0 +1,31 @@
+{
+  "title": "Оболочка приложения",
+  "section": "Шаблоны",
+  "order": 20,
+  "wide": true,
+  "about": "Каркас окна программы: шапка с тремя точками и названием, плавающая рельса иконок слева (активная — светлый квадрат, подпись при наведении), «+» справа сверху, плашка снизу с выбором (проект, сервер). Фон — тёмный с мягким свечением. Узко: шапки нет, рельса уходит вниз.",
+  "rules": [
+    "В рельсе только иконки, подпись — при наведении",
+    "Активный пункт один — светлый квадрат",
+    "Настройки прижаты к низу рельсы",
+    "Плашка снизу — одна, по центру",
+    "Свечение фона только из цвета ink"
+  ],
+  "web": {
+    "css": "web/app-shell.css",
+    "js": "web/app-shell.js"
+  },
+  "flutter": "flutter/app_shell.dart",
+  "variants": [
+    {
+      "name": "Окно",
+      "html": "<div class=\"shell\" data-title=\"STUDIO\" data-add data-dock=\"starter-app · main|starter-app · dev|app-starter · main\">\n  <button data-nav=\"grid\" title=\"Компоненты\" class=\"on\"></button>\n  <button data-nav=\"layout\" title=\"Макеты\" data-dot></button>\n  <button data-nav=\"folder\" title=\"Проекты\"></button>\n  <button data-nav=\"shield\" title=\"Правила\"></button>\n  <i data-gap></i>\n  <button data-nav=\"gear\" title=\"Настройки\"></button>\n  <main>\n    <div class=\"shell__grid\">\n    <div class=\"shell__tile\"><b>Кнопки</b>6 вариантов</div>\n    <div class=\"shell__tile\"><b>Поля ввода</b>2 варианта</div>\n    <div class=\"shell__tile\"><b>Переключатели</b>2 варианта</div>\n    <div class=\"shell__tile\"><b>Окно кода</b>3 варианта</div>\n    </div>\n  </main>\n</div>",
+      "dart": "AppShell(title: 'STUDIO', items: const [\n    ShellItem(Icons.grid_view_rounded, 'Компоненты'),\n    ShellItem(Icons.web_outlined, 'Макеты', dot: true),\n    ShellItem(Icons.folder_outlined, 'Проекты'),\n    ShellItem(Icons.shield_outlined, 'Правила'),\n    ShellItem(Icons.settings_outlined, 'Настройки', bottom: true),\n  ], dock: const ['starter-app · main', 'starter-app · dev', 'app-starter · main'], onAdd: () {}, child: Wrap(spacing: 10, runSpacing: 10, children: const [ShellTile('Кнопки', sub: '6 вариантов'), ShellTile('Поля ввода', sub: '2 варианта'), ShellTile('Переключатели', sub: '2 варианта'), ShellTile('Окно кода', sub: '3 варианта')]))"
+    },
+    {
+      "name": "Простое",
+      "html": "<div class=\"shell\">\n  <button data-nav=\"grid\" title=\"Компоненты\" class=\"on\"></button>\n  <button data-nav=\"layout\" title=\"Макеты\" data-dot></button>\n  <button data-nav=\"folder\" title=\"Проекты\"></button>\n  <button data-nav=\"shield\" title=\"Правила\"></button>\n  <i data-gap></i>\n  <button data-nav=\"gear\" title=\"Настройки\"></button>\n  <main>\n    <div class=\"shell__grid\">\n    <div class=\"shell__tile\"><b>Кнопки</b>6 вариантов</div>\n    <div class=\"shell__tile\"><b>Поля ввода</b>2 варианта</div>\n    <div class=\"shell__tile\"><b>Переключатели</b>2 варианта</div>\n    <div class=\"shell__tile\"><b>Окно кода</b>3 варианта</div>\n    </div>\n  </main>\n</div>",
+      "dart": "AppShell(items: const [\n    ShellItem(Icons.grid_view_rounded, 'Компоненты'),\n    ShellItem(Icons.web_outlined, 'Макеты', dot: true),\n    ShellItem(Icons.folder_outlined, 'Проекты'),\n    ShellItem(Icons.shield_outlined, 'Правила'),\n    ShellItem(Icons.settings_outlined, 'Настройки', bottom: true),\n  ], child: Wrap(spacing: 10, runSpacing: 10, children: const [ShellTile('Кнопки', sub: '6 вариантов'), ShellTile('Поля ввода', sub: '2 варианта'), ShellTile('Переключатели', sub: '2 варианта'), ShellTile('Окно кода', sub: '3 варианта')]))"
+    }
+  ]
+}
