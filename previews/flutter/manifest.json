@@ -1,17 +1,17 @@
 {
-  "built": "2026-12-11T05:35:47.434Z",
+  "built": "2026-12-11T05:47:24.952Z",
   "flutter": "Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git",
   "components": {
-    "bottom-nav": "3ceb21bebd0b1eb2",
-    "button": "b0acd51cc3d3d902",
-    "chip": "5cfb3137e711e093",
-    "code-window": "c6934a8bd678f425",
-    "field": "210a92294af30c0a",
-    "level-slider": "15b3afa7828f9c56",
-    "list": "6f4c5558d05d4de3",
-    "menu": "49d04aa9473886b5",
-    "screen-tasks": "6434baa240b4b39c",
-    "toast": "85fbb526e9024bfa",
-    "toggle": "7c13023226a7e62c"
+    "bottom-nav": "a1cf04e658a3277a",
+    "button": "5f602740906e4608",
+    "chip": "20893c6f05b51b0f",
+    "code-window": "946855e4a8e42411",
+    "field": "e6ff0dcea9930d90",
+    "level-slider": "ffb150c921b8d8d7",
+    "list": "fef101e0d4c3ca0d",
+    "menu": "e6029fd9df9800ed",
+    "screen-tasks": "622a6279048c054f",
+    "toast": "9e8d1ead9021c4e3",
+    "toggle": "a16c37459a9bb387"
   }
 }
