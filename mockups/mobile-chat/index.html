@@ -184,7 +184,7 @@ svg{width:20px;height:20px;flex:none}
 .cbox .ir .sp{flex:1}
 .cbox .ib{width:34px;height:34px}
 .cbox .send{width:34px;height:34px}
-.accsw{display:flex;align-items:center;gap:8px;height:38px;padding:0 10px 0 4px;margin-left:-6px;border-radius:19px;border:1px solid var(--line);background:var(--card);min-width:0;max-width:70%}
+.accsw{display:flex;align-items:center;gap:6px;height:36px;padding:0 10px 0 14px;margin-left:-6px;border-radius:19px;border:1px solid var(--line);background:var(--card);min-width:0;max-width:70%}
 .accsw b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .accsw svg{color:var(--mut)}
 .toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--acc);color:var(--onacc);padding:8px 14px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}
@@ -192,7 +192,7 @@ svg{width:20px;height:20px;flex:none}
 </style>
 </head>
 <body>
-<div class="side"><h1>A · Мессенджер</h1><p>Сверху вместо «Чат» — переключатель аккаунтов. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
+<div class="side"><h1>A · Мессенджер</h1><p>Сверху вместо «Чат» — текущий чат ▾ (список чатов шторкой), справа карандаш — новый чат, аватар — аккаунт. Поле — как в программе (цветная рамка, «+», микрофон, кнопка), но компактнее и без надписи сверху. Как сейчас: пусто — крупный вопрос по центру, поле внизу. При наборе над полем всплывает список. Результаты — карточки в 2 колонки.</p></div>
 <div class="dev"><div class="app" id="app"></div></div>
 <script>
 const I={
@@ -247,7 +247,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const vn=n=>n+' '+(n%10==1&&n%100!=11?'вариант':n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?'варианта':'вариантов');
 const TABS=[['chat','Чат',I.chat],['lib','Компоненты',I.lib],['mock','Макеты',I.mock],['proj','Проекты',I.fold],['rules','Правила',I.shield]];
 function hd(){
-  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="accsw" data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span><b>${esc(S.acc)}</b>${I.chev}</button><span style="flex:1"></span>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}</div>`;
+  if(S.tab==='chat'&&V==='a'&&!S.comp&&!S.mk)return `<div class="hd"><button class="accsw" data-sheet="hist"><b>${esc(S.msgs.length?S.msgs[0].me:'Новый чат')}</b>${I.chev}</button><span style="flex:1"></span><button class="ib" data-newchat title="Новый чат"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/></svg></button><button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
   if(S.tab==='chat'&&V!=='a'&&!S.comp&&!S.mk)return `<div class="hd">${V==='b'?`<button class="ib back" data-sheet="hist">${I.mock}</button>`:''}<h2>Чат</h2>${S.msgs.length?`<button class="ib" data-newchat title="Новый чат">${I.plus}</button>`:''}${V==='c'?`<button class="ib" data-sheet="hist" title="История"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button>`:''}<button data-sheet="acc"><span class="av${S.acc==='somon101'?'':' b'}">${S.acc[0].toUpperCase()}</span></button></div>`;
   if(S.mk){const m=MK.find(x=>x.id===S.mk);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(m.t)}</h2><span class="stc st-${m.st}">${STN[m.st]}</span></div>`}
   if(S.comp){const c=C.find(x=>x.id===S.comp);return `<div class="hd"><button class="ib back" data-back>${I.back}</button><h2>${esc(c.t)}</h2><button class="ib" data-sheet="code">${I.code}</button></div>`}
