@@ -89,6 +89,26 @@ button,input{font:inherit;color:inherit}
 .stage{height:240px;display:grid;place-items:center;background:var(--bg)}
 .nb{display:flex;gap:8px;flex-wrap:wrap}
 .note{color:var(--mut);font-size:14px;margin:0}
+.base{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.bt{position:relative;text-align:left;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;padding:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:linear-gradient(120deg,var(--card) 40%,var(--card2));transition:border-color .18s,transform .12s var(--curve);min-height:112px}
+.bt:hover{border-color:#ffffff33}
+.bt:active{transform:scale(.985)}
+.bt .tx{padding:16px 18px;display:grid;gap:4px}
+.bt .tx b{font-size:18px;display:flex;align-items:center;gap:8px}
+.bt .tx b svg{flex:none;width:18px;height:18px;color:var(--mut)}
+.bt .tx span{font-size:13px;color:var(--mut)}
+.bt .tx em{font-style:normal;font-size:12px;color:var(--mut);opacity:.8}
+.strip{display:grid;grid-template-columns:repeat(7,22px);grid-template-rows:repeat(2,22px);gap:5px;padding:16px 18px 16px 0}
+.strip i{border-radius:7px}
+.szv{display:flex;align-items:flex-end;gap:8px;padding:16px 20px 16px 0}
+.szv i{display:block;background:var(--acc);opacity:.9}
+.base-h{display:flex;align-items:center;gap:8px}
+.only .base{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.fake{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.fake div{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.fake div i{display:grid;grid-template-columns:1fr 1fr;height:56px}
+.fake div span{display:block;padding:8px 12px;font-size:13px;font-weight:600}
+
 @media (max-width:900px){
   .app{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start}
   .crumbs{flex-wrap:wrap;row-gap:0}.crumbs h1{width:100%;white-space:normal}
@@ -98,7 +118,7 @@ button,input{font:inherit;color:inherit}
   .top{position:static;padding:12px 16px;flex-wrap:wrap}.crumbs h1{font-size:21px}
   .body{padding:14px 16px 40px}
 }
-@media (max-width:480px){.cg{grid-template-columns:1fr 1fr;gap:8px}.pv{height:96px;transform-origin:center}.pv > *{transform:scale(.8)}.top .pill span{display:none}}
+@media (max-width:480px){.base{grid-template-columns:1fr}.strip{grid-template-columns:repeat(7,14px);grid-template-rows:repeat(2,14px);gap:4px}.szv{transform:scale(.8)}.cg{grid-template-columns:1fr 1fr;gap:8px}.pv{height:96px;transform-origin:center}.pv > *{transform:scale(.8)}.top .pill span{display:none}}
 </style>
 </head>
 <body>
@@ -118,7 +138,7 @@ const I={
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
  code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
 };
-const CATS=['Кнопки и ввод','Списки и карточки','Навигация','Сообщения','Код','Экраны'];
+const CATS=['Основа','Кнопки и ввод','Списки и карточки','Навигация','Сообщения','Код','Экраны'];
 const C=[
  {id:'button',t:'Кнопки',c:'Кнопки и ввод',v:['Главная','Обычная','Тихая','Опасная','С иконкой','Загрузка'],pv:'<span style="display:flex;gap:8px"><span class="b1">Сохранить</span><span class="b2">Отмена</span></span>'},
  {id:'field',t:'Поля ввода',c:'Кнопки и ввод',v:['Поле','С ошибкой'],pv:'<span class="f1">Название задачи</span>'},
@@ -132,26 +152,35 @@ const C=[
  {id:'code-window',t:'Окно кода',c:'Код',v:['CSS','Dart','С закрытием'],nw:1,pv:'<div class="w1"><div class="d"><i></i><i></i><i></i></div><code>--ok: #3DDC7A;</code></div>'},
  {id:'screen-tasks',t:'Экран: задачи',c:'Экраны',v:['Список','Пусто','По дням','Карточка','Статистика'],pv:'<div class="ph"><i></i><i></i><i></i><i></i></div>'}
 ];
-let S={page:'lib',cat:'all',q:'',comp:null,v:0};
+
+const PAL=['#0B0B0D','#17171A','#1D1D21','#F4F5F7','#8D929C','#3DDC7A','#FF6B7D','#ECECEF','#FFFFFF','#F4F4F6','#0D0F12','#FFD25F','#6FB0FF','#B99DFF'];
+const BASE=[
+ {id:'colors',t:'Цвета',d:'14 используются · 7 доступны',e:'colors.css · colors.dart',ic:'pal',art:`<div class="strip">${PAL.map(c=>`<i style="background:${c};border:1px solid #ffffff14"></i>`).join('')}</div>`},
+ {id:'sizes',t:'Размеры',d:'углы, отступы, текст, анимация',e:'sizes.css · sizes.dart',ic:'ruler',art:`<div class="szv">${[[18,18,4],[26,26,9],[34,34,15],[42,42,20],[56,30,99]].map(([w,h,r])=>`<i style="width:${w}px;height:${h}px;border-radius:${r}px;opacity:${.35+w/90}"></i>`).join('')}</div>`}
+];
+const baseTile=b=>`<button class="bt" data-base="${b.id}"><div class="tx"><b>${I[b.ic]}${b.t}</b><span>${b.d}</span><em>${b.e}</em></div>${b.art}</button>`;
+let S={page:'lib',cat:'all',q:'',comp:null,base:null,v:0};
 const $=s=>document.querySelector(s);
 function side(){
   const it=(id,ic,t,ex='')=>`<button class="nv${S.page==id?' on':''}" data-go="${id}">${I[ic]}${t}${ex}</button>`;
   $('#side').innerHTML=`<div class="logo"><b>S</b><span>Студия</span></div>
    <div class="grp">БИБЛИОТЕКА</div>
-   ${it('lib','grid','Компоненты',`<span class="n">${C.length}</span>`)}${it('colors','pal','Цвета')}${it('sizes','ruler','Размеры')}
+   ${it('lib','grid','Компоненты',`<span class="n">${C.length}</span>`)}
    <div class="grp">РАБОТА</div>
    ${it('mock','mock','Макеты','<span class="tag">2</span>')}${it('proj','fold','Проекты')}${it('rules','shield','Правила')}
    <div class="sp"></div><div class="src">Источник<b>C:\\Studio\\starter-app</b>ветка main</div>`;
 }
 function topbar(){
   let h='';
-  if(S.page=='lib'&&!S.comp) h=`<div class="crumbs"><h1>Компоненты</h1></div><button class="pill acc" data-new>${I.plus}<span>Новый компонент</span></button>`;
+  if(S.page=='lib'&&S.base){const b=BASE.find(x=>x.id==S.base);h=`<div class="crumbs"><button data-back>Компоненты</button><i>›</i><button data-cat="Основа">Основа</button><i>›</i><h1>${b.t}</h1></div><button class="pill">${I.code}<span>Код</span></button><div class="seg"><button class="on">HTML</button><button>Dart</button></div>`}
+  else if(S.page=='lib'&&!S.comp) h=`<div class="crumbs"><h1>Компоненты</h1></div><button class="pill acc" data-new>${I.plus}<span>Новый компонент</span></button>`;
   else if(S.page=='lib'){const c=C.find(x=>x.id==S.comp);h=`<div class="crumbs"><button data-back>Компоненты</button><i>›</i><button data-cat="${c.c}">${c.c}</button><i>›</i><h1>${c.t}</h1></div><div class="seg"><button class="on">HTML</button><button>Dart</button></div>`}
   else h=`<div class="crumbs"><h1>${{colors:'Цвета',sizes:'Размеры',mock:'Макеты',proj:'Проекты',rules:'Правила'}[S.page]}</h1></div>`;
   $('#top').innerHTML=h;
 }
 function body(){
   const B=$('#body');
+  if(S.page=='lib'&&S.base){const b=BASE.find(x=>x.id==S.base);B.innerHTML=b.id=='colors'?`<div class="seg" style="width:max-content"><button class="on">Используются 14</button><button>Доступные 7</button></div><div class="fake">${[['bg','#0B0B0D','#ECECEF'],['card','#17171A','#FFFFFF'],['ok','#3DDC7A','#16A34A'],['bad','#FF6B7D','#D7334A'],['run','#FFD25F','#C88A00'],['info','#6FB0FF','#2F6BFF']].map(([n,a,c])=>`<div><i><b style="background:${a}"></b><b style="background:${c}"></b></i><span>${n}</span></div>`).join('')}</div><p class="note">Дальше — страница «Цвета», как сейчас в программе.</p>`:`<p class="note">Страница «Размеры» — как сейчас в программе: скругления, отступы, текст, анимация на живых примерах.</p>`;return}
   if(S.page!='lib'){B.innerHTML=`<div class="empty">Раздел «${$('#top h1').textContent}» — без изменений. Здесь макет только навигации.</div>`;return}
   if(S.comp){const c=C.find(x=>x.id==S.comp);
     const ix=C.filter(x=>x.c==c.c);
@@ -159,21 +188,24 @@ function body(){
       ${ix.length>1?`<div class="gh">Ещё в «${c.c}»</div><div class="nb">${ix.filter(x=>x.id!=c.id).map(x=>`<button class="pill" data-open="${x.id}">${x.t}</button>`).join('')}</div>`:''}`;return}
   const q=S.q.trim().toLowerCase();
   const list=C.filter(x=>(S.cat=='all'||x.c==S.cat)&&(!q||(x.t+' '+x.c+' '+x.id+' '+x.v.join(' ')).toLowerCase().includes(q)));
-  const cnt=k=>C.filter(x=>k=='all'||x.c==k).length;
+  const cnt=k=>k=='Основа'?BASE.length:C.filter(x=>k=='all'||x.c==k).length+(k=='all'?0:0);
   const tile=x=>`<button class="tile" data-open="${x.id}">${x.nw?'<span class="nw">новое</span>':''}<div class="pv">${x.pv}</div><p><b>${x.t}</b>${x.v.length>1?x.v.length+' варианта':'1 вариант'}${S.cat=='all'&&!q?'':' · '+x.c}</p></button>`;
   let grid;
-  if(!list.length) grid=`<div class="empty">Ничего не нашлось по «${S.q}»</div>`;
-  else if(S.cat=='all'&&!q) grid=CATS.filter(k=>list.some(x=>x.c==k)).map(k=>`<div class="gh">${k} <i>${cnt(k)}</i></div><div class="cg">${list.filter(x=>x.c==k).map(tile).join('')}</div>`).join('');
-  else grid=`<div class="cg">${list.map(tile).join('')}</div>`;
+  const bq=q?BASE.filter(b=>(b.t+' '+b.d).toLowerCase().includes(q)):[];
+  if(S.cat=='Основа') grid=`<div class="base">${BASE.map(baseTile).join('')}</div>`;
+  else if(!list.length&&!bq.length) grid=`<div class="empty">Ничего не нашлось по «${S.q}»</div>`;
+  else if(S.cat=='all'&&!q) grid=`<div class="gh">Основа <i>цвета и размеры для всех компонентов</i></div><div class="base">${BASE.map(baseTile).join('')}</div>`+CATS.filter(k=>list.some(x=>x.c==k)).map(k=>`<div class="gh">${k} <i>${cnt(k)}</i></div><div class="cg">${list.filter(x=>x.c==k).map(tile).join('')}</div>`).join('');
+  else grid=(bq.length?`<div class="base">${bq.map(baseTile).join('')}</div>`:'')+`<div class="cg">${list.map(tile).join('')}</div>`;
   B.innerHTML=`<div class="tools"><label class="search">${I.search}<input id="q" placeholder="Поиск: кнопка, меню, экран…" value="${S.q.replace(/"/g,'&quot;')}"></label></div>
     <div class="cats">${[['all','Все'],...CATS.map(k=>[k,k])].map(([k,t])=>`<button class="cat${S.cat==k?' on':''}" data-cat="${k}">${t}<b>${cnt(k)}</b></button>`).join('')}</div>${grid}`;
 }
 function draw(){side();topbar();body()}
 document.addEventListener('click',e=>{const t=e.target,q=s=>t.closest(s);let el;
-  if(el=q('[data-go]')){S.page=el.dataset.go;S.comp=null;draw();return}
-  if(el=q('[data-open]')){S.page='lib';S.comp=el.dataset.open;S.v=0;draw();scrollTo(0,0);return}
-  if(q('[data-back]')){S.comp=null;draw();return}
-  if(el=q('[data-cat]')){S.cat=el.dataset.cat;S.comp=null;draw();return}
+  if(el=q('[data-base]')){S.base=el.dataset.base;S.comp=null;draw();scrollTo(0,0);return}
+  if(el=q('[data-go]')){S.page=el.dataset.go;S.comp=null;S.base=null;draw();return}
+  if(el=q('[data-open]')){S.page='lib';S.base=null;S.comp=el.dataset.open;S.v=0;draw();scrollTo(0,0);return}
+  if(q('[data-back]')){S.comp=null;S.base=null;draw();return}
+  if(el=q('[data-cat]')){S.cat=el.dataset.cat;S.comp=null;S.base=null;draw();return}
   if(el=q('[data-v]')){S.v=+el.dataset.v;body();return}
   if(q('[data-new]')){alert('Откроется редактор нового компонента');return}
 });
