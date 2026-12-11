@@ -82,6 +82,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      # Flutter-action распаковывает SDK через unzip, а на windows-latest его нет
+      - run: choco install unzip -y --no-progress
       - uses: subosito/flutter-action@v2
         with: { channel: stable, cache: true }
       # То же Flutter-приложение (mobile/), собранное под Windows: папка с Studio.exe в архиве
