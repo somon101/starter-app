@@ -265,8 +265,13 @@ em.st{flex:none;font-style:normal;display:inline-flex;align-items:center;height:
 .mnote{width:100%;resize:vertical;border-radius:15px;border:1px solid var(--line);background:var(--card2);padding:10px 12px;font:inherit;font-size:14px;color:inherit;outline:0}
 .mnote:focus{border-color:var(--mut)}
 .hist{display:grid;gap:6px}
-.hv{display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid transparent}
+.hv{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .18s,background .18s;display:flex;align-items:center;gap:8px;font-size:13px;padding:8px 10px;border-radius:12px;background:var(--card2);border:1px solid transparent}
 .hv.on{border-color:var(--mut)}
+.hv:hover:not(:disabled):not(.on){background:#ffffff0d}
+.hv:disabled{cursor:default;opacity:.55}
+.hv.on span{color:var(--ink)}
+.oldv{display:inline-flex;align-items:center;gap:8px;margin-left:10px;padding:4px 4px 4px 12px;border-radius:999px;background:#FFD25F1f;color:var(--run);font-size:13px;font-weight:600;white-space:nowrap;max-width:46vw;overflow:hidden}
+.oldv .ic{width:15px;height:15px}
 .hv span{color:var(--mut);margin-left:auto;font-size:12px;flex:none}
 .files{font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mut);display:grid;gap:4px;background:var(--card2);border-radius:14px;padding:10px 12px}
 .files b{color:var(--ink);font-weight:500}

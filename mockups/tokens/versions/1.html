@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Цвета и размеры (макет)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--acc:#F4F5F7;--onacc:#0B0C0E;--ok:#3DDC7A;--curve:cubic-bezier(.2,.9,.3,1.1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;gap:2px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px 14px}
+.logo b{width:30px;height:30px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-size:15px}
+.grp-t{font-size:13px;color:var(--mut);padding:14px 10px 4px}
+.nv{display:flex;align-items:center;height:40px;padding:0 12px;border-radius:999px;white-space:nowrap}
+.nv.on{background:var(--acc);color:var(--onacc);font-weight:600}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:14px 28px;background:#0B0B0De6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top h1{font-size:28px;line-height:1.1;letter-spacing:-.02em;margin:0 auto 0 0}
+.seg{display:flex;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.seg button{height:32px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mut);font-weight:600;cursor:pointer}
+.seg button.on{background:var(--acc);color:var(--onacc)}
+.icb{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--mut);padding:0;font-weight:700}
+.icb:hover,.icb.on{color:var(--ink);background:var(--card2)}
+.body{padding:20px 28px 80px;display:grid;gap:12px}
+.h{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut);font-weight:600;padding:12px 4px 0}
+.h:first-child{padding-top:0}
+.h i{font-style:normal;font-weight:500}
+
+/* цвета */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.t{position:relative;text-align:left;padding:0;border:1px solid var(--line);background:var(--card);border-radius:20px;overflow:hidden;cursor:pointer;transition:transform .12s var(--curve),border-color .18s}
+.t:hover{border-color:#ffffff30}
+.t:active{transform:scale(.97)}
+.halves{display:grid;grid-template-columns:1fr 1fr;height:84px}
+.halves div{display:flex;align-items:flex-end;padding:8px 10px;font:600 11px ui-monospace,monospace}
+.t p{margin:0;padding:10px 14px 12px;display:grid;font-size:13px;color:var(--mut)}
+.t p b{font-size:16px;color:var(--ink)}
+.t code{position:absolute;right:10px;bottom:12px;font:600 11px ui-monospace,monospace;color:var(--mut);opacity:0;transition:opacity .15s}
+.t:hover code,.t:focus-visible code{opacity:1}
+
+/* размеры */
+.sz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sz .t{padding:14px;display:grid;gap:10px}
+.sz .t p{padding:0}
+.demo{height:64px;display:grid;place-items:center;background:var(--card2);border-radius:14px}
+.rad{width:84px;height:44px;background:var(--acc);opacity:.9}
+.gap{display:flex;align-items:center}
+.gap span{width:18px;height:30px;border-radius:6px;background:var(--acc)}
+.gap em{height:2px;background:var(--ok)}
+.fnt{font-weight:700;letter-spacing:-.01em}
+.mot{width:100%;height:100%;position:relative;overflow:hidden;border-radius:14px}
+.mot span{position:absolute;top:22px;left:12px;width:20px;height:20px;border-radius:50%;background:var(--acc)}
+.t:hover .mot span{animation:mv 1.2s var(--curve) infinite}
+@keyframes mv{0%,20%{left:12px}60%,100%{left:calc(100% - 32px)}}
+
+/* код */
+.code{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.code summary{display:flex;align-items:center;gap:10px;padding:12px 16px;cursor:pointer;list-style:none;font-weight:600}
+.code summary::-webkit-details-marker{display:none}
+.code summary small{color:var(--mut);font-weight:500;margin-right:auto}
+.code pre{margin:0;padding:0 16px 16px;max-height:260px;overflow:auto;font:12.5px/1.6 ui-monospace,monospace;color:var(--mut)}
+.code pre b{color:#B99DFF;font-weight:500}
+
+.help{position:fixed;z-index:20;top:66px;right:28px;width:360px;max-width:calc(100vw - 24px);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 16px 40px #0008;display:grid;gap:10px;font-size:14px;color:var(--mut);animation:pop .18s var(--curve)}
+.help b{color:var(--ink)}.help h4{margin:0;color:var(--ink);font-size:16px}.help ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.help[hidden]{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--acc);color:var(--onacc);padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:.2s var(--curve);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast code{font:600 13px ui-monospace,monospace}
+
+@media (max-width:900px){
+  .app{grid-template-columns:1fr}
+  .side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;gap:4px;align-items:center}
+  .grp-t{display:none}.logo{padding:0 8px 0 0;white-space:nowrap;flex:none}.nv{flex:none}
+  .top{padding:12px 16px;top:0}.top h1{font-size:22px}
+  .body{padding:16px 16px 80px}
+}
+@media (max-width:480px){
+  .sw{grid-template-columns:1fr 1fr;gap:8px}
+  .halves{height:64px}.halves div{font-size:9.5px;padding:6px}
+  .t p{padding:8px 10px 10px}.t p b{font-size:14px}
+  .sz{grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{padding:0 10px}
+  .help{top:auto;bottom:12px;right:12px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side">
+    <div class="logo"><b>С</b>Студия</div>
+    <div class="grp-t">Основа</div>
+    <div class="nv">Правила</div>
+    <div class="nv on">Цвета и размеры</div>
+    <div class="grp-t">Компоненты</div>
+    <div class="nv">Кнопка</div><div class="nv">Поле</div><div class="nv">Список</div>
+  </nav>
+  <main>
+    <div class="top">
+      <h1>Цвета и размеры</h1>
+      <button class="icb" id="hb" title="Подсказка">?</button>
+      <div class="seg" id="plat"><button class="on" data-p="html">HTML</button><button data-p="dart">Dart</button></div>
+    </div>
+    <div class="body">
+      <div class="h">Цвета <i>· слева тёмная тема, справа светлая</i></div>
+      <div class="sw" id="cols"></div>
+      <div class="h">Скругления <i>· углы</i></div>
+      <div class="sz" id="rad"></div>
+      <div class="h">Отступы <i>· расстояния</i></div>
+      <div class="sz" id="gap"></div>
+      <div class="h">Шрифт и анимация</div>
+      <div class="sz" id="misc"></div>
+      <details class="code"><summary><span id="fn">tokens.css</span><small>весь файл</small><button class="icb" style="width:32px;height:32px" id="cp" title="Копировать">⧉</button></summary><pre id="src"></pre></details>
+    </div>
+  </main>
+</div>
+<div class="help" id="help" hidden>
+  <h4>Цвета и размеры</h4>
+  <div>Единый источник: <b>tokens/tokens.json</b>. Из него собираются tokens.css (сайт) и tokens.dart (Flutter).</div>
+  <ul><li>Нажмите на любую плитку: скопируется её имя для HTML или Dart.</li><li>У цвета слева тёмная тема, справа светлая.</li><li>Новый токен добавляется в tokens.json.</li></ul>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const C={bg:['#0B0B0D','#ECECEF','фон экрана'],card:['#17171A','#FFFFFF','карточки, меню'],card2:['#1D1D21','#F4F4F6','вложенные поверхности'],ink:['#F4F5F7','#0D0F12','основной текст'],mut:['#8D929C','#6B7280','второстепенный текст'],line:['#FFFFFF14','#0D0F1217','рамки, разделители'],accent:['#F4F5F7','#0D0F12','главная кнопка'],onAccent:['#0B0C0E','#FFFFFF','текст на accent'],ok:['#3DDC7A','#16A34A','успех'],bad:['#FF6B7D','#D7334A','ошибка, удаление'],run:['#FFD25F','#C88A00','идёт, ожидание'],info:['#6FB0FF','#2F6BFF','данные (графики)'],plan:['#B99DFF','#7C5CFF','данные (метки)'],off:['#3A3A40','#C9CBD3','выключенный тумблер']};
+const R={item:[15,'строки, кнопки'],card:[20,'карточки'],menu:[22,'меню, листы'],pill:[999,'круглые края']};
+const G={xs:4,sm:8,md:12,lg:16,xl:24};
+let P='html';const $=s=>document.querySelector(s);
+const light=h=>{const n=parseInt(h.slice(1,7),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000>140};
+const nm={c:k=>P=='html'?`var(--${k})`:`context.pal.${k}`,r:k=>P=='html'?`var(--radius-${k})`:`Radii.${k}`,g:k=>P=='html'?`var(--space-${k})`:`Space.${k}`,f:()=>P=='html'?'var(--font-family)':`'Inter'`,m:()=>P=='html'?'var(--motion-normal)':'Motion.normal'};
+function draw(){
+  $('#cols').innerHTML=Object.entries(C).map(([k,[d,l,u]])=>`<button class="t" data-n="${nm.c(k)}"><div class="halves"><div style="background:${d};color:${light(d)?'#000':'#fff'}">${d}</div><div style="background:${l};color:${light(l)?'#000':'#fff'}">${l}</div></div><p><b>${k}</b>${u}</p><code>${nm.c(k)}</code></button>`).join('');
+  $('#rad').innerHTML=Object.entries(R).map(([k,[v,u]])=>`<button class="t" data-n="${nm.r(k)}"><div class="demo"><div class="rad" style="border-radius:${v}px"></div></div><p><b>${k} · ${v}</b>${u}</p></button>`).join('');
+  $('#gap').innerHTML=Object.entries(G).map(([k,v])=>`<button class="t" data-n="${nm.g(k)}"><div class="demo"><div class="gap"><span></span><em style="width:${v}px"></em><span></span></div></div><p><b>${k} · ${v}</b>${v} пикселей</p></button>`).join('');
+  $('#misc').innerHTML=`<button class="t" data-n="${nm.f()}"><div class="demo"><span class="fnt">Аа Inter</span></div><p><b>Шрифт</b>Inter</p></button><button class="t" data-n="${nm.m()}"><div class="demo"><div class="mot"><span></span></div></div><p><b>Анимация</b>180 мс, наведите</p></button>`;
+  $('#fn').textContent=P=='html'?'tokens.css':'tokens.dart';
+  $('#src').innerHTML=P=='html'?':root {\n'+Object.entries(C).map(([k,[d]])=>`  <b>--${k}</b>: ${d};`).join('\n')+'\n'+Object.entries(R).map(([k,[v]])=>`  <b>--radius-${k}</b>: ${v}px;`).join('\n')+'\n'+Object.entries(G).map(([k,v])=>`  <b>--space-${k}</b>: ${v}px;`).join('\n')+'\n}':'class Radii {\n'+Object.entries(R).map(([k,[v]])=>`  <b>static const double</b> ${k} = ${v};`).join('\n')+'\n}\nclass Space {\n'+Object.entries(G).map(([k,v])=>`  <b>static const double</b> ${k} = ${v};`).join('\n')+'\n}';
+}
+let tt;function toast(h){const t=$('#toast');t.innerHTML=h;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.t');if(b){navigator.clipboard?.writeText(b.dataset.n).catch(()=>{});toast(`Скопировано: <code>${b.dataset.n}</code>`);return}
+  const p=e.target.closest('#plat button');if(p){P=p.dataset.p;document.querySelectorAll('#plat button').forEach(x=>x.classList.toggle('on',x==p));draw();return}
+  if(e.target.closest('#cp')){e.preventDefault();toast('Файл скопирован');return}
+  if(e.target.closest('#hb')){$('#help').hidden=!$('#help').hidden;$('#hb').classList.toggle('on');return}
+  if(!e.target.closest('#help')){$('#help').hidden=true;$('#hb').classList.remove('on')}
+});
+draw();
+</script>
+</body>
+</html>

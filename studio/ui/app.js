@@ -409,7 +409,7 @@ const cloneDoc = () => JSON.parse(JSON.stringify(S.cat.rulesDoc));
 const MOCK_BASE = desk ? 'studio://repo/mockups/' : new URL('../../mockups/', location.href).href;
 const STN = { run: 'Обсуждаем', ok: 'Одобрен', bad: 'Отклонён' };
 const DEV = { pc: ['ПК', '100%', '100%'], tablet: ['Планшет', '820px', '1100px'], phone: ['Телефон', '390px', '800px'] };
-const MK = { flt: 'all', open: null, dev: 'pc', code: false };
+const MK = { ver: 0, flt: 'all', open: null, dev: 'pc', code: false };
 function mockupsPage(B) {
   const all = S.cat.mockups || [];
   const n = (k) => all.filter((m) => k === 'all' || m.status === k).length;
@@ -430,12 +430,15 @@ async function mockView() {
   if (!m) { closeLayer(); return; }
   delete S.marks['m:' + m.id];
   if (!m.devices.includes(MK.dev)) MK.dev = m.devices[0];
-  const url = `${MOCK_BASE}${encodeURIComponent(m.id)}/index.html`;
+  const vers = m.versions.length ? m.versions : [{ name: 'Текущая', file: 'index.html' }];
+  if (!vers[MK.ver] || !vers[MK.ver].file) MK.ver = 0;
+  const old = MK.ver > 0;
+  const url = `${MOCK_BASE}${encodeURIComponent(m.id)}/${vers[MK.ver].file.split('/').map(encodeURIComponent).join('/')}`;
   let code = '';
   if (MK.code) { try { code = await (await fetch(url)).text(); } catch { code = '<!-- Код не загрузился -->'; } }
   const [, w, h] = DEV[MK.dev];
   $('layer').innerHTML = `<div class="mview">
-    <div class="vbar"><button class="icb" data-mclose="1" title="Назад" aria-label="Назад">${ic('back')}</button><h2>${esc(m.title)}</h2><em class="st ${m.status}">${STN[m.status]}</em><span class="sp"></span>
+    <div class="vbar"><button class="icb" data-mclose="1" title="Назад" aria-label="Назад">${ic('back')}</button><h2>${esc(m.title)}</h2><em class="st ${m.status}">${STN[m.status]}</em>${old ? `<span class="oldv">Старая версия: ${esc(vers[MK.ver].name)}<button class="pill sm" data-mver="0">К текущей</button></span>` : ''}<span class="sp"></span>
       <div class="seg">${m.devices.filter((d) => DEV[d]).map((d) => `<button data-mdev="${d}" class="${MK.dev === d && !MK.code ? 'on' : ''}">${ic(d)}${DEV[d][0]}</button>`).join('')}<button data-mcode="1" class="${MK.code ? 'on' : ''}">${ic('code')}Код</button></div>
       ${MK.code ? `<button class="pill sm" data-mcopy="1">${ic('copy')}Копировать</button>` : ''}</div>
     <div class="vwrap">
@@ -445,8 +448,8 @@ async function mockView() {
         <div><h4>Что это</h4><p>${esc(m.about) || 'Описания нет'}</p></div>
         <div><h4>Статус</h4><div class="sts">${Object.entries(STN).map(([k, t]) => `<button class="stb ${k}${m.status === k ? ' on' : ''}" data-mstatus="${k}"${canEdit() ? '' : ' disabled'}>${t}</button>`).join('')}</div></div>
         <div><h4>Заметка для агента</h4><textarea class="mnote" data-mnote="1" rows="4" placeholder="Что поправить. Агент прочитает это вместе с макетом."${canEdit() ? '' : ' disabled'}>${esc(m.note)}</textarea></div>
-        ${m.versions.length ? `<div><h4>Версии</h4><div class="hist">${m.versions.map((v, i) => `<div class="hv${i ? '' : ' on'}">${esc(v)}<span>${i ? 'раньше' : 'сейчас'}</span></div>`).join('')}</div></div>` : ''}
-        <div><h4>Файлы</h4><div class="files"><b>mockups/${esc(m.id)}/</b><span>index.html</span><span>info.json</span></div></div>
+        ${m.versions.length ? `<div><h4>Версии</h4><div class="hist">${m.versions.map((v, i) => `<button class="hv${i === MK.ver ? ' on' : ''}" data-mver="${i}"${v.file ? '' : ' disabled title="Копии этой версии нет"'}>${esc(v.name)}<span>${i === MK.ver ? 'открыта' : !v.file ? 'нет копии' : i ? 'раньше' : 'сейчас'}</span></button>`).join('')}</div></div>` : ''}
+        <div><h4>Файлы</h4><div class="files"><b>mockups/${esc(m.id)}/</b><span>index.html</span><span>info.json</span>${m.versions.some((v) => v.file.startsWith('versions/')) ? '<span>versions/</span>' : ''}</div></div>
         <div class="bar">${desk ? `<button class="pill sm" data-open="mockups/${esc(m.id)}">${ic('folder')}Открыть папку</button>` : ''}${m.chat ? `<button class="pill sm" data-url="${esc(m.chat)}">${ic('chat')}В чате</button>` : ''}</div>
       </aside></div></div>`;
   $('side').innerHTML = navHtml();
@@ -553,7 +556,8 @@ async function rulesClick(q, t) {
 async function mockClick(q) {
   let el;
   if ((el = q('[data-mflt]'))) { MK.flt = el.dataset.mflt; render(); return true; }
-  if ((el = q('[data-mopen]'))) { MK.open = el.dataset.mopen; MK.code = false; mockView(); return true; }
+  if ((el = q('[data-mopen]'))) { MK.open = el.dataset.mopen; MK.code = false; MK.ver = 0; mockView(); return true; }
+  if ((el = q('[data-mver]'))) { MK.ver = +el.dataset.mver; mockView(); return true; }
   if (q('[data-mclose]')) { MK.open = null; closeLayer(); render(); return true; }
   if ((el = q('[data-mdev]'))) { MK.dev = el.dataset.mdev; MK.code = false; mockView(); return true; }
   if (q('[data-mcode]')) { MK.code = !MK.code; mockView(); return true; }

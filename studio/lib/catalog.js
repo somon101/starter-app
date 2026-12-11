@@ -149,7 +149,7 @@ function loadCatalog(root) {
     cat.mockups.push({
       id, title: m.title || id, about: m.about || '', status: ['ok', 'run', 'bad'].includes(m.status) ? m.status : 'run',
       devices: Array.isArray(m.devices) && m.devices.length ? m.devices : ['pc'], date: m.date || new Date(mtime).toISOString().slice(0, 10),
-      chat: /^https:\/\//.test(m.chat || '') ? m.chat : '', note: m.note || '', versions: m.versions || [],
+      chat: /^https:\/\//.test(m.chat || '') ? m.chat : '', note: m.note || '', versions: (m.versions || []).map((v, i) => (typeof v === 'string' ? { name: v, file: i === 0 ? 'index.html' : '' } : { name: String(v.name || ''), file: /^[\w./-]+\.html$/.test(v.file || '') && !String(v.file).includes('..') ? v.file : '' })),
     });
   }
   cat.mockups.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));

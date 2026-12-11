@@ -11,7 +11,13 @@
   "chat": "https://claude.ai/artifact/5gxPhgh5pwxFgwyRvZfAYF",
   "note": "",
   "versions": [
-    "Новый значок: контур, заливка, искра",
-    "Первая версия"
+    {
+      "name": "Новый значок: контур, заливка, искра",
+      "file": "index.html"
+    },
+    {
+      "name": "Первая версия",
+      "file": "versions/1.html"
+    }
   ]
 }
