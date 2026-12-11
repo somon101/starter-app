@@ -1,0 +1,32 @@
+{
+  "title": "Окно кода",
+  "section": "Компоненты",
+  "order": 70,
+  "height": 360,
+  "about": "Окно для показа кода: три точки, имя файла, «Копировать всё», номера строк и подсветка в цветах Студии. У цветов в коде квадратик этого цвета. По желанию — кнопка ✕.",
+  "rules": [
+    "Три точки всегда: красная, жёлтая, зелёная",
+    "Подсветка только цветами Студии",
+    "Копирование показывает сообщение снизу"
+  ],
+  "uses": [
+    "toast"
+  ],
+  "web": {
+    "css": "web/code-window.css",
+    "js": "web/code-window.js"
+  },
+  "flutter": "flutter/code_window.dart",
+  "variants": [
+    {
+      "name": "CSS",
+      "html": "<div class=\"codewin\" data-file=\"colors.css\"><pre>\n:root, [data-theme=\"dark\"] {\n  --ok: #3DDC7A;\n  --bad: #FF6B7D;\n  --run: #FFD25F;\n}\n[data-theme=\"light\"] {\n  --ok: #16A34A;\n}\n</pre></div>",
+      "dart": "CodeWindow(file: 'colors.css', code: '''\n:root, [data-theme=\"dark\"] {\n  --ok: #3DDC7A;\n  --bad: #FF6B7D;\n  --run: #FFD25F;\n}\n[data-theme=\"light\"] {\n  --ok: #16A34A;\n}\n''')"
+    },
+    {
+      "name": "Dart, с закрытием",
+      "html": "<div class=\"codewin\" data-file=\"sizes.dart\" data-close><pre>\nclass Radii {\n  static const double item = 15;\n  static const double card = 20;\n}\n\nclass Motion {\n  static const normal = Duration(milliseconds: 180);\n}\n</pre></div>",
+      "dart": "CodeWindow(file: 'sizes.dart', onClose: () {}, code: '''\nclass Radii {\n  static const double item = 15;\n  static const double card = 20;\n}\n\nclass Motion {\n  static const normal = Duration(milliseconds: 180);\n}\n''')"
+    }
+  ]
+}
