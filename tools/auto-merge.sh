@@ -38,6 +38,10 @@ changed=$(git diff --name-only "origin/$DEFAULT" HEAD)
 git push -q origin "$DEFAULT" || pr "GitHub не пустил отправку (возможно, ветка меняет файлы в .github/workflows)"
 echo "Влито: $BRANCH в $DEFAULT"
 
+# Пуш от GitHub Actions не запускает другие процессы, поэтому сборки в основной ветке запускаем сами.
+# Компоненты поменялись: сначала Flutter-превью, программа соберётся после них. Иначе программа сразу.
 if echo "$changed" | grep -qE '^(library|tokens)/'; then
   $GH workflow run flutter-preview.yml --ref "$DEFAULT" || true
+elif echo "$changed" | grep -qE '^(studio|mobile|previews|tools)/|^AGENTS\.md$|^\.github/workflows/studio-desktop\.yml$'; then
+  $GH workflow run studio-desktop.yml --ref "$DEFAULT" || true
 fi
