@@ -91,6 +91,16 @@ window.StudioProjects = (() => {
       <div class="pp-stage">${STAGE[KIND[r.plat] || 'phone']}</div>
       <div class="pp-bd"><div class="pp-w"><b class="pp-name">${esc(r.name)}</b><span class="pp-m">${esc(r.plat)} · ${esc(ago(r.when))}</span></div>${vis}<button class="pp-more" data-pj-menu="${esc(r.id)}" aria-label="Ещё">${I.more}</button></div></div>`;
   }
+  const others = () => {
+    const q = P.q.trim().toLowerCase();
+    return items().filter((x) => !x.studio && !x.self && (!q || x.id.toLowerCase().includes(q)));
+  };
+  function othersHtml() {
+    const l = others();
+    if (!l.length) return '';
+    const vis = (r) => (r.priv ? `<span class="pp-vi" title="Закрытый">${I.lock}</span>` : `<span class="pp-vi pp-vi--pub" title="Открытый">${I.globe}</span>`);
+    return `<div class="pjh">Другие репозитории · ${l.length}</div><div class="pjrows">${l.map((r) => `<div class="pjrow" data-pj-open="${esc(r.id)}" tabindex="0" role="button"><span class="pjrn">${esc(r.id)}</span><span class="pjrm">${esc(ago(r.when))}</span>${vis(r)}</div>`).join('')}</div>`;
+  }
   function gridHtml() {
     const q = P.q.trim().toLowerCase();
     const list = mine().filter((r) => !q || (r.name + ' ' + r.id).toLowerCase().includes(q));
@@ -108,14 +118,14 @@ window.StudioProjects = (() => {
     if (!P.data && !P.loading && !P.err) load(false);
     if (P.err && !P.data) { B.innerHTML = empty(`<b class="zero">0</b>${esc(P.err)}<button class="pill" data-pj-sync="1">Повторить</button>`); return; }
     if (!P.data) { B.innerHTML = '<p class="lead">Читаю репозитории…</p>'; return; }
-    const n = mine().length;
+    const n = items().filter((x) => !x.self).length;
     B.innerHTML = n
       ? `<label class="pjsrch">${I.search}<input type="text" data-pj-q="1" value="${esc(P.q)}" placeholder="Найти проект" aria-label="Найти проект"></label>
-         <div class="pjgrid" id="pjgrid">${gridHtml()}</div><div class="empty pjnone" id="pjnone" hidden><b class="zero">0</b>Ничего не найдено. Измени запрос.</div>`
-      : empty(`<b class="zero">0</b>Проектов пока нет. Нажми «+ Проект» вверху справа: создашь новый репозиторий или подключишь готовый.`);
+         <div class="pjgrid" id="pjgrid">${gridHtml()}</div><div id="pjoth">${othersHtml()}</div><div class="empty pjnone" id="pjnone" hidden><b class="zero">0</b>Ничего не найдено. Измени запрос.</div>`
+      : empty(`<b class="zero">0</b>Репозиториев 0. Нажми «+ Проект» вверху справа и создай первый.`);
     toggleNone();
   }
-  function toggleNone() { const n = document.getElementById('pjnone'); if (n) n.hidden = !!gridHtml() || !P.q.trim(); }
+  function toggleNone() { const n = document.getElementById('pjnone'); if (n) n.hidden = !!(gridHtml() || others().length) || !P.q.trim(); }
 
   // ---------- шторка проекта ----------
   const closeSheet = () => { const e = document.getElementById('pjsheet'); if (e) e.remove(); P.open = null; P.det = null; };
@@ -426,7 +436,7 @@ window.StudioProjects = (() => {
     document.addEventListener('submit', onSubmit);
     document.addEventListener('input', (e) => {
       const i = e.target.closest && e.target.closest('[data-pj-q]'); if (!i) return;
-      P.q = i.value; const g = document.getElementById('pjgrid'); if (g) g.innerHTML = gridHtml(); toggleNone();
+      P.q = i.value; const g = document.getElementById('pjgrid'); if (g) g.innerHTML = gridHtml(); const o = document.getElementById('pjoth'); if (o) o.innerHTML = othersHtml(); toggleNone();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { if (document.getElementById('pjmenu')) { unmenu(); e.stopImmediatePropagation(); } else if (document.getElementById('pjsheet') && !document.getElementById('layer').innerHTML) { closeSheet(); e.stopImmediatePropagation(); } }
