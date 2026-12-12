@@ -27,10 +27,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111;font-weight:700;font-size:12.5px;flex:none;background:linear-gradient(135deg,#FF9A5F,#FF6B4A)}
 
 /* экран проекта */
-.page{max-width:1280px;margin:0 auto;padding:18px clamp(14px,3vw,40px) 60px;display:grid;gap:18px}
+.page{max-width:1280px;margin:0 auto;padding:16px clamp(14px,3vw,40px) 60px;display:grid;gap:18px}
 .crumbs{display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13.5px}
 .crumbs button{border:0;background:none;padding:2px 5px;border-radius:7px;color:var(--mut)}.crumbs button:hover{background:var(--card);color:#fff}
-.crumbs b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.crumbs b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}.crumbs{flex-wrap:wrap}
+.tr{justify-self:end;display:flex;align-items:center;gap:8px}.tr .acc{justify-self:auto}
+.tr .icb[data-tip]:hover::after{top:calc(100% + 6px);bottom:auto}
 
 .hero{display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px;padding:18px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
 .shot{height:170px;border-radius:16px;background:#101010;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
@@ -237,6 +239,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @media (max-width:760px){.dr{grid-template-columns:22px minmax(0,1fr) auto}.dr .msg{display:none}}
 
 /* планшет и телефон */
+@media (max-width:1100px){
+  .top{grid-template-columns:1fr auto;padding:10px 14px 0;height:auto;row-gap:6px}
+  .top .nav{grid-column:1/-1;grid-row:2;padding-bottom:8px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+}
 @media (max-width:1000px){
   .body{grid-template-columns:minmax(0,1fr)}
   .side{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding-bottom:2px;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,#000 88%,transparent)}
@@ -244,9 +250,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:760px){
-  .top{grid-template-columns:1fr auto;padding:0 12px}
-  .top .nav{grid-column:1/-1;grid-row:2;padding-bottom:8px;mask-image:linear-gradient(90deg,#000 85%,transparent)}
-  .top{height:auto;padding-top:10px;row-gap:6px}
   .acc span{display:none}
   .hero{grid-template-columns:minmax(0,1fr);padding:14px;gap:14px}
   .shot{height:130px}
@@ -261,7 +264,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 </head>
 <body>
 <header class="top">
-  <div></div>
+  <div class="crumbs"><button onclick="toast('Назад к списку проектов')">Проекты</button>›<b>focus-timer</b></div>
   <nav class="nav">
     <button class="nv"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></svg>Чат</button>
     <button class="nv"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Компоненты</button>
@@ -269,12 +272,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
     <button class="nv on"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Проекты</button>
     <button class="nv"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Правила</button>
   </nav>
-  <div class="acc"><div class="av">S</div><span>somon101</span></div>
+  <div class="tr"><button class="icb" data-tip="Обновить с GitHub" onclick="toast('Обновлено: 0 изменений')"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button><div class="acc"><div class="av">S</div><span>somon101</span></div></div>
 </header>
 
 <main class="page">
-  <div class="crumbs"><button onclick="toast('Назад к списку проектов')">Проекты</button>›<b>focus-timer</b></div>
-
   <section class="hero">
     <div class="shot"><div class="ph"><i class="a"></i><i class="s"></i><div class="rw"><i></i><i></i></div><i></i><i class="s"></i><i></i></div></div>
     <div class="hi">
@@ -349,12 +350,12 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
       <!-- КОМПОНЕНТЫ -->
       <section data-p="comp" class="main hide">
         <div class="sech">
-          <h2>Компоненты</h2>
+          <div class="seg" id="cseg">
+            <button class="on" data-c="studio" onclick="cseg('studio')">Из Студии<em>8</em></button>
+            <button data-c="own" onclick="cseg('own')">Созданы в проекте<em>3</em></button>
+          </div>
+          <span style="flex:1"></span>
           <button class="add" onclick="toast('Окно выбора компонентов из Студии')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Компонент</button>
-        </div>
-        <div class="seg" id="cseg">
-          <button class="on" data-c="studio" onclick="cseg('studio')">Из Студии<em>8</em></button>
-          <button data-c="own" onclick="cseg('own')">Созданы в проекте<em>3</em></button>
         </div>
 
         <div data-c="studio" class="main">
@@ -371,7 +372,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
       <!-- МАКЕТЫ -->
       <section data-p="mock" class="main hide">
-        <div class="sech"><h2>Макеты проекта</h2></div>
         <div class="seg" id="mseg">
           <button class="on" onclick="mflt('all',this)">Все<em>4</em></button>
           <button onclick="mflt('run',this)">Обсуждаем<em>1</em></button>
@@ -385,7 +385,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
       <!-- ПРАВИЛА -->
       <section data-p="rules" class="main hide">
         <div class="sech">
-          <h2>Правила проекта</h2>
+          <span style="flex:1"></span>
           <button class="add" onclick="addRule()"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Правило</button>
         </div>
         <div class="src"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Агент проекта читает сначала правила Студии, потом эти. Если спорят, побеждают правила Студии. Файл: <b>RULES.md</b></span></div>
@@ -395,7 +395,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
       <!-- ФАЙЛЫ -->
       <section data-p="files" class="main hide">
-        <div class="sech"><h2>Файлы</h2><button class="icb" data-tip="Обновить список с GitHub" onclick="toast('Список файлов обновлён: 0 изменений')"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6"/></svg></button></div>
         <div class="fx" id="fx">
           <div class="ftree">
             <div class="fsr"><label><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="fq" placeholder="Найти файл" oninput="ftree()"></label></div>
@@ -418,7 +417,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 
       <!-- ИСТОРИЯ -->
       <section data-p="hist" class="main hide">
-        <div class="sech"><h2>История</h2></div>
         <div class="seg">
           <button class="on" onclick="hflt('all',this)">Все</button>
           <button onclick="hflt('ag',this)">Агенты</button>
