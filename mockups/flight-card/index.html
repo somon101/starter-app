@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Набор макетов компонентов. 1: карточка рейса: коды аэропортов вылета и прилёта, города, время вылета и прилёта с часовым поясом, между ними полоса прогресса с самолётом и мигающими бортовыми огнями. Состояния переключаются, тёмная и светлая тема, узкая карточка для телефона. 2: панель фильтров: кнопка «Фильтры», поиск по полям, список полей со значками и числом выбранных, вход в значения поля с галочками.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--off:#3A3A40;--brand:#7C84F0;--pink:#FF7AB6}
-[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5;--off:#C9CBD3;--brand:#5862DD;--pink:#D6337A}
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--off:#3A3A40;--blue:#5B86F5;--pink:#FF7AB6}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5;--off:#C9CBD3;--blue:#2F5DE0;--pink:#D6337A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -263,23 +263,43 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 
 /* ---- компонент: радар поиска ---- */
 .rd{--T:4.5s;width:min(100%,380px);display:grid;gap:14px;justify-items:center;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-.rd__pl{position:relative;width:100%;aspect-ratio:1;container-type:inline-size}
-.rd__rg{position:absolute;inset:0;width:100%;height:100%}
-.rd__rg circle{fill:none;stroke:var(--brand);stroke-width:.35}
-.rd__sw{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 90deg,color-mix(in srgb,var(--brand) 50%,transparent) 0deg,transparent 56deg);animation:rd-sw var(--T) linear infinite}
+.rd__pl{position:relative;width:100%;aspect-ratio:1;border-radius:50%}
+.rd__rg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rd__rg circle{fill:none;stroke:var(--blue);stroke-width:.22;transform-box:fill-box;transform-origin:center}
+.rd__sw{position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 90deg,color-mix(in srgb,var(--blue) 42%,transparent) 0deg,color-mix(in srgb,var(--blue) 14%,transparent) 30deg,transparent 62deg);
+  -webkit-mask-image:radial-gradient(circle,#000 35%,transparent 78%);mask-image:radial-gradient(circle,#000 35%,transparent 78%);animation:rd-sw var(--T) linear infinite}
 @keyframes rd-sw{to{transform:rotate(-360deg)}}
-.rd--slow{--T:9s}
-.rd__c{position:absolute;left:50%;top:50%;width:9%;height:9%;margin:-4.5% 0 0 -4.5%;border-radius:50%;background:var(--brand)}
-.rd__c:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--brand);animation:rd-pu 2.2s ease-out infinite}
-@keyframes rd-pu{from{transform:scale(1);opacity:.7}to{transform:scale(2.6);opacity:0}}
-.rd__dt{position:absolute;width:2.2%;height:2.2%;border-radius:50%;background:var(--c);animation:rd-dr 7s ease-in-out infinite alternate;animation-delay:var(--d)}
-@keyframes rd-dr{to{transform:translate(120%,-90%)}}
-.rd__ic{position:absolute;width:18%;height:18%;margin:-9% 0 0 -9%;border:0;padding:0;border-radius:50%;background:var(--accent);color:var(--onAccent);display:grid;place-items:center;cursor:pointer;
+.rd__c{position:absolute;left:50%;top:50%;width:5.5%;height:5.5%;margin:-2.75% 0 0 -2.75%;border-radius:50%;background:var(--blue)}
+.rd__dt{position:absolute;width:1.6%;height:1.6%;border-radius:50%;background:var(--c);animation:rd-dr 7s ease-in-out infinite alternate;animation-delay:var(--d)}
+@keyframes rd-dr{to{transform:translate(160%,-120%)}}
+.rd__ic{position:absolute;width:13%;height:13%;margin:-6.5% 0 0 -6.5%;border:0;padding:0;border-radius:50%;background:var(--accent);color:var(--onAccent);display:grid;place-items:center;cursor:pointer;
   animation:rd-in .5s cubic-bezier(.2,.9,.3,1.3) backwards,rd-hit var(--T) linear infinite;animation-delay:var(--in),var(--h)}
-.rd__ic svg{width:50%;height:50%}
-.rd__ic:hover,.rd__ic.on{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 45%,transparent)}
+.rd__ic svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rd__ic:hover,.rd__ic.on{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 45%,transparent)}
 @keyframes rd-in{from{transform:scale(.3);opacity:0}}
-@keyframes rd-hit{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 70%,transparent)}12%{box-shadow:0 0 0 10px color-mix(in srgb,var(--brand) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes rd-hit{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--blue) 75%,transparent)}14%{box-shadow:0 0 0 12px color-mix(in srgb,var(--blue) 0%,transparent)}100%{box-shadow:0 0 0 0 transparent}}
+.rd--slow{--T:9s}
+/* вид: волны */
+.rd__wv{display:none}
+.rd--wave .rd__sw,.rd--breath .rd__sw,.rd--orbit .rd__sw{display:none}
+.rd--wave .rd__wv{display:block;position:absolute;left:50%;top:50%;width:100%;height:100%;margin:-50% 0 0 -50%;border-radius:50%;border:1.5px solid var(--blue);opacity:0;animation:rd-wave 3s cubic-bezier(.2,.5,.4,1) infinite;animation-delay:var(--w)}
+@keyframes rd-wave{from{transform:scale(.05);opacity:.8}to{transform:scale(1);opacity:0}}
+.rd--wave .rd__ic{animation:rd-in .5s cubic-bezier(.2,.9,.3,1.3) backwards,rd-hit 3s linear infinite;animation-delay:var(--in),var(--wh)}
+/* вид: орбита */
+.rd__orb{position:absolute;inset:0}
+.rd--orbit .rd__orb{animation:rd-orb 40s linear infinite}
+.rd--orbit .rd__ic{animation:rd-in .5s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:var(--in)}
+.rd--orbit .rd__ic svg{animation:rd-orb 40s linear infinite reverse}
+@keyframes rd-orb{to{transform:rotate(360deg)}}
+.rd--orbit .rd__rg{animation:rd-orb 120s linear infinite reverse}
+/* вид: дыхание */
+.rd--breath .rd__rg circle{animation:rd-br 3.2s ease-in-out infinite alternate;animation-delay:var(--bd)}
+@keyframes rd-br{from{transform:scale(.93);stroke-opacity:.35}to{transform:scale(1.03);stroke-opacity:1}}
+.rd--breath .rd__c{animation:rd-cb 3.2s ease-in-out infinite alternate}
+@keyframes rd-cb{from{transform:scale(.8)}to{transform:scale(1.25)}}
+.rd--breath .rd__ic{animation:rd-in .5s cubic-bezier(.2,.9,.3,1.3) backwards,rd-fl 3.2s ease-in-out infinite alternate;animation-delay:var(--in),var(--bd)}
+@keyframes rd-fl{from{transform:scale(1)}to{transform:scale(1.1)}}
 .rd__cap{text-align:center;min-height:44px}
 .rd__cap b{display:block;font-size:17px;font-weight:600}
 .rd__cap span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
@@ -328,8 +348,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="rst"><button class="on" data-s="seek">Поиск</button><button data-s="found">Найдено</button><button data-s="empty">Пусто</button></div></div>
-      <div class="stage" id="rwide" style="--h:560px"></div>
-      <div class="cf"><div class="t"><b>Радар поиска</b></div><span>Круги и луч, который вращается. Когда луч проходит через найденное, значок вспыхивает. Значки нажимаются, внизу подпись о том, что найдено.</span></div>
+      <div class="ch"><div class="seg" id="ran"><button class="on" data-a="beam">Луч</button><button data-a="wave">Волны</button><button data-a="orbit">Орбита</button><button data-a="breath">Дыхание</button></div></div>
+      <div class="stage" id="rwide" style="--h:600px"></div>
+      <div class="cf"><div class="t"><b>Радар поиска</b></div><span>Круги, центр и найденные значки. Второй переключатель: 4 вида движения, выберите один. Значки нажимаются, внизу подпись о том, что найдено.</span></div>
     </article>
   </div>
 </main>
@@ -565,21 +586,23 @@ document.getElementById('ost').addEventListener('click',e=>{const b=e.target.clo
 </script>
 <script>
 {
-const G=d=>`<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
-const IC={img:G('<path d="M5 3h14a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm9.5 4.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM4.6 18.4h14.8c.5 0 .8-.6.5-1l-3.4-5a.6.6 0 0 0-1 0l-2.5 3.5-1.6-2.1a.6.6 0 0 0-1 0l-3.1 3.7c-.4.5-.1.9.3.9z"/>'),
- vid:G('<rect x="2" y="5" width="13.5" height="14" rx="3.2"/><path d="M17.5 10.2l3.3-2.4c.7-.5 1.2-.2 1.2.6v7.2c0 .8-.5 1.1-1.2.6l-3.3-2.4z"/><path d="M7.5 9.2v5.6l4.3-2.8z" fill="var(--accent)"/>'),
- lock:G('<path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v6a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 18.5v-6A2.5 2.5 0 0 1 6.5 10zm2.2 0h5.6V7.5a2.8 2.8 0 0 0-5.6 0zM12 13.5a1.6 1.6 0 0 0-.8 3v1.3h1.6v-1.3a1.6 1.6 0 0 0-.8-3z"/>')};
+const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const IC={img:L('<rect x="3" y="4" width="18" height="16" rx="3.5"/><circle cx="15.5" cy="9.5" r="1.6"/><path d="M4 17.5l4.6-4.8a1 1 0 0 1 1.5.1l2.4 3.1 1.8-2.3a1 1 0 0 1 1.5 0L20 16"/>'),
+ vid:L('<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l4.3-2.6a.8.8 0 0 1 1.2.7v6.8a.8.8 0 0 1-1.2.7l-4.3-2.6"/><path d="M7.5 10v4l3.2-2z"/>'),
+ lock:L('<rect x="4.5" y="10.5" width="15" height="10" rx="3"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/>')};
 const ITEMS=[{k:'img',n:'Фото',x:65,y:28.5,a:305},{k:'vid',n:'Видео',x:25.2,y:47,a:186.6},{k:'lock',n:'Защищённое',x:62.4,y:71.4,a:59.8}];
-const DOTS=[{x:40.5,y:20.5,c:'var(--pink)'},{x:70,y:41,c:'var(--ink)'},{x:40.5,y:61.5,c:'var(--ok)'},{x:77.5,y:57.5,c:'var(--mut)'},{x:25,y:75.5,c:'var(--off)',s:1.5}];
-const R=[6,11,17,24,32,42,54,68,84,100].map(p=>p/2);
-function radar(root,mode){
+const DOTS=[{x:40.5,y:20.5,c:'var(--pink)'},{x:70,y:41,c:'var(--ink)'},{x:40.5,y:61.5,c:'var(--ok)'},{x:77.5,y:57.5,c:'var(--mut)'},{x:25,y:75.5,c:'var(--off)',s:2.2}];
+const R=[4.5,8,12,17,23,30,38,47,57,70,100].map(p=>p/2);
+function radar(root,mode,anim){
  const T=mode==='empty'?9:4.5,found=mode==='found'?ITEMS:[];
- root.innerHTML=`<div class="rd${mode==='empty'?' rd--slow':''}"><div class="rd__pl">
-  <svg class="rd__rg" viewBox="0 0 100 100">${R.map((r,i)=>`<circle cx="50" cy="50" r="${r.toFixed(1)}" style="opacity:${(1-i*.07).toFixed(2)}"/>`).join('')}</svg>
-  <div class="rd__sw"></div>
-  ${mode==='empty'?'':DOTS.map((d,i)=>`<i class="rd__dt" style="left:${d.x}%;top:${d.y}%;--c:${d.c};--d:${-i*1.3}s;${d.s?`width:${d.s*2.2}%;height:${d.s*2.2}%`:''}"></i>`).join('')}
+ const hit=it=>((360-it.a)%360/360*T).toFixed(2)+'s';
+ const wh=it=>(Math.hypot(it.x-50,it.y-50)/50*3).toFixed(2)+'s';
+ root.innerHTML=`<div class="rd rd--${anim}${mode==='empty'?' rd--slow':''}"><div class="rd__pl">
+  <svg class="rd__rg" viewBox="0 0 100 100">${R.map((r,i)=>`<circle cx="50" cy="50" r="${r.toFixed(1)}" style="stroke-opacity:${(.95-i*.075).toFixed(2)};--bd:${(i*.14).toFixed(2)}s"/>`).join('')}</svg>
+  <div class="rd__sw"></div><i class="rd__wv" style="--w:0s"></i><i class="rd__wv" style="--w:1s"></i><i class="rd__wv" style="--w:2s"></i>
+  <div class="rd__orb">${mode==='empty'?'':DOTS.map((d,i)=>`<i class="rd__dt" style="left:${d.x}%;top:${d.y}%;--c:${d.c};--d:${-i*1.3}s;${d.s?`width:${d.s}%;height:${d.s}%`:''}"></i>`).join('')}
+  ${found.map((it,i)=>`<button class="rd__ic" data-n="${it.n}" title="${it.n}" aria-label="${it.n}" style="left:${it.x}%;top:${it.y}%;--in:${i*.12}s;--h:${hit(it)};--wh:${wh(it)};--bd:${i*.5}s">${IC[it.k]}</button>`).join('')}</div>
   <div class="rd__c"></div>
-  ${found.map((it,i)=>`<button class="rd__ic" data-n="${it.n}" title="${it.n}" aria-label="${it.n}" style="left:${it.x}%;top:${it.y}%;--in:${i*.12}s;--h:${((360-it.a)%360/360*T).toFixed(2)}s">${IC[it.k]}</button>`).join('')}
  </div><div class="rd__cap"></div></div>`;
  const cap=root.querySelector('.rd__cap');
  const say=(b,s)=>cap.innerHTML=`<b>${b}</b><span>${s}</span>`;
@@ -587,8 +610,9 @@ function radar(root,mode){
  base();
  root.addEventListener('click',e=>{const b=e.target.closest('.rd__ic');if(!b)return;const on=b.classList.contains('on');root.querySelectorAll('.rd__ic').forEach(x=>x.classList.remove('on'));if(on)base();else{b.classList.add('on');say(b.dataset.n,'Выбрано')}});
 }
-let rc='seek';const rgo=()=>radar(document.getElementById('rwide'),rc);rgo();
-document.getElementById('rst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rc=b.dataset.s;document.querySelectorAll('#rst button').forEach(x=>x.classList.toggle('on',x===b));rgo()});
+let rc='seek',ra='beam';const rgo=()=>radar(document.getElementById('rwide'),rc,ra);rgo();
+const sw=(id,f)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b);document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));rgo()});
+sw('rst',b=>rc=b.dataset.s);sw('ran',b=>ra=b.dataset.a);
 }
 </script>
 </body>
