@@ -158,19 +158,49 @@ class GhRepo {
 }
 
 class GhCommit {
-  GhCommit(this.msg, this.when);
-  final String msg, when;
+  GhCommit(this.msg, this.when, [this.author = '', this.kind = 'me', this.body = '']);
+  final String msg, when, author, body;
+  /// кто сделал: ag — агент (Claude), st — сама Студия («Студия: …»), me — владелец
+  final String kind;
+}
+
+/// Файл интерфейса, которого нет в Студии: его сделали в самом проекте.
+class GhOwn {
+  GhOwn(this.path, this.size, [this.author = '', this.when = '', this.kind = 'me']);
+  final String path;
+  final int size;
+  String author, when, kind;
+  String get name => path.split('/').last;
+}
+
+/// Макет проекта: `mockups/<id>/info.json` в его репозитории.
+class GhMock {
+  GhMock(this.id, this.title, this.status, this.date, this.versions, this.about);
+  final String id, title, date, about;
+  String status;
+  final int versions;
 }
 
 class GhDetail {
-  GhDetail(this.commits, this.rules, this.old);
+  GhDetail(this.commits, this.rules, this.old, {this.edited = const [], this.own = const [], this.mocks = const [], this.studio = true});
   final List<GhCommit> commits;
   final List<String> rules, old;
+  /// из old: компоненты, чьи файлы правили в самом проекте
+  final List<String> edited;
+  final List<GhOwn> own;
+  final List<GhMock> mocks;
+  final bool studio;
+}
+
+String ghKind(String name, String email, String msg) {
+  if (msg.startsWith('Студия')) return 'st';
+  if (email.contains('anthropic.com') || name.toLowerCase() == 'claude' || name.toLowerCase().contains('[bot]')) return 'ag';
+  return 'me';
 }
 
 class _File {
-  _File(this.path, this.content, this.group);
-  final String path, group;
+  _File(this.path, this.content, this.group, [this.src = '']);
+  final String path, group, src;
   final List<int> content;
 }
 
@@ -448,7 +478,7 @@ class Gh extends ChangeNotifier {
     final out = <_File>[];
     void put(String rel, String dest, String group) {
       final f = File(pth.join(Desk.i.root, rel));
-      if (f.existsSync()) out.add(_File(dest, f.readAsBytesSync(), group));
+      if (f.existsSync()) out.add(_File(dest, f.readAsBytesSync(), group, rel));
     }
 
     if (_wantsFlutter(plat)) {
@@ -596,24 +626,145 @@ class Gh extends ChangeNotifier {
     GhDetail? d;
     final e = await _run(() async {
       final (tok, owner) = _need();
-      final meta = await _metaOf(tok, owner, id);
+      final br = branch.isEmpty ? 'HEAD' : branch;
+      final meta = await _studioMeta(tok, owner, id);
       final res = await Future.wait([
-        _call(tok, 'GET', '/repos/$owner/$id/commits?per_page=4', null, [409]),
+        _call(tok, 'GET', '/repos/$owner/$id/commits?per_page=30', null, [409]),
         _readFile(tok, owner, id, 'RULES.md'),
-        _staleGroups(tok, owner, id, branch.isEmpty ? 'HEAD' : branch, meta),
+        _tree(tok, owner, id, br),
       ]);
       final cr = res[0] as _Res;
-      final commits = cr.ok
-          ? [for (final c in cr.data as List) GhCommit('${c['commit']['message']}'.split('\n').first, '${c['commit']['author']?['date'] ?? ''}')]
-          : <GhCommit>[];
+      final commits = <GhCommit>[];
+      if (cr.ok) {
+        for (final c in cr.data as List) {
+          final m = '${c['commit']['message']}';
+          final a = c['commit']['author'] as Map? ?? {};
+          final lines = m.split('\n');
+          final body = lines.skip(1).where((l) => l.trim().isNotEmpty && !l.startsWith('Co-Authored-By') && !l.startsWith('Claude-Session')).join(' ').trim();
+          commits.add(GhCommit(lines.first, '${a['date'] ?? ''}', '${a['name'] ?? ''}', ghKind('${a['name'] ?? ''}', '${a['email'] ?? ''}', m), body));
+        }
+      }
       final rf = res[1] as _File?;
-      final rules = rf == null
-          ? <String>[]
-          : utf8.decode(rf.content).split('\n').where((l) => RegExp(r'^\s*-\s+').hasMatch(l)).map((l) => l.replaceFirst(RegExp(r'^\s*-\s+'), '').trim()).toList();
-      d = GhDetail(commits, rules, res[2] as List<String>);
+      final rules = rf == null ? <String>[] : _bullets(utf8.decode(rf.content));
+      final have = res[2] as Map<String, String>;
+      if (meta == null) {
+        d = GhDetail(commits, rules, const [], studio: false);
+        return;
+      }
+      // компоненты из Студии: устарели и правили ли их в проекте
+      final plat = '${meta['platform'] ?? ''}';
+      final files = _componentFiles(plat, [for (final u in (meta['uses'] as List? ?? [])) '$u']);
+      final old = <String>{}, edited = <String>{};
+      for (final f in files) {
+        final cur = have[f.path];
+        if (cur == _blobSha(f.content)) continue;
+        old.add(f.group);
+        if (cur != null && !(await _history(f.src)).contains(cur)) edited.add(f.group);
+      }
+      // свои файлы интерфейса проекта
+      final mine = files.map((f) => f.path).toSet();
+      final sizes = await _sizes(tok, owner, id, br);
+      final own = <GhOwn>[];
+      for (final pth0 in have.keys) {
+        if (mine.contains(pth0)) continue;
+        final dart = _wantsFlutter(plat) && pth0.startsWith('lib/') && pth0.endsWith('.dart') && pth0 != 'lib/main.dart' && !pth0.endsWith('.g.dart') && !pth0.startsWith('lib/gen/');
+        final web = _wantsWeb(plat) && RegExp(r'^(studio|components|src/components)/.+\.(css|js)$').hasMatch(pth0);
+        if (dart || web) own.add(GhOwn(pth0, sizes[pth0] ?? 0));
+      }
+      own.sort((a, b) => a.path.compareTo(b.path));
+      // кто и когда менял каждый (не больше 24 файлов)
+      await Future.wait([
+        for (final o in own.take(24))
+          _call(tok, 'GET', '/repos/$owner/$id/commits?per_page=1&path=${_enc(o.path)}', null, [409]).then((r) {
+            if (!r.ok || (r.data as List).isEmpty) return;
+            final c = (r.data as List).first;
+            final a = c['commit']['author'] as Map? ?? {};
+            o.author = '${a['name'] ?? ''}';
+            o.when = '${a['date'] ?? ''}';
+            o.kind = ghKind(o.author, '${a['email'] ?? ''}', '${c['commit']['message']}');
+          }).catchError((_) {}),
+      ]);
+      // макеты проекта
+      final mids = [for (final k in have.keys) if (RegExp(r'^mockups/[^/]+/info\.json$').hasMatch(k)) k.split('/')[1]];
+      final mocks = <GhMock>[];
+      await Future.wait([
+        for (final m in mids)
+          _readFile(tok, owner, id, 'mockups/$m/info.json').then((f) {
+            if (f == null) return;
+            try {
+              final j = jsonDecode(utf8.decode(f.content)) as Map;
+              mocks.add(GhMock(m, '${j['title'] ?? m}', '${j['status'] ?? 'run'}', '${j['date'] ?? ''}', (j['versions'] as List? ?? []).length, '${j['about'] ?? ''}'));
+            } catch (_) {
+              mocks.add(GhMock(m, m, 'run', '', 0, ''));
+            }
+          }).catchError((_) {}),
+      ]);
+      mocks.sort((a, b) => b.date.compareTo(a.date));
+      d = GhDetail(commits, rules, old.toList(), edited: edited.toList(), own: own, mocks: mocks);
     });
     return (d, e);
   }
+
+  Future<Map<String, int>> _sizes(String tok, String owner, String repo, String branch) async {
+    final r = await _call(tok, 'GET', '/repos/$owner/$repo/git/trees/${_enc(branch)}?recursive=1', null, [404, 409]);
+    final m = <String, int>{};
+    if (r.ok && r.data is Map && r.data['tree'] is List) {
+      for (final t in r.data['tree'] as List) {
+        if (t['type'] == 'blob') m['${t['path']}'] = (t['size'] as num?)?.toInt() ?? 0;
+      }
+    }
+    return m;
+  }
+
+  static final _bullet = RegExp(r'^\s*-\s+');
+  static List<String> _bullets(String md) => md.split('\n').where((l) => _bullet.hasMatch(l)).map((l) => l.replaceFirst(_bullet, '').trim()).toList();
+
+  /// Текст файла проекта (код своего компонента, макет). null — файла нет.
+  Future<(String?, String?)> readText(String id, String path) async {
+    String? out;
+    final e = await _run(() async {
+      final (tok, owner) = _need();
+      final f = await _readFile(tok, owner, id, path);
+      if (f != null) out = utf8.decode(f.content, allowMalformed: true);
+    });
+    return (out, e);
+  }
+
+  /// Правила проекта целиком: правка, порядок, удаление. Строки «- …» в RULES.md заменяются новыми,
+  /// остальной текст файла (заголовки, пояснения) остаётся на месте.
+  Future<String?> setRules(String id, List<String> rules, String message) => _run(() async {
+        final (tok, owner) = _need();
+        final f = await _readFile(tok, owner, id, 'RULES.md');
+        final lines = f == null ? <String>['# Правила проекта', '', '## Правила'] : utf8.decode(f.content).replaceFirst(RegExp(r'\s*$'), '').split('\n');
+        var at = lines.indexWhere((l) => _bullet.hasMatch(l));
+        final rest = lines.where((l) => !_bullet.hasMatch(l)).toList();
+        if (at < 0) {
+          at = rest.length;
+        } else {
+          at = lines.take(at).where((l) => !_bullet.hasMatch(l)).length;
+        }
+        final next = [...rest.take(at), for (final r in rules) '- ${r.replaceAll(RegExp(r'\s+'), ' ').trim()}', ...rest.skip(at)].join('\n');
+        await _call(tok, 'PUT', '/repos/$owner/$id/contents/RULES.md', {
+          'message': message,
+          'content': base64Encode(utf8.encode('$next\n')),
+          if (f != null) 'sha': f.group,
+        });
+      });
+
+  /// Статус макета проекта: пишется в его `mockups/<id>/info.json`.
+  Future<String?> setMockStatus(String id, String mock, String status) => _run(() async {
+        final (tok, owner) = _need();
+        final path = 'mockups/$mock/info.json';
+        final f = await _readFile(tok, owner, id, path);
+        if (f == null) throw GhError('Нет файла $path.');
+        final j = jsonDecode(utf8.decode(f.content)) as Map;
+        j['status'] = status;
+        await _call(tok, 'PUT', '/repos/$owner/$id/contents/$path', {
+          'message': 'Студия: статус макета «${j['title'] ?? mock}»',
+          'content': base64Encode(utf8.encode('${const JsonEncoder.withIndent('  ').convert(j)}\n')),
+          'sha': f.group,
+        });
+      });
 
   Future<String?> create({required String name, required String plat, required List<String> uses, required bool priv, void Function(int)? onStep}) => _run(() async {
         final (tok, _) = _need();
@@ -681,15 +832,62 @@ class Gh extends ChangeNotifier {
         _drop();
       });
 
-  Future<(int, String?)> update(String id, String branch, List<String>? groups) async {
+  /// Все версии файла Студии, какие были в её истории git (и они же с переносами строк Windows).
+  /// Файл проекта, равный одной из них, просто устарел; не равный ни одной — правили в самом проекте.
+  Future<Set<String>> _history(String rel) async {
+    final out = <String>{};
+    if (rel.isEmpty) return out;
+    try {
+      final r = await Process.run('git', ['log', '--all', '--format=', '--raw', '--no-abbrev', '--', rel], workingDirectory: Desk.i.root, stdoutEncoding: utf8);
+      if (r.exitCode != 0) return out;
+      for (final m in RegExp(r'^:\S+ \S+ ([0-9a-f]{40}) ([0-9a-f]{40})', multiLine: true).allMatches('${r.stdout}')) {
+        out..add(m[1]!)..add(m[2]!);
+      }
+      out.remove('0' * 40);
+      for (final sha in [...out]) {
+        final b = await Process.run('git', ['cat-file', 'blob', sha], workingDirectory: Desk.i.root, stdoutEncoding: null);
+        if (b.exitCode != 0) continue;
+        final lf = b.stdout as List<int>;
+        final crlf = <int>[];
+        for (var i = 0; i < lf.length; i++) {
+          if (lf[i] == 10 && (i == 0 || lf[i - 1] != 13)) crlf.add(13);
+          crlf.add(lf[i]);
+        }
+        out.add(_blobSha(crlf));
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  Future<(List<_File>, Map<String, String>)> _toUpdate(String tok, String owner, String id, String branch, List<String>? groups) async {
+    final meta = await _metaOf(tok, owner, id);
+    final have = await _tree(tok, owner, id, branch);
+    final files = _componentFiles('${meta['platform'] ?? ''}', [for (final u in (meta['uses'] as List? ?? [])) '$u'])
+        .where((f) => have[f.path] != _blobSha(f.content) && (groups == null || groups.isEmpty || groups.contains(f.group)))
+        .toList();
+    return (files, have);
+  }
+
+  /// Файлы проекта, которые «Обновить» затрёт, хотя их правили в самом проекте (их нет в истории Студии).
+  Future<(List<String>, String?)> editedInProject(String id, String branch, List<String>? groups) async {
+    final out = <String>[];
+    final e = await _run(() async {
+      final (tok, owner) = _need();
+      final (files, have) = await _toUpdate(tok, owner, id, branch, groups);
+      for (final f in files) {
+        final cur = have[f.path];
+        if (cur != null && !(await _history(f.src)).contains(cur)) out.add(f.path);
+      }
+    });
+    return (out, e);
+  }
+
+  Future<(int, String?)> update(String id, String branch, List<String>? groups, {Set<String> skip = const {}}) async {
     var n = 0;
     final e = await _run(() async {
       final (tok, owner) = _need();
-      final meta = await _metaOf(tok, owner, id);
-      final stale = await _staleGroups(tok, owner, id, branch, meta);
-      final want = groups != null && groups.isNotEmpty ? stale.where(groups.contains).toList() : stale;
-      if (want.isEmpty) return;
-      final files = _componentFiles('${meta['platform'] ?? ''}', [for (final u in (meta['uses'] as List? ?? [])) '$u']).where((f) => want.contains(f.group)).toList();
+      final files = (await _toUpdate(tok, owner, id, branch, groups)).$1.where((f) => !skip.contains(f.path)).toList();
+      if (files.isEmpty) return;
       await _commitFiles(tok, owner, id, branch, files, 'Студия: обновлены компоненты');
       n = files.length;
       _drop();

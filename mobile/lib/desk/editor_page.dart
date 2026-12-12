@@ -62,6 +62,20 @@ class DeskEditor extends StatefulWidget {
     _editing = null;
   }
 
+  /// «В Студию» из экрана проекта: новый компонент с Dart-кодом, сделанным в проекте; HTML дописывается здесь.
+  static void fromProject(String title, String dart, String about) {
+    _editing = null;
+    _idTouched = false;
+    _sel = 0;
+    _mode = 'html';
+    _gen++;
+    _d = Draft.blank()
+      ..title = title
+      ..id = slugOf(title)
+      ..about = about
+      ..dart = dart;
+  }
+
   static void edit(DComp c) {
     _editing = c.id;
     _idTouched = true;
