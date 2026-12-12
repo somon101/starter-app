@@ -1,0 +1,12 @@
+/* Вариант ответа (из GuYo). Нужен tokens.css */
+.ans-list { display: grid; gap: 10px; font-family: var(--font-family); }
+.ans { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 14px 18px; border-radius: 14px; background: var(--card); border: 1.6px solid var(--line);
+  font: 600 16.5px/1.3 var(--font-family); color: var(--ink); cursor: pointer; user-select: none; transition: background var(--motion-normal), border-color var(--motion-normal), color var(--motion-normal), transform var(--motion-fast); }
+.ans:active { transform: scale(.98); }
+.ans > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ans > svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ans--sel { background: var(--brandSoft); border-color: var(--brand); color: var(--brand); }
+.ans--ok { background: color-mix(in srgb, var(--ok) 12%, var(--card)); border-color: var(--ok); color: var(--ok); }
+.ans--bad { background: color-mix(in srgb, var(--bad) 12%, var(--card)); border-color: var(--bad); color: var(--bad); }
+.ans--dim { color: var(--mut); }
+.ans--ok, .ans--bad, .ans--dim { pointer-events: none; }

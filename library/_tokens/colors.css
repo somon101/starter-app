@@ -14,6 +14,9 @@
   --info: #6FB0FF;
   --plan: #B99DFF;
   --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --track: #2C3150;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -30,4 +33,7 @@
   --info: #2F6BFF;
   --plan: #7C5CFF;
   --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --track: #E4E7F5;
 }
