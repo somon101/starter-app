@@ -1,0 +1,39 @@
+{
+  "title": "Плашка звонка",
+  "section": "Компоненты",
+  "order": 98,
+  "height": 200,
+  "about": "Тёмная капсула звонка: трубка и время разговора, справа волна голоса. Время идёт, волна двигается. Нажатие выключает звук: волна гаснет, появляется красный перечёркнутый микрофон. Вызов: трубка покачивается, мигают три точки. Завершён: всё серое.",
+  "rules": [
+    "Плашка тёмная в обеих темах",
+    "Без звука — микрофон цветом bad (решение владельца)",
+    "Значки линейные"
+  ],
+  "web": {
+    "css": "web/call-pill.css",
+    "js": "web/call-pill.js"
+  },
+  "flutter": "flutter/call_pill.dart",
+  "variants": [
+    {
+      "name": "Разговор",
+      "html": "<div class=\"cp\" data-call=\"talk\"></div>",
+      "dart": "const CallPill()"
+    },
+    {
+      "name": "Без звука",
+      "html": "<div class=\"cp\" data-call=\"mute\"></div>",
+      "dart": "const CallPill(state: CallState.mute)"
+    },
+    {
+      "name": "Вызов",
+      "html": "<div class=\"cp\" data-call=\"call\"></div>",
+      "dart": "const CallPill(state: CallState.calling)"
+    },
+    {
+      "name": "Завершён",
+      "html": "<div class=\"cp\" data-call=\"end\"></div>",
+      "dart": "const CallPill(state: CallState.ended, seconds: 42)"
+    }
+  ]
+}

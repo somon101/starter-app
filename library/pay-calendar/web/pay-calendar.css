@@ -1,0 +1,30 @@
+/* Календарь платежей. Нужен tokens.css. */
+.cl,.cl *{box-sizing:border-box}
+.cl{width:100%;max-width:440px;container-type:inline-size;font-family:var(--font-family);color:var(--ink);display:grid;gap:14px}
+.cl__hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
+.cl__hd b{font-size:18px;font-weight:600}
+.cl__hd span{font-size:13px;color:var(--mut);text-align:right}
+.cl__g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cl__w{height:28px;border-radius:999px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.cl__w.now{color:var(--ink);background:color-mix(in srgb,var(--card2) 75%,var(--ink))}
+.cl__d{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:14px;background:var(--card2);color:var(--mut);font:500 14px/1 var(--font-family);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12%;gap:6%;cursor:default;transition:background .15s,box-shadow .15s}
+.cl__d.pay{cursor:pointer}
+.cl__d.pay:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.cl__d.now{color:var(--ink);font-weight:700}
+.cl__d.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.cl__d svg{width:42%;height:42%;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cl__d i{position:absolute;right:12%;top:12%;width:8%;height:8%;min-width:5px;min-height:5px;border-radius:50%;background:var(--s)}
+.cl__x{visibility:hidden}
+.cl__info{min-height:64px;border-radius:16px;background:var(--card2);border:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cl__ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--card);display:grid;place-items:center}
+.cl__ic svg{width:20px;height:20px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cl__tx{flex:1;min-width:0}
+.cl__tx b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.cl__tx>span{display:block;font-size:13px;color:var(--mut)}
+.cl__sum{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl__st{display:inline-flex;align-items:center;gap:5px}
+.cl__st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s)}
+.cl__lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12.5px;color:var(--mut)}
+.cl__em{text-align:center;color:var(--mut);font-size:13.5px;flex:1}
+.cl__em b{display:block;color:var(--ink);font-size:16px}
+@container (max-width:340px){.cl__d{border-radius:10px;font-size:12px}.cl__w{font-size:10.5px;height:24px}.cl__g{gap:3px}}

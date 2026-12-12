@@ -1,0 +1,39 @@
+{
+  "title": "Заказ оформлен",
+  "section": "Компоненты",
+  "order": 100,
+  "height": 600,
+  "about": "Нижняя шторка после оплаты: значок-печать с галочкой, заголовок, таблица деталей (номер, способ оплаты, дата, сумма) и одна главная кнопка. Есть ожидание оплаты (часы) и ошибка (крестик).",
+  "rules": [
+    "Цвет печати: ok — успех, run — ожидание, bad — ошибка",
+    "Длинные значения переносятся под подпись, не обрезаются",
+    "Одна главная кнопка"
+  ],
+  "web": {
+    "css": "web/order-sheet.css",
+    "js": "web/order-sheet.js"
+  },
+  "flutter": "flutter/order_sheet.dart",
+  "variants": [
+    {
+      "name": "Успех",
+      "html": "<div class=\"os\" data-order=\"ok\"></div>",
+      "dart": "OrderSheet.demo()"
+    },
+    {
+      "name": "Ожидание",
+      "html": "<div class=\"os\" data-order=\"wait\"></div>",
+      "dart": "OrderSheet.demo(kind: OrderKind.wait)"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div class=\"os\" data-order=\"bad\"></div>",
+      "dart": "OrderSheet.demo(kind: OrderKind.bad)"
+    },
+    {
+      "name": "Длинное",
+      "html": "<div class=\"os\" data-order=\"long\"></div>",
+      "dart": "OrderSheet.demo(long: true)"
+    }
+  ]
+}

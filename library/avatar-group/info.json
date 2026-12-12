@@ -1,0 +1,34 @@
+{
+  "title": "Группа аватаров",
+  "section": "Компоненты",
+  "order": 107,
+  "height": 260,
+  "about": "Капсула с перекрывающимися кружками-инициалами на цветных градиентах, в углу значок голосовой комнаты. Видно 4, остальные — «+N» со стрелкой: нажатие раскрывает всех, стрелка вверх сворачивает. Наведение на кружок поднимает его и показывает имя. Снизу — сколько участников.",
+  "rules": [
+    "Вместо фото — инициалы на градиенте из двух токенов",
+    "Раскрытая группа переносится на новую строку, а не вылезает",
+    "Видно 4, остальные под «+N»"
+  ],
+  "web": {
+    "css": "web/avatar-group.css",
+    "js": "web/avatar-group.js"
+  },
+  "flutter": "flutter/avatar_group.dart",
+  "variants": [
+    {
+      "name": "Свёрнуто",
+      "html": "<div class=\"agw\" data-avatars=\"shut\"></div>",
+      "dart": "const AvatarGroup()"
+    },
+    {
+      "name": "Раскрыто",
+      "html": "<div class=\"agw\" data-avatars=\"open\"></div>",
+      "dart": "const AvatarGroup(open: true)"
+    },
+    {
+      "name": "Двое",
+      "html": "<div class=\"agw\" data-avatars=\"few\"></div>",
+      "dart": "AvatarGroup(people: demoPeople.take(2).toList())"
+    }
+  ]
+}

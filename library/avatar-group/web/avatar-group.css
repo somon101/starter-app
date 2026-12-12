@@ -1,0 +1,21 @@
+/* Группа аватаров. Нужен tokens.css. */
+.ag,.ag *{box-sizing:border-box}
+.ag{position:relative;display:inline-flex;align-items:center;padding:5px 14px 5px 5px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 26px color-mix(in srgb,var(--bg) 70%,transparent);font-family:var(--font-family);color:var(--ink);max-width:100%}
+[data-theme=light] .ag{box-shadow:0 10px 26px color-mix(in srgb,var(--ink) 10%,transparent)}
+.ag__bd{position:absolute;left:-8px;top:-10px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;z-index:9;box-shadow:0 0 0 3px var(--card)}
+.ag__bd svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ag__ls{display:flex;align-items:center;flex-wrap:wrap;row-gap:6px}
+.ag__a{position:relative;width:48px;height:48px;flex:none;border-radius:50%;border:3px solid var(--card);margin-left:-12px;display:grid;place-items:center;color:white;font:600 15px/1 var(--font-family);cursor:pointer;padding:0;
+  background:linear-gradient(140deg,var(--c1),var(--c2));transition:transform .15s,margin .25s;animation:ag-in .25s cubic-bezier(.2,.9,.3,1.2) backwards}
+.ag__a:first-child{margin-left:0}
+.ag__a:hover,.ag__a:focus-visible{transform:translateY(-4px);z-index:8;outline:0}
+@keyframes ag-in{from{transform:scale(.4);opacity:0}}
+.ag__a span{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s}
+.ag__a:hover span,.ag__a:focus-visible span{opacity:1}
+.ag__mo{display:flex;align-items:center;gap:4px;margin-left:10px;border:0;background:none;color:var(--mut);font:500 20px/1 var(--font-family);cursor:pointer;padding:6px 4px;border-radius:10px;white-space:nowrap}
+.ag__mo:hover{color:var(--ink)}
+.ag__mo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.ag.open .ag__mo svg{transform:rotate(180deg)}
+.ag__cap{margin-top:16px;text-align:center;font-size:13px;color:var(--mut)}
+@media (max-width:420px){.ag__a{width:40px;height:40px;font-size:13px;margin-left:-10px}.ag__mo{font-size:17px}}
+.agw{display:grid;justify-items:center;max-width:100%;font-family:var(--font-family)}

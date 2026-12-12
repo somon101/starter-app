@@ -1,0 +1,31 @@
+/* Плашка звонка. Нужен tokens.css. */
+.cp,.cp *{box-sizing:border-box}
+.cp{width:100%;max-width:360px;container-type:inline-size;height:60px;display:flex;align-items:center;gap:10px;padding:0 20px 0 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+  box-shadow:0 16px 34px color-mix(in srgb,var(--bg) 70%,transparent);font-family:var(--font-family);transition:width .3s cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light] .cp{background:var(--ink);border-color:transparent;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 22%,transparent)}
+.cp__ic{width:24px;height:24px;flex:none;color:var(--ok)}
+.cp__t{font-size:24px;font-weight:500;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp__sp{flex:1}
+.cp__wv{display:flex;align-items:center;gap:3px;height:28px;flex:none}
+.cp__wv i{width:3px;height:var(--h);border-radius:3px;background:var(--ok);animation:cp-wv 1s ease-in-out infinite alternate;animation-delay:var(--d)}
+.cp__wv i.dot{--h:3px!important;background:color-mix(in srgb,var(--ok) 35%,var(--ink));animation:none}
+[data-theme=light] .cp__wv i.dot{background:color-mix(in srgb,var(--ok) 30%,var(--card))}
+@keyframes cp-wv{to{transform:scaleY(.35)}}
+.cp--mute .cp__wv i{animation:none;transform:scaleY(.2);opacity:.5}
+.cp__mic{width:22px;height:22px;color:var(--bad);flex:none;display:none}
+.cp--mute .cp__mic{display:block}
+.cp--call .cp__t{color:var(--card2);font-size:18px}
+[data-theme=dark] .cp--call .cp__t{color:var(--ink)}
+.cp--call .cp__ic{animation:cp-ring .9s ease-in-out infinite}
+@keyframes cp-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}}
+.cp--call .cp__wv{display:none}
+.cp__dots{display:none;gap:5px}
+.cp--call .cp__dots{display:flex}
+.cp__dots i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:cp-dot 1.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes cp-dot{0%,100%{opacity:.25}50%{opacity:1}}
+.cp--end .cp__ic,.cp--end .cp__t{color:var(--mut)}
+.cp--end .cp__wv i{animation:none;transform:scaleY(.2);background:var(--mut)}
+.cp--end .cp__t{font-size:18px}
+@media (prefers-reduced-motion:reduce){.cp *,.mp *{animation:none!important}}
+/* узко: тихие точки убираются, волна уступает место тексту, левый край затемняется */
+@container (max-width:299px){.cp__wv i.dot{display:none}.cp__wv{flex:0 1 auto;min-width:0;overflow:hidden;justify-content:flex-end;-webkit-mask-image:linear-gradient(90deg,transparent,black 16px);mask-image:linear-gradient(90deg,transparent,black 16px)}}

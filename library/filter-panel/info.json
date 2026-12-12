@@ -1,0 +1,40 @@
+{
+  "title": "Панель фильтров",
+  "section": "Компоненты",
+  "order": 96,
+  "height": 620,
+  "about": "Кнопка «Фильтры» с числом выбранного и панель под ней: поиск по полям, список полей со значками и числом выбранного, вход в поле со значениями и галочками, «Сбросить». Появляется как «Всплывающее меню»: масштаб 0,86 → 1 за 0,18 с.",
+  "rules": [
+    "Число на кнопке и у поля — сколько значений выбрано",
+    "Пустой поиск: 0 и подсказка, кнопка «Очистить поиск»",
+    "Длинные названия переносятся, число и стрелка остаются на месте",
+    "Закрывается крестиком и Esc"
+  ],
+  "web": {
+    "css": "web/filter-panel.css",
+    "js": "web/filter-panel.js"
+  },
+  "flutter": "flutter/filter_panel.dart",
+  "variants": [
+    {
+      "name": "Список",
+      "html": "<div class=\"fw\" data-filters=\"list\"></div>",
+      "dart": "FilterPanel()"
+    },
+    {
+      "name": "Поиск",
+      "html": "<div class=\"fw\" data-filters=\"search\"></div>",
+      "dart": "FilterPanel(query: 'ком')"
+    },
+    {
+      "name": "Ничего",
+      "html": "<div class=\"fw\" data-filters=\"empty\"></div>",
+      "dart": "FilterPanel(query: 'возраст')"
+    },
+    {
+      "name": "Значения",
+      "html": "<div class=\"fw\" data-filters=\"values\"></div>",
+      "dart": "FilterPanel(openField: 'company')"
+    }
+  ]
+}

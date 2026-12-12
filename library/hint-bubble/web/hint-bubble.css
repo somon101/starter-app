@@ -1,0 +1,18 @@
+/* Подсказка у кнопки. Нужен tokens.css. */
+.tt,.tt *{box-sizing:border-box}
+.tt{position:relative;width:100%;max-width:380px;height:300px;font-family:var(--font-family);color:var(--ink)}
+.tt__b{position:absolute;left:24px;bottom:24px;width:52px;height:52px;border:0;border-radius:16px;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 70%,transparent),inset 0 0 0 1px var(--line);transition:transform .12s}
+[data-theme=light] .tt__b{box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px var(--line)}
+.tt__b:active{transform:scale(.94)}
+.tt__b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tt__bb{--tb:var(--card);--tt:var(--ink);--tm:var(--mut);position:absolute;left:0;bottom:92px;width:min(100%,300px);padding:16px 18px 18px;border-radius:24px;background:var(--tb);color:var(--tt);
+  box-shadow:0 14px 34px color-mix(in srgb,var(--bg) 70%,transparent),inset 0 0 0 1px var(--line);transform-origin:var(--ax) 100%;animation:tt-in .18s cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light] .tt__bb{box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px var(--line)}
+.tt__bb[hidden]{display:none}
+@keyframes tt-in{from{opacity:0;transform:translateY(6px) scale(.94)}}
+.tt__bb:after{content:"";position:absolute;left:var(--ax);bottom:-9px;width:18px;height:12px;margin-left:-9px;background:var(--tb);clip-path:polygon(0 0,100% 0,58% 92%,50% 100%,42% 92%)}
+.tt__bb b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.tt__bb p{margin:0;font-size:13.5px;line-height:1.5;color:var(--tm);overflow-wrap:anywhere}
+.tt__hint{position:absolute;left:92px;bottom:40px;right:0;font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.tt *{animation:none!important}}

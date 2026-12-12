@@ -1,0 +1,34 @@
+{
+  "title": "Радар поиска",
+  "section": "Компоненты",
+  "order": 101,
+  "height": 480,
+  "about": "Поиск рядом: синие кольца и вращающийся луч, мелкие точки — то, что ещё ищется. Найденное — круглые значки (фото, видео, защищённое), луч проходит над значком и он вспыхивает. Нажатие выбирает значок. Ничего не найдено: луч медленнее, «0 найдено» и что сделать.",
+  "rules": [
+    "Цвет радара — blue (решение владельца)",
+    "Анимация только «Луч» (выбор владельца)",
+    "Значки линейные"
+  ],
+  "web": {
+    "css": "web/search-radar.css",
+    "js": "web/search-radar.js"
+  },
+  "flutter": "flutter/search_radar.dart",
+  "variants": [
+    {
+      "name": "Поиск",
+      "html": "<div class=\"rd\" data-radar=\"seek\"></div>",
+      "dart": "const SearchRadar()"
+    },
+    {
+      "name": "Найдено",
+      "html": "<div class=\"rd\" data-radar=\"found\"></div>",
+      "dart": "const SearchRadar(mode: RadarMode.found)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"rd\" data-radar=\"empty\"></div>",
+      "dart": "const SearchRadar(mode: RadarMode.empty)"
+    }
+  ]
+}

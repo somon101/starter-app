@@ -1,0 +1,34 @@
+{
+  "title": "Зашифрованный файл",
+  "section": "Компоненты",
+  "order": 106,
+  "height": 420,
+  "about": "Значок файла с выдавленными надписями «TXT» и «ЗАШИФРОВАН». В окошке — плата: по дорожкам бегут огоньки, в центре чип с состоянием и мигающей точкой. Подключено — зелёные огоньки, шифруется — жёлтые и быстрее, проценты растут. Отключено — серо, нажатие подключает.",
+  "rules": [
+    "Точка состояния: ok — подключено, run — шифруется, mut — отключено",
+    "Тип файла и надпись внизу меняются, форма значка — нет",
+    "В светлой теме чип тёмный"
+  ],
+  "web": {
+    "css": "web/encrypted-file.css",
+    "js": "web/encrypted-file.js"
+  },
+  "flutter": "flutter/encrypted_file.dart",
+  "variants": [
+    {
+      "name": "Подключено",
+      "html": "<div class=\"ef\" data-file=\"on\"></div>",
+      "dart": "const EncryptedFile()"
+    },
+    {
+      "name": "Шифруется",
+      "html": "<div class=\"ef\" data-file=\"run\"></div>",
+      "dart": "const EncryptedFile(state: CryptState.encrypting)"
+    },
+    {
+      "name": "Отключено",
+      "html": "<div class=\"ef\" data-file=\"off\"></div>",
+      "dart": "const EncryptedFile(state: CryptState.off)"
+    }
+  ]
+}

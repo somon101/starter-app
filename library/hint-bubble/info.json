@@ -1,0 +1,28 @@
+{
+  "title": "Подсказка у кнопки",
+  "section": "Компоненты",
+  "order": 104,
+  "height": 340,
+  "about": "Квадратная кнопка со значком лампочки, над ней пузырь с заголовком и текстом, хвостик смотрит на кнопку. Открывается наведением или нажатием, закрывается уходом мыши, нажатием мимо или Esc.",
+  "rules": [
+    "Один вид — карточка в цвет темы, без «Контраста» (решение владельца)",
+    "Длинный текст переносится, пузырь не шире 300 px"
+  ],
+  "web": {
+    "css": "web/hint-bubble.css",
+    "js": "web/hint-bubble.js"
+  },
+  "flutter": "flutter/hint_bubble.dart",
+  "variants": [
+    {
+      "name": "Открыта",
+      "html": "<div class=\"tt\" data-hint=\"open\"></div>",
+      "dart": "const HintBubble()"
+    },
+    {
+      "name": "Закрыта",
+      "html": "<div class=\"tt\" data-hint=\"shut\"></div>",
+      "dart": "const HintBubble(open: false)"
+    }
+  ]
+}

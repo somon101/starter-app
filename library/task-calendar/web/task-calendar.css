@@ -1,0 +1,31 @@
+/* Календарь задач. Нужен tokens.css. */
+.ct,.ct *{box-sizing:border-box}
+.ct{width:100%;max-width:400px;container-type:inline-size;font-family:var(--font-family);color:var(--ink);padding:16px;border-radius:26px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--card2) 92%,var(--ink)),var(--card) 60%);border:1px solid var(--line);box-shadow:0 20px 44px color-mix(in srgb,var(--bg) 70%,transparent);display:grid;gap:12px}
+[data-theme=light] .ct{box-shadow:0 20px 44px color-mix(in srgb,var(--ink) 12%,transparent)}
+.ct__hd{display:flex;align-items:center;gap:8px}
+.ct__m{font-size:19px;font-weight:500;white-space:nowrap}.ct__m span{color:var(--mut)}
+.ct__nv{width:32px;height:32px;flex:none;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ct__nv:hover{background:color-mix(in srgb,var(--ink) 18%,transparent)}
+.ct__nv svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ct__pc{margin-left:auto;text-align:right;line-height:1.1}
+.ct__pc span{display:block;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.ct__pc b{font-size:17px;font-weight:500;font-variant-numeric:tabular-nums}
+.ct__g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.ct__w{height:24px;border-radius:999px;background:color-mix(in srgb,var(--ink) 9%,transparent);display:grid;place-items:center;font-size:11px;font-weight:500;color:color-mix(in srgb,var(--ink) 80%,var(--bg))}
+.ct__d{position:relative;aspect-ratio:.8;border:0;padding:0 0 14%;border-radius:10px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font:500 13px/1 var(--font-family);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8%;cursor:pointer;transition:background .15s,box-shadow .15s}
+.ct__d:hover{background:color-mix(in srgb,var(--ink) 13%,transparent)}
+.ct__d.out{background:none;color:color-mix(in srgb,var(--ink) 25%,var(--bg));cursor:default}
+.ct__d.now{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,transparent)}
+.ct__d.on{background:color-mix(in srgb,var(--ink) 20%,transparent);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ct__d svg{width:38%;height:30%;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ct__d i{position:absolute;right:10%;top:8%;width:5px;height:5px;border-radius:50%;background:var(--s)}
+.ct__info{min-height:48px;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:color-mix(in srgb,var(--ink) 6%,transparent);font-size:13px;color:var(--mut)}
+.ct__info b{color:var(--ink);font-weight:500}
+.ct__info .st{margin-left:auto;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.ct__info .st:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--s)}
+.ct__info .em{flex:1;text-align:center}
+.ct__it{flex:1;min-width:0;display:grid;gap:2px}.ct__it b{font-size:14px;overflow-wrap:anywhere}
+.ct__fl{animation:ct-fl .22s ease-out}
+@keyframes ct-fl{from{opacity:0;transform:translateX(calc(var(--dx,0) * 12px))}}
+@container (max-width:330px){.ct__m{font-size:15px}.ct__hd{gap:6px}.ct__nv{width:28px;height:28px}.ct__pc span{display:none}.ct__d{font-size:12px;border-radius:8px}.ct__w{font-size:9.5px}.ct__g{gap:3px}}
