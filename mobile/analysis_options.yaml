@@ -6,5 +6,7 @@ analyzer:
     - android/**
     - web/**
     - windows/**
+    - linux/**
+    - assets/**
   errors:
     deprecated_member_use: ignore

@@ -89,6 +89,13 @@ const mockups = (cat.mockups || []).map((m) => {
   }
   return { id: m.id, title: m.title, about: m.about || '', status: m.status || 'run', devices: m.devices || [], date: m.date || '', note: m.note || '', chat: m.chat || '', versions: (m.versions || [{ name: 'Первая версия', file: 'index.html' }]).map((v) => ({ name: v.name, file: v.file })) };
 });
+// библиотека как есть: программа для ПК без папки репозитория показывает её (HTML-превью, код, токены)
+for (const d of ['library', 'tokens']) {
+  const dst = path.join(assets, d);
+  fs.cpSync(path.join(root, d), dst, { recursive: true });
+  const walk = (x) => { dirs.add(path.relative(app, x).split(path.sep).join('/') + '/'); for (const f of fs.readdirSync(x)) { const q = path.join(x, f); if (fs.statSync(q).isDirectory()) walk(q); } };
+  walk(dst);
+}
 const components = cat.components.map((c) => ({
   id: c.id, title: c.title, section: c.section, order: c.order, about: c.about || '', rules: c.rules || [],
   wide: !!c.wide, phone: !!c.phone, height: c.height || 0,

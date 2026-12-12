@@ -15,6 +15,7 @@ import 'desk/projects_page.dart';
 import 'desk/settings_page.dart';
 import 'desk/account.dart';
 import 'desk/github.dart';
+import 'desk/library_page.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -110,7 +111,7 @@ class Shell extends StatelessWidget {
 
     final deskPages = [
       const ChatPage(),
-      const LibraryPage(),
+      const DeskLibraryPage(),
       const DeskMockupsPage(),
       DeskProjectsPage(cat: s.cat, goSettings: () => go(5)),
       const DeskRulesPage(),
@@ -127,7 +128,35 @@ class Shell extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 18),
               decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
               child: Row(children: [
-                const Expanded(child: SizedBox()),
+                Expanded(
+                  child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: isDesk && tab == 1
+                        ? ListenableBuilder(
+                            listenable: Listenable.merge([Desk.i, LibNav.page]),
+                            builder: (context, _) => Desk.i.repo
+                                ? Material(
+                                    color: LibNav.page.value == 'new' ? p.card2 : p.accent,
+                                    borderRadius: BorderRadius.circular(11),
+                                    child: InkWell(
+                                      borderRadius: BorderRadius.circular(11),
+                                      onTap: () => LibNav.go('new'),
+                                      child: Container(
+                                        height: 38,
+                                        padding: const EdgeInsets.fromLTRB(12, 0, 15, 0),
+                                        child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                          Icon(Icons.add_rounded, size: 16, color: LibNav.page.value == 'new' ? p.ink : p.onAccent),
+                                          const SizedBox(width: 8),
+                                          Text('Новый компонент', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: LibNav.page.value == 'new' ? p.ink : p.onAccent)),
+                                        ]),
+                                      ),
+                                    ),
+                                  )
+                                : const SizedBox(),
+                          )
+                        : const SizedBox(),
+                  ),
+                ),
                 for (var i = 0; i < tabs.length; i++)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -185,7 +214,7 @@ class Shell extends StatelessWidget {
                 ),
               ]),
             ),
-            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && tab >= 2 ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
+            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && tab >= 1 ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
           ]),
         ),
       );

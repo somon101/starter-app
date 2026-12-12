@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/widgets.dart';
+import 'lib_data.dart';
 import 'package:path/path.dart' as pth;
 import '../data.dart';
 
@@ -128,6 +129,8 @@ class Desk extends ChangeNotifier {
   static final i = Desk._();
 
   late Catalog cat;
+  /// Компоненты и токены из папки; bundledLib — копия, с которой собрана программа (её Dart-превью).
+  DLib lib = DLib.empty, bundledLib = DLib.empty;
   String root = '';
   bool repo = false, git = false;
   String branch = '';
@@ -184,6 +187,7 @@ class Desk extends ChangeNotifier {
 
   Future<void> init(Catalog c) async {
     cat = c;
+    bundledLib = DLib.read(_bundled) ?? DLib.empty;
     await reload();
     _poll?.cancel();
     Timer(const Duration(seconds: 3), _tick);
@@ -228,6 +232,7 @@ class Desk extends ChangeNotifier {
   }
 
   void _load() {
+    lib = (repo ? DLib.read(root) : null) ?? bundledLib;
     // правила
     final agents = File(pth.join(root, 'AGENTS.md'));
     if (repo && agents.existsSync()) {
@@ -526,6 +531,118 @@ class Desk extends ChangeNotifier {
       return null;
     } catch (e) {
       return '$e';
+    }
+  }
+
+  /// Взять свободный цвет: перенести из free в color с подписью, пересобрать library/_tokens, отправить.
+  /// (ошибка или null, текст для всплывашки)
+  Future<(String?, String)> takeColor(String key, String use) async {
+    if (!repo) return ('Подключите папку репозитория в настройках.', '');
+    use = use.trim();
+    if (use.length > 60) use = use.substring(0, 60);
+    if (!RegExp(r'^[a-z][a-zA-Z0-9]*$').hasMatch(key) || use.isEmpty) return ('Нужно имя цвета и подпись.', '');
+    final f = File(pth.join(root, 'tokens', 'tokens.json'));
+    try {
+      final t = Map<String, dynamic>.from(jsonDecode(f.readAsStringSync()) as Map);
+      final free = (t['free'] as Map?) ?? {};
+      final color = (t['color'] as Map?) ?? {};
+      final c = free[key];
+      if (c is! Map || color.containsKey(key)) return ('Этого цвета нет среди доступных.', '');
+      color[key] = {'dark': c['dark'], 'light': c['light'], 'use': use};
+      free.remove(key);
+      f.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(t)}\n');
+      final out = Directory(pth.join(root, 'library', '_tokens'))..createSync(recursive: true);
+      tokenFiles(t).forEach((n, code) => File(pth.join(out.path, n)).writeAsStringSync(code));
+    } catch (e) {
+      return ('Не удалось записать: $e', '');
+    }
+    _load();
+    notifyListeners();
+    if (!git) return (null, 'Цвет $key добавлен');
+    try {
+      const files = ['tokens/tokens.json', 'library/_tokens'];
+      await _git(['add', '--', ...files]);
+      await _git(['commit', '-m', 'Студия: цвет $key — $use', '--', ...files]);
+      await _git(['push']);
+      return (null, 'Цвет $key добавлен и отправлен');
+    } catch (e) {
+      return (null, 'Цвет $key добавлен, но не отправлен: ${'$e'.replaceFirst('Exception: ', '')}');
+    }
+  }
+
+  /// Сохранить компонент в library/`id`/ (как component:save в старой версии). (ошибка или null, текст)
+  Future<(String?, String)> saveComponent({
+    required String id,
+    required String title,
+    required String section,
+    required num order,
+    required String about,
+    required List<String> rules,
+    required List<String> uses,
+    required String css,
+    required String js,
+    required String dart,
+    required List<DVariant> variants,
+    double height = 0,
+    bool wide = false,
+    bool push = false,
+  }) async {
+    if (!repo) return ('Подключите папку репозитория в настройках.', '');
+    if (!RegExp(r'^[a-z0-9][a-z0-9-]*$').hasMatch(id)) return ('Неверное имя папки.', '');
+    final dir = pth.join(root, 'library', id);
+    String rel(String f) => pth.join(dir, f);
+    String end(String x) => '${x.replaceFirst(RegExp(r'\s*$'), '')}\n';
+    try {
+      Map old = {};
+      try {
+        old = jsonDecode(File(rel('info.json')).readAsStringSync()) as Map;
+      } catch (_) {}
+      final ow = old['web'] is Map ? old['web'] as Map : const {};
+      final cssFile = (ow['css'] as String?) ?? 'web/$id.css';
+      final jsFile = (ow['js'] as String?) ?? 'web/$id.js';
+      final dartFile = (old['flutter'] as String?) ?? 'flutter/${id.replaceAll('-', '_')}.dart';
+      Directory(rel('web')).createSync(recursive: true);
+      Directory(pth.dirname(rel(dartFile))).createSync(recursive: true);
+      final web = <String, String>{};
+      if (css.trim().isNotEmpty) {
+        File(rel(cssFile)).writeAsStringSync(end(css));
+        web['css'] = cssFile;
+      } else if (File(rel(cssFile)).existsSync()) {
+        File(rel(cssFile)).deleteSync();
+      }
+      if (js.trim().isNotEmpty) {
+        File(rel(jsFile)).writeAsStringSync(end(js));
+        web['js'] = jsFile;
+      } else if (File(rel(jsFile)).existsSync()) {
+        File(rel(jsFile)).deleteSync();
+      }
+      File(rel(dartFile)).writeAsStringSync(end(dart));
+      final info = <String, dynamic>{'title': title, 'section': section, 'order': order == 0 ? 100 : order};
+      if (height > 0) info['height'] = height == height.roundToDouble() ? height.toInt() : height;
+      if (wide) info['wide'] = true;
+      info.addAll({
+        'about': about,
+        'rules': rules,
+        'uses': uses,
+        'web': web,
+        'flutter': dartFile,
+        'variants': [for (final v in variants) {'name': v.name, 'html': v.html, 'dart': v.dart}],
+      });
+      File(rel('info.json')).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(info)}\n');
+    } catch (e) {
+      return ('Не удалось записать файлы: $e', '');
+    }
+    _load();
+    notifyListeners();
+    if (!push) return (null, 'Компонент сохранён');
+    try {
+      final p = 'library/$id';
+      await _git(['add', '--', p]);
+      await _git(['commit', '-m', 'Студия: компонент «$title» ($id)', '--', p]);
+      await _git(['push']);
+      return (null, 'Сохранено и отправлено');
+    } catch (e) {
+      return (null, 'Сохранено, но не отправлено: ${'$e'.replaceFirst('Exception: ', '')}');
     }
   }
 

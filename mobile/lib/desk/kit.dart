@@ -122,9 +122,13 @@ const deskHelp = {
 
 /// Шапка страницы: заголовок 28, действия, «?», «Обновление».
 class DTop extends StatefulWidget {
-  const DTop(this.title, {super.key, this.actions = const [], this.help});
+  const DTop(this.title, {super.key, this.actions = const [], this.help, this.crumbs = const [], this.after = const []});
   final String title;
   final List<Widget> actions;
+  /// Хлебные крошки над заголовком: «Компоненты › Основа ›»
+  final List<(String, VoidCallback)> crumbs;
+  /// После «?»: переключатели HTML/Dart и темы
+  final List<Widget> after;
   final String? help;
   @override
   State<DTop> createState() => _DTopState();
@@ -202,12 +206,27 @@ class _DTopState extends State<DTop> {
           padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
           decoration: BoxDecoration(color: p.bg.withValues(alpha: .9), border: Border(bottom: BorderSide(color: p.line))),
           child: Row(children: [
-            Expanded(child: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 28, height: 1.1, fontWeight: FontWeight.w700, letterSpacing: -.56, color: p.ink))),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                if (widget.crumbs.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 2),
+                    child: Row(children: [
+                      for (final (t, f) in widget.crumbs) ...[
+                        _Crumb(t, f),
+                        Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Text('›', style: TextStyle(fontSize: 14, color: p.mut.withValues(alpha: .5)))),
+                      ],
+                    ]),
+                  ),
+                Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 28, height: 1.1, fontWeight: FontWeight.w700, letterSpacing: -.56, color: p.ink)),
+              ]),
+            ),
             for (final a in widget.actions) ...[a, const SizedBox(width: 10)],
             if (widget.help != null) ...[
               CompositedTransformTarget(link: _link, child: DIcb(Icons.help_outline_rounded, big: true, tip: 'Подсказка', on: _help != null, onTap: _toggleHelp)),
               const SizedBox(width: 10),
             ],
+            for (final a in widget.after) ...[a, const SizedBox(width: 10)],
             if (d.git)
               n > 0
                   ? DPill('Обновление · $n', acc: true, dot: p.run, onTap: () => updDialog(context))
@@ -218,6 +237,35 @@ class _DTopState extends State<DTop> {
           ]),
         );
       },
+    );
+  }
+}
+
+class _Crumb extends StatefulWidget {
+  const _Crumb(this.t, this.f);
+  final String t;
+  final VoidCallback f;
+  @override
+  State<_Crumb> createState() => _CrumbState();
+}
+
+class _CrumbState extends State<_Crumb> {
+  bool h = false;
+  @override
+  Widget build(BuildContext context) {
+    final p = dp(context);
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => h = true),
+      onExit: (_) => setState(() => h = false),
+      child: GestureDetector(
+        onTap: widget.f,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+          decoration: BoxDecoration(color: h ? p.card : Colors.transparent, borderRadius: BorderRadius.circular(7)),
+          child: Text(widget.t, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500, color: h ? p.ink : p.mut)),
+        ),
+      ),
     );
   }
 }
