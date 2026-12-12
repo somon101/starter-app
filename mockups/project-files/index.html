@@ -183,15 +183,18 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .fsr label{display:flex;align-items:center;gap:8px;height:34px;border-radius:10px;background:#111;border:1px solid var(--line);padding:0 10px;color:var(--mut)}
 .fsr svg{width:15px;height:15px;flex:none}.fsr input{flex:1;border:0;background:none;outline:none;font-size:13px}
 .fl{overflow:auto;padding:6px 6px 10px}
-.fi{display:flex;align-items:flex-start;gap:7px;width:100%;min-height:30px;padding:6px 8px;line-height:18px;border:0;border-radius:8px;background:none;text-align:left;font-size:13px;color:#d8d8d8;white-space:nowrap}
-.fi:hover{background:#1f1f1f}.fi.on{background:#262626;color:#fff}
-.fi .ar{width:12px;height:12px;flex:none;color:var(--mut);transition:transform .15s}.fi .ar.op{transform:rotate(90deg)}
-.fi .ic{width:15px;height:15px;flex:none;color:var(--mut)}.fi .ic.d{color:#c9a36a}
+.fi{position:relative;display:flex;align-items:flex-start;gap:9px;width:100%;min-height:32px;padding:7px 8px;line-height:18px;border:0;border-radius:10px;background:none;text-align:left;font-size:13.5px;color:#d8d8d8}
+.fi:hover{background:#1c1c1c}.fi.on{background:#262626;color:#fff;box-shadow:inset 0 0 0 1px #ffffff10}
+.fi .gv{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid #3a3a3a}
+.fi .ge{position:absolute;top:0;height:16px;width:12px;border-left:1.5px solid #3a3a3a;border-bottom:1.5px solid #3a3a3a;border-bottom-left-radius:7px}
+.fi .ic{width:16px;height:16px;flex:none;color:#9a9a9a;margin-top:1px}.fi .ic.d{color:#bdbdbd}
+.fi .ic.op .fl1{fill:#bdbdbd;stroke:#bdbdbd}.fi .ic.op .fl2{fill:#8a8a8a;stroke:#8a8a8a}
+.fi.on .ic.d{color:#fff}.fi.on .ic.op .fl1{fill:#fff;stroke:#fff}.fi.on .ic.op .fl2{fill:#cfcfcf;stroke:#cfcfcf}
 .fi .nm{flex:1;overflow-wrap:anywhere;white-space:normal}
-.fi .ar,.fi .ic{margin-top:2px}.fi .dt{margin-top:6px}
+.fi .dt{margin-top:6px}
 .fi .dt{width:7px;height:7px;border-radius:50%;flex:none}
 .fi small{display:block;font-size:11.5px;color:var(--mut);overflow-wrap:anywhere}
-.fi .sz{font-size:11.5px;color:#666;flex:none}
+.fi .sz{flex:none;min-width:24px;height:20px;padding:0 7px;border-radius:999px;border:1px solid #ffffff1f;font-size:11.5px;font-weight:600;color:#bbb;display:grid;place-items:center;margin-top:-1px}.fi.on .sz{border-color:#ffffff33;color:#fff}
 .fi mark{background:#FFD25F40;color:#fff;border-radius:3px}
 .ffoot{padding:9px 12px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);display:flex;gap:10px;flex-wrap:wrap}
 .ffoot span{display:inline-flex;align-items:center;gap:5px}
@@ -627,18 +630,22 @@ const FS=D('focus-timer',[
 FS.path='';
 const OPEN=new Set(['lib','lib/ui']);
 let CUR=null;
-const IC={d:'<svg class="ic d" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',f:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',img:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M20 15l-5-5-9 9"/></svg>',code:'<svg class="ic" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>'};
+const IC={do:'<svg class="ic d op" viewBox="0 0 24 24"><path class="fl1" d="M3 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1H8.5a2 2 0 0 0-1.9 1.4L4 19.5A2 2 0 0 1 3 18z"/><path class="fl2" d="M6.6 11.4A2 2 0 0 1 8.5 10H21a1 1 0 0 1 1 1.3l-2.2 7.1a2 2 0 0 1-1.9 1.6H5a1 1 0 0 1-1-1.3z"/></svg>',d:'<svg class="ic d" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',f:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',img:'<svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M20 15l-5-5-9 9"/></svg>',code:'<svg class="ic" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>'};
 const AR='<svg class="ar" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 const SRCC={st:'var(--info)',ed:'var(--org)',ag:'var(--plan)'};
+function srt(a){return [...a].sort((x,y)=>(!!y.ch-!!x.ch))}
 function icon(f){return f.ch?IC.d:f.kind==='img'?IC.img:f.kind==='dart'?IC.code:IC.f}
 function count(d){return d.ch?d.ch.reduce((a,c)=>a+(c.ch?count(c):1),0):1}
 function flat(d,o=[]){(d.ch||[]).forEach(c=>{c.ch?flat(c,o):o.push(c)});return o}
 function hl(t,q){if(!q)return t;const i=t.toLowerCase().indexOf(q);return i<0?t:t.slice(0,i)+'<mark>'+t.slice(i,i+q.length)+'</mark>'+t.slice(i+q.length)}
-function row(f,dep,q){const pad=8+dep*14;const dot=f.src?`<span class="dt" style="background:${f.new?'var(--plan)':SRCC[f.src]}" data-tip="${f.src==='st'?'из Студии':f.src==='ed'?'из Студии, правили в проекте':'создал агент'}"></span>`:'';
-  return `<button class="fi ${q?'q':''} ${CUR===f?'on':''}" style="padding-left:${pad}px" onclick="pick('${f.path}')">${f.ch?AR.replace('class="ar"',`class="ar ${OPEN.has(f.path)?'op':''}"`):'<span style="width:12px;flex:none"></span>'}${icon(f)}<span class="nm">${hl(f.n,q)}${q&&f.par.path?`<small>${f.par.path}/</small>`:''}</span>${dot}${f.ch?`<span class="sz">${count(f)}</span>`:''}</button>`}
+function row(f,dep,q,anc=[],last=false){const pad=8+dep*22;const dot=f.src?`<span class="dt" style="background:${f.new?'var(--plan)':SRCC[f.src]}" data-tip="${f.src==='st'?'из Студии':f.src==='ed'?'из Студии, правили в проекте':'создал агент'}"></span>`:'';
+  let g='';anc.forEach((a,k)=>{if(!a)g+=`<i class="gv" style="left:${16+k*22}px"></i>`});
+  if(dep>0){const x=16+(dep-1)*22;if(!last)g+=`<i class="gv" style="left:${x}px"></i>`;g+=`<i class="ge" style="left:${x}px"></i>`}
+  const op=f.ch&&OPEN.has(f.path);
+  return `<button class="fi ${q?'q':''} ${CUR===f?'on':''}" style="padding-left:${pad}px" onclick="pick('${f.path}')">${g}${f.ch?(op?IC.do:IC.d):icon(f)}<span class="nm">${hl(f.n,q)}${q&&f.par.path?`<small>${f.par.path}/</small>`:''}</span>${dot}${f.ch?`<span class="sz">${count(f)}</span>`:''}</button>`}
 function ftree(){const q=$('#fq').value.trim().toLowerCase();let h='';
   if(q){const r=flat(FS).filter(f=>f.path.toLowerCase().includes(q));h=r.map(f=>row(f,0,q)).join('')||`<div class="emp">Найдено 0. Ищите по имени файла или папки.</div>`}
-  else{(function walk(d,dep){d.ch.forEach(c=>{h+=row(c,dep);if(c.ch&&OPEN.has(c.path))walk(c,dep+1)})})(FS,0)}
+  else{(function walk(d,dep,anc){const ch=srt(d.ch);ch.forEach((c,j)=>{const last=j===ch.length-1;h+=row(c,dep,null,anc,last);if(c.ch&&OPEN.has(c.path))walk(c,dep+1,dep>0?[...anc,last]:[])})})(FS,0,[])}
   $('#fl').innerHTML=h}
 function find(p){if(!p)return FS;let d=FS;for(const s of p.split('/')){d=d.ch.find(c=>c.n===s);if(!d)return FS}return d}
 function pick(p){const f=find(p);if(f.ch){if(OPEN.has(p)&&CUR===f)OPEN.delete(p);else OPEN.add(p)}else $('#fx').classList.add('open');show(f);ftree()}
