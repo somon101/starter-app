@@ -163,7 +163,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 [data-theme=light] .cp__wv i.dot{background:color-mix(in srgb,var(--ok) 30%,var(--card))}
 @keyframes cp-wv{to{transform:scaleY(.35)}}
 .cp--mute .cp__wv i{animation:none;transform:scaleY(.2);opacity:.5}
-.cp__mic{width:22px;height:22px;color:var(--mut);flex:none;display:none}
+.cp__mic{width:22px;height:22px;color:var(--bad);flex:none;display:none}
 .cp--mute .cp__mic{display:block}
 .cp--call .cp__t{color:var(--card2);font-size:18px}
 [data-theme=dark] .cp--call .cp__t{color:var(--ink)}
@@ -351,7 +351,7 @@ document.getElementById('mst').addEventListener('click',e=>{const b=e.target.clo
 
 /* плашка звонка */
 const PH='<svg class="cp__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
-const MIC='<svg class="cp__mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9V6a3 3 0 0 1 5.8-1M15 11v0a3 3 0 0 1-4.7 2.5M5 11a7 7 0 0 0 11.2 5.6M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/></svg>';
+const MIC='<svg class="cp__mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M4 4l16 16"/></svg>';
 const H=[8,14,20,12,24,16,26,18,22,10,16,12,8];
 const wave=H.map((h,i)=>`<i style="--h:${h}px;--d:${(i*-.17).toFixed(2)}s"></i>`).join('')+'<i class="dot"></i>'.repeat(5);
 let ct;
