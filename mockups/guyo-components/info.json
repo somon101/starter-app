@@ -1,0 +1,12 @@
+{
+  "title": "Компоненты из GuYo",
+  "about": "Разбор приложения GuYo (mobile/lib/widgets): 14 общих элементов, предложенных в Студию. 10 новых, 4 похожи на имеющиеся (button, level-slider, variant-switch, list). У каждого живое превью, варианты и обе темы.",
+  "status": "run",
+  "devices": ["pc", "tablet", "phone"],
+  "date": "2026-12-12",
+  "chat": "https://claude.ai/artifact/TBGkD7YJyw2DELwMSXkgzL",
+  "note": "",
+  "versions": [
+    { "name": "Первая версия", "file": "index.html" }
+  ]
+}
