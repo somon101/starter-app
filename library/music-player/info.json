@@ -1,0 +1,39 @@
+{
+  "title": "Плеер",
+  "section": "Компоненты",
+  "order": 97,
+  "height": 360,
+  "about": "Карточка плеера: название и исполнитель, время, полоса перемотки (нажать или тянуть), пауза, назад, вперёд, перемешать, повтор (выкл → весь список → один трек), «в очередь».",
+  "rules": [
+    "Оранжевый (orange) только у полосы, ручки и включённых «перемешать» и «повтор»",
+    "Длинное название переносится, кнопки не съезжают",
+    "На узкой карточке кнопки чуть меньше"
+  ],
+  "web": {
+    "css": "web/music-player.css",
+    "js": "web/music-player.js"
+  },
+  "flutter": "flutter/music_player.dart",
+  "variants": [
+    {
+      "name": "Играет",
+      "html": "<div class=\"mp\" data-player=\"play\"></div>",
+      "dart": "MusicPlayer(at: 145, playing: true)"
+    },
+    {
+      "name": "Пауза",
+      "html": "<div class=\"mp\" data-player=\"pause\"></div>",
+      "dart": "MusicPlayer(at: 145)"
+    },
+    {
+      "name": "Повтор",
+      "html": "<div class=\"mp\" data-player=\"rep\"></div>",
+      "dart": "MusicPlayer(at: 60, playing: true, repeat: 2, shuffle: true)"
+    },
+    {
+      "name": "Длинное",
+      "html": "<div class=\"mp\" data-player=\"long\"></div>",
+      "dart": "MusicPlayer(index: 1, at: 40, playing: true)"
+    }
+  ]
+}

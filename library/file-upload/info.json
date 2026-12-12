@@ -1,0 +1,39 @@
+{
+  "title": "Загрузка файлов",
+  "section": "Компоненты",
+  "order": 99,
+  "height": 520,
+  "about": "Окно загрузки: поле «Перетащите файл сюда или выберите», список файлов со значком типа, размером и корзиной, внизу «Загрузить N файлов». Во время загрузки строка заливается слева направо, справа проценты, в конце галочка. Пусто: «0 файлов» и подсказка.",
+  "rules": [
+    "Анимация только «Заливка» (выбор владельца)",
+    "Пока идёт загрузка, кнопка неактивна и пишет «Загружается…»",
+    "Много файлов: список прокручивается, нижний край затемняется"
+  ],
+  "web": {
+    "css": "web/file-upload.css",
+    "js": "web/file-upload.js"
+  },
+  "flutter": "flutter/file_upload.dart",
+  "variants": [
+    {
+      "name": "Выбрано",
+      "html": "<div class=\"up\" data-upload=\"pick\"></div>",
+      "dart": "const FileUpload()"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"up\" data-upload=\"empty\"></div>",
+      "dart": "const FileUpload(preset: UploadPreset.empty)"
+    },
+    {
+      "name": "Загрузка",
+      "html": "<div class=\"up\" data-upload=\"load\"></div>",
+      "dart": "const FileUpload(preset: UploadPreset.load)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div class=\"up\" data-upload=\"done\"></div>",
+      "dart": "const FileUpload(preset: UploadPreset.done)"
+    }
+  ]
+}

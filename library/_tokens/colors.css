@@ -17,6 +17,12 @@
   --brand: #7C84F0;
   --brandSoft: #262A46;
   --track: #2C3150;
+  --blue: #5B86F5;
+  --pink: #FF7AB6;
+  --orange: #FF9F45;
+  --teal: #2DD4BF;
+  --cyan: #5CE1E6;
+  --indigo: #8B93FF;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -36,4 +42,10 @@
   --brand: #5862DD;
   --brandSoft: #EEF0FF;
   --track: #E4E7F5;
+  --blue: #2F5DE0;
+  --pink: #D6337A;
+  --orange: #D9730D;
+  --teal: #0F9488;
+  --cyan: #0E9AA7;
+  --indigo: #4F46E5;
 }

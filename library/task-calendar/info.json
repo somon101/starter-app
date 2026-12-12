@@ -1,0 +1,34 @@
+{
+  "title": "Календарь задач",
+  "section": "Компоненты",
+  "order": 105,
+  "height": 560,
+  "about": "Карточка месяца: название и год, стрелки назад и вперёд, справа процент выполненных задач. В дни задач — значок и точка: бирюзовая — выполнено, жёлтая — запланировано. Сегодня в рамке. Нажатие на день показывает задачу снизу. Пусто: «0 задач» и что сделать.",
+  "rules": [
+    "Точки: teal — выполнено, run — запланировано",
+    "Дни соседних месяцев бледные и не нажимаются",
+    "Значки линейные"
+  ],
+  "web": {
+    "css": "web/task-calendar.css",
+    "js": "web/task-calendar.js"
+  },
+  "flutter": "flutter/task_calendar.dart",
+  "variants": [
+    {
+      "name": "Месяц",
+      "html": "<div class=\"ct\" data-tasks=\"month\"></div>",
+      "dart": "TaskCalendar()"
+    },
+    {
+      "name": "День",
+      "html": "<div class=\"ct\" data-tasks=\"day\"></div>",
+      "dart": "TaskCalendar(selected: 15)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"ct\" data-tasks=\"empty\"></div>",
+      "dart": "TaskCalendar(tasks: (y, m) => const {})"
+    }
+  ]
+}

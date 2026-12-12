@@ -1,0 +1,48 @@
+/* Панель фильтров. Нужен tokens.css. */
+.fw,.fw *{box-sizing:border-box}
+.fw{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:340px;max-width:100%;font-family:var(--font-family);color:var(--ink)}
+.fbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 15px/1 var(--font-family);cursor:pointer}
+.fbtn svg{width:20px;height:20px;flex:none}
+.fbtn em{font-style:normal;font-size:12px;font-weight:600;min-width:22px;height:22px;padding:0 6px;border-radius:7px;display:grid;place-items:center;background:var(--accent);color:var(--onAccent)}
+.fp{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;border-radius:20px;background:var(--card);border:1px solid var(--line);
+  box-shadow:0 18px 40px var(--sd);overflow:hidden;transform-origin:top right;animation:fp-in .18s cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light] .fp{--sd:color-mix(in srgb,var(--ink) 14%,transparent)}
+@keyframes fp-in{from{opacity:0;transform:scale(.86)}}
+.fp[hidden]{display:none}
+.fp__hd{display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px 8px 18px;border-bottom:1px solid var(--line)}
+.fp__hd b{flex:1;font-size:16px;font-weight:500;overflow-wrap:anywhere}
+.fp__ic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:50%;border:0;background:none;color:var(--mut);cursor:pointer}
+.fp__ic:hover{background:var(--card2);color:var(--ink)}
+.fp__ic svg{width:18px;height:18px}
+.fp__back{margin-left:-10px}
+.fp__bd{padding:14px 10px 10px}
+.fp__srch{display:flex;align-items:center;gap:8px;height:46px;margin:0 6px 12px;padding:0 12px 0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2)}
+.fp__srch:focus-within{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.fp__srch input{flex:1;min-width:0;width:100%;border:0;outline:0;background:none;color:var(--ink);font:16px/1 var(--font-family);padding:0}
+.fp__srch input::placeholder{color:var(--mut)}
+.fp__srch svg{width:18px;height:18px;color:var(--mut);flex:none}
+.fp__lbl{font-size:13px;color:var(--mut);padding:2px 10px 6px}
+.fp__ls{display:grid;gap:2px}
+.fp__it{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:8px 8px 8px 10px;border:0;border-radius:12px;background:none;color:var(--ink);font:15px/1.3 var(--font-family);text-align:left;cursor:pointer}
+.fp__it:hover,.fp__it:focus-visible{background:var(--card2);outline:0}
+.fp__it>svg{width:20px;height:20px;flex:none;color:var(--mut)}
+.fp__it span{flex:1;overflow-wrap:anywhere}
+.fp__it mark{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:600;background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.fp__it:hover mark{background:var(--card)}
+.fp__it .chev{width:18px;height:18px;flex:none;color:var(--mut)}
+.fp__ck{width:20px;height:20px;flex:none;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);display:grid;place-items:center;color:transparent;transition:background .12s,border-color .12s}
+.fp__ck svg{width:14px;height:14px}
+.fp__it.on .fp__ck{background:var(--accent);border-color:var(--accent);color:var(--onAccent)}
+.fp__lv{animation:fp-lv .18s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes fp-lv{from{opacity:0;transform:translateX(12px)}}
+.fp__lv.back{animation-name:fp-lvb}
+@keyframes fp-lvb{from{opacity:0;transform:translateX(-12px)}}
+.fp__empty{padding:18px 12px 14px;text-align:center}
+.fp__empty b{display:block;font-size:28px;font-weight:600;line-height:1}
+.fp__empty p{margin:6px 0 12px;color:var(--mut);font-size:13.5px}
+.fp__clr{height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 14px/1 var(--font-family);cursor:pointer}
+.fp__ft{display:flex;align-items:center;gap:8px;padding:10px 12px 12px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.fp__ft span{flex:1}
+.fp__ft button{border:0;background:none;color:var(--ink);font:500 13px/1 var(--font-family);padding:8px;border-radius:8px;cursor:pointer}
+.fp__ft button:hover{background:var(--card2)}
+@media (prefers-reduced-motion:reduce){.fp,.fp__lv{animation:none!important}}

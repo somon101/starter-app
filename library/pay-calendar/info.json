@@ -1,0 +1,34 @@
+{
+  "title": "Календарь платежей",
+  "section": "Компоненты",
+  "order": 103,
+  "height": 600,
+  "about": "Месяц сеткой: в дни списаний — значок сервиса и точка статуса в углу (оплачено, не прошла, скоро). Сегодня выделено жирным, его день недели подсвечен. Нажатие на день показывает снизу сервис, дату, статус и сумму. Пусто: «0 платежей» и что сделать.",
+  "rules": [
+    "Статусы: ok — оплачено, bad — не прошла, run — скоро списание",
+    "Сетка не меняет размер при выборе дня",
+    "Узкая карточка: дни и подписи мельче, ничего не вылезает"
+  ],
+  "web": {
+    "css": "web/pay-calendar.css",
+    "js": "web/pay-calendar.js"
+  },
+  "flutter": "flutter/pay_calendar.dart",
+  "variants": [
+    {
+      "name": "Месяц",
+      "html": "<div class=\"cl\" data-pays=\"month\"></div>",
+      "dart": "const PayCalendar()"
+    },
+    {
+      "name": "День",
+      "html": "<div class=\"cl\" data-pays=\"day\"></div>",
+      "dart": "const PayCalendar(selected: 15)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"cl\" data-pays=\"empty\"></div>",
+      "dart": "const PayCalendar(pays: {})"
+    }
+  ]
+}

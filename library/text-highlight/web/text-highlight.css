@@ -1,0 +1,27 @@
+/* Выделение текста. Нужен tokens.css. */
+.tx,.tx *{box-sizing:border-box}
+.tx{position:relative;width:100%;max-width:440px;font-family:var(--font-family);color:var(--ink);padding:70px 4px 10px}
+.tx__p{margin:0 0 16px;font-size:21px;line-height:1.55;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tx__p:last-of-type{margin:0;color:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+.tx__p::selection,.tx__p *::selection{background:color-mix(in srgb,var(--blue) 40%,transparent)}
+.tx mark{color:inherit;background:color-mix(in srgb,var(--c) 40%,transparent);border-radius:4px;padding:.02em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+.tx__pop{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--card2);border:1px solid var(--line);
+  box-shadow:0 12px 30px color-mix(in srgb,var(--bg) 75%,transparent);animation:tx-in .16s cubic-bezier(.2,.9,.3,1.1);white-space:nowrap}
+[data-theme=light] .tx__pop{background:var(--card);box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 16%,transparent)}
+.tx__pop[hidden]{display:none}
+@keyframes tx-in{from{opacity:0;transform:translateY(4px) scale(.95)}}
+.tx__pop:after{content:"";position:absolute;left:var(--ax);bottom:-6px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:inherit;border:1px solid var(--line);border-width:0 1px 1px 0;border-radius:0 0 3px 0}
+.tx__pop.dn:after{bottom:auto;top:-6px;transform:rotate(225deg)}
+.tx__c{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;padding:0;border-radius:10px;background:none;cursor:pointer}
+.tx__c:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tx__c i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);transition:transform .12s}
+.tx__c:hover i{transform:scale(1.15)}
+.tx__sp{width:1px;height:20px;background:var(--line);flex:none;margin:0 2px}
+.tx__ib{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.tx__ib:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tx__ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tx__ib.ok{color:var(--ok)}
+.tx__ib[data-a=clear]{color:var(--mut)}
+.tx__hint{margin-top:18px;font-size:13px;color:var(--mut);text-align:center}
+@media (max-width:420px){.tx__c,.tx__ib{width:30px;height:30px}.tx__pop{gap:3px;padding:5px}.tx__p{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tx *{animation:none!important;transition:none!important}}

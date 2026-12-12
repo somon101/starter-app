@@ -1,0 +1,34 @@
+/* Зашифрованный файл. Нужен tokens.css. */
+.ef,.ef *{box-sizing:border-box}
+.ef{--chip:color-mix(in srgb,var(--bg) 85%,var(--card));--cht:var(--ink);--body:color-mix(in srgb,var(--card2) 82%,var(--ink));--deep:color-mix(in srgb,var(--bg) 70%,var(--card));--emb:color-mix(in srgb,var(--body) 80%,var(--bg));
+  position:relative;width:min(100%,260px);aspect-ratio:340/480;font-family:var(--font-family);filter:drop-shadow(0 18px 30px color-mix(in srgb,var(--bg) 70%,transparent))}
+[data-theme=light] .ef{--chip:color-mix(in srgb,var(--bg) 85%,var(--card));--cht:var(--ink);--body:color-mix(in srgb,var(--card2) 70%,var(--mut));--deep:var(--ink);--emb:color-mix(in srgb,var(--body) 82%,var(--ink));--chip:color-mix(in srgb,var(--ink) 90%,var(--card));--cht:var(--card);filter:drop-shadow(0 16px 26px color-mix(in srgb,var(--ink) 18%,transparent))}
+.ef__b{position:absolute;inset:0;border-radius:7% / 5%;background:var(--body);clip-path:polygon(0 0,74% 0,100% 18.5%,100% 100%,0 100%);
+  -webkit-mask:radial-gradient(circle at 0 82%,transparent 3.2%,black 3.4%) left/51% 100% no-repeat,radial-gradient(circle at 100% 82%,transparent 3.2%,black 3.4%) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 82%,transparent 3.2%,black 3.4%) left/51% 100% no-repeat,radial-gradient(circle at 100% 82%,transparent 3.2%,black 3.4%) right/51% 100% no-repeat}
+.ef__fold{position:absolute;right:0;top:0;width:26%;aspect-ratio:1/0.98;background:linear-gradient(225deg,transparent 50%,color-mix(in srgb,var(--body) 80%,var(--ink)) 50%);border-radius:0 0 0 14%}
+.ef__t{position:absolute;left:0;right:0;font-weight:900;letter-spacing:.04em;text-align:center;color:var(--emb);text-shadow:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent),0 -1px 0 color-mix(in srgb,var(--bg) 40%,transparent);line-height:1}
+.ef__t.top{top:11%;left:15%;text-align:left;font-size:clamp(20px,11cqw,32px)}
+.ef__t.bot{bottom:5.5%;font-size:clamp(18px,10cqw,30px);letter-spacing:.06em}
+.ef{container-type:inline-size}
+.ef__win{position:absolute;left:15%;right:15%;top:28%;height:44%;border-radius:6%;background:var(--deep);box-shadow:inset 0 2px 6px color-mix(in srgb,black 50%,transparent);overflow:hidden}
+.ef__cir{position:absolute;inset:0;width:100%;height:100%}
+.ef__cir path{fill:none;stroke:color-mix(in srgb,var(--mut) 35%,transparent);stroke-width:.8}
+.ef__cir .fl{stroke:var(--ok);stroke-width:1.1;stroke-dasharray:6 60;animation:ef-fl 2.2s linear infinite;opacity:.9}
+.ef--run .ef__cir .fl{stroke:var(--run);animation-duration:.9s}
+.ef--off .ef__cir .fl{display:none}
+@keyframes ef-fl{to{stroke-dashoffset:-66}}
+.ef__chip{position:absolute;left:16%;right:16%;top:14%;bottom:14%;border-radius:7%;background:var(--chip);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 6px 14px color-mix(in srgb,black 45%,transparent)}
+.ef__pin{position:absolute;top:10%;bottom:10%;width:5%;display:flex;flex-direction:column;justify-content:space-between}
+.ef__pin.l{left:-5%}.ef__pin.r{right:-5%}
+.ef__pin i{height:1.5px;background:color-mix(in srgb,var(--ink) 45%,transparent);border-radius:1px}
+.ef__lb{position:absolute;left:9%;top:44%;color:var(--cht);font-size:clamp(8px,4.2cqw,12px);font-weight:600;letter-spacing:.02em;line-height:1.2}
+.ef__lb small{display:block;font-size:.62em;font-weight:500;color:var(--mut);letter-spacing:.06em}
+.ef__ac{position:absolute;right:7%;top:5%;display:flex;align-items:center;gap:4px;font-size:clamp(6px,2.6cqw,8px);color:var(--mut);letter-spacing:.06em}
+.ef__ac i{width:7px;height:7px;border-radius:50%;background:var(--s);box-shadow:0 0 6px var(--s);animation:ef-bl 1.6s ease-in-out infinite}
+.ef--off .ef__ac i{animation:none;box-shadow:none}
+@keyframes ef-bl{50%{opacity:.35}}
+.ef__perf{position:absolute;left:5%;right:5%;top:82%;border-top:1.5px dashed color-mix(in srgb,var(--ink) 16%,transparent)}
+@media (prefers-reduced-motion:reduce){.ef *{animation:none!important}}
+.ef--off{cursor:pointer}
+.ef--off:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:12px}

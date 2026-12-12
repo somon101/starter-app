@@ -1,0 +1,29 @@
+{
+  "title": "Выделение текста",
+  "section": "Компоненты",
+  "order": 102,
+  "height": 470,
+  "about": "Выделили текст — над ним маленькое окошко: 6 плоских цветных точек, «Убрать цвет» и «Копировать». Цвет ложится мягкой заливкой под текст. Не влезает сверху — окошко встаёт под выделением.",
+  "rules": [
+    "Только цвета, «Убрать цвет» и «Копировать», ничего лишнего (решение владельца)",
+    "Цвета: run, ok, blue, pink, plan, orange",
+    "Окошко не выходит за края текста"
+  ],
+  "web": {
+    "css": "web/text-highlight.css",
+    "js": "web/text-highlight.js"
+  },
+  "flutter": "flutter/text_highlight.dart",
+  "variants": [
+    {
+      "name": "Выделено",
+      "html": "<div class=\"tx\" data-highlight=\"sel\"></div>",
+      "dart": "const TextHighlight(preset: HighlightPreset.selected)"
+    },
+    {
+      "name": "Раскрашено",
+      "html": "<div class=\"tx\" data-highlight=\"done\"></div>",
+      "dart": "const TextHighlight(preset: HighlightPreset.painted)"
+    }
+  ]
+}

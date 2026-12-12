@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -20,6 +20,12 @@ class Pal extends ThemeExtension<Pal> {
   final Color brand; // фиолетовый GuYo: выбранное, прогресс
   final Color brandSoft; // мягкий фиолетовый: фон выбранного
   final Color track; // дорожка прогресса, заготовки загрузки
+  final Color blue; // синий: радар, выделение текста, маркер
+  final Color pink; // розовый: значки, маркер, аватары
+  final Color orange; // оранжевый: плеер, значки, маркер
+  final Color teal; // бирюзовый: выполнено в календаре задач, аватары
+  final Color cyan; // голубой: аватары
+  final Color indigo; // индиго: значок Word, аватары
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -39,6 +45,12 @@ class Pal extends ThemeExtension<Pal> {
     brand: Color(0xFF7C84F0),
     brandSoft: Color(0xFF262A46),
     track: Color(0xFF2C3150),
+    blue: Color(0xFF5B86F5),
+    pink: Color(0xFFFF7AB6),
+    orange: Color(0xFFFF9F45),
+    teal: Color(0xFF2DD4BF),
+    cyan: Color(0xFF5CE1E6),
+    indigo: Color(0xFF8B93FF),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -58,6 +70,12 @@ class Pal extends ThemeExtension<Pal> {
     brand: Color(0xFF5862DD),
     brandSoft: Color(0xFFEEF0FF),
     track: Color(0xFFE4E7F5),
+    blue: Color(0xFF2F5DE0),
+    pink: Color(0xFFD6337A),
+    orange: Color(0xFFD9730D),
+    teal: Color(0xFF0F9488),
+    cyan: Color(0xFF0E9AA7),
+    indigo: Color(0xFF4F46E5),
   );
 
   @override
