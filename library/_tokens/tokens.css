@@ -17,6 +17,7 @@
   --brand: #7C84F0;
   --brandSoft: #262A46;
   --track: #2C3150;
+  --edit: #FF9A5F;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -36,6 +37,7 @@
   --brand: #5862DD;
   --brandSoft: #EEF0FF;
   --track: #E4E7F5;
+  --edit: #E0702A;
 }
 :root {
   --radius-item: 15px;
