@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-12T02:19:00.285Z",
+  "built": "2026-12-12T02:27:40.332Z",
   "flutter": "Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git",
   "components": {
     "app-shell": "c838b726798f1349",
@@ -11,7 +11,9 @@
     "level-slider": "ffb150c921b8d8d7",
     "list": "fef101e0d4c3ca0d",
     "menu": "e6029fd9df9800ed",
+    "project-activity": "107ae8134b679d51",
     "project-folder": "b3391c3cfdaa78c8",
+    "project-preview": "4cc15c869be6d987",
     "screen-tasks": "622a6279048c054f",
     "toast": "9e8d1ead9021c4e3",
     "toggle": "a16c37459a9bb387"
