@@ -122,7 +122,9 @@ const deskHelp = {
 
 /// Общая шапка программы: путь открытого экрана слева и «Обновить» справа (правило «Шапка программы»).
 class HeadSlot {
-  const HeadSlot(this.crumbs, this.title, {this.onRefresh, this.refreshTip = 'Обновить'});
+  const HeadSlot(this.crumbs, this.title, {this.onRefresh, this.refreshTip = 'Обновить', this.actions = const []});
+  /// Круглые кнопки справа от названия
+  final List<Widget> actions;
   final List<(String, VoidCallback)> crumbs;
   final String title;
   final Future<void> Function()? onRefresh;
@@ -156,6 +158,7 @@ class HeadCrumbs extends StatelessWidget {
         Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Text('›', style: TextStyle(fontSize: 14, color: p.mut.withValues(alpha: .5)))),
       ],
       Padding(padding: const EdgeInsets.symmetric(horizontal: 5), child: Text(slot.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.ink))),
+      for (final a in slot.actions) Padding(padding: const EdgeInsets.only(left: 6), child: a),
     ]);
   }
 }

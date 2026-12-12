@@ -24,9 +24,10 @@ extension _ProjectScreen on _DeskProjectsPageState {
     // путь «Проекты › название» и «Обновить» — в общей шапке (HeadNav), своей строки сверху нет
     return LayoutBuilder(builder: (c, box) {
       final narrow = box.maxWidth < 1000;
-      final pad = box.maxWidth < 700 ? 16.0 : 32.0;
+      final pad = box.maxWidth < 700 ? 16.0 : 20.0;
       final t = _tabOn(r, ptab) ? ptab : 'ov';
-      Widget frame(Widget child) => Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1240), child: child));
+      // без предела по ширине: меню прижато к левому краю, содержимое занимает всё остальное
+      Widget frame(Widget child) => child;
       Widget side() => SizedBox(width: 210, child: Column(children: [for (final x in _tabs) _tabBtn(c, r, old, x)]));
       // «Файлы» занимают всю высоту окна: дерево и файл прокручиваются сами
       if (t == 'files') {
@@ -79,12 +80,9 @@ extension _ProjectScreen on _DeskProjectsPageState {
             (d == null ? '…' : '${d.rules.length}', 'правил проекта', '', p.mut, 'rules', ''),
           ]
         : [(d == null ? '…' : '${d.commits.length}', 'последних изменений', '', p.mut, 'hist', '')];
-    final more = GlobalKey();
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: Text(r.name, style: TextStyle(fontSize: phone ? 22 : 28, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -.5, color: p.ink))),
-        _icb(p, Icons.open_in_new_rounded, 'Открыть на GitHub', () => g.openUrl(r.url)),
-        _icb(p, Icons.more_horiz, 'Ещё: переименовать, кто видит, удалить', () => _menu(c, r, more), key: more),
       ]),
       const SizedBox(height: 10),
       Wrap(spacing: 16, runSpacing: 6, children: [
