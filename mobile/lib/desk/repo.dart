@@ -191,7 +191,7 @@ class Desk extends ChangeNotifier {
     await reload();
     _poll?.cancel();
     Timer(const Duration(seconds: 3), _tick);
-    _poll = Timer.periodic(const Duration(minutes: 5), (_) => _tick());
+    _poll = Timer.periodic(const Duration(minutes: 1), (_) => _tick());
   }
 
   // ---------- автоприём, как в старой версии ----------
@@ -212,6 +212,16 @@ class Desk extends ChangeNotifier {
     final e = await accept();
     _autoRun = false;
     if (e == null) onAuto?.call(n);
+  }
+
+  /// Версия папки Студии (коммит git): по ней проекты понимают, что пора синхронизироваться.
+  Future<String> head() async {
+    if (!git) return '';
+    try {
+      return (await _git(['rev-parse', 'HEAD'])).trim();
+    } catch (_) {
+      return '';
+    }
   }
 
   Future<void> reload() async {

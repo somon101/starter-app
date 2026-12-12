@@ -66,6 +66,10 @@ class StudioApp extends StatelessWidget {
         final c = deskNav.currentContext;
         if (c != null) toast(c, 'Обновлено автоматически: $n');
       };
+      Gh.i.onSynced = (np, nf) {
+        final c = deskNav.currentContext;
+        if (c != null) toast(c, 'Проекты обновлены сами: $np (файлов: $nf)');
+      };
     }
     return MaterialApp(
       navigatorKey: deskNav,
