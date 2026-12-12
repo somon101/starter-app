@@ -89,7 +89,17 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
     });
     final r = find(id);
     if (r == null) return;
-    HeadNav.set(3, HeadSlot([('Проекты', closeSheet)], r.name, onRefresh: () => openSheet(id, keepTab: true), refreshTip: 'Обновить: проект и Студия'));
+    final moreKey = GlobalKey();
+    HeadNav.set(3, HeadSlot([('Проекты', closeSheet)], r.name,
+        onRefresh: () => openSheet(id, keepTab: true),
+        refreshTip: 'Обновить: проект и Студия',
+        actions: [
+          DIcb(Icons.open_in_new_rounded, tip: 'Открыть на GitHub', onTap: () => g.openUrl(r.url)),
+          DIcb(Icons.more_horiz, key: moreKey, tip: 'Ещё: переименовать, кто видит, удалить', onTap: () {
+            final cur = find(id);
+            if (cur != null) _menu(context, cur, moreKey);
+          }),
+        ]));
     setState(() => detLoading = true);
     final (d, e) = await g.detail(id, r.branch);
     if (!mounted || open != id) return;

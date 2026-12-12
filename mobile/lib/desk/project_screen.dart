@@ -79,12 +79,9 @@ extension _ProjectScreen on _DeskProjectsPageState {
             (d == null ? '…' : '${d.rules.length}', 'правил проекта', '', p.mut, 'rules', ''),
           ]
         : [(d == null ? '…' : '${d.commits.length}', 'последних изменений', '', p.mut, 'hist', '')];
-    final more = GlobalKey();
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: Text(r.name, style: TextStyle(fontSize: phone ? 22 : 28, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -.5, color: p.ink))),
-        _icb(p, Icons.open_in_new_rounded, 'Открыть на GitHub', () => g.openUrl(r.url)),
-        _icb(p, Icons.more_horiz, 'Ещё: переименовать, кто видит, удалить', () => _menu(c, r, more), key: more),
       ]),
       const SizedBox(height: 10),
       Wrap(spacing: 16, runSpacing: 6, children: [
