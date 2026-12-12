@@ -1,0 +1,37 @@
+/* Перенос таблиц: два окна и знак переноса; готово — галочка. Нужен tokens.css */
+.tsync, .tsync *, .tsync *::before, .tsync *::after { box-sizing: border-box; }
+.tsync { --win: color-mix(in srgb, var(--card2) 88%, var(--ink)); --edge: color-mix(in srgb, var(--ink) 10%, transparent); --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --sd: color-mix(in srgb, var(--bg) 70%, transparent);
+  position: relative; display: inline-block; width: 180px; height: 132px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-theme="light"] .tsync { --win: color-mix(in srgb, var(--card2) 70%, var(--card)); --sd: color-mix(in srgb, var(--ink) 14%, transparent); }
+.tsync::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -14px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, var(--sd), transparent); filter: blur(3px); }
+.tsync__win { position: absolute; width: 110px; height: 86px; border-radius: 10px; overflow: hidden; background: var(--win); border: 1px solid var(--edge); box-shadow: 0 14px 28px var(--sd);
+  transition: transform 400ms var(--motion-curve); }
+.tsync__win:nth-child(1) { left: 0; top: 36px; z-index: 1; }
+.tsync__win:nth-child(2) { right: 0; top: 0; }
+.tsync__win::before { content: ""; position: absolute; left: 8px; top: 6px; width: 20px; height: 5px; background: radial-gradient(circle, var(--rule) 2px, transparent 2.4px) 0 0 / 6.6px 5px repeat-x; }
+.tsync__win::after { content: ""; position: absolute; left: 10px; top: 18px; width: 36px; height: 4px; border-radius: 2px; background: var(--rule); }
+.tsync__win i { position: absolute; left: 10px; right: 10px; top: 29px; bottom: 10px; border: 1px solid var(--rule); border-radius: 2px;
+  background: linear-gradient(var(--rule), var(--rule)) 0 33% / 100% 1px no-repeat, linear-gradient(var(--rule), var(--rule)) 0 66% / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--rule), var(--rule)) 33% 0 / 1px 100% no-repeat, linear-gradient(90deg, var(--rule), var(--rule)) 66% 0 / 1px 100% no-repeat; }
+.tsync:hover .tsync__win:nth-child(1), .tsync--go .tsync__win:nth-child(1) { transform: translate(-10px, 5px); }
+.tsync:hover .tsync__win:nth-child(2), .tsync--go .tsync__win:nth-child(2) { transform: translate(10px, -5px); }
+.tsync__sw { position: absolute; z-index: 3; left: 67px; top: 41px; width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 70%, transparent); background: color-mix(in srgb, var(--card2) 70%, transparent); backdrop-filter: blur(2px); color: var(--ink);
+  transition: background 300ms, border-color 300ms, color 300ms; }
+.tsync__sw svg { position: absolute; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tsync__ar { transition: transform 400ms, opacity 200ms; }
+.tsync__ck { opacity: 0; stroke-width: 2.2; }
+.tsync__ck path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.tsync:not(.tsync--done):hover .tsync__ar { transform: rotate(180deg); }
+.tsync--run .tsync__sw { border-color: var(--run); color: var(--run); }
+.tsync--run .tsync__ar { animation: tsync-swap 1.2s ease-in-out infinite; }
+@keyframes tsync-swap { 50% { transform: translateX(3px); } }
+.tsync--done .tsync__sw { border-style: solid; border-color: var(--ok); color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--card2)); }
+.tsync--done .tsync__ar { opacity: 0; transform: scale(.4) rotate(90deg); }
+.tsync--done .tsync__ck { opacity: 1; }
+.tsync--done .tsync__ck path { animation: tsync-draw 450ms 150ms ease-out forwards; }
+.tsync--done:hover .tsync__ck path { animation: tsync-draw2 450ms ease-out forwards; }
+@keyframes tsync-draw { to { stroke-dashoffset: 0; } }
+@keyframes tsync-draw2 { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .tsync *, .tsync *::before { animation: none !important; transition: none !important; } .tsync__ck path { stroke-dashoffset: 0; } }

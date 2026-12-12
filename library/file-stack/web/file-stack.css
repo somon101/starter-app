@@ -1,0 +1,30 @@
+/* Файлы таблиц: стопка файлов для загрузки. Нужен tokens.css */
+.fstk, .fstk *, .fstk *::before, .fstk *::after { box-sizing: border-box; }
+.fstk { --sheet: color-mix(in srgb, var(--card2) 80%, var(--ink)); --sheet2: color-mix(in srgb, var(--card2) 88%, var(--ink));
+  --edge: color-mix(in srgb, var(--ink) 10%, transparent); --rule: color-mix(in srgb, var(--ink) 16%, transparent);
+  --sd: color-mix(in srgb, var(--bg) 70%, transparent);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 18px; font-family: var(--font-family); color: var(--ink); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-theme="light"] .fstk { --sheet: var(--card); --sheet2: color-mix(in srgb, var(--card2) 70%, var(--card)); --sd: color-mix(in srgb, var(--ink) 14%, transparent); }
+.fstk__art { position: relative; width: 144px; height: 132px; }
+.fstk__art::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: -12px; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, var(--sd), transparent); filter: blur(3px); }
+.fstk__sh { position: absolute; left: 26px; top: 10px; width: 92px; height: 110px; border-radius: 12px; background: var(--sheet2); border: 1px solid var(--edge);
+  box-shadow: 0 14px 28px var(--sd); transition: transform 350ms var(--motion-curve); }
+.fstk__sh i { position: absolute; left: 12px; right: 26px; height: 3px; border-radius: 2px; background: var(--rule); }
+.fstk__sh i:nth-child(1) { top: 17px; } .fstk__sh i:nth-child(2) { top: 26px; }
+.fstk__sh:nth-child(1) { transform: rotate(-16deg) translate(-14px, 5px); }
+.fstk__sh:nth-child(2) { transform: rotate(14deg) translate(14px, 5px); }
+.fstk__sh:nth-child(3) { background: var(--sheet); z-index: 2; }
+.fstk__sh:nth-child(3) i:nth-child(1) { right: 36px; }
+.fstk:hover .fstk__sh:nth-child(1), .fstk--go .fstk__sh:nth-child(1) { transform: rotate(-24deg) translate(-31px, 0); }
+.fstk:hover .fstk__sh:nth-child(2), .fstk--go .fstk__sh:nth-child(2) { transform: rotate(22deg) translate(31px, 0); }
+.fstk:hover .fstk__sh:nth-child(3), .fstk--go .fstk__sh:nth-child(3) { transform: translateY(-7px); }
+.fstk__badge { position: absolute; z-index: 3; left: 36px; top: 46px; width: 46px; height: 46px; border-radius: 11px; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--ink) 78%, var(--card)); color: var(--card); font-size: 16px; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 4px 10px var(--sd); }
+.fstk__grid { position: absolute; z-index: 2; left: 67px; top: 50px; width: 36px; height: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.fstk__grid u { background: var(--rule); border-radius: 1px; }
+.fstk__cap { margin: 0; font-size: var(--font-small); color: var(--mut); text-align: center; }
+.fstk__cap b { color: var(--ink); font-weight: 700; }
+.fstk--empty .fstk__sh:nth-child(3) { background: none; border: 1.5px dashed color-mix(in srgb, var(--ink) 25%, transparent); box-shadow: none; }
+.fstk--empty .fstk__sh:nth-child(-n+2), .fstk--empty .fstk__badge, .fstk--empty .fstk__grid, .fstk--empty .fstk__art::after { display: none; }
+.fstk--empty .fstk__sh i { display: none; }
+@media (prefers-reduced-motion: reduce) { .fstk__sh { transition: none; } }

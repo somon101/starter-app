@@ -1,0 +1,34 @@
+{
+  "title": "Папка импорта",
+  "section": "Компоненты",
+  "order": 93,
+  "height": 280,
+  "about": "Иллюстрация «папка» с результатом импорта на створке: сколько записей пришло. При наведении (на телефоне по нажатию) лист выглядывает, створка наклоняется. Идёт — жёлтая полоска, пусто — «0 записей».",
+  "rules": [
+    "Число полностью, с пробелами: «3 721 запись», слово по числу",
+    "Идёт — цвет run, другие цвета не добавлять",
+    "На кружке — буква своей программы, без чужих логотипов"
+  ],
+  "web": {
+    "css": "web/import-folder.css",
+    "js": "web/import-folder.js"
+  },
+  "flutter": "flutter/import_folder.dart",
+  "variants": [
+    {
+      "name": "Готово",
+      "html": "<div class=\"ifold\"><div class=\"ifold__bk\"></div><div class=\"ifold__pp\"></div><div class=\"ifold__ft\"><span class=\"ifold__logo\">S</span><div class=\"ifold__lab\"><b>Импортировано</b><small>3 721 запись</small></div></div></div>",
+      "dart": "const ImportFolder(count: 3721)"
+    },
+    {
+      "name": "Идёт",
+      "html": "<div class=\"ifold\"><div class=\"ifold__bk\"></div><div class=\"ifold__pp\"></div><div class=\"ifold__ft\"><span class=\"ifold__logo\">S</span><div class=\"ifold__lab\"><b>Импорт…</b><div class=\"ifold__bar\"><span></span></div></div></div></div>",
+      "dart": "const ImportFolder(state: ImportState.running)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"ifold\"><div class=\"ifold__bk\"></div><div class=\"ifold__pp\"></div><div class=\"ifold__ft\"><span class=\"ifold__logo\">S</span><div class=\"ifold__lab\"><b>Пока пусто</b><small>0 записей</small></div></div></div>",
+      "dart": "const ImportFolder(state: ImportState.empty)"
+    }
+  ]
+}
