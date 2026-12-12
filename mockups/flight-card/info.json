@@ -4,7 +4,7 @@
   "status": "run",
   "devices": ["pc", "tablet", "phone"],
   "date": "2026-12-12",
-  "chat": "https://claude.ai/artifact/X9NToSwgSFzXnrQBSQgPs3",
+  "chat": "https://claude.ai/artifact/HZhyE7Ga1wyW4gPx2rUVZc",
   "note": "Карточка рейса: одобряю. Панель фильтров: одобряю, набор продолжаем. Компоненты в макете — списком карточек, как в «Импорт: три иллюстрации». Плеер и плашка звонка: одобряю. Загрузка файлов: «Заливка». Радар поиска: «Луч».",
   "versions": [
     { "name": "Добавлено выделение текста с панелью", "file": "index.html" },
