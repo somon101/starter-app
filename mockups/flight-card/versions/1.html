@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карточка рейса</title>
+<meta name="claude:search" content="Макет компонента «карточка рейса»: коды аэропортов вылета и прилёта, города, время вылета и прилёта с часовым поясом, между ними полоса прогресса с самолётом и мигающими бортовыми огнями. Состояния переключаются, тёмная и светлая тема, узкая карточка для телефона.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:var(--mut);max-width:64ch}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:600 14px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.ch .seg{flex:1 1 auto}
+.ch .seg button{padding:8px 12px;font-size:13px;min-height:32px}
+.stage{min-height:300px;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.cf{padding:12px 16px 16px;color:var(--mut);font-size:13.5px}
+.cf b{color:var(--ink);font-size:15px;display:block}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
+.narrow .stage{min-height:300px}
+.narrow .flt{width:268px}
+
+/* ---- компонент: карточка рейса ---- */
+.flt{--trk:color-mix(in srgb,var(--ink) 14%,transparent);--sd:color-mix(in srgb,var(--bg) 70%,transparent);
+  width:100%;max-width:620px;container-type:inline-size;border-radius:30px;padding:6px;background:var(--bg);
+  box-shadow:0 0 0 1px var(--line),inset 0 0 0 1px color-mix(in srgb,var(--ink) 4%,transparent),0 20px 40px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+[data-theme=light] .flt{--sd:color-mix(in srgb,var(--ink) 12%,transparent);background:var(--card2)}
+.flt__in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px 18px;padding:26px 28px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+.flt__pt{display:grid;justify-items:center;gap:10px;text-align:center}
+.flt__code{font-size:32px;line-height:1;font-weight:500;letter-spacing:-.01em}
+.flt__city{font-size:11.5px;color:var(--mut);margin-top:-4px}
+.flt__time{display:flex;align-items:center;gap:6px;padding:5px 5px 5px 8px;border-radius:10px;background:var(--card2);border:1px solid var(--line);white-space:nowrap}
+.flt__time span{font-size:13px;color:var(--mut)}
+.flt__time b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.flt__time i{font-style:normal;font-size:10.5px;color:var(--mut);background:var(--card);border-radius:6px;padding:3px 6px}
+.flt__time.late b{color:var(--run)}
+.flt__trk{position:relative;height:40px;margin:0 6px}
+.flt__bar{position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;border-radius:99px;
+  background:repeating-linear-gradient(-45deg,var(--trk) 0 5px,transparent 5px 10px);background-size:14px 14px;animation:flt-hatch 1.2s linear infinite}
+@keyframes flt-hatch{to{background-position:14px 0}}
+.flt__done{position:absolute;left:0;top:50%;height:6px;margin-top:-3px;border-radius:99px;background:var(--ink);
+  box-shadow:0 0 10px color-mix(in srgb,var(--ink) 35%,transparent);width:var(--p);transition:width .9s cubic-bezier(.2,.9,.3,1)}
+.flt__pl{position:absolute;top:50%;left:var(--p);width:40px;height:40px;margin:-20px 0 0 -20px;transition:left .9s cubic-bezier(.2,.9,.3,1)}
+.flt__pl svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 4px var(--sd))}
+.flt__pl .body{fill:color-mix(in srgb,var(--card2) 55%,var(--ink) 45%)}
+[data-theme=light] .flt__pl .body{fill:color-mix(in srgb,var(--ink) 70%,var(--card))}
+.flt__pl .nl{animation:flt-blink 1.4s steps(1) infinite}
+.flt__pl .nl.r{fill:var(--bad)}.flt__pl .nl.g{fill:var(--ok);animation-delay:.7s}
+@keyframes flt-blink{50%{opacity:.25}}
+.flt--landed .flt__bar{animation:none;opacity:0}
+.flt--landed .flt__pl .nl{animation:none}
+.flt__st{position:absolute;left:0;right:0;top:calc(50% + 14px);text-align:center;font-size:11.5px;color:var(--mut);white-space:nowrap}
+.flt--landed .flt__st{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){.flt *{animation:none!important;transition:none!important}}
+/* узко: города в строку, полоса на всю ширину под ними */
+@container (max-width:460px){
+  .flt__in{grid-template-columns:1fr 1fr;padding:20px 18px;gap:18px 12px}
+  .flt__trk{grid-column:1/-1;grid-row:2;margin:0 10px}
+  .flt__pt{grid-row:1}
+  .flt__code{font-size:28px}
+  .flt__time{flex-wrap:wrap;justify-content:center;gap:4px 6px;padding:7px 8px;white-space:normal}
+  .flt__time span{flex-basis:100%;font-size:11.5px;line-height:1}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Карточка рейса</h1>
+    <p>Откуда и куда, время вылета и прилёта с часовым поясом. Между ними полоса: пройденная часть светится, оставшаяся заштрихована и движется, самолёт стоит там, где рейс сейчас, бортовые огни мигают. На узкой карточке полоса уходит под города.</p>
+  </div>
+  <div class="seg" id="theme"><button data-t="dark" class="on">Тёмная</button><button data-t="light">Светлая</button></div>
+</div>
+<main>
+  <div class="row">
+    <article class="card">
+      <div class="ch"><div class="seg" id="st"><button class="on" data-s="air">В пути</button><button data-s="wait">Ожидание</button><button data-s="late">Задержка</button><button data-s="landed">Прилетел</button></div></div>
+      <div class="stage" id="wide"></div>
+      <div class="cf"><b>Обычная ширина</b>Нажмите на полосу: самолёт переедет в это место (в компоненте прогресс задаётся числом).</div>
+    </article>
+    <article class="card narrow">
+      <div class="ch"><div class="seg" style="pointer-events:none"><button class="on">300 px</button></div></div>
+      <div class="stage" id="narrow"></div>
+      <div class="cf"><b>Узкая карточка</b>Города в одну строку, полоса под ними. Ничего не режется.</div>
+    </article>
+  </div>
+</main>
+<script>
+{
+const PLANE='<svg viewBox="0 0 40 40"><path class="body" d="M35.5 20c0-1.1-1.2-1.9-2.6-1.9H24.4L15.6 5h-3.4l4.4 13.1H8.4L5.6 13.2H3.4L5 20l-1.6 6.8h2.2l2.8-4.9h8.2L12.2 35h3.4l8.8-13.1h8.5c1.4 0 2.6-.8 2.6-1.9z"/><circle class="nl r" cx="13.6" cy="6.2" r="1.9"/><circle class="nl g" cx="13.6" cy="33.8" r="1.9"/></svg>';
+const S={
+ air:{p:62,dep:'20:50',arr:'22:40',st:'в пути · 42 мин'},
+ wait:{p:0,dep:'20:50',arr:'22:40',st:'вылет через 1 ч 10 мин'},
+ late:{p:0,dep:'21:35',arr:'23:25',st:'задержка 45 мин',late:1},
+ landed:{p:100,dep:'20:50',arr:'22:38',st:'прилетел',landed:1}
+};
+const flt=s=>`<div class="flt${s.landed?' flt--landed':''}" style="--p:${s.p}%"><div class="flt__in">
+ <div class="flt__pt"><div class="flt__code">LHR</div><div class="flt__city">Лондон, UK</div><div class="flt__time${s.late?' late':''}"><span>Вылет</span><b>${s.dep}</b><i>GMT+1</i></div></div>
+ <div class="flt__trk"><div class="flt__bar"></div><div class="flt__done"></div><div class="flt__pl">${PLANE}</div><div class="flt__st">${s.st}</div></div>
+ <div class="flt__pt"><div class="flt__code">OPO</div><div class="flt__city">Порту, PT</div><div class="flt__time${s.late?' late':''}"><span>Прилёт</span><b>${s.arr}</b><i>GMT+1</i></div></div>
+</div></div>`;
+let cur='air';
+const draw=()=>{document.getElementById('wide').innerHTML=flt(S[cur]);document.getElementById('narrow').innerHTML=flt(S[cur])};
+draw();
+document.getElementById('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#st button').forEach(x=>x.classList.toggle('on',x===b));
+ // самолёт едет к новому месту: сначала рисуем старое, потом меняем число
+ const old=document.querySelector('#wide .flt');document.querySelectorAll('.flt').forEach(f=>{f.className='flt'+(S[cur].landed?' flt--landed':'');f.querySelectorAll('.flt__time').forEach(t=>t.classList.toggle('late',!!S[cur].late));
+  const tm=f.querySelectorAll('.flt__time b');tm[0].textContent=S[cur].dep;tm[1].textContent=S[cur].arr;f.querySelector('.flt__st').textContent=S[cur].st;requestAnimationFrame(()=>f.style.setProperty('--p',S[cur].p+'%'))})});
+document.getElementById('wide').addEventListener('click',e=>{const t=e.target.closest('.flt__trk');if(!t)return;const r=t.getBoundingClientRect();const p=Math.max(0,Math.min(100,Math.round((e.clientX-r.left)/r.width*100)));t.closest('.flt').style.setProperty('--p',p+'%')});
+const th=document.getElementById('theme');
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+}
+</script>
+</body>
+</html>
