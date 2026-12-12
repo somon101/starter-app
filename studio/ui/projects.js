@@ -9,8 +9,13 @@ window.StudioProjects = (() => {
   const STAGE = {
     phone: '<div class="pp-ph"><i class="pp-h"></i><i class="pp-a"></i><i></i><i style="width:80%"></i><div class="pp-nav"><b></b><b></b><b></b></div></div>',
     web: '<div class="pp-br"><div class="pp-tb"><b></b><b></b><b></b></div><div class="pp-in"><i class="pp-h"></i><i class="pp-t pp-a"></i><i class="pp-t"></i><i class="pp-t"></i></div></div>',
+    code: '<div class="pp-tm"><div><span>&lt;/&gt;</span> код</div><div>&nbsp;&nbsp;<span>fn</span> main()</div><div>&nbsp;&nbsp;&nbsp;&nbsp;return 0</div><div>}</div></div>',
     server: '<div class="pp-tm"><div><span>$</span> python app.py</div><div>Сервер запущен :8000</div><div><span>GET</span> /api/list 200</div><div><span>POST</span> /api/add 201</div></div>',
   };
+  // вид картинки по языку GitHub, если репозиторий ещё не проект Студии
+  const LANG = { Dart: 'phone', Kotlin: 'phone', Swift: 'phone', HTML: 'web', CSS: 'web', SCSS: 'web', JavaScript: 'web', TypeScript: 'web', Vue: 'web', Svelte: 'web', Astro: 'web', PHP: 'web', Python: 'server', Go: 'server', Ruby: 'server', Java: 'server', 'C#': 'server', Rust: 'server', Shell: 'server' };
+  const kindOf = (r) => (r.studio ? KIND[r.plat] || 'phone' : LANG[r.lang] || 'code');
+  const platOf = (r) => (r.studio ? r.plat : r.lang === 'Dart' ? 'Flutter' : r.lang || 'Код');
   const COLS = ['plan', 'info', 'ok', 'run'];
   const colOf = (id) => COLS[[...String(id)].reduce((a, c) => a + c.charCodeAt(0), 0) % 4];
   const PLAT = ['Flutter', 'Сайт', 'Flutter + сайт', 'Python backend'];
@@ -86,27 +91,19 @@ window.StudioProjects = (() => {
   }
   function card(r) {
     const vis = r.priv ? `<span class="pp-vi" title="Закрытый">${I.lock}</span>` : `<span class="pp-vi pp-vi--pub" title="Открытый">${I.globe}</span>`;
+    const dot = !r.studio ? '<span class="pp-dot pp-dot--off" title="Не подключён к Студии"></span>'
+      : r.old.length ? `<span class="pp-dot" title="Есть обновления компонентов: ${r.old.length}"></span>` : '';
     return `<div class="pp" style="--pc:var(--${colOf(r.id)})" data-pj-open="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.name)}">
-      ${r.old.length ? `<span class="pp-dot" title="Есть обновления компонентов: ${r.old.length}"></span>` : ''}
-      <div class="pp-stage">${STAGE[KIND[r.plat] || 'phone']}</div>
-      <div class="pp-bd"><div class="pp-w"><b class="pp-name">${esc(r.name)}</b><span class="pp-m">${esc(r.plat)} · ${esc(ago(r.when))}</span></div>${vis}<button class="pp-more" data-pj-menu="${esc(r.id)}" aria-label="Ещё">${I.more}</button></div></div>`;
+      ${dot}
+      <div class="pp-stage">${STAGE[kindOf(r)]}</div>
+      <div class="pp-bd"><div class="pp-w"><b class="pp-name">${esc(r.name)}</b><span class="pp-m">${esc(platOf(r))} · ${esc(ago(r.when))}</span></div>${vis}<button class="pp-more" data-pj-menu="${esc(r.id)}" aria-label="Ещё">${I.more}</button></div></div>`;
   }
-  const others = () => {
+  const shown = () => {
     const q = P.q.trim().toLowerCase();
-    return items().filter((x) => !x.studio && !x.self && (!q || x.id.toLowerCase().includes(q)));
+    return items().filter((x) => !x.self && (!q || (x.name + ' ' + x.id).toLowerCase().includes(q)))
+      .sort((a, b) => String(b.when).localeCompare(String(a.when)));
   };
-  function othersHtml() {
-    const l = others();
-    if (!l.length) return '';
-    const vis = (r) => (r.priv ? `<span class="pp-vi" title="Закрытый">${I.lock}</span>` : `<span class="pp-vi pp-vi--pub" title="Открытый">${I.globe}</span>`);
-    return `<div class="pjh">Другие репозитории · ${l.length}</div><div class="pjrows">${l.map((r) => `<div class="pjrow" data-pj-open="${esc(r.id)}" tabindex="0" role="button"><span class="pjrn">${esc(r.id)}</span><span class="pjrm">${esc(ago(r.when))}</span>${vis(r)}</div>`).join('')}</div>`;
-  }
-  function gridHtml() {
-    const q = P.q.trim().toLowerCase();
-    const list = mine().filter((r) => !q || (r.name + ' ' + r.id).toLowerCase().includes(q));
-    if (list.length) return list.map(card).join('');
-    return q ? '' : '';
-  }
+  const gridHtml = () => shown().map(card).join('');
   function renderProjects(B) {
     if (!C.desk) { B.innerHTML = empty('<b class="zero">0</b>Проекты на GitHub работают в программе Студии для компьютера.'); return; }
     if (!G) { B.innerHTML = '<p class="lead">Загрузка…</p>'; return; }
@@ -121,11 +118,11 @@ window.StudioProjects = (() => {
     const n = items().filter((x) => !x.self).length;
     B.innerHTML = n
       ? `<label class="pjsrch">${I.search}<input type="text" data-pj-q="1" value="${esc(P.q)}" placeholder="Найти проект" aria-label="Найти проект"></label>
-         <div class="pjgrid" id="pjgrid">${gridHtml()}</div><div id="pjoth">${othersHtml()}</div><div class="empty pjnone" id="pjnone" hidden><b class="zero">0</b>Ничего не найдено. Измени запрос.</div>`
+         <div class="pjgrid" id="pjgrid">${gridHtml()}</div><div class="empty pjnone" id="pjnone" hidden><b class="zero">0</b>Ничего не найдено. Измени запрос.</div>`
       : empty(`<b class="zero">0</b>Репозиториев 0. Нажми «+ Проект» вверху справа и создай первый.`);
     toggleNone();
   }
-  function toggleNone() { const n = document.getElementById('pjnone'); if (n) n.hidden = !!(gridHtml() || others().length) || !P.q.trim(); }
+  function toggleNone() { const n = document.getElementById('pjnone'); if (n) n.hidden = !!shown().length || !P.q.trim(); }
 
   // ---------- шторка проекта ----------
   const closeSheet = () => { const e = document.getElementById('pjsheet'); if (e) e.remove(); P.open = null; P.det = null; };
@@ -284,7 +281,7 @@ window.StudioProjects = (() => {
       return `<div class="stc"><h2>GitHub</h2><div class="stacc"><span class="av" style="background:linear-gradient(140deg,#d7b0ff,#8b5cff)">${esc((G.user.login || '?')[0].toUpperCase())}</span>
         <div class="stw"><b>${esc(G.user.login)}</b><span class="stok"><i></i>Подключён${P.data ? ' · синхронизировано ' + esc(ago(P.data.at)) : ''}</span></div>
         <div class="stbtn"><button class="pill bad" data-st-logout="1">${I.out} Выйти</button></div></div>
-        ${P.data ? `<div class="stkv"><small>Найдено</small><b>Репозиториев: ${n} · проектов Студии: ${mine().length}</b></div>` : P.err ? `<p class="err">${esc(P.err)}</p>` : '<p class="note">Читаю репозитории…</p>'}
+        ${P.data ? `<div class="stkv"><small>Найдено</small><b>Репозиториев: ${n} · подключено к Студии: ${mine().length}</b></div>` : P.err ? `<p class="err">${esc(P.err)}</p>` : '<p class="note">Читаю репозитории…</p>'}
         ${G.memoryOnly ? '<p class="note">В этой системе нельзя надёжно хранить ключ, поэтому вход действует только до закрытия программы.</p>' : ''}
         <p class="note">Список проектов обновляется сам. «Выйти» убирает доступ из Студии, твои репозитории остаются на GitHub.</p></div>
         <div class="stc"><h2>Что разрешено Студии</h2>${PERMS}<p class="note">Отозвать доступ совсем можно в настройках GitHub.</p></div>`;
@@ -436,7 +433,7 @@ window.StudioProjects = (() => {
     document.addEventListener('submit', onSubmit);
     document.addEventListener('input', (e) => {
       const i = e.target.closest && e.target.closest('[data-pj-q]'); if (!i) return;
-      P.q = i.value; const g = document.getElementById('pjgrid'); if (g) g.innerHTML = gridHtml(); const o = document.getElementById('pjoth'); if (o) o.innerHTML = othersHtml(); toggleNone();
+      P.q = i.value; const g = document.getElementById('pjgrid'); if (g) g.innerHTML = gridHtml(); toggleNone();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { if (document.getElementById('pjmenu')) { unmenu(); e.stopImmediatePropagation(); } else if (document.getElementById('pjsheet') && !document.getElementById('layer').innerHTML) { closeSheet(); e.stopImmediatePropagation(); } }

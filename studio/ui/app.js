@@ -83,7 +83,8 @@ function webParts(c, seen = new Set()) {
 function previewDoc(c, html, theme, parts) {
   const { css, js } = parts || webParts(c);
   return `<!DOCTYPE html><html data-theme="${theme}"><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<!-- шрифт грузится в фоне: если Google недоступен, превью всё равно видно сразу -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media=\'all\'">
 <style>${S.cat.tokens.css}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%}
 body{min-height:100vh;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
