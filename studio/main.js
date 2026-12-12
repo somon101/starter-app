@@ -327,15 +327,20 @@ ghHandle('gh:projects', async (force) => {
   const repos = await gh.listRepos(tok);
   const self = await ghSelf();
   const items = await gh.pool(repos, 8, async (r) => {
-    let meta = null;
-    if (r.name !== self) {
+    let meta = null, own = r.name === self;
+    if (!own) {
       const prev = GH.meta.get(r.full_name);
-      if (prev && prev.pushed === r.pushed_at) meta = prev.meta;
-      else { meta = await gh.studioMeta(tok, owner, r.name); GH.meta.set(r.full_name, { pushed: r.pushed_at, meta }); }
+      if (prev && prev.pushed === r.pushed_at) { meta = prev.meta; own = prev.own; }
+      else {
+        meta = await gh.studioMeta(tok, owner, r.name);
+        // репозиторий самой Студии узнаём по её файлам, если папка Студии не выбрана
+        if (!meta && !self) own = !!(await gh.readFile(tok, owner, r.name, 'tools/build-flutter.js')) && !!(await gh.readFile(tok, owner, r.name, 'studio/main.js'));
+        GH.meta.set(r.full_name, { pushed: r.pushed_at, meta, own });
+      }
     }
     let old = [];
     if (meta) { try { old = await gh.staleGroups(tok, owner, r.name, r.default_branch, root, meta); } catch {} }
-    return { id: r.name, name: (meta && meta.name) || r.name, priv: r.private, plat: (meta && meta.platform) || '', uses: (meta && meta.uses) || [], old, when: r.pushed_at, studio: !!meta, self: r.name === self, branch: r.default_branch, url: r.html_url };
+    return { id: r.name, name: (meta && meta.name) || r.name, priv: r.private, plat: (meta && meta.platform) || '', uses: (meta && meta.uses) || [], old, when: r.pushed_at, studio: !!meta, self: own, lang: r.language || '', branch: r.default_branch, url: r.html_url };
   });
   items.sort((a, b) => (b.studio - a.studio) || String(b.when).localeCompare(String(a.when)));
   const data = { ok: true, user: GH.user, at: Date.now(), items };
