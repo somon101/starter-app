@@ -1,0 +1,33 @@
+{
+  "title": "Карточка слова",
+  "section": "Компоненты",
+  "order": 89,
+  "height": 260,
+  "about": "Слово в списке: полоска уровня слева, слово с транскрипцией, кнопка звука, перевод и метка уровня. Из GuYo (WordCard).",
+  "rules": [
+    "Слово не обрезается: длинное переносится на вторую строку, перевод до двух строк",
+    "Нет звука: место под кнопку остаётся, колонки не прыгают",
+    "Цвет уровня только из палитры: ok, run, brand"
+  ],
+  "web": {
+    "css": "web/word-card.css"
+  },
+  "flutter": "flutter/word_card.dart",
+  "variants": [
+    {
+      "name": "Обычная",
+      "html": "<div class=\"word-list\" style=\"width:300px\">\n  <div class=\"word\" style=\"--lv: var(--ok)\"><div class=\"word__in\"><div class=\"word__w\"><b>apple</b><small>[ˈæp.əl]</small></div><button class=\"word__au\" aria-label=\"Послушать\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M16.5 9a4 4 0 010 6\"/></svg></button><div class=\"word__tr\">яблоко</div><span class=\"word__lv\">A1</span></div></div>\n  <div class=\"word\" style=\"--lv: var(--run)\"><div class=\"word__in\"><div class=\"word__w\"><b>environment</b><small>[ɪnˈvaɪ.rən.mənt]</small></div><button class=\"word__au\" aria-label=\"Послушать\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M16.5 9a4 4 0 010 6\"/></svg></button><div class=\"word__tr\">окружающая среда</div><span class=\"word__lv\">B1</span></div></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  WordCard(word: 'apple', transcription: '[ˈæp.əl]', translation: 'яблоко', level: 'A1', levelColor: context.pal.ok, onAudio: () {}),\n  const SizedBox(height: Space.sm),\n  WordCard(word: 'environment', transcription: '[ɪnˈvaɪ.rən.mənt]', translation: 'окружающая среда', level: 'B1', levelColor: context.pal.run, onAudio: () {}),\n]))"
+    },
+    {
+      "name": "Выбрана",
+      "html": "<div class=\"word-list\" style=\"width:300px\">\n  <div class=\"word word--sel\" style=\"--lv: var(--ok)\"><div class=\"word__in\"><div class=\"word__w\"><b>apple</b><small>[ˈæp.əl]</small></div><button class=\"word__au\" aria-label=\"Послушать\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M16.5 9a4 4 0 010 6\"/></svg></button><div class=\"word__tr\">яблоко</div><span class=\"word__lv\">A1</span></div></div>\n  <div class=\"word\" style=\"--lv: var(--brand)\"><div class=\"word__in\"><div class=\"word__w\"><b>library</b><small>[ˈlaɪ.brər.i]</small></div><button class=\"word__au\" aria-label=\"Послушать\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 10v4h4l5 4V6L8 10z\"/><path d=\"M16.5 9a4 4 0 010 6\"/></svg></button><div class=\"word__tr\">библиотека</div><span class=\"word__lv\">Новое</span></div></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  WordCard(word: 'apple', transcription: '[ˈæp.əl]', translation: 'яблоко', level: 'A1', levelColor: context.pal.ok, selected: true, onAudio: () {}),\n  const SizedBox(height: Space.sm),\n  WordCard(word: 'library', transcription: '[ˈlaɪ.brər.i]', translation: 'библиотека', level: 'Новое', levelColor: context.pal.brand, onAudio: () {}),\n]))"
+    },
+    {
+      "name": "Без звука",
+      "html": "<div class=\"word-list\" style=\"width:300px\">\n  <div class=\"word\" style=\"--lv: var(--brand)\"><div class=\"word__in\"><div class=\"word__w\"><b>serendipity</b></div><span class=\"word__au word__au--none\"></span><div class=\"word__tr\">счастливая случайность</div><span class=\"word__lv\">Новое</span></div></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  WordCard(word: 'serendipity', translation: 'счастливая случайность', level: 'Новое', levelColor: context.pal.brand),\n]))"
+    }
+  ]
+}

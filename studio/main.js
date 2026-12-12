@@ -1,11 +1,12 @@
 // Студия для ПК (Electron). Читает репозиторий Студии, следит за изменениями,
 // проверяет и принимает обновления через git.
-const { app, BrowserWindow, ipcMain, dialog, shell, protocol } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, shell, protocol, safeStorage } = require('electron');
 const fs = require('fs');
 const path = require('path');
 const { execFile } = require('child_process');
 const { loadCatalog, writeTokens } = require('./lib/catalog');
 const { serializeRules } = require('./lib/rules');
+const gh = require('./lib/github');
 
 // Своя папка настроек: %APPDATA%/Studio (Windows), ~/.config/Studio (Linux)
 app.setName('Studio');
@@ -191,25 +192,6 @@ ipcMain.handle('repo:reset', () => { const s = loadSettings(); delete s.repo; sa
 ipcMain.handle('open:path', (_e, rel) => shell.openPath(path.join(source().root, rel || '')));
 ipcMain.handle('open:url', (_e, url) => (/^https:\/\//.test(url) ? shell.openExternal(url) : null));
 
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9а-яё]+/gi, '-').replace(/^-|-$/g, '') || 'project';
-ipcMain.handle('project:create', (_e, p) => {
-  const { root, kind } = source();
-  if (kind !== 'repo') return { ok: false, error: 'Подключите папку репозитория, чтобы создавать проекты.' };
-  const id = slug(p.id || p.name);
-  const dir = path.join(root, 'projects', id);
-  if (fs.existsSync(dir)) return { ok: false, error: 'Проект с таким именем уже есть.' };
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'project.json'), JSON.stringify({ name: p.name, platform: p.platform, uses: p.uses }, null, 2) + '\n');
-  fs.writeFileSync(path.join(dir, 'RULES.md'),
-    `# ${p.name}: правила проекта\n\nСначала прочитай правила Студии: ../../AGENTS.md. Эти правила их дополняют и не отменяют.\n\nПлатформа: ${p.platform}.\nКомпоненты из Студии: ${p.uses.join(', ') || 'пока нет'} (код в ../../library/).\n\n## Правила\n`);
-  return { ok: true, id };
-});
-ipcMain.handle('project:rule', (_e, id, text) => {
-  const f = path.join(source().root, 'projects', id, 'RULES.md');
-  if (!fs.existsSync(f)) return { ok: false, error: 'Нет файла правил проекта.' };
-  fs.appendFileSync(f, `- ${String(text).replace(/\n/g, ' ').trim()}\n`);
-  return { ok: true };
-});
 // Правила студии: редактор присылает разделы, пишем AGENTS.md (вступление файла сохраняем)
 ipcMain.handle('rules:save', (_e, doc) => {
   const { root, kind } = source();
@@ -257,18 +239,172 @@ ipcMain.handle('mockup:meta', (_e, id, patch) => {
     return { ok: false, error: e.message };
   }
 });
-ipcMain.handle('projects:push', async () => {
-  const { root } = source();
-  try {
-    const st = (await git(['status', '--porcelain', '--', 'projects'], root)).trim();
-    if (!st) return { ok: true, nothing: true };
-    await git(['add', '--', 'projects'], root);
-    await git(['commit', '-m', 'Студия: проекты и их правила'], root);
-    await git(['push'], root);
-    return { ok: true };
-  } catch (e) {
-    return { ok: false, error: e.message };
-  }
+// ---------- GitHub: вход, проекты, репозитории ----------
+// Вход по коду (device flow): Client ID приложения GitHub вводится в Настройках один раз, секрета не нужно.
+// Токен хранится в settings.json в зашифрованном виде (safeStorage), в открытом виде не записывается никогда.
+const GH = { token: null, user: null, login: null, timer: null, cache: null, meta: new Map(), self: undefined };
+function ghLoad() {
+  const s = loadSettings();
+  GH.user = s.ghUser || null;
+  if (s.ghToken && safeStorage.isEncryptionAvailable()) { try { GH.token = safeStorage.decryptString(Buffer.from(s.ghToken, 'base64')); } catch { GH.token = null; } }
+  if (!GH.token) GH.user = null;
+}
+function ghSave() {
+  const s = loadSettings();
+  delete s.ghToken; delete s.ghUser;
+  if (GH.token && safeStorage.isEncryptionAvailable()) { s.ghToken = safeStorage.encryptString(GH.token).toString('base64'); s.ghUser = GH.user; }
+  saveSettings(s);
+}
+function ghState() {
+  const s = loadSettings();
+  return { client: !!s.ghClient, clientId: s.ghClient || '', connected: !!GH.token, user: GH.user, memoryOnly: !!GH.token && !safeStorage.isEncryptionAvailable(),
+    login: GH.login ? { code: GH.login.code, uri: GH.login.uri, error: GH.login.error || '' } : null };
+}
+const ghEmit = () => { if (win && !win.isDestroyed()) win.webContents.send('gh:state', ghState()); };
+const ghStop = () => { clearTimeout(GH.timer); GH.timer = null; };
+function ghPoll() {
+  const L = GH.login;
+  if (!L || L.error) return;
+  GH.timer = setTimeout(async () => {
+    if (GH.login !== L) return;
+    if (Date.now() > L.until) { L.error = 'Код устарел. Нажми «Войти через GitHub» ещё раз.'; ghEmit(); return; }
+    try {
+      const r = await gh.devicePoll(loadSettings().ghClient, L.device);
+      if (GH.login !== L) return;
+      if (r.token) {
+        const u = await gh.me(r.token);
+        GH.token = r.token; GH.user = { login: u.login, name: u.name || '' }; GH.login = null; GH.cache = null; GH.meta.clear(); ghSave(); ghEmit();
+        return;
+      }
+      if (r.error) { L.error = r.error; ghEmit(); return; }
+      if (r.slow) L.every += 5;
+    } catch (e) { L.error = e.message; ghEmit(); return; }
+    ghPoll();
+  }, L.every * 1000);
+}
+// имя репозитория самой Студии: его нельзя сделать проектом
+async function ghSelf() {
+  if (GH.self !== undefined) return GH.self;
+  const { root, kind } = source();
+  GH.self = null;
+  if (kind === 'repo') { try { GH.self = ((await git(['remote', 'get-url', 'origin'], root)).match(/github\.com[/:][^/]+\/([^/\s]+?)(?:\.git)?\s*$/) || [])[1] || null; } catch {} }
+  return GH.self;
+}
+const ghNeed = () => { if (!GH.token || !GH.user) throw new Error('Войди в GitHub в Настройках.'); return { tok: GH.token, owner: GH.user.login, root: source().root }; };
+// обработчик с понятной ошибкой; если GitHub не принял вход, выходим из аккаунта
+function ghHandle(name, fn) {
+  ipcMain.handle(name, async (_e, ...a) => {
+    try { return await fn(...a); } catch (e) {
+      if (e && e.status === 401 && GH.token) { GH.token = null; GH.user = null; ghSave(); ghEmit(); }
+      return { ok: false, error: e.message || String(e) };
+    }
+  });
+}
+ghHandle('gh:state', () => ghState());
+ghHandle('gh:client', (id) => {
+  id = String(id || '').trim();
+  if (!/^[A-Za-z0-9._-]{8,40}$/.test(id)) return { ok: false, error: 'Client ID выглядит иначе: это 20 букв и цифр со страницы приложения на GitHub.' };
+  const s = loadSettings(); s.ghClient = id; saveSettings(s); ghEmit();
+  return { ok: true };
+});
+ghHandle('gh:login', async () => {
+  const id = loadSettings().ghClient;
+  if (!id) return { ok: false, error: 'Сначала вставь Client ID приложения GitHub.' };
+  ghStop();
+  const d = await gh.deviceStart(id);
+  GH.login = { code: d.user_code, uri: d.verification_uri, device: d.device_code, every: Math.max(5, d.interval || 5), until: Date.now() + (d.expires_in || 900) * 1000 };
+  if (/^https:\/\//.test(d.verification_uri)) shell.openExternal(d.verification_uri);
+  ghPoll(); ghEmit();
+  return { ok: true };
+});
+ghHandle('gh:cancel', () => { ghStop(); GH.login = null; ghEmit(); return { ok: true }; });
+ghHandle('gh:logout', () => { ghStop(); GH.login = null; GH.token = null; GH.user = null; GH.cache = null; GH.meta.clear(); ghSave(); ghEmit(); return { ok: true }; });
+
+// Все репозитории аккаунта: у проектов Студии в корне есть studio.json
+ghHandle('gh:projects', async (force) => {
+  const { tok, owner, root } = ghNeed();
+  if (!force && GH.cache && Date.now() - GH.cache.at < 60000) return GH.cache.data;
+  const repos = await gh.listRepos(tok);
+  const self = await ghSelf();
+  const items = await gh.pool(repos, 8, async (r) => {
+    let meta = null;
+    if (r.name !== self) {
+      const prev = GH.meta.get(r.full_name);
+      if (prev && prev.pushed === r.pushed_at) meta = prev.meta;
+      else { meta = await gh.studioMeta(tok, owner, r.name); GH.meta.set(r.full_name, { pushed: r.pushed_at, meta }); }
+    }
+    let old = [];
+    if (meta) { try { old = await gh.staleGroups(tok, owner, r.name, r.default_branch, root, meta); } catch {} }
+    return { id: r.name, name: (meta && meta.name) || r.name, priv: r.private, plat: (meta && meta.platform) || '', uses: (meta && meta.uses) || [], old, when: r.pushed_at, studio: !!meta, self: r.name === self, branch: r.default_branch, url: r.html_url };
+  });
+  items.sort((a, b) => (b.studio - a.studio) || String(b.when).localeCompare(String(a.when)));
+  const data = { ok: true, user: GH.user, at: Date.now(), items };
+  GH.cache = { at: Date.now(), data };
+  return data;
+});
+const ghDrop = () => { GH.cache = null; };
+const ghMeta = async (tok, owner, id) => { const m = await gh.studioMeta(tok, owner, id); if (!m) throw new Error('В репозитории нет studio.json: это не проект Студии.'); return m; };
+ghHandle('gh:detail', async (id, branch) => {
+  const { tok, owner, root } = ghNeed();
+  const meta = await ghMeta(tok, owner, id);
+  const [commits, rules, old] = await Promise.all([gh.lastCommits(tok, owner, id, 4), gh.readFile(tok, owner, id, 'RULES.md'), gh.staleGroups(tok, owner, id, branch || 'HEAD', root, meta)]);
+  return { ok: true, meta, commits, rules: gh.rulesOf(rules && rules.text), old };
+});
+ghHandle('gh:create', async (p) => {
+  const { tok, owner, root } = ghNeed();
+  const name = String(p.name || '').trim(), id = gh.slugify(name);
+  if (!name || !id) return { ok: false, error: 'Нужно название.' };
+  if (!gh.PLATFORMS.includes(p.plat)) return { ok: false, error: 'Неверная платформа.' };
+  const r = await gh.createProject(tok, owner, root, { name, id, plat: p.plat, uses: p.uses || [], priv: p.priv !== false }, (i) => win && win.webContents.send('gh:step', i));
+  ghDrop();
+  return { ok: true, id: r.name };
+});
+ghHandle('gh:connect', async (p) => {
+  const { tok, owner, root } = ghNeed();
+  if (!gh.PLATFORMS.includes(p.plat)) return { ok: false, error: 'Неверная платформа.' };
+  await gh.connectProject(tok, owner, root, p.id, p.branch || 'main', { name: p.id, plat: p.plat, uses: p.uses || [] });
+  GH.meta.delete(owner + '/' + p.id); ghDrop();
+  return { ok: true };
+});
+ghHandle('gh:rename', async (id, to) => {
+  const { tok, owner, root } = ghNeed();
+  const nid = gh.slugify(to);
+  if (!nid) return { ok: false, error: 'Нужно название.' };
+  const meta = await gh.studioMeta(tok, owner, id);
+  const r = nid === id ? { data: { name: id, default_branch: 'HEAD' } } : await gh.rename(tok, owner, id, nid);
+  if (meta) await gh.commitFiles(tok, owner, r.data.name, r.data.default_branch, [{ path: 'studio.json', content: Buffer.from(JSON.stringify({ ...meta, name: String(to).trim() }, null, 2) + '\n') }], 'Студия: проект переименован');
+  GH.meta.delete(owner + '/' + id); ghDrop();
+  return { ok: true, id: r.data.name };
+});
+ghHandle('gh:visibility', async (id, priv) => { const { tok, owner } = ghNeed(); await gh.setPrivate(tok, owner, id, priv); ghDrop(); return { ok: true }; });
+ghHandle('gh:delete', async (id, confirm) => {
+  const { tok, owner } = ghNeed();
+  if (String(confirm || '').trim() !== id) return { ok: false, error: 'Название не совпало.' };
+  await gh.remove(tok, owner, id); GH.meta.delete(owner + '/' + id); ghDrop();
+  return { ok: true };
+});
+ghHandle('gh:update', async (id, branch, groups) => {
+  const { tok, owner, root } = ghNeed();
+  const meta = await ghMeta(tok, owner, id);
+  const stale = await gh.staleGroups(tok, owner, id, branch, root, meta);
+  const want = groups && groups.length ? stale.filter((g) => groups.includes(g)) : stale;
+  if (!want.length) return { ok: true, files: 0 };
+  const r = await gh.updateProject(tok, owner, id, branch, root, meta, want);
+  ghDrop();
+  return { ok: true, files: r.files };
+});
+ghHandle('gh:uses', async (id, branch, uses) => {
+  const { tok, owner, root } = ghNeed();
+  const meta = await ghMeta(tok, owner, id);
+  await gh.setUses(tok, owner, id, branch, root, meta, uses || []);
+  GH.meta.delete(owner + '/' + id); ghDrop();
+  return { ok: true };
+});
+ghHandle('gh:rule', async (id, text) => {
+  const { tok, owner } = ghNeed();
+  if (!String(text || '').trim()) return { ok: false, error: 'Пустое правило.' };
+  await gh.addRule(tok, owner, id, text);
+  return { ok: true };
 });
 
 // Новый компонент из окна «Новый компонент»: пишем library/<id>/ и (по желанию) отправляем в GitHub
@@ -338,6 +474,7 @@ ipcMain.handle('component:save', async (_e, c, push) => {
 });
 
 app.whenReady().then(() => {
+  ghLoad();
   protocol.handle('studio', (req) => {
     const u = new URL(req.url);
     const base = u.hostname === 'app' ? __dirname : u.hostname === 'repo' ? source().root : null;
