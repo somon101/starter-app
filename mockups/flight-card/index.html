@@ -372,8 +372,6 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .tt__bb{--tb:var(--card);--tt:var(--ink);--tm:var(--mut);position:absolute;left:0;bottom:92px;width:min(100%,300px);padding:16px 18px 18px;border-radius:24px;background:var(--tb);color:var(--tt);
   box-shadow:0 14px 34px color-mix(in srgb,var(--bg) 70%,transparent),inset 0 0 0 1px var(--line);transform-origin:var(--ax) 100%;animation:tt-in .18s cubic-bezier(.2,.9,.3,1.1)}
 [data-theme=light] .tt__bb{box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px var(--line)}
-.tt--inv .tt__bb{--tb:var(--ink);--tt:var(--bg);--tm:color-mix(in srgb,var(--bg) 62%,var(--ink));box-shadow:0 14px 34px color-mix(in srgb,var(--bg) 60%,transparent)}
-.tt--inv .tt__b{background:var(--ink);color:var(--bg);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 60%,transparent)}
 .tt__bb[hidden]{display:none}
 @keyframes tt-in{from{opacity:0;transform:translateY(6px) scale(.94)}}
 .tt__bb:after{content:"";position:absolute;left:var(--ax);bottom:-9px;width:18px;height:12px;margin-left:-9px;background:var(--tb);clip-path:polygon(0 0,100% 0,58% 92%,50% 100%,42% 92%)}
@@ -439,9 +437,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
       <div class="cf"><div class="t"><b>Календарь платежей</b><span class="okm">одобрено</span></div><span>Месяц плитками: в дни списаний значок подписки и точка состояния. Нажмите на день со значком: внизу покажется, что и сколько списывается.</span></div>
     </article>
     <article class="card">
-      <div class="ch"><div class="seg" id="tts"><button class="on" data-s="open">Открыта</button><button data-s="inv">Контраст</button><button data-s="shut">Закрыта</button></div></div>
+      <div class="ch"><div class="seg" id="tts"><button class="on" data-s="open">Открыта</button><button data-s="shut">Закрыта</button></div></div>
       <div class="stage" id="ttwide" style="--h:380px"></div>
-      <div class="cf"><div class="t"><b>Подсказка у кнопки</b></div><span>Квадратная кнопка со значком лампочки, над ней облачко с заголовком и текстом и хвостиком к кнопке. Появляется при наведении или нажатии, закрывается нажатием мимо или Esc.</span></div>
+      <div class="cf"><div class="t"><b>Подсказка у кнопки</b><span class="okm">одобрено</span></div><span>Квадратная кнопка со значком лампочки, над ней облачко с заголовком и текстом и хвостиком к кнопке. Появляется при наведении или нажатии, закрывается нажатием мимо или Esc.</span></div>
     </article>
   </div>
 </main>
@@ -795,7 +793,7 @@ document.getElementById('cls').addEventListener('click',e=>{const b=e.target.clo
 const BULB='<svg viewBox="0 0 24 24"><path d="M9 18h5M9.5 21h4M8.5 15.5c-1.6-1.2-2.5-2.9-2.5-4.8a5.6 5.6 0 0 1 9.4-4.1"/><path d="M15 15.5c1.1-.8 1.8-1.8 2.2-3"/><path d="M18.5 3v4M16.5 5h4"/></svg>';
 function tip(root,mode){
  let open=mode!=='shut';
- root.innerHTML=`<div class="tt${mode==='inv'?' tt--inv':''}"><div class="tt__bb" role="tooltip" id="tt1"><b>Подсказка</b><p>Попробуйте подключиться к другому серверу. Если ошибка повторится, подождите немного, а если ничего не изменится, напишите нам на почту.</p></div>
+ root.innerHTML=`<div class="tt"><div class="tt__bb" role="tooltip" id="tt1"><b>Подсказка</b><p>Попробуйте подключиться к другому серверу. Если ошибка повторится, подождите немного, а если ничего не изменится, напишите нам на почту.</p></div>
  <button class="tt__b" aria-label="Подсказка" aria-describedby="tt1">${BULB}</button><span class="tt__hint"></span></div>`;
  const tt=root.querySelector('.tt'),bb=root.querySelector('.tt__bb'),b=root.querySelector('.tt__b'),hint=root.querySelector('.tt__hint');
  const draw=()=>{bb.hidden=!open;hint.textContent=open?'':'Наведите или нажмите';const ax=b.offsetLeft+b.offsetWidth/2-bb.offsetLeft;bb.style.setProperty('--ax',ax+'px')};
