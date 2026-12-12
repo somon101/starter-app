@@ -1,0 +1,22 @@
+/* Папка импорта: результат импорта на створке папки. Нужен tokens.css */
+.ifold, .ifold *, .ifold *::before, .ifold *::after { box-sizing: border-box; }
+.ifold { --bk: color-mix(in srgb, var(--card2) 84%, var(--ink)); --ft: color-mix(in srgb, var(--card2) 70%, var(--ink)); --pp: color-mix(in srgb, var(--ink) 75%, var(--card));
+  --tx: var(--ink); --sd: color-mix(in srgb, var(--bg) 70%, transparent);
+  position: relative; display: inline-block; width: 197px; height: 142px; font-family: var(--font-family); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[data-theme="light"] .ifold { --bk: color-mix(in srgb, var(--ink) 48%, var(--card)); --ft: color-mix(in srgb, var(--ink) 68%, var(--card)); --pp: var(--card); --tx: var(--card); --sd: color-mix(in srgb, var(--ink) 14%, transparent); }
+.ifold::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: -14px; height: 16px; border-radius: 50%; background: radial-gradient(closest-side, var(--sd), transparent); filter: blur(3px); }
+.ifold__bk { position: absolute; inset: 0; border-radius: 14px; background: var(--bk); box-shadow: 0 14px 28px var(--sd); }
+.ifold__bk::before { content: ""; position: absolute; right: 12px; top: -8px; width: 50px; height: 14px; border-radius: 8px 8px 0 0; background: inherit; }
+.ifold__pp { position: absolute; left: 10px; right: 10px; top: 10px; height: 48px; border-radius: 8px; background: var(--pp); border: 1px solid var(--line); transition: transform 350ms var(--motion-curve); }
+.ifold__ft { position: absolute; left: 0; right: 0; bottom: 0; height: 98px; display: flex; align-items: flex-end; gap: 8px; padding: 12px; border-radius: 12px 12px 14px 14px;
+  background: var(--ft); border-top: 1px solid color-mix(in srgb, var(--tx) 18%, transparent); transform-origin: bottom; transition: transform 350ms var(--motion-curve); }
+.ifold:hover .ifold__pp, .ifold--go .ifold__pp { transform: translateY(-14px); }
+.ifold:hover .ifold__ft, .ifold--go .ifold__ft { transform: perspective(300px) rotateX(-12deg); }
+.ifold__logo { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--tx); color: var(--ft); font-size: 13px; font-weight: 800; }
+.ifold__lab { flex: 1; min-width: 0; line-height: 1.2; color: var(--tx); }
+.ifold__lab b { display: block; font-size: 15px; font-weight: 700; overflow-wrap: anywhere; }
+.ifold__lab small { display: block; font-size: 13px; color: color-mix(in srgb, var(--tx) 60%, transparent); }
+.ifold__bar { width: 96px; max-width: 100%; height: 4px; margin-top: 6px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--tx) 20%, transparent); overflow: hidden; }
+.ifold__bar span { display: block; height: 100%; width: 60%; border-radius: inherit; background: var(--run); animation: ifold-fill 1.6s ease-in-out infinite; }
+@keyframes ifold-fill { 0% { width: 10%; } 100% { width: 90%; } }
+@media (prefers-reduced-motion: reduce) { .ifold__pp, .ifold__ft { transition: none; } .ifold__bar span { animation: none; } }

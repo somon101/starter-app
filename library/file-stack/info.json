@@ -1,0 +1,34 @@
+{
+  "title": "Файлы таблиц",
+  "section": "Компоненты",
+  "order": 92,
+  "height": 280,
+  "about": "Иллюстрация «стопка файлов» для загрузки таблиц: лист со значком формата, за ним ещё два. При наведении (на телефоне по нажатию) листы расходятся веером. Пусто — пунктирный лист и подсказка.",
+  "rules": [
+    "Подпись на значке — формат файла, 2–4 буквы: XLS, CSV",
+    "Пусто: «0 файлов» и что сделать, не прочерк",
+    "Без логотипов чужих программ"
+  ],
+  "web": {
+    "css": "web/file-stack.css",
+    "js": "web/file-stack.js"
+  },
+  "flutter": "flutter/file_stack.dart",
+  "variants": [
+    {
+      "name": "XLS",
+      "html": "<div class=\"fstk\"><div class=\"fstk__art\"><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__grid\"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><div class=\"fstk__badge\">XLS</div></div></div>",
+      "dart": "const FileStack(label: 'XLS')"
+    },
+    {
+      "name": "CSV",
+      "html": "<div class=\"fstk\"><div class=\"fstk__art\"><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__grid\"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><div class=\"fstk__badge\">CSV</div></div></div>",
+      "dart": "const FileStack(label: 'CSV')"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"fstk fstk--empty\"><div class=\"fstk__art\"><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__sh\"><i></i><i></i></div><div class=\"fstk__grid\"><u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u></div><div class=\"fstk__badge\"></div></div><p class=\"fstk__cap\"><b>0 файлов</b> · перетащите таблицу сюда</p></div>",
+      "dart": "const FileStack(empty: true)"
+    }
+  ]
+}
