@@ -184,9 +184,11 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .fsr svg{width:15px;height:15px;flex:none}.fsr input{flex:1;border:0;background:none;outline:none;font-size:13px}
 .fl{overflow:auto;padding:6px 6px 10px}
 .fi{position:relative;display:flex;align-items:flex-start;gap:9px;width:100%;min-height:32px;padding:7px 8px;line-height:18px;border:0;border-radius:10px;background:none;text-align:left;font-size:13.5px;color:#d8d8d8}
-.fi:hover{background:#1c1c1c}.fi.on{background:#262626;color:#fff;box-shadow:inset 0 0 0 1px #ffffff10}
+.fi::before{content:"";position:absolute;top:1px;bottom:1px;right:0;left:calc(var(--x,8px) - 4px);border-radius:10px;z-index:0;pointer-events:none}
+.fi>*{position:relative;z-index:1}.fi>.gv,.fi>.ge{position:absolute}
+.fi:hover::before{background:#1c1c1c}.fi.on{color:#fff}.fi.on::before{background:#262626;box-shadow:inset 0 0 0 1px #ffffff14}
 .fi .gv{position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid #3a3a3a}
-.fi .ge{position:absolute;top:0;height:16px;width:12px;border-left:1.5px solid #3a3a3a;border-bottom:1.5px solid #3a3a3a;border-bottom-left-radius:7px}
+.fi .ge{position:absolute;top:0;height:16px;width:9px;border-left:1.5px solid #3a3a3a;border-bottom:1.5px solid #3a3a3a;border-bottom-left-radius:7px}
 .fi .ic{width:16px;height:16px;flex:none;color:#9a9a9a;margin-top:1px}.fi .ic.d{color:#bdbdbd}
 .fi .ic.op .fl1{fill:#bdbdbd;stroke:#bdbdbd}.fi .ic.op .fl2{fill:#8a8a8a;stroke:#8a8a8a}
 .fi.on .ic.d{color:#fff}.fi.on .ic.op .fl1{fill:#fff;stroke:#fff}.fi.on .ic.op .fl2{fill:#cfcfcf;stroke:#cfcfcf}
@@ -642,7 +644,7 @@ function row(f,dep,q,anc=[],last=false){const pad=8+dep*22;const dot=f.src?`<spa
   let g='';anc.forEach((a,k)=>{if(!a)g+=`<i class="gv" style="left:${16+k*22}px"></i>`});
   if(dep>0){const x=16+(dep-1)*22;if(!last)g+=`<i class="gv" style="left:${x}px"></i>`;g+=`<i class="ge" style="left:${x}px"></i>`}
   const op=f.ch&&OPEN.has(f.path);
-  return `<button class="fi ${q?'q':''} ${CUR===f?'on':''}" style="padding-left:${pad}px" onclick="pick('${f.path}')">${g}${f.ch?(op?IC.do:IC.d):icon(f)}<span class="nm">${hl(f.n,q)}${q&&f.par.path?`<small>${f.par.path}/</small>`:''}</span>${dot}${f.ch?`<span class="sz">${count(f)}</span>`:''}</button>`}
+  return `<button class="fi ${q?'q':''} ${CUR===f?'on':''}" style="padding-left:${pad}px;--x:${pad}px" onclick="pick('${f.path}')">${g}${f.ch?(op?IC.do:IC.d):icon(f)}<span class="nm">${hl(f.n,q)}${q&&f.par.path?`<small>${f.par.path}/</small>`:''}</span>${dot}${f.ch?`<span class="sz">${count(f)}</span>`:''}</button>`}
 function ftree(){const q=$('#fq').value.trim().toLowerCase();let h='';
   if(q){const r=flat(FS).filter(f=>f.path.toLowerCase().includes(q));h=r.map(f=>row(f,0,q)).join('')||`<div class="emp">Найдено 0. Ищите по имени файла или папки.</div>`}
   else{(function walk(d,dep,anc){const ch=srt(d.ch);ch.forEach((c,j)=>{const last=j===ch.length-1;h+=row(c,dep,null,anc,last);if(c.ch&&OPEN.has(c.path))walk(c,dep+1,dep>0?[...anc,last]:[])})})(FS,0,[])}
