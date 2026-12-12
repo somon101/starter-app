@@ -169,8 +169,8 @@ class GhDetail {
 }
 
 class _File {
-  _File(this.path, this.content, this.group);
-  final String path, group;
+  _File(this.path, this.content, this.group, [this.src = '']);
+  final String path, group, src;
   final List<int> content;
 }
 
@@ -448,7 +448,7 @@ class Gh extends ChangeNotifier {
     final out = <_File>[];
     void put(String rel, String dest, String group) {
       final f = File(pth.join(Desk.i.root, rel));
-      if (f.existsSync()) out.add(_File(dest, f.readAsBytesSync(), group));
+      if (f.existsSync()) out.add(_File(dest, f.readAsBytesSync(), group, rel));
     }
 
     if (_wantsFlutter(plat)) {
@@ -681,15 +681,62 @@ class Gh extends ChangeNotifier {
         _drop();
       });
 
-  Future<(int, String?)> update(String id, String branch, List<String>? groups) async {
+  /// Все версии файла Студии, какие были в её истории git (и они же с переносами строк Windows).
+  /// Файл проекта, равный одной из них, просто устарел; не равный ни одной — правили в самом проекте.
+  Future<Set<String>> _history(String rel) async {
+    final out = <String>{};
+    if (rel.isEmpty) return out;
+    try {
+      final r = await Process.run('git', ['log', '--all', '--format=', '--raw', '--no-abbrev', '--', rel], workingDirectory: Desk.i.root, stdoutEncoding: utf8);
+      if (r.exitCode != 0) return out;
+      for (final m in RegExp(r'^:\S+ \S+ ([0-9a-f]{40}) ([0-9a-f]{40})', multiLine: true).allMatches('${r.stdout}')) {
+        out..add(m[1]!)..add(m[2]!);
+      }
+      out.remove('0' * 40);
+      for (final sha in [...out]) {
+        final b = await Process.run('git', ['cat-file', 'blob', sha], workingDirectory: Desk.i.root, stdoutEncoding: null);
+        if (b.exitCode != 0) continue;
+        final lf = b.stdout as List<int>;
+        final crlf = <int>[];
+        for (var i = 0; i < lf.length; i++) {
+          if (lf[i] == 10 && (i == 0 || lf[i - 1] != 13)) crlf.add(13);
+          crlf.add(lf[i]);
+        }
+        out.add(_blobSha(crlf));
+      }
+    } catch (_) {}
+    return out;
+  }
+
+  Future<(List<_File>, Map<String, String>)> _toUpdate(String tok, String owner, String id, String branch, List<String>? groups) async {
+    final meta = await _metaOf(tok, owner, id);
+    final have = await _tree(tok, owner, id, branch);
+    final files = _componentFiles('${meta['platform'] ?? ''}', [for (final u in (meta['uses'] as List? ?? [])) '$u'])
+        .where((f) => have[f.path] != _blobSha(f.content) && (groups == null || groups.isEmpty || groups.contains(f.group)))
+        .toList();
+    return (files, have);
+  }
+
+  /// Файлы проекта, которые «Обновить» затрёт, хотя их правили в самом проекте (их нет в истории Студии).
+  Future<(List<String>, String?)> editedInProject(String id, String branch, List<String>? groups) async {
+    final out = <String>[];
+    final e = await _run(() async {
+      final (tok, owner) = _need();
+      final (files, have) = await _toUpdate(tok, owner, id, branch, groups);
+      for (final f in files) {
+        final cur = have[f.path];
+        if (cur != null && !(await _history(f.src)).contains(cur)) out.add(f.path);
+      }
+    });
+    return (out, e);
+  }
+
+  Future<(int, String?)> update(String id, String branch, List<String>? groups, {Set<String> skip = const {}}) async {
     var n = 0;
     final e = await _run(() async {
       final (tok, owner) = _need();
-      final meta = await _metaOf(tok, owner, id);
-      final stale = await _staleGroups(tok, owner, id, branch, meta);
-      final want = groups != null && groups.isNotEmpty ? stale.where(groups.contains).toList() : stale;
-      if (want.isEmpty) return;
-      final files = _componentFiles('${meta['platform'] ?? ''}', [for (final u in (meta['uses'] as List? ?? [])) '$u']).where((f) => want.contains(f.group)).toList();
+      final files = (await _toUpdate(tok, owner, id, branch, groups)).$1.where((f) => !skip.contains(f.path)).toList();
+      if (files.isEmpty) return;
       await _commitFiles(tok, owner, id, branch, files, 'Студия: обновлены компоненты');
       n = files.length;
       _drop();

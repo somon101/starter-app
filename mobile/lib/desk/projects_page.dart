@@ -494,12 +494,44 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
   }
 
   Future<void> _update(BuildContext c, GhRepo r, List<String>? groups) async {
-    final (n, e) = await g.update(r.id, r.branch, groups);
+    // сначала проверяем, не правили ли файлы в самом проекте: такие молча не затираем
+    final (edited, e0) = await g.editedInProject(r.id, r.branch, groups);
+    if (!c.mounted) return;
+    if (e0 != null) return toast(c, 'Не получилось: $e0');
+    var skip = <String>{};
+    if (edited.isNotEmpty) {
+      final pick = await deskDialog<String>(c, (dc, set) {
+        final p = dp(dc);
+        return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+          dlgTitle(dc, 'Файлы правили в проекте'),
+          dlgNote(dc, 'Этих файлов в проекте «${r.name}» нет ни в одной версии Студии: их меняли в самом проекте. «Обновить» заменит их файлами из Студии, и правки пропадут (останутся только в истории коммитов на GitHub).'),
+          Container(
+            constraints: const BoxConstraints(maxHeight: 180),
+            margin: const EdgeInsets.only(bottom: 16),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: p.bg, borderRadius: BorderRadius.circular(12), border: Border.all(color: p.line)),
+            child: SingleChildScrollView(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                for (final f in edited) Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text(f, style: TextStyle(fontSize: 13, color: p.ink, fontFamily: 'Consolas'))),
+              ]),
+            ),
+          ),
+          Wrap(alignment: WrapAlignment.end, spacing: 8, runSpacing: 8, children: [
+            DPill('Отмена', onTap: () => Navigator.pop(dc)),
+            DPill('Заменить и их', onTap: () => Navigator.pop(dc, 'all')),
+            DPill('Обновить, кроме них', acc: true, onTap: () => Navigator.pop(dc, 'rest')),
+          ]),
+        ]);
+      });
+      if (pick == null || !c.mounted) return;
+      if (pick == 'rest') skip = edited.toSet();
+    }
+    final (n, e) = await g.update(r.id, r.branch, groups, skip: skip);
     if (!c.mounted) return;
     if (e != null) return toast(c, 'Не получилось: $e');
     await reload();
     openSheet(r.id);
-    if (c.mounted) toast(c, n > 0 ? 'Обновлено файлов: $n' : 'Всё уже свежее');
+    if (c.mounted) toast(c, n > 0 ? 'Обновлено файлов: $n${skip.isEmpty ? '' : ', изменённые в проекте не тронуты'}' : (skip.isEmpty ? 'Всё уже свежее' : 'Ничего не обновлено: изменённые в проекте не тронуты'));
   }
 
   Future<void> _addRule(BuildContext c, GhRepo r, String v) async {
