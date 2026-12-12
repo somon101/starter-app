@@ -4,6 +4,16 @@ on:
   workflow_dispatch:
   push:
     paths: ['studio/**', 'mobile/**', 'library/**', 'previews/**', 'tokens/**', 'tools/**', 'AGENTS.md', '.github/workflows/studio-desktop.yml']
+  # сборка для публичных ссылок: Auto merge влил ветку в main (запускает её сам) или собрались Flutter-превью в main
+  workflow_run:
+    workflows: ['Flutter preview']
+    branches: [main]
+    types: [completed]
+
+# в main собирается только последнее состояние: старая сборка отменяется
+concurrency:
+  group: studio-desktop-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
@@ -33,6 +43,8 @@ jobs:
           path: studio/dist/*.exe
       # Публичная ссылка без входа в GitHub: релиз studio-latest, файлы с постоянными именами
       - name: Publish release
+        # по публичным ссылкам — только сборка из основной ветки; ветки агентов только проверяются
+        if: github.ref_name == github.event.repository.default_branch
         shell: bash
         working-directory: studio/dist
         env:
@@ -67,6 +79,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: Studio-android, path: Studio.apk }
       - name: Publish release
+        # по публичным ссылкам — только сборка из основной ветки; ветки агентов только проверяются
+        if: github.ref_name == github.event.repository.default_branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -96,6 +110,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: Studio-flutter-windows, path: Studio-Flutter-Windows.zip }
       - name: Publish release
+        # по публичным ссылкам — только сборка из основной ветки; ветки агентов только проверяются
+        if: github.ref_name == github.event.repository.default_branch
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
