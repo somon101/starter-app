@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Компонент «Дерево файлов»</title>
+<meta name="claude:search" content="Компонент Студии «Дерево файлов»: папки и файлы с линиями вложенности, открытая папка закрашена, число файлов в овальной рамке, точки происхождения файла (из Студии, правили в проекте, создал агент), поиск, пустое состояние. Варианты, тёмная и светлая тема, ширина 300, 390 и 520.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* токены Студии (library/_tokens) */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --track: #2C3150;
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --track: #E4E7F5;
+}
+:root {
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+/* новый токен: правка в проекте */
+:root,[data-theme="dark"]{--edit:#FF9A5F}
+[data-theme="light"]{--edit:#E0702A}
+
+/* ===== компонент: library/file-tree/web/file-tree.css ===== */
+.ftr{font-family:var(--font-family);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);display:grid;grid-template-rows:auto 1fr auto;min-height:0;overflow:hidden}
+.ftr__search{padding:var(--space-sm) var(--space-sm) 0}
+.ftr__search label{display:flex;align-items:center;gap:var(--space-sm);height:36px;padding:0 var(--space-md);border-radius:12px;background:var(--card2);border:1px solid var(--line);color:var(--mut)}
+.ftr__search input{flex:1;min-width:0;border:0;background:none;outline:none;font:var(--font-small) var(--font-family);color:var(--ink)}
+.ftr svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ftr__list{overflow:auto;padding:var(--space-sm) 6px}
+.ftr__row{position:relative;display:flex;align-items:flex-start;gap:9px;width:100%;min-height:34px;padding:8px 8px 8px var(--x);border:0;background:none;text-align:left;font:500 14px/18px var(--font-family);color:var(--ink);cursor:pointer}
+.ftr__row::before{content:"";position:absolute;top:1px;bottom:1px;right:0;left:calc(var(--x) - 5px);border-radius:12px;pointer-events:none;transition:background var(--motion-fast)}
+.ftr__row:hover::before{background:var(--card2)}
+.ftr__row.is-on::before{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
+.ftr__row.is-on{font-weight:600}
+.ftr__row>*{position:relative}
+.ftr__row:focus-visible{outline:none}.ftr__row:focus-visible::before{box-shadow:inset 0 0 0 2px var(--mut)}
+.ftr__v,.ftr__e{position:absolute!important;top:0;width:0;border-left:1.5px solid var(--off)}
+.ftr__v{bottom:0}
+.ftr__e{height:17px;width:9px;border-bottom:1.5px solid var(--off);border-bottom-left-radius:7px}
+.ftr__ic{width:17px;height:17px;color:var(--mut);margin-top:.5px}
+.ftr__ic--open path{fill:var(--mut)}
+.ftr__row.is-on .ftr__ic{color:var(--ink)}.ftr__row.is-on .ftr__ic--open path{fill:var(--ink)}
+.ftr__nm{flex:1;min-width:0;overflow-wrap:anywhere}
+.ftr__nm small{display:block;font-size:12px;font-weight:400;color:var(--mut)}
+.ftr__nm mark{background:color-mix(in srgb,var(--run) 30%,transparent);color:inherit;border-radius:3px}
+.ftr__n{flex:none;min-width:26px;height:21px;padding:0 8px;border-radius:var(--radius-pill);border:1px solid var(--line);font:600 12px/19px var(--font-family);text-align:center;color:var(--mut)}
+.ftr__row.is-on .ftr__n{color:var(--ink);border-color:var(--mut)}
+.ftr__dot{flex:none;width:7px;height:7px;border-radius:50%;margin-top:6px}
+.ftr__dot--studio{background:var(--info)}.ftr__dot--edit{background:var(--edit)}.ftr__dot--agent{background:var(--plan)}
+.ftr__empty{padding:28px 16px;text-align:center;font:var(--font-small) var(--font-family);color:var(--mut)}
+.ftr__empty b{display:block;font-size:var(--font-body);color:var(--ink);margin-bottom:4px}
+.ftr__legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:var(--space-sm) var(--space-md);border-top:1px solid var(--line);font:12px var(--font-family);color:var(--mut)}
+.ftr__legend span{display:inline-flex;align-items:center;gap:6px}.ftr__legend .ftr__dot{margin:0}
+/* ===== конец компонента ===== */
+
+/* страница артефакта */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 var(--font-family);padding:clamp(14px,4vw,40px)}
+.wrap{max-width:1100px;margin:0 auto;display:grid;gap:20px}
+h1{margin:0;font-size:clamp(22px,3vw,28px);letter-spacing:-.02em}
+.lead{margin:6px 0 0;color:var(--mut);max-width:760px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;padding:3px;border-radius:12px;background:var(--card);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none;max-width:100%}
+.seg button{height:32px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--mut);font:600 13px var(--font-family);white-space:nowrap;flex:none;cursor:pointer}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+.lbl{font-size:12px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);overflow:hidden}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ch b{flex:1;font-size:15px}
+.stage{display:grid;justify-items:center;padding:20px;background:var(--bg);min-height:560px}
+.stage .ftr{width:min(var(--w,300px),100%);height:520px}
+.sec{padding:14px 16px;display:grid;gap:8px}
+.sec h3{margin:0;font-size:14px}
+.sec ul{margin:0;padding-left:18px;color:var(--mut);display:grid;gap:4px}
+pre{margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;font:12.5px/1.6 ui-monospace,Consolas,monospace;overflow:auto;color:var(--ink)}
+.k{color:var(--plan)}.s{color:var(--ok)}.c{color:var(--mut)}
+.out{font-size:13px;color:var(--mut)}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Компонент «Дерево файлов»</h1>
+    <p class="lead">Папки и файлы репозитория: линии вложенности, открытая папка закрашена, у папки число файлов в овальной рамке, у файла точка — откуда он. Нажатие на папку открывает и закрывает её, на файл — выбирает. Поиск и пустое состояние встроены. Используется во вкладке «Файлы» экрана проекта; подойдёт для любого списка с вложенностью.</p>
+  </div>
+
+  <div class="bar">
+    <span class="lbl">Вариант</span>
+    <div class="seg" id="vs"></div>
+    <span class="lbl">Тема</span>
+    <div class="seg" id="th"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
+    <span class="lbl">Ширина</span>
+    <div class="seg" id="ws"><button class="on" data-v="300px">300</button><button data-v="390px">390</button><button data-v="520px">520</button></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="ch"><b>Превью</b><span class="out" id="out">Выбрано: timer_screen.dart</span></div>
+      <div class="stage" id="stage"><div id="tree"></div></div>
+    </div>
+    <div class="card">
+      <div class="sec">
+        <h3>Правила</h3>
+        <ul>
+          <li>Имя не обрезается: длинное переносится на следующую строку</li>
+          <li>Подсветка выбранного и наведения начинается от значка и не заходит на линии и край</li>
+          <li>Сначала папки, потом файлы; у папки число файлов внутри, у файла — нет</li>
+          <li>Точка у файла только когда есть что сказать: из Студии, правили в проекте, создал агент; подсказка при наведении</li>
+          <li>Пусто: «0 файлов» и что сделать, не прочерк</li>
+          <li>Ничего не найдено: «Найдено 0» и подсказка</li>
+          <li>Клавиатура: стрелки вверх-вниз, вправо открыть, влево закрыть, Enter выбрать</li>
+        </ul>
+      </div>
+      <div class="sec">
+        <h3>Сайт</h3>
+<pre><span class="c">&lt;!-- tokens.css, затем --&gt;</span>
+&lt;link rel=<span class="s">"stylesheet"</span> href=<span class="s">"file-tree.css"</span>&gt;
+&lt;script src=<span class="s">"file-tree.js"</span>&gt;&lt;/script&gt;
+&lt;div id=<span class="s">"tree"</span>&gt;&lt;/div&gt;
+&lt;script&gt;
+FileTree(<span class="k">document</span>.getElementById(<span class="s">'tree'</span>), {
+  items: [{ name: <span class="s">'lib'</span>, children: [
+    { name: <span class="s">'main.dart'</span>, mark: <span class="s">'agent'</span> } ] }],
+  open: [<span class="s">'lib'</span>], search: <span class="k">true</span>, legend: <span class="k">true</span>,
+  onPick: path =&gt; console.log(path),
+});
+&lt;/script&gt;</pre>
+      </div>
+      <div class="sec">
+        <h3>Flutter</h3>
+<pre>FileTree(
+  items: [
+    FileNode(<span class="s">'lib'</span>, children: [
+      FileNode(<span class="s">'main.dart'</span>, mark: FileMark.agent),
+    ]),
+  ],
+  open: {<span class="s">'lib'</span>},
+  search: <span class="k">true</span>,
+  legend: <span class="k">true</span>,
+  onPick: (path) =&gt; open(path),
+)</pre>
+        <p class="out">Dart-версию напишу после одобрения, один в один с HTML. Новый цвет «правили в проекте» (оранжевый) добавлю в токены для обеих тем.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===== компонент: library/file-tree/web/file-tree.js ===== */
+function FileTree(root, o) {
+  const S = { open: new Set(o.open || []), sel: o.selected || null, q: '' };
+  const TIP = { studio: 'из Студии', edit: 'из Студии, правили в проекте', agent: 'создал агент' };
+  const I = {
+    dir: '<svg class="ftr__ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    open: '<svg class="ftr__ic ftr__ic--open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1H8.5a2 2 0 0 0-1.9 1.4L4 19.5A2 2 0 0 1 3 18z"/><path d="M6.6 11.4A2 2 0 0 1 8.5 10H21a1 1 0 0 1 1 1.3l-2.2 7.1a2 2 0 0 1-1.9 1.6H5a1 1 0 0 1-1-1.3z" style="opacity:.6"/></svg>',
+    file: '<svg class="ftr__ic" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>',
+    code: '<svg class="ftr__ic" viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>',
+    img: '<svg class="ftr__ic" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="M20 15l-5-5-9 9"/></svg>',
+  };
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const isDir = n => Array.isArray(n.children);
+  const sort = a => [...a].sort((x, y) => isDir(y) - isDir(x));
+  const count = n => isDir(n) ? n.children.reduce((s, c) => s + (isDir(c) ? count(c) : 1), 0) : 1;
+  (function link(list, p) { list.forEach(n => { n.path = p ? p + '/' + n.name : n.name; n.dir = p; if (isDir(n)) link(n.children, n.path); }); })(o.items || [], '');
+  const icon = n => isDir(n) ? (S.open.has(n.path) ? I.open : I.dir) : /\.(dart|js|ts|css|html|json|ya?ml)$/.test(n.name) ? I.code : /\.(png|jpe?g|svg|gif|webp)$/.test(n.name) ? I.img : I.file;
+  const hl = t => { const q = S.q; const i = q ? t.toLowerCase().indexOf(q) : -1; return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length)); };
+  function row(n, dep, anc, last, flat) {
+    const x = 8 + dep * 22;
+    let g = '';
+    anc.forEach((a, k) => { if (!a) g += '<i class="ftr__v" style="left:' + (16 + k * 22) + 'px"></i>'; });
+    if (dep > 0) { const lx = 16 + (dep - 1) * 22; if (!last) g += '<i class="ftr__v" style="left:' + lx + 'px"></i>'; g += '<i class="ftr__e" style="left:' + lx + 'px"></i>'; }
+    const mark = n.mark ? '<span class="ftr__dot ftr__dot--' + n.mark + '" title="' + TIP[n.mark] + '"></span>' : '';
+    const num = isDir(n) ? '<span class="ftr__n">' + count(n) + '</span>' : '';
+    return '<button class="ftr__row' + (S.sel === n.path ? ' is-on' : '') + '" style="--x:' + x + 'px" data-p="' + esc(n.path) + '"' + (isDir(n) ? ' aria-expanded="' + S.open.has(n.path) + '"' : '') + '>' + g + icon(n) +
+      '<span class="ftr__nm">' + hl(n.name) + (flat && n.dir ? '<small>' + esc(n.dir) + '/</small>' : '') + '</span>' + mark + num + '</button>';
+  }
+  function find(p, list = o.items) { for (const n of list) { if (n.path === p) return n; if (isDir(n)) { const r = find(p, n.children); if (r) return r; } } return null; }
+  function list() {
+    let h = '';
+    if (!(o.items || []).length) return '<div class="ftr__empty"><b>0 файлов</b>' + esc(o.emptyText || 'Здесь появятся файлы, когда агент сделает первый коммит.') + '</div>';
+    if (S.q) {
+      const all = []; (function walk(l) { l.forEach(n => { if (n.name.toLowerCase().includes(S.q)) all.push(n); if (isDir(n)) walk(n.children); }); })(o.items);
+      return all.map(n => row(n, 0, [], true, true)).join('') || '<div class="ftr__empty"><b>Найдено 0</b>Ищите по имени файла или папки.</div>';
+    }
+    (function walk(l, dep, anc) { const s = sort(l); s.forEach((n, j) => { const last = j === s.length - 1; h += row(n, dep, anc, last); if (isDir(n) && S.open.has(n.path)) walk(n.children, dep + 1, dep > 0 ? [...anc, last] : []); }); })(o.items, 0, []);
+    return h;
+  }
+  const marks = new Set(); (function w(l) { (l || []).forEach(n => { if (n.mark) marks.add(n.mark); if (isDir(n)) w(n.children); }); })(o.items);
+  root.innerHTML = '<div class="ftr">' +
+    (o.search ? '<div class="ftr__search"><label><svg width="15" height="15" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input placeholder="' + esc(o.placeholder || 'Найти файл') + '" value="' + esc(o.query || '') + '"></label></div>' : '<div></div>') +
+    '<div class="ftr__list" role="tree"></div>' +
+    (o.legend && marks.size ? '<div class="ftr__legend">' + ['studio', 'edit', 'agent'].filter(m => marks.has(m)).map(m => '<span><i class="ftr__dot ftr__dot--' + m + '"></i>' + TIP[m] + '</span>').join('') + '</div>' : '<div></div>') + '</div>';
+  const box = root.querySelector('.ftr__list'), inp = root.querySelector('input');
+  const draw = () => { box.innerHTML = list(); };
+  if (inp) { S.q = inp.value.trim().toLowerCase(); inp.addEventListener('input', () => { S.q = inp.value.trim().toLowerCase(); draw(); }); }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.ftr__row'); if (!b) return;
+    const n = find(b.dataset.p);
+    if (isDir(n) && !S.q) { if (S.open.has(n.path) && S.sel === n.path) S.open.delete(n.path); else S.open.add(n.path); }
+    S.sel = n.path; draw(); box.querySelector('[data-p="' + CSS.escape(n.path) + '"]')?.focus();
+    o.onPick && o.onPick(n.path, n);
+  });
+  box.addEventListener('keydown', e => {
+    const rows = [...box.querySelectorAll('.ftr__row')], i = rows.indexOf(document.activeElement); if (i < 0) return;
+    const n = find(rows[i].dataset.p);
+    if (e.key === 'ArrowDown') rows[i + 1]?.focus();
+    else if (e.key === 'ArrowUp') rows[i - 1]?.focus();
+    else if (e.key === 'ArrowRight' && isDir(n) && !S.open.has(n.path)) { S.open.add(n.path); draw(); box.querySelector('[data-p="' + CSS.escape(n.path) + '"]').focus(); }
+    else if (e.key === 'ArrowLeft' && isDir(n) && S.open.has(n.path)) { S.open.delete(n.path); draw(); box.querySelector('[data-p="' + CSS.escape(n.path) + '"]').focus(); }
+    else return;
+    e.preventDefault();
+  });
+  draw();
+}
+/* ===== конец компонента ===== */
+
+const D = (name, children, o = {}) => ({ name, children, ...o }), F = (name, mark) => ({ name, mark });
+const PROJECT = () => [
+  D('.github', [D('workflows', [F('build.yml')])]),
+  D('android', [F('build.gradle'), D('app', [F('build.gradle')])]),
+  D('assets', [F('icon.png'), F('done.mp3')]),
+  D('lib', [
+    D('screens', [F('timer_screen.dart', 'agent'), F('stats_screen.dart', 'agent'), F('settings_screen.dart', 'agent')]),
+    D('ui', [F('tokens.dart', 'studio'), F('colors.dart', 'studio'), F('sizes.dart', 'studio'), F('buttons.dart', 'studio'), F('inputs.dart', 'edit'), F('switches.dart', 'studio'), F('very_long_component_name_for_checking_wrap.dart', 'studio')]),
+    D('widgets', [F('focus_ring.dart', 'agent'), F('streak_calendar.dart', 'agent')]),
+    F('main.dart'),
+  ]),
+  D('mockups', [D('stats', [F('index.html'), F('info.json')])]),
+  F('AGENTS.md', 'studio'), F('RULES.md'), F('README.md'), F('pubspec.yaml'),
+];
+const FOLDERS = () => [
+  D('General Knowledge', [D('Onboarding', [D('Subfolder 1', Array.from({ length: 5 }, (_, i) => F('note-' + (i + 1) + '.md'))), D('Subfolder 2', Array.from({ length: 10 }, (_, i) => F('doc-' + (i + 1) + '.md')))]), D('Integrations', []), D('Documents', [])]),
+  D('Onboarding Design', []), D('Team Interviews', []),
+];
+const V = {
+  'Проект': () => ({ items: PROJECT(), open: ['lib', 'lib/screens', 'lib/ui'], selected: 'lib/screens/timer_screen.dart', search: true, legend: true }),
+  'Папки': () => ({ items: FOLDERS(), open: ['General Knowledge', 'General Knowledge/Onboarding'], selected: 'General Knowledge' }),
+  'Поиск': () => ({ items: PROJECT(), search: true, legend: true, query: 'screen' }),
+  'Пусто': () => ({ items: [], search: true }),
+};
+let cur = 'Проект';
+function mount() { FileTree(document.getElementById('tree'), { ...V[cur](), onPick: p => document.getElementById('out').textContent = 'Выбрано: ' + p.split('/').pop() }); document.getElementById('out').textContent = cur === 'Проект' ? 'Выбрано: timer_screen.dart' : ''; }
+const vs = document.getElementById('vs');
+vs.innerHTML = Object.keys(V).map(k => '<button class="' + (k === cur ? 'on' : '') + '">' + k + '</button>').join('');
+vs.onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.textContent; [...vs.children].forEach(x => x.classList.toggle('on', x === b)); mount(); };
+document.getElementById('th').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.documentElement.dataset.theme = b.dataset.v; [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); };
+document.getElementById('ws').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.getElementById('stage').style.setProperty('--w', b.dataset.v); [...b.parentNode.children].forEach(x => x.classList.toggle('on', x === b)); };
+mount();
+</script>
+</body>
+</html>
