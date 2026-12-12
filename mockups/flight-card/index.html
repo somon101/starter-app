@@ -331,6 +331,36 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .tx__hint{margin-top:18px;font-size:13px;color:var(--mut);text-align:center}
 @media (max-width:420px){.tx__c,.tx__ib{width:30px;height:30px}.tx__pop{gap:3px;padding:5px}.tx__p{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.tx *{animation:none!important;transition:none!important}}
+
+/* ---- компонент: календарь платежей ---- */
+.cl{width:100%;max-width:440px;container-type:inline-size;font-family:Inter,system-ui,sans-serif;color:var(--ink);display:grid;gap:14px}
+.cl__hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px}
+.cl__hd b{font-size:18px;font-weight:600}
+.cl__hd span{font-size:13px;color:var(--mut);text-align:right}
+.cl__g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cl__w{height:28px;border-radius:999px;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.02em}
+.cl__w.now{color:var(--ink);background:color-mix(in srgb,var(--card2) 75%,var(--ink))}
+.cl__d{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:14px;background:var(--card2);color:var(--mut);font:500 14px/1 inherit;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:12%;gap:6%;cursor:default;transition:background .15s,box-shadow .15s}
+.cl__d.pay{cursor:pointer}
+.cl__d.pay:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.cl__d.now{color:var(--ink);font-weight:700}
+.cl__d.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.cl__d svg{width:42%;height:42%;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cl__d i{position:absolute;right:12%;top:12%;width:8%;height:8%;min-width:5px;min-height:5px;border-radius:50%;background:var(--s)}
+.cl__x{visibility:hidden}
+.cl__info{min-height:64px;border-radius:16px;background:var(--card2);border:1px solid var(--line);padding:12px 14px;display:flex;align-items:center;gap:12px}
+.cl__ic{width:38px;height:38px;flex:none;border-radius:11px;background:var(--card);display:grid;place-items:center}
+.cl__ic svg{width:20px;height:20px;fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cl__tx{flex:1;min-width:0}
+.cl__tx b{display:block;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.cl__tx>span{display:block;font-size:13px;color:var(--mut)}
+.cl__sum{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cl__st{display:inline-flex;align-items:center;gap:5px}
+.cl__st:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s)}
+.cl__lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;font-size:12.5px;color:var(--mut)}
+.cl__em{text-align:center;color:var(--mut);font-size:13.5px;flex:1}
+.cl__em b{display:block;color:var(--ink);font-size:16px}
+@container (max-width:340px){.cl__d{border-radius:10px;font-size:12px}.cl__w{font-size:10.5px;height:24px}.cl__g{gap:3px}}
 </style>
 </head>
 <body>
@@ -381,7 +411,12 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     <article class="card">
       <div class="ch"><div class="seg" id="tst"><button class="on" data-s="sel">Выделено</button><button data-s="done">Раскрашено</button></div></div>
       <div class="stage" id="twide" style="--h:520px"></div>
-      <div class="cf"><div class="t"><b>Выделение текста</b></div><span>Выделите любой кусок текста: над ним появится окошко с цветами и кнопкой «Копировать». Цвет закрашивает выделенное как маркер, перечёркнутый кружок убирает цвет.</span></div>
+      <div class="cf"><div class="t"><b>Выделение текста</b><span class="okm">одобрено</span></div><span>Выделите любой кусок текста: над ним появится окошко с цветами и кнопкой «Копировать». Цвет закрашивает выделенное как маркер, перечёркнутый кружок убирает цвет.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="cls"><button class="on" data-s="month">Месяц</button><button data-s="day">День</button><button data-s="empty">Пусто</button></div></div>
+      <div class="stage" id="clwide" style="--h:600px"></div>
+      <div class="cf"><div class="t"><b>Календарь платежей</b></div><span>Месяц плитками: в дни списаний значок подписки и точка состояния. Нажмите на день со значком: внизу покажется, что и сколько списывается.</span></div>
     </article>
   </div>
 </main>
@@ -691,6 +726,43 @@ function texts(root,mode){
 }
 let tc='sel';const tgo=()=>texts(document.getElementById('twide'),tc);tgo();
 document.getElementById('tst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tc=b.dataset.s;document.querySelectorAll('#tst button').forEach(x=>x.classList.toggle('on',x===b));tgo()});
+}
+</script>
+<script>
+{
+const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const SV={ai:L('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>'),
+ pen:L('<circle cx="12" cy="12" r="9"/><path d="M4.5 9c4 1 8 .2 12-3M6 18.5c2.5-5 6.5-8 12.5-8.5M10 3.3c2.5 4.5 3.5 10 2.5 17.5"/>'),
+ film:L('<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M8 4v16M16 4v16M4 9h4M4 15h4M16 9h4M16 15h4"/>'),
+ boat:L('<path d="M3 17h18l-2.5 3h-13zM12 4v13M12 4l6 11h-6M12 7l-5 8h5"/>'),
+ tv:L('<rect x="3" y="5" width="18" height="12" rx="2.5"/><path d="M8 21h8M12 17v4"/>'),
+ music:L('<circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6-.8 9 .6M8 12.6c2.5-.7 5-.5 7.5.6M8.6 15.5c2-.5 4-.3 6 .5"/>'),
+ cloud:L('<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/>')};
+const PAY={3:{k:'ai',n:'ИИ-помощник',c:'--ink',sum:'20 $'},12:{k:'pen',n:'Сервис для дизайна',c:'--pink',sum:'12 $'},15:{k:'film',n:'Кино онлайн',c:'--orange',sum:'15,49 $'},16:{k:'boat',n:'Генерация картинок',c:'--ink',sum:'10 $'},
+ 20:{k:'tv',n:'Телевидение',c:'--ink',sum:'9,99 $'},25:{k:'music',n:'Музыка',c:'--ok',sum:'10,99 $'},28:{k:'cloud',n:'Облачное хранилище',c:'--plan',sum:'2,99 $'}};
+const TODAY=12,START=1,DAYS=31; // декабрь 2026: 1-е — вторник
+const ST={ok:['--ok','оплачено'],bad:['--bad','оплата не прошла'],run:['--run','скоро списание']};
+const stOf=d=>d<TODAY?'ok':d===TODAY?'bad':'run';
+function cal(root,mode){
+ const pay=mode==='empty'?{}:PAY;let sel=mode==='day'?15:null;
+ const n=Object.keys(pay).length;
+ root.innerHTML=`<div class="cl"><div class="cl__hd"><b>Декабрь 2026</b><span>${n?`${n} платежей · 81,45 $`:'0 платежей'}</span></div>
+ <div class="cl__g">${['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'].map((w,i)=>`<div class="cl__w${i===5?' now':''}">${w}</div>`).join('')}
+ ${'<span class="cl__x"></span>'.repeat(START)}${Array.from({length:DAYS},(_,i)=>{const d=i+1,p=pay[d];
+  return `<button class="cl__d${p?' pay':''}${d===TODAY?' now':''}" data-d="${d}" ${p?`aria-label="${d}: ${p.n}" title="${p.n}"`:'tabindex="-1"'} style="${p?`--c:var(${p.c});--s:var(${ST[stOf(d)][0]})`:''}">${p?SV[p.k]+'<i></i>':''}${d}</button>`}).join('')}</div>
+ <div class="cl__info"></div>
+ <div class="cl__lg">${n?Object.values(ST).map(([v,t])=>`<span class="cl__st" style="--s:var(${v})">${t}</span>`).join(''):''}</div></div>`;
+ const info=root.querySelector('.cl__info');
+ const show=()=>{root.querySelectorAll('.cl__d').forEach(b=>b.classList.toggle('on',+b.dataset.d===sel));
+  if(!n){info.innerHTML='<div class="cl__em"><b>0 платежей</b>Добавьте подписку, и день списания появится в календаре</div>';return}
+  if(!sel){info.innerHTML=`<div class="cl__em"><b>Ближайшее списание — 15 декабря</b>Нажмите на день со значком, чтобы увидеть подробности</div>`;return}
+  const p=pay[sel],[v,t]=ST[stOf(sel)];
+  info.innerHTML=`<span class="cl__ic" style="--c:var(${p.c})">${SV[p.k]}</span><div class="cl__tx"><b>${p.n}</b><span>${sel} декабря · <span class="cl__st" style="--s:var(${v})">${t}</span></span></div><span class="cl__sum">${p.sum}</span>`};
+ root.querySelector('.cl__g').addEventListener('click',e=>{const b=e.target.closest('.cl__d.pay');if(!b)return;const d=+b.dataset.d;sel=sel===d?null:d;show()});
+ show();
+}
+let cc2='month';const cgo2=()=>cal(document.getElementById('clwide'),cc2);cgo2();
+document.getElementById('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc2=b.dataset.s;document.querySelectorAll('#cls button').forEach(x=>x.classList.toggle('on',x===b));cgo2()});
 }
 </script>
 </body>
