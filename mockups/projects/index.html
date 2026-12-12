@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Студия · Проекты из GitHub</title>
+<title>Студия · Проекты</title>
 <meta name="claude:search" content="Макет раздела «Проекты» Студии: проекты подтягиваются из GitHub после входа через GitHub. Можно создать проект, и он станет новым закрытым репозиторием, открыть его, переименовать, обновить компоненты или удалить с подтверждением. Тёмный интерфейс с карточками, вкладками «Из Студии» и «Все репозитории».">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0D0D0D;--panel:#141414;--card:#1A1A1A;--card2:#232323;--ink:#F2F2F2;--mut:#8C8C8C;--line:#ffffff12;--acc:#fff;--onacc:#000;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D;--info:#6FB0FF}
+:root{color-scheme:dark;--bg:#0D0D0D;--panel:#141414;--card:#1A1A1A;--card2:#232323;--ink:#F2F2F2;--mut:#8C8C8C;--line:#ffffff12;--acc:#fff;--onacc:#000;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D;--info:#6FB0FF;--plan:#B99DFF}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
@@ -15,7 +15,7 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid #ffffff99;outline-offset:2px}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.app{display:grid;grid-template-rows:64px minmax(0,1fr);min-height:100vh}
+.app{display:grid;grid-template-rows:64px minmax(0,1fr);min-height:calc(100vh - 46px)}
 .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:0 22px;border-bottom:1px solid var(--line)}
 .logo{font-weight:700;font-size:15px;display:flex;align-items:center;gap:9px}.logo i{width:22px;height:22px;border-radius:7px;background:#fff}
 .nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
@@ -24,7 +24,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .right{justify-self:end;position:relative}
 .accb{display:flex;align-items:center;gap:9px;height:38px;padding:0 10px 0 4px;border-radius:999px;border:1px solid var(--line);background:#171717;font-size:13px;font-weight:600}
 .av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#111;font-weight:700;font-size:12.5px;flex:none;background:#B99DFF}
-.panel{margin:10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:26px clamp(16px,3vw,34px) 40px;min-height:calc(100vh - 84px)}
+.panel{margin:8px 10px 10px;border-radius:22px;background:var(--panel);border:1px solid var(--line);padding:26px clamp(16px,3vw,34px) 40px;min-height:calc(100vh - 130px)}
 .wrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 .head{display:flex;align-items:center;gap:14px}
 .head h1{margin:0;font-size:26px;line-height:1.1}
@@ -138,6 +138,40 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .perm svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--ok)}
 .perm .no svg{color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 10px 30px #000a;max-width:calc(100% - 32px)}
+
+.vi{display:inline-grid;color:var(--mut)}.vi svg{width:14px;height:14px}.vi.pub{color:var(--info)}
+.pp{position:relative;overflow:hidden;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .15s}
+.pp:hover{border-color:#ffffff2a}
+.pp-dot{position:absolute;top:10px;right:10px;z-index:3;width:9px;height:9px;border-radius:50%;background:var(--run);box-shadow:0 0 0 3px var(--bg)}
+.pp-dot:hover::after{right:-4px}
+.pp-stage{height:150px;display:grid;place-items:end center;padding-top:18px;overflow:hidden;background:var(--bg);border-bottom:1px solid var(--line)}
+.pp-bd{display:flex;align-items:center;gap:8px;padding:12px 6px 12px 16px}
+.pp-w{flex:1;display:grid;gap:2px}
+.pp-name{font-size:15px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.pp-m{font-size:13px;color:var(--mut)}
+.pp-more{flex:none;width:36px;height:36px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--mut)}
+.pp-more:hover{background:#ffffff10;color:#fff}.pp-more svg{width:17px;height:17px}
+.pp-ph,.pp-br,.pp-tm{--fr:#ffffff33;--sh:#ffffff1f;background:var(--card);border:1px solid var(--fr);border-bottom:0}
+.pp-ph i,.pp-br i{display:block;height:8px;border-radius:4px;background:var(--sh)}
+.pp-ph{position:relative;width:96px;height:132px;padding:10px 8px 0;border-width:3px;border-bottom:0;border-radius:16px 16px 0 0;display:grid;gap:6px;align-content:start}
+.pp-h{width:55%;height:9px!important;background:#ffffff4d!important}
+.pp-a{background:var(--pc)!important}.pp-ph .pp-a{height:22px!important;border-radius:7px!important}
+.pp-nav{position:absolute;left:8px;right:8px;bottom:8px;height:14px;border-radius:7px;background:var(--sh);display:flex;justify-content:space-around;align-items:center}
+.pp-nav b{width:5px;height:5px;border-radius:50%;background:var(--mut)}.pp-nav b:first-child{background:var(--pc)}
+.pp-br{width:200px;height:128px;border-radius:12px 12px 0 0;overflow:hidden}
+.pp-tb{display:flex;gap:4px;padding:7px 9px;border-bottom:1px solid var(--fr)}.pp-tb b{width:7px;height:7px;border-radius:50%;background:var(--mut)}
+.pp-in{padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pp-in .pp-h{grid-column:1/-1;height:10px!important}.pp-in .pp-t{height:36px!important;border-radius:7px!important}
+.pp-tm{width:210px;height:124px;padding:12px;border-radius:12px 12px 0 0;font:11px/1.7 ui-monospace,monospace;color:var(--mut);overflow:hidden;white-space:nowrap}
+.pp-tm span{color:var(--pc)}
+.demo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:1240px;margin:10px auto 0;padding:0 14px;font-size:12px;color:var(--mut)}
+.demo button{height:26px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:12px;font-weight:600}
+.demo button.on{background:#fff;color:#000}
+.pick{display:grid;gap:6px;max-height:210px;overflow:auto}
+.pick label{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);cursor:pointer}
+.pick label:has(input:checked){border-color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.pick input{position:absolute;opacity:0}
+.pick b{flex:1;font-size:14px;overflow-wrap:anywhere}.pick span{color:var(--mut);font-size:12.5px;white-space:nowrap}
 @media(max-width:820px){
   .top{grid-template-columns:auto minmax(0,1fr) auto;padding:0 14px}
   .logo span{display:none}
@@ -158,6 +192,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 </style>
 </head>
 <body>
+<div class="demo" id="demo">Только для показа:<button data-demo="list">Есть проекты</button><button data-demo="empty">Пусто</button><button data-demo="off">GitHub не подключён</button></div>
 <div class="app">
   <header class="top">
     <div class="logo"><i></i><span>Студия</span></div>
@@ -190,75 +225,52 @@ const cname = (id) => (COMPS.find((c) => c[0] === id) || [id, id])[1];
 const PLAT = ['Flutter', 'Сайт', 'Flutter + сайт', 'Python backend'];
 
 let repos = [
-  {id:'iskra', name:'Искра', studio:true, priv:true, plat:'Flutter', when:'2 часа назад', uses:['button','field','toggle','bottom-nav'], old:['toggle'], rules:['Шрифт крупнее на 2 пункта', 'Только тёмная тема'],
+  {id:'iskra', col:'plan', name:'Искра', studio:true, priv:true, plat:'Flutter', when:'2 часа назад', uses:['button','field','toggle','bottom-nav'], old:['toggle'], rules:['Шрифт крупнее на 2 пункта', 'Только тёмная тема'],
    commits:[['Экран профиля', '2 часа назад'], ['Компоненты из Студии', 'вчера']]},
-  {id:'lavka-site', name:'Лавка', studio:true, priv:false, plat:'Сайт', when:'вчера', uses:['button','chip','list','menu','toast'], old:[], rules:['Цены всегда с пробелом: 1 200 ₽'],
+  {id:'lavka-site', col:'info', name:'Лавка', studio:true, priv:false, plat:'Сайт', when:'вчера', uses:['button','chip','list','menu','toast'], old:[], rules:['Цены всегда с пробелом: 1 200 ₽'],
    commits:[['Каталог товаров', 'вчера'], ['Первый коммит', '3 дня назад']]},
-  {id:'zadachi', name:'Задачи', studio:true, priv:true, plat:'Flutter + сайт', when:'5 дней назад', uses:['screen-tasks','list','chip','app-shell'], old:['chip','app-shell'], rules:[],
+  {id:'zadachi', col:'ok', name:'Задачи', studio:true, priv:true, plat:'Flutter + сайт', when:'5 дней назад', uses:['screen-tasks','list','chip','app-shell'], old:['chip','app-shell'], rules:[],
    commits:[['Список задач', '5 дней назад']]},
   {id:'starter-app', name:'starter-app', studio:false, self:true, priv:false, plat:'', when:'сегодня', uses:[], old:[], rules:[], commits:[]},
   {id:'telegram-bot', name:'telegram-bot', studio:false, priv:true, plat:'', when:'2 месяца назад', uses:[], old:[], rules:[], commits:[]},
   {id:'portfolio', name:'portfolio', studio:false, priv:false, plat:'', when:'полгода назад', uses:[], old:[], rules:[], commits:[]},
   {id:'notes-2025', name:'notes-2025', studio:false, priv:true, plat:'', when:'год назад', uses:[], old:[], rules:[], commits:[]},
 ];
-const S = {auth:'in', tab:'studio', q:'', open:null, sync:'2 мин назад'};
+const S = {demo:'list', q:'', open:null, nmode:'new'};
 
 const NAV = [['chat','Чат','chat'],['lib','Компоненты','lib'],['mock','Макеты','mock'],['proj','Проекты','folder'],['rules','Правила','shield']];
 $('nav').innerHTML = NAV.map(([id, t, i]) => `<button class="nv${id === 'proj' ? ' on' : ''}" title="${t}">${ic(i)}<span>${t}</span></button>`).join('');
 
+const STAGE = {
+  phone:'<div class="pp-ph"><i class="pp-h"></i><i class="pp-a"></i><i></i><i style="width:80%"></i><div class="pp-nav"><b></b><b></b><b></b></div></div>',
+  web:'<div class="pp-br"><div class="pp-tb"><b></b><b></b><b></b></div><div class="pp-in"><i class="pp-h"></i><i class="pp-t pp-a"></i><i class="pp-t"></i><i class="pp-t"></i></div></div>',
+  server:'<div class="pp-tm"><div><span>$</span> python app.py</div><div>Сервер запущен :8000</div><div><span>GET</span> /api/list 200</div><div><span>POST</span> /api/add 201</div></div>'
+};
+const KIND = {'Flutter':'phone','Сайт':'web','Flutter + сайт':'phone','Python backend':'server'};
 function card(r) {
-  const vis = r.priv ? `<span class="vis">${ic('lock')}Закрытый</span>` : `<span class="vis pub">${ic('globe')}Открытый</span>`;
-  if (!r.studio) return `<div class="card" data-open="${r.id}">
-    <div class="t"><h3>${esc(r.name)}</h3>${vis}<button class="mb" data-menu="${r.id}" aria-label="Ещё">${ic('more')}</button></div>
-    <div class="path">github.com/${USER}/${esc(r.id)}</div>
-    <div class="meta"><span>${ic('clock')}${esc(r.when)}</span></div>
-    ${r.self ? '<div class="muted">Это сама Студия: библиотека компонентов</div>' : `<button class="connect" data-connect="${r.id}">${ic('link')}Подключить к Студии</button>`}
-  </div>`;
-  return `<div class="card" data-open="${r.id}">
-    ${r.old.length ? `<span class="corner" data-tip="Есть обновления компонентов: ${r.old.length}"></span>` : ''}
-    <div class="t"><h3>${esc(r.name)}</h3>${vis}<button class="mb" data-menu="${r.id}" aria-label="Ещё">${ic('more')}</button></div>
-    <div class="path">github.com/${USER}/${esc(r.id)}</div>
-    <div class="meta"><span>${ic('box')}${esc(r.plat)}</span><span>${ic('clock')}${esc(r.when)}</span></div>
-    <div class="chips">${r.uses.map((u) => `<span class="${r.old.includes(u) ? 'old' : ''}">${esc(cname(u))}</span>`).join('')}</div>
-  </div>`;
+  const vis = r.priv ? `<span class="vi" data-tip="Закрытый">${ic('lock')}</span>` : `<span class="vi pub" data-tip="Открытый">${ic('globe')}</span>`;
+  return `<div class="pp" style="--pc:var(--${r.col})" data-open="${r.id}">
+    ${r.old.length ? `<span class="pp-dot" data-tip="Есть обновления компонентов: ${r.old.length}"></span>` : ''}
+    <div class="pp-stage">${STAGE[KIND[r.plat]]}</div>
+    <div class="pp-bd"><div class="pp-w"><b class="pp-name">${esc(r.name)}</b><span class="pp-m">${esc(r.plat)} · ${esc(r.when)}</span></div>${vis}<button class="pp-more" data-menu="${r.id}" aria-label="Ещё">${ic('more')}</button></div></div>`;
 }
 
 function render() {
-  if (S.auth !== 'in') { $('page').innerHTML = loginPage(); return; }
-  const list = repos.filter((r) => (S.tab === 'all' || r.studio) && (r.name + r.id).toLowerCase().includes(S.q.toLowerCase()));
-  const nS = repos.filter((r) => r.studio).length;
-  $('page').innerHTML = `
-    <div><div class="head"><h1>Проекты</h1><span class="sp"></span><button class="add" data-act="new">${ic('plus')}Проект</button></div>
-      <p class="lead">Проекты живут в твоём GitHub. Студия видит их сама, новый проект — это новый репозиторий.</p></div>
-    <div class="gh"><span class="av">S</span><span><b>${USER}</b> <span class="m">· GitHub подключён</span></span><span class="dotok"></span><span class="m">Синхронизировано ${esc(S.sync)}</span><span class="sp"></span>
-      <button class="icb" data-act="sync" id="syncb" data-tip="Обновить сейчас" aria-label="Обновить">${ic('sync')}</button>
-      <button class="icb" data-act="logout" data-tip="Выйти из GitHub" aria-label="Выйти">${ic('out')}</button></div>
-    <div class="bar"><div class="seg"><button class="${S.tab === 'studio' ? 'on' : ''}" data-tab="studio">Из Студии<em>${nS}</em></button><button class="${S.tab === 'all' ? 'on' : ''}" data-tab="all">Все репозитории<em>${repos.length}</em></button></div>
-      <label class="srch">${ic('search')}<input id="q" value="${esc(S.q)}" placeholder="Найти проект" aria-label="Найти проект"></label></div>
-    ${list.length ? `<div class="grid">${list.map(card).join('')}</div>`
+  document.querySelectorAll('[data-demo]').forEach((b) => b.classList.toggle('on', b.dataset.demo === S.demo));
+  const mine = repos.filter((r) => r.studio);
+  const list = mine.filter((r) => (r.name + r.id).toLowerCase().includes(S.q.toLowerCase()));
+  const head = `<div class="head"><h1>Проекты</h1><span class="sp"></span>${S.demo === 'off' ? '' : `<button class="add" data-act="new">${ic('plus')}Проект</button>`}</div>`;
+  if (S.demo === 'off') {
+    $('page').innerHTML = `${head}<div class="empty"><b>0</b>GitHub не подключён. Подключи его в «Настройках», и проекты появятся здесь сами.<button class="btn acc" data-act="settings" style="margin-top:10px">Открыть настройки</button></div>`;
+    return;
+  }
+  const items = S.demo === 'empty' ? [] : list;
+  $('page').innerHTML = `${head}
+    ${S.demo !== 'empty' ? `<label class="srch">${ic('search')}<input id="q" value="${esc(S.q)}" placeholder="Найти проект" aria-label="Найти проект"></label>` : ''}
+    ${items.length ? `<div class="grid">${items.map(card).join('')}</div>`
       : S.q ? `<div class="empty"><b>0</b>Ничего не найдено. Измени запрос.</div>`
-      : `<div class="empty"><b>0</b>Проектов из Студии пока нет. Нажми «+ Проект» вверху справа или подключи готовый репозиторий во вкладке «Все репозитории».</div>`}`;
-  const q = $('q'); q.oninput = () => { S.q = q.value; const p = q.selectionStart; render(); const n = $('q'); n.focus(); n.setSelectionRange(p, p); };
-}
-
-function loginPage() {
-  if (S.auth === 'code') return `<div class="login"><div class="big">${ic('gh')}</div><h1>Подтверди вход на GitHub</h1>
-    <p>Мы открыли github.com/login/device в браузере. Введи там этот код:</p>
-    <div class="code">7F3K-QX2M</div>
-    <button class="btn" data-act="copycode">Скопировать код</button>
-    <div class="steps"><div class="now"><i></i>Жду подтверждения на GitHub…</div></div>
-    <button class="btn acc" data-act="approve">Я подтвердил</button>
-    <p class="muted">В программе этой кнопки не будет: Студия сама заметит подтверждение. Здесь она для показа.</p>
-    <button class="btn" data-act="cancel">Отмена</button></div>`;
-  return `<div class="login"><div class="big">${ic('gh')}</div><h1>Подключи GitHub</h1>
-    <p>Студия будет видеть твои репозитории сама. Ключи создавать и копировать не нужно.</p>
-    <button class="btn acc" data-act="login" style="height:46px;padding:0 22px;display:inline-flex;align-items:center;gap:8px">${ic('gh').replace('<svg', '<svg style="width:18px;height:18px"')}Войти через GitHub</button>
-    <div class="perm box" style="padding:14px">
-      <div>${ic('check')}Читать твои репозитории, включая закрытые</div>
-      <div>${ic('check')}Создавать репозитории и менять файлы</div>
-      <div>${ic('check')}Переименовывать, делать закрытым или открытым</div>
-      <div>${ic('check')}Удалять, только после ввода названия</div></div>
-    <p class="muted">Выйти можно в любой момент, доступ отзывается в настройках GitHub.</p></div>`;
+      : `<div class="empty"><b>0</b>Проектов пока нет. Нажми «+ Проект» вверху справа: создашь новый или подключишь готовый репозиторий.</div>`}`;
+  const q = $('q'); if (q) q.oninput = () => { S.q = q.value; const p = q.selectionStart; render(); const n = $('q'); n.focus(); n.setSelectionRange(p, p); };
 }
 
 /* ---------- шторка проекта ---------- */
@@ -296,17 +308,25 @@ function close() { const d = $('over').querySelector('.dl'); if (d) d.remove(); 
 function closeAll() { $('over').innerHTML = ''; S.open = null; }
 
 function newDlg() {
+  const ex = S.nmode === 'old';
+  const free = repos.filter((r) => !r.studio && !r.self);
+  const common = `<div class="lbl">Платформа</div><div class="opts">${PLAT.map((p, i) => `<label><input type="radio" name="pl" value="${p}"${i ? '' : ' checked'}>${p}</label>`).join('')}</div>
+    <div class="lbl">Что взять из Студии</div><div class="opts">${COMPS.map(([id, t], i) => `<label><input type="checkbox" name="cp" value="${id}"${i < 3 ? ' checked' : ''}>${t}</label>`).join('')}</div>`;
   layer(`<form class="dlg" id="nf"><h2>Новый проект</h2>
-    <div class="lbl">Название</div><input class="inp" id="nn" placeholder="Например, Искра" required autocomplete="off">
-    <div class="hint" id="slug">Репозиторий: <b>github.com/${USER}/…</b></div>
-    <div class="lbl">Платформа</div><div class="opts">${PLAT.map((p, i) => `<label><input type="radio" name="pl" value="${p}"${i ? '' : ' checked'}>${p}</label>`).join('')}</div>
-    <div class="lbl">Что взять из Студии</div><div class="opts">${COMPS.map(([id, t], i) => `<label><input type="checkbox" name="cp" value="${id}"${i < 3 ? ' checked' : ''}>${t}</label>`).join('')}</div>
-    <div class="lbl">Кто видит</div>
-    <div class="vrow"><label><input type="radio" name="vis" value="priv" checked><b>${ic('lock')}Закрытый</b><span>Только ты. Можно открыть позже.</span></label>
-      <label><input type="radio" name="vis" value="pub"><b>${ic('globe')}Открытый</b><span>Код виден всем в интернете.</span></label></div>
-    <p class="hint">В репозиторий сразу лягут токены, выбранные компоненты, AGENTS.md и RULES.md.</p>
-    <div class="row-end"><button type="button" class="btn" data-act="close">Отмена</button><button class="btn acc" id="nok" disabled>Создать</button></div></form>`);
-  const n = $('nn'); n.focus();
+    <div class="seg" style="width:100%"><button type="button" class="${ex ? '' : 'on'}" data-nmode="new">Новый репозиторий</button><button type="button" class="${ex ? 'on' : ''}" data-nmode="old">Уже есть на GitHub</button></div>
+    ${ex ? `<div class="lbl">Какой репозиторий подключить</div>
+      <div class="pick">${free.length ? free.map((r, i) => `<label><input type="radio" name="ex" value="${r.id}"${i ? '' : ' checked'}><b>${esc(r.name)}</b><span>${r.priv ? 'закрытый' : 'открытый'} · ${esc(r.when)}</span></label>`).join('') : '<div class="hint">Подключать нечего: все твои репозитории уже проекты Студии. Репозиториев: 0.</div>'}</div>
+      ${common}
+      <p class="hint">Студия добавит в репозиторий studio.json, AGENTS.md и RULES.md. Твои файлы не меняются.</p>`
+    : `<div class="lbl">Название</div><input class="inp" id="nn" placeholder="Например, Искра" required autocomplete="off">
+      <div class="hint" id="slug">Репозиторий: <b>github.com/${USER}/…</b></div>
+      ${common}
+      <div class="lbl">Кто видит</div>
+      <div class="vrow"><label><input type="radio" name="vis" value="priv" checked><b>${ic('lock')}Закрытый</b><span>Только ты. Можно открыть позже.</span></label>
+        <label><input type="radio" name="vis" value="pub"><b>${ic('globe')}Открытый</b><span>Код виден всем в интернете.</span></label></div>
+      <p class="hint">В репозиторий сразу лягут токены, выбранные компоненты, AGENTS.md и RULES.md.</p>`}
+    <div class="row-end"><button type="button" class="btn" data-act="close">Отмена</button><button class="btn acc" id="nok" ${ex && !free.length ? 'disabled' : ex ? '' : 'disabled'}>${ex ? 'Подключить' : 'Создать'}</button></div></form>`);
+  const n = $('nn'); if (!n) return; n.focus();
   n.oninput = () => { const s = slugify(n.value); $('slug').innerHTML = `Репозиторий: <b>github.com/${USER}/${esc(s || '…')}</b>${repos.some((r) => r.id === s) ? ' <span style="color:var(--bad)">· такой уже есть</span>' : ''}`; $('nok').disabled = !s || repos.some((r) => r.id === s); };
 }
 const TR = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
@@ -318,7 +338,7 @@ function creating(r) {
   const draw = () => layer(`<div class="dlg"><h2>Создаю «${esc(r.name)}»</h2><div class="hint">github.com/${USER}/${esc(r.id)} · ${r.priv ? 'закрытый' : 'открытый'}</div>
     <div class="steps">${st.map((t, i) => `<div class="${i < k ? 'done' : i === k ? 'now' : ''}"><i>${i < k ? ic('check') : ''}</i>${t}</div>`).join('')}</div></div>`);
   draw();
-  const t = setInterval(() => { k++; if (k < st.length) draw(); else { clearInterval(t); repos.unshift(r); S.tab = 'studio'; closeAll(); render(); toast(`Проект «${r.name}» создан`); } }, 650);
+  const t = setInterval(() => { k++; if (k < st.length) draw(); else { clearInterval(t); repos.unshift(r); closeAll(); render(); toast(`Проект «${r.name}» создан`); } }, 650);
 }
 
 function menu(id, x, y) {
@@ -366,7 +386,8 @@ document.addEventListener('click', (e) => {
   const d = t.dataset;
   if (d.menu) { e.stopPropagation(); const b = t.getBoundingClientRect(); menu(d.menu, b.right, b.bottom); return; }
   if (d.bg && e.target === t) { close(); return; }
-  if (d.tab) { S.tab = d.tab; render(); return; }
+  if (d.demo) { S.demo = d.demo; closeAll(); render(); return; }
+  if (d.nmode) { S.nmode = d.nmode; newDlg(); return; }
   if (d.connect) { e.stopPropagation(); unpop(); const r = repos.find((q) => q.id === d.connect); r.studio = true; r.plat = 'Flutter'; r.uses = []; r.old = []; r.commits = [['Подключён к Студии', 'только что']]; render(); reopen(); toast(`«${r.name}» подключён к Студии`); return; }
   if (d.ren) { unpop(); renDlg(repos.find((q) => q.id === d.ren)); return; }
   if (d.vis2) { unpop(); const r = repos.find((q) => q.id === d.vis2); visDlg(r, r.priv); return; }
@@ -376,15 +397,10 @@ document.addEventListener('click', (e) => {
   if (d.upd) { const r = repos.find((q) => q.id === S.open); r.old = r.old.filter((x) => x !== d.upd); r.when = 'только что'; r.commits.unshift([`Обновлён компонент: ${cname(d.upd)}`, 'только что']); render(); openSheet(r.id); toast(`${cname(d.upd)}: обновлено`); return; }
   if (d.open && !e.target.closest('.mb,.connect')) { openSheet(d.open); return; }
   switch (d.act) {
-    case 'new': newDlg(); break;
+    case 'new': S.nmode = 'new'; newDlg(); break;
+    case 'settings': toast('Откроется раздел «Настройки»: там вход в GitHub'); break;
     case 'close': close(); break;
     case 'gh': unpop(); toast('Откроется страница репозитория на GitHub'); break;
-    case 'sync': t.classList.add('spin'); setTimeout(() => { S.sync = 'только что'; render(); toast('Список обновлён'); }, 900); break;
-    case 'logout': S.auth = 'out'; render(); break;
-    case 'login': S.auth = 'code'; render(); break;
-    case 'cancel': S.auth = 'out'; render(); break;
-    case 'approve': S.auth = 'in'; S.sync = 'только что'; render(); toast('GitHub подключён'); break;
-    case 'copycode': try { navigator.clipboard.writeText('7F3K-QX2M').catch(() => {}); } catch {} toast('Код скопирован'); break;
     case 'updall': { const r = repos.find((q) => q.id === S.open); const n = r.old.length; r.old = []; r.when = 'только что'; r.commits.unshift([`Обновлены компоненты: ${n}`, 'только что']); render(); openSheet(r.id); toast('Все компоненты обновлены'); break; }
     case 'addcomp': toast('Откроется выбор компонентов из Студии'); break;
   }
@@ -393,10 +409,16 @@ document.addEventListener('click', (e) => {
 document.addEventListener('submit', (e) => {
   e.preventDefault();
   const f = e.target;
+  if (f.id === 'nf' && S.nmode === 'old') {
+    const ex = f.querySelector('[name=ex]:checked'); if (!ex) return;
+    const r = repos.find((q) => q.id === ex.value);
+    Object.assign(r, {studio:true, col:'ok', plat:f.querySelector('[name=pl]:checked').value, uses:[...f.querySelectorAll('[name=cp]:checked')].map((x) => x.value), old:[], rules:[], commits:[['Подключён к Студии', 'только что']], when:'только что'});
+    closeAll(); render(); toast(`«${r.name}» подключён к Студии`); return;
+  }
   if (f.id === 'nf') {
     const name = $('nn').value.trim(), id = slugify(name);
     if (!id || repos.some((r) => r.id === id)) return;
-    creating({id, name, studio:true, priv:f.vis.value === 'priv', plat:f.querySelector('[name=pl]:checked').value, when:'только что',
+    creating({id, name, col:['plan','info','ok','run'][repos.length % 4], studio:true, priv:f.vis.value === 'priv', plat:f.querySelector('[name=pl]:checked').value, when:'только что',
       uses:[...f.querySelectorAll('[name=cp]:checked')].map((x) => x.value), old:[], rules:[], commits:[['Проект создан в Студии', 'только что']]});
   } else if (f.dataset.renf) {
     const r = repos.find((q) => q.id === f.dataset.renf), v = $('rn').value.trim(); if (!v) return;
