@@ -5,7 +5,7 @@
   "devices": ["pc", "tablet", "phone"],
   "date": "2026-12-12",
   "chat": "https://claude.ai/artifact/X9NToSwgSFzXnrQBSQgPs3",
-  "note": "",
+  "note": "Карточка рейса: одобряю",
   "versions": [
     { "name": "Первая версия", "file": "index.html" }
   ]
