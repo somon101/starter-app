@@ -118,7 +118,14 @@ class Shell extends StatelessWidget {
       }),
       const DeskLibraryPage(),
       const DeskMockupsPage(),
-      DeskProjectsPage(cat: s.cat, goSettings: () => go(5)),
+      DeskProjectsPage(
+        cat: s.cat,
+        goSettings: () => go(5),
+        goLib: (pg) {
+          LibNav.page.value = pg;
+          go(1);
+        },
+      ),
       const DeskRulesPage(),
       const DeskSettingsPage(),
       const DeskProfilePage(),

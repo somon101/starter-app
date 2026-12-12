@@ -6,6 +6,12 @@ import '../data.dart';
 import 'github.dart';
 import 'kit.dart';
 import 'settings_page.dart';
+import 'lib_card.dart';
+import 'lib_data.dart';
+import 'repo.dart';
+import 'editor_page.dart';
+
+part 'project_screen.dart';
 
 /// Куда перейти из раздела (в Shell): «Открыть настройки».
 typedef GoSettings = void Function();
@@ -20,20 +26,24 @@ String _platOf(GhRepo r) => r.studio ? r.plat : r.lang == 'Dart' ? 'Flutter' : r
 Color _colOf(Pal p, String id) => [p.plan, p.info, p.ok, p.run][id.codeUnits.fold<int>(0, (a, c) => a + c) % 4];
 
 class DeskProjectsPage extends StatefulWidget {
-  const DeskProjectsPage({super.key, required this.cat, required this.goSettings});
+  const DeskProjectsPage({super.key, required this.cat, required this.goSettings, required this.goLib});
   final Catalog cat;
   final GoSettings goSettings;
+  /// Открыть страницу «Компонентов» (например, редактор нового компонента «new»)
+  final void Function(String page) goLib;
   @override
   State<DeskProjectsPage> createState() => _DeskProjectsPageState();
 }
 
 class _DeskProjectsPageState extends State<DeskProjectsPage> {
   final q = TextEditingController();
-  final ruleCtl = TextEditingController();
   String? open;
   GhDetail? det;
   String detErr = '';
   bool detLoading = false;
+  // экран проекта: вкладка, переключатель компонентов, фильтры макетов и истории
+  String ptab = 'ov', cseg = 'studio', mflt = 'all', hflt = 'all';
+  void _set(VoidCallback f) => setState(f);
 
   Gh get g => Gh.i;
   List<GhRepo> get items => g.items ?? [];
@@ -48,14 +58,20 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
 
   Future<void> reload() => g.load(force: true);
 
-  Future<void> openSheet(String id) async {
+  Future<void> openSheet(String id, {bool keepTab = false}) async {
     setState(() {
+      if (open != id || !keepTab) {
+        ptab = 'ov';
+        cseg = 'studio';
+        mflt = 'all';
+        hflt = 'all';
+      }
       open = id;
       det = null;
       detErr = '';
     });
     final r = find(id);
-    if (r == null || !r.studio) return;
+    if (r == null) return;
     setState(() => detLoading = true);
     final (d, e) = await g.detail(id, r.branch);
     if (!mounted || open != id) return;
@@ -77,28 +93,11 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
       listenable: g,
       builder: (context, _) {
         if (g.connected && g.items == null && !g.loading && g.err.isEmpty) WidgetsBinding.instance.addPostFrameCallback((_) => g.load());
-        final p = dp(context);
-        return Stack(children: [
-          Column(children: [
-            DTop('Проекты', help: 'projects', actions: [if (g.connected) DPill('Проект', icon: Icons.add_rounded, acc: true, onTap: () => _newDlg(context))]),
-            Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(32, 20, 32, 40), child: _body(context))),
-          ]),
-          if (open != null && find(open) != null) ...[
-            Positioned.fill(child: GestureDetector(onTap: closeSheet, child: Container(color: Colors.black.withValues(alpha: .44)))),
-            Positioned(
-              top: 0,
-              right: 0,
-              bottom: 0,
-              child: LayoutBuilder(builder: (c, _) {
-                final w = MediaQuery.sizeOf(c).width;
-                return Container(
-                  width: w < 560 ? w : 560,
-                  decoration: BoxDecoration(color: p.card, border: Border(left: BorderSide(color: p.line)), boxShadow: const [BoxShadow(color: Color(0x99000000), blurRadius: 60, offset: Offset(-30, 0))]),
-                  child: _sheet(context, find(open)!),
-                );
-              }),
-            ),
-          ],
+        final r = open == null ? null : find(open);
+        if (r != null) return _screen(context, r);
+        return Column(children: [
+          DTop('Проекты', help: 'projects', actions: [if (g.connected) DPill('Проект', icon: Icons.add_rounded, acc: true, onTap: () => _newDlg(context))]),
+          Expanded(child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(32, 20, 32, 40), child: _body(context))),
         ]);
       },
     );
@@ -325,174 +324,6 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
     if (v == 'del') _delDlg(c, r);
   }
 
-  // ---------- шторка проекта ----------
-  Widget _sheet(BuildContext c, GhRepo r) {
-    final p = dp(c);
-    final d = det;
-    final old = d?.old ?? r.old;
-    final more = GlobalKey();
-    Widget ib(IconData ic, String tip, VoidCallback on, {Key? key}) => Tooltip(
-          message: tip,
-          child: Material(
-            key: key,
-            color: p.card2,
-            shape: CircleBorder(side: BorderSide(color: p.line)),
-            child: InkWell(customBorder: const CircleBorder(), onTap: on, child: SizedBox(width: 36, height: 36, child: Icon(ic, size: 16, color: p.ink))),
-          ),
-        );
-    Widget sec(String h, List<Widget> kids) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(h, style: TextStyle(fontSize: 13, color: p.mut, fontWeight: FontWeight.w600)),
-          const SizedBox(height: 10),
-          for (var i = 0; i < kids.length; i++) ...[if (i > 0) const SizedBox(height: 10), kids[i]],
-        ]);
-    Widget box(List<Widget> rows) => Container(
-          decoration: BoxDecoration(color: p.bg, borderRadius: BorderRadius.circular(14), border: Border.all(color: p.line)),
-          child: Column(children: [for (var i = 0; i < rows.length; i++) Container(decoration: BoxDecoration(border: i > 0 ? Border(top: BorderSide(color: p.line)) : null), child: rows[i])]),
-        );
-    Widget li(List<Widget> kids) => Padding(padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 11), child: Row(children: kids));
-    Widget dot(bool isOld) => Container(width: 7, height: 7, decoration: BoxDecoration(color: isOld ? p.run : p.ok, shape: BoxShape.circle));
-    Widget m(String t) => Text(t, style: TextStyle(fontSize: 12.5, color: p.mut));
-    Widget meta(IconData ic, String t) => Row(mainAxisSize: MainAxisSize.min, children: [Icon(ic, size: 14, color: p.mut), const SizedBox(width: 5), Text(t, style: TextStyle(fontSize: 13, color: p.mut))]);
-
-    final rule = ruleCtl;
-    return Column(children: [
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
-        child: Row(children: [
-          Expanded(child: Text(r.name, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: p.ink))),
-          const SizedBox(width: 10),
-          ib(Icons.open_in_new_rounded, 'Открыть на GitHub', () => g.openUrl(r.url)),
-          const SizedBox(width: 10),
-          ib(Icons.more_horiz, 'Ещё', () => _menu(c, r, more), key: more),
-          const SizedBox(width: 10),
-          ib(Icons.close_rounded, 'Закрыть', closeSheet),
-        ]),
-      ),
-      Expanded(
-        child: ListView(padding: const EdgeInsets.all(18), children: [
-          Wrap(spacing: 14, runSpacing: 6, children: [
-            meta(Icons.code_rounded, 'github.com/${g.user?.login}/${r.id}'),
-            if (r.plat.isNotEmpty) meta(Icons.inventory_2_outlined, r.plat),
-            meta(Icons.schedule_rounded, ghAgo(r.when)),
-          ]),
-          const SizedBox(height: 20),
-          sec('Кто видит', [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Container(
-                padding: const EdgeInsets.all(4),
-                decoration: BoxDecoration(color: p.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: p.line)),
-                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                  for (final (priv, ic, t) in [(true, Icons.lock_outline, 'Закрытый'), (false, Icons.public, 'Открытый')])
-                    Material(
-                      color: r.priv == priv ? p.accent : Colors.transparent,
-                      borderRadius: BorderRadius.circular(9),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(9),
-                        onTap: r.priv == priv ? null : () => _visDlg(c, r, !priv),
-                        child: Container(
-                          height: 32,
-                          padding: const EdgeInsets.symmetric(horizontal: 14),
-                          child: Row(children: [
-                            Icon(ic, size: 14, color: r.priv == priv ? p.onAccent : p.mut),
-                            const SizedBox(width: 6),
-                            Text(t, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: r.priv == priv ? p.onAccent : p.mut)),
-                          ]),
-                        ),
-                      ),
-                    ),
-                ]),
-              ),
-            ),
-            stNote(c, r.priv ? 'Только ты и те, кого ты пригласишь на GitHub.' : 'Код виден всем в интернете.'),
-          ]),
-          const SizedBox(height: 20),
-          if (r.studio) ...[
-            sec('Компоненты из Студии · ${r.uses.length}', [
-              box([
-                for (final u in r.uses)
-                  li([
-                    dot(old.contains(u)),
-                    const SizedBox(width: 10),
-                    Expanded(child: Text(cname(u), style: TextStyle(fontSize: 14, color: p.ink))),
-                    if (old.contains(u)) ...[m('есть новее'), const SizedBox(width: 10), DPill('Обновить', sm: true, onTap: () => _update(c, r, [u]))] else m('свежий'),
-                  ]),
-                if (old.contains('tokens'))
-                  li([
-                    dot(true),
-                    const SizedBox(width: 10),
-                    Expanded(child: Text('Токены (цвета, размеры)', style: TextStyle(fontSize: 14, color: p.ink))),
-                    m('есть новее'),
-                    const SizedBox(width: 10),
-                    DPill('Обновить', sm: true, onTap: () => _update(c, r, ['tokens'])),
-                  ]),
-                li([
-                  DPill('+ Компонент', sm: true, onTap: () => _addcDlg(c, r)),
-                  const Spacer(),
-                  if (old.isNotEmpty) DPill('Обновить все · ${old.length}', sm: true, onTap: () => _update(c, r, null)),
-                ]),
-              ]),
-              stNote(c, '«Обновить» кладёт свежий код из Студии в репозиторий проекта одним коммитом.'),
-            ]),
-            const SizedBox(height: 20),
-            sec('Правила проекта · RULES.md', [
-              if (detLoading)
-                stNote(c, 'Читаю…')
-              else if (d != null)
-                Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-                  decoration: BoxDecoration(color: p.bg, borderRadius: BorderRadius.circular(14), border: Border.all(color: p.line)),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    if (d.rules.isEmpty) Text('Правил 0. Добавь первое: агент проекта прочитает его после правил Студии.', style: TextStyle(fontSize: 14, color: p.ink)),
-                    for (var i = 0; i < d.rules.length; i++) Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('${i + 1}. ${d.rules[i]}', style: TextStyle(fontSize: 14, color: p.ink))),
-                  ]),
-                )
-              else
-                stErr(c, detErr),
-              Row(children: [
-                Expanded(child: StInput(ctl: rule, hint: 'Новое правило проекта', onSubmit: (_) => _addRule(c, r, rule.text))),
-                const SizedBox(width: 8),
-                DPill('Добавить', onTap: () => _addRule(c, r, rule.text)),
-              ]),
-            ]),
-            const SizedBox(height: 20),
-            sec('Последние изменения', [
-              box(d == null
-                  ? [li([m(detLoading ? 'Читаю…' : 'Изменений 0')])]
-                  : d.commits.isEmpty
-                      ? [li([m('Изменений 0')])]
-                      : [
-                          for (final cm in d.commits)
-                            li([
-                              Icon(Icons.commit_rounded, size: 15, color: p.mut),
-                              const SizedBox(width: 10),
-                              Expanded(child: Text(cm.msg, style: TextStyle(fontSize: 14, color: p.ink))),
-                              m(ghAgo(cm.when)),
-                            ]),
-                        ]),
-            ]),
-          ] else
-            sec('Не подключён к Студии', [
-              stNote(c, 'Студия положит в репозиторий studio.json, AGENTS.md и RULES.md. Твои файлы не меняются.'),
-              Align(
-                alignment: Alignment.centerLeft,
-                child: DPill('Подключить к Студии', acc: true, onTap: () async {
-                  final e = await g.connect(id: r.id, branch: r.branch, plat: 'Flutter', uses: const []);
-                  if (!c.mounted) return;
-                  if (e != null) return toast(c, 'Не получилось: $e');
-                  await reload();
-                  openSheet(r.id);
-                  if (c.mounted) toast(c, '«${r.id}» подключён к Студии');
-                }),
-              ),
-            ]),
-        ]),
-      ),
-    ]);
-  }
-
   Future<void> _update(BuildContext c, GhRepo r, List<String>? groups) async {
     // сначала проверяем, не правили ли файлы в самом проекте: такие молча не затираем
     final (edited, e0) = await g.editedInProject(r.id, r.branch, groups);
@@ -532,16 +363,6 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
     await reload();
     openSheet(r.id);
     if (c.mounted) toast(c, n > 0 ? 'Обновлено файлов: $n${skip.isEmpty ? '' : ', изменённые в проекте не тронуты'}' : (skip.isEmpty ? 'Всё уже свежее' : 'Ничего не обновлено: изменённые в проекте не тронуты'));
-  }
-
-  Future<void> _addRule(BuildContext c, GhRepo r, String v) async {
-    if (v.trim().isEmpty) return;
-    final e = await g.addRule(r.id, v);
-    if (!c.mounted) return;
-    if (e != null) return toast(c, e);
-    ruleCtl.clear();
-    openSheet(r.id);
-    toast(c, 'Правило добавлено');
   }
 
   // ---------- окна ----------
