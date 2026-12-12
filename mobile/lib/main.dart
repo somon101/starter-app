@@ -11,6 +11,10 @@ import 'other.dart';
 import 'desk/repo.dart';
 import 'desk/mockups_page.dart';
 import 'desk/rules_page.dart';
+import 'desk/projects_page.dart';
+import 'desk/settings_page.dart';
+import 'desk/account.dart';
+import 'desk/github.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -18,11 +22,15 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final cat = await Catalog.load();
   final store = await Store.open(cat);
-  if (isDesk) await Desk.i.init(cat);
+  if (isDesk) {
+    await Desk.i.init(cat);
+    Gh.i.init();
+  }
   runApp(StoreScope(store: store, child: const StudioApp()));
 }
 
 /// Программа для ПК (Windows/macOS/Linux): разделы как в старой версии и работа с папкой репозитория.
+final deskNav = GlobalKey<NavigatorState>();
 final isDesk = !kIsWeb && (Platform.isWindows || Platform.isMacOS || Platform.isLinux);
 
 /// Куда переключаться и что передать в чат из других разделов.
@@ -50,7 +58,15 @@ class StudioApp extends StatelessWidget {
       systemNavigationBarColor: p.bg,
       systemNavigationBarIconBrightness: s.light ? Brightness.dark : Brightness.light,
     ));
+    if (isDesk) {
+      Desk.i.nav = deskNav;
+      Desk.i.onAuto = (n) {
+        final c = deskNav.currentContext;
+        if (c != null) toast(c, 'Обновлено автоматически: $n');
+      };
+    }
     return MaterialApp(
+      navigatorKey: deskNav,
       title: 'Студия',
       debugShowCheckedModeBanner: false,
       theme: t.copyWith(
@@ -86,7 +102,21 @@ class Shell extends StatelessWidget {
     final s = StoreScope.of(context);
     final disc = s.cat.mockups.where((m) => s.statusOf(m) == 'run').length;
     const pages = [ChatPage(), LibraryPage(), MockupsPage(), ProjectsPage(), RulesPage()];
-    const deskPages = [ChatPage(), LibraryPage(), DeskMockupsPage(), ProjectsPage(), DeskRulesPage()];
+    void go(int i) {
+      Nav.tab.value = i;
+      // список проектов обновляется сам, пока открыты «Проекты» или «Настройки»
+      Gh.i.autoRefresh = i == 3 || i == 5;
+    }
+
+    final deskPages = [
+      const ChatPage(),
+      const LibraryPage(),
+      const DeskMockupsPage(),
+      DeskProjectsPage(cat: s.cat, goSettings: () => go(5)),
+      const DeskRulesPage(),
+      const DeskSettingsPage(),
+      const DeskProfilePage(),
+    ];
     if (isWide(context)) {
       return ValueListenableBuilder<int>(
         valueListenable: Nav.tab,
@@ -106,7 +136,7 @@ class Shell extends StatelessWidget {
                       borderRadius: BorderRadius.circular(12),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(12),
-                        onTap: () => Nav.tab.value = i,
+                        onTap: () => go(i),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
                           child: Row(children: [
@@ -132,28 +162,30 @@ class Shell extends StatelessWidget {
                 Expanded(
                   child: Align(
                     alignment: Alignment.centerRight,
-                    child: Material(
-                      color: p.card,
-                      shape: StadiumBorder(side: BorderSide(color: p.line)),
-                      child: InkWell(
-                        customBorder: const StadiumBorder(),
-                        onTap: () => accountSheet(context),
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
-                          child: Row(mainAxisSize: MainAxisSize.min, children: [
-                            Avatar(s.account, size: 30),
-                            const SizedBox(width: 9),
-                            Text(s.account, style: const TextStyle(fontWeight: FontWeight.w600)),
-                            Icon(Icons.expand_more_rounded, color: p.mut, size: 20),
-                          ]),
-                        ),
-                      ),
-                    ),
+                    child: isDesk
+                        ? DeskAccount(go: go)
+                        : Material(
+                            color: p.card,
+                            shape: StadiumBorder(side: BorderSide(color: p.line)),
+                            child: InkWell(
+                              customBorder: const StadiumBorder(),
+                              onTap: () => accountSheet(context),
+                              child: Padding(
+                                padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
+                                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                  Avatar(s.account, size: 30),
+                                  const SizedBox(width: 9),
+                                  Text(s.account, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                  Icon(Icons.expand_more_rounded, color: p.mut, size: 20),
+                                ]),
+                              ),
+                            ),
+                          ),
                   ),
                 ),
               ]),
             ),
-            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && (tab == 2 || tab == 4) ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
+            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && tab >= 2 ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
           ]),
         ),
       );
