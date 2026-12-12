@@ -273,9 +273,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="ust"><button data-s="pick">Выбрано</button><button data-s="empty">Пусто</button><button class="on" data-s="load">Загрузка</button><button data-s="done">Готово</button></div></div>
-      <div class="ch"><div class="seg" id="uan"><button class="on" data-a="fill">Заливка</button><button data-a="ring">Кольцо</button><button data-a="shine">Блеск</button><button data-a="btn">Кнопка</button></div></div>
-      <div class="stage" id="uwide" style="--h:540px"></div>
-      <div class="cf"><div class="t"><b>Загрузка файлов</b></div><span>Поле для файлов, список с размером и корзиной, кнопка «Загрузить». Второй переключатель — 4 вида анимации загрузки, выберите один. Всё работает: можно выбрать или перетащить свои файлы, удалить, загрузить.</span></div>
+      <div class="stage" id="uwide" style="--h:560px"></div>
+      <div class="cf"><div class="t"><b>Загрузка файлов</b><span class="okm">одобрено</span></div><span>Поле для файлов, список с размером и корзиной, кнопка «Загрузить». Во время загрузки строка файла заливается слева направо, справа проценты, в конце галочка. Всё работает: можно выбрать или перетащить свои файлы, удалить, загрузить.</span></div>
     </article>
   </div>
 </main>
@@ -484,7 +483,7 @@ function upload(root,mode,anim){
  clearInterval(ut);draw();if(running())tick();
 }
 let uc='load',ua='fill';const ugo=()=>upload(document.getElementById('uwide'),uc,ua);ugo();
-document.getElementById('uan').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ua=b.dataset.a;document.querySelectorAll('#uan button').forEach(x=>x.classList.toggle('on',x===b));ugo()});
+
 document.getElementById('ust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uc=b.dataset.s;document.querySelectorAll('#ust button').forEach(x=>x.classList.toggle('on',x===b));ugo()});
 }
 </script>
