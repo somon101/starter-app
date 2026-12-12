@@ -732,6 +732,23 @@ function updDialog() {
     <div class="row-end"><button class="pill" data-act="close">Позже</button><button class="pill acc" data-act="accept">${ic('check')}Принять</button></div>`);
 }
 
+// Принимает обновление из репозитория. Используется и кнопкой «Принять», и автоприёмом.
+const AUTO = { running: false };
+async function applyUpdate(auto) {
+  const before = new Set(comps().map((c) => c.id));
+  const changes = S.upd.changes;
+  const r = await desk.accept();
+  if (!r.ok) return r;
+  S.upd = null; closeLayer(); updButton();
+  S.cat = await desk.catalog();
+  for (const g of changes) if (g.key.startsWith('c:')) S.marks[g.title] = before.has(g.title) ? 'mod' : 'new';
+  for (const g of changes) if (g.key.startsWith('m:')) { S.marks['m:' + g.title] = 'new'; S.marks.mockups = 'new'; }
+  const first = !auto && changes.find((g) => g.key.startsWith('c:') && comp(g.title));
+  if (first) S.page = first.title;
+  render(); toast(auto ? `Обновлено автоматически: ${changes.length}` : 'Изменения приняты');
+  return r;
+}
+
 async function check(silent) {
   if (!desk) return;
   const b = $('upd');
@@ -854,21 +871,7 @@ document.addEventListener('click', async (e) => {
   const a = el.dataset.act;
   if (a === 'close') { if (t === el || el.tagName === 'BUTTON') { closeLayer(); S.busy = false; R.draft = null; } return; }
   if (a === 'settings') { ACCT.open = false; $('acc').innerHTML = accHtml(); return goPage('settings'); }
-  if (a === 'accept') {
-    el.disabled = true;
-    const before = new Set(comps().map((c) => c.id));
-    const changes = S.upd.changes;
-    const r = await desk.accept();
-    if (!r.ok) { $('uerr').textContent = 'Не получилось: ' + r.error; el.disabled = false; return; }
-    S.upd = null; closeLayer();
-    S.cat = await desk.catalog();
-    for (const g of changes) if (g.key.startsWith('c:')) S.marks[g.title] = before.has(g.title) ? 'mod' : 'new';
-    for (const g of changes) if (g.key.startsWith('m:')) { S.marks['m:' + g.title] = 'new'; S.marks.mockups = 'new'; }
-    const first = changes.find((g) => g.key.startsWith('c:') && comp(g.title));
-    if (first) S.page = first.title;
-    render(); toast('Изменения приняты');
-    return;
-  }
+  if (a === 'accept') { el.disabled = true; const r = await applyUpdate(); if (!r.ok) { $('uerr').textContent = 'Не получилось: ' + r.error; el.disabled = false; } return; }
   if (a === 'choose') { const r = await desk.chooseRepo(); if (r.ok) { closeLayer(); await load(); check(true); } else if (r.error) $('serr').textContent = r.error; return; }
   if (a === 'clone') {
     el.disabled = true; el.textContent = 'Скачиваю…';
@@ -938,7 +941,14 @@ window.studioBack = () => {
 if (desk) {
   // агент поменял файлы в папке — перечитываем сразу (редактор нового компонента не трогаем)
   desk.onChanged(async () => { S.cat = await desk.catalog(); if (S.page === 'new' || S.busy || MK.open) $('side').innerHTML = navHtml(); else render(); });
-  desk.onUpdates((u) => { const had = S.upd && S.upd.changes ? S.upd.changes.length : 0; S.upd = u; updButton(); if (u.changes.length && u.changes.length !== had) toast(`Пришло обновление: ${u.changes.length}`); });
+  desk.onUpdates(async (u) => {
+    const had = S.upd && S.upd.changes ? S.upd.changes.length : 0; S.upd = u; updButton();
+    if (!u.changes.length) return;
+    // принимаем сами, если ничего не открыто: ни окон, ни правки макета, ни создания компонента
+    const free = !$('layer').innerHTML && !S.busy && !MK.open && !R.draft && S.page !== 'new' && !AUTO.running;
+    if (free) { AUTO.running = true; const r = await applyUpdate(true); AUTO.running = false; if (r.ok) return; }
+    if (u.changes.length !== had) toast(`Пришло обновление: ${u.changes.length}`);
+  });
 }
 window.StudioProjects.init({ S, desk, esc, ic, toast, dialog, closeLayer, rerender: () => { if (S.cat) render(); }, go: goPage });
 load();

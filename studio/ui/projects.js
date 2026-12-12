@@ -273,7 +273,7 @@ window.StudioProjects = (() => {
       const n = items().length;
       return `<div class="stc"><h2>GitHub</h2><div class="stacc"><span class="av" style="background:linear-gradient(140deg,#d7b0ff,#8b5cff)">${esc((G.user.login || '?')[0].toUpperCase())}</span>
         <div class="stw"><b>${esc(G.user.login)}</b><span class="stok"><i></i>Подключён${P.data ? ' · синхронизировано ' + esc(ago(P.data.at)) : ''}</span></div>
-        <div class="stbtn"><button class="pill" data-pj-sync="1"${P.syncing ? ' disabled' : ''}>${I.sync} Обновить сейчас</button><button class="pill bad" data-st-logout="1">${I.out} Выйти</button></div></div>
+        <div class="stbtn"><button class="pill bad" data-st-logout="1">${I.out} Выйти</button></div></div>
         ${P.data ? `<div class="stkv"><small>Найдено</small><b>Репозиториев: ${n} · проектов Студии: ${mine().length}</b></div>` : P.err ? `<p class="err">${esc(P.err)}</p>` : '<p class="note">Читаю репозитории…</p>'}
         ${G.memoryOnly ? '<p class="note">В этой системе нельзя надёжно хранить ключ, поэтому вход действует только до закрытия программы.</p>' : ''}
         <p class="note">Список проектов обновляется сам. «Выйти» убирает доступ из Студии, твои репозитории остаются на GitHub.</p></div>
@@ -419,6 +419,8 @@ window.StudioProjects = (() => {
     const upd = (s) => { const was = G && G.connected; G = s; if (!s.connected) { P.data = null; P.err = ''; } if (s.connected && !was) { P.data = null; P.err = ''; } if (page() === 'projects' || page() === 'settings') C.rerender(); };
     C.desk.gh.state().then(upd);
     C.desk.gh.onState(upd);
+    // список репозиториев обновляется сам раз в минуту, пока открыты «Проекты» или «Настройки»
+    setInterval(() => { if (G && G.connected && P.data && (page() === 'projects' || page() === 'settings')) load(true); }, 60000);
     C.desk.gh.onStep((i) => { if (P.stepFn) P.stepFn(i); });
     document.addEventListener('click', onClick);
     document.addEventListener('submit', onSubmit);
