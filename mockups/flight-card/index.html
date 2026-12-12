@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Набор макетов компонентов. 1: карточка рейса: коды аэропортов вылета и прилёта, города, время вылета и прилёта с часовым поясом, между ними полоса прогресса с самолётом и мигающими бортовыми огнями. Состояния переключаются, тёмная и светлая тема, узкая карточка для телефона. 2: панель фильтров: кнопка «Фильтры», поиск по полям, список полей со значками и числом выбранных, вход в значения поля с галочками.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45}
-[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D}
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -178,6 +178,41 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .cp--end .cp__wv i{animation:none;transform:scaleY(.2);background:var(--mut)}
 .cp--end .cp__t{font-size:18px}
 @media (prefers-reduced-motion:reduce){.cp *,.mp *{animation:none!important}}
+
+/* ---- компонент: загрузка файлов ---- */
+.up{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:380px;border-radius:30px;padding:16px 16px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink);display:grid;gap:12px}
+[data-theme=light] .up{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.up__hd{text-align:center;font-size:15px;font-weight:600;padding:2px 0 2px}
+.up__dz{display:grid;place-items:center;align-content:center;gap:4px;min-height:140px;padding:18px;border-radius:20px;background:var(--card2);border:1.5px dashed transparent;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.up__dz:hover,.up__dz:focus-visible{border-color:color-mix(in srgb,var(--ink) 22%,transparent);outline:0}
+.up__dz.over{border-color:var(--ink);background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.up__dz svg{width:26px;height:26px;color:var(--mut);margin-bottom:4px}
+.up__dz b{font-size:15px;font-weight:500}
+.up__dz b u{text-decoration:underline;text-underline-offset:3px}
+.up__dz span{font-size:13px;color:var(--mut)}
+.up__ls{display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.up__ls>*{flex:none}
+.up__ls.more{-webkit-mask-image:linear-gradient(to bottom,black 80%,transparent);mask-image:linear-gradient(to bottom,black 80%,transparent)}
+.up__f{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 8px 8px 12px;border-radius:16px;border:1px solid var(--line);animation:up-in .2s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes up-in{from{opacity:0;transform:translateY(-6px)}}
+.up__ic{position:relative;width:28px;height:32px;flex:none;border-radius:5px 9px 5px 5px;background:var(--mut);display:grid;place-items:end center;padding-bottom:5px;color:var(--card);font:700 7.5px/1 Inter,sans-serif;letter-spacing:.02em}
+.up__ic:before{content:"";position:absolute;right:0;top:0;width:9px;height:9px;border-radius:0 0 0 3px;background:color-mix(in srgb,var(--card) 35%,transparent)}
+.up__ic.pdf{background:var(--bad)}.up__ic.doc{background:var(--indigo)}
+.up__tx{flex:1;display:grid;gap:2px}
+.up__tx b{font-size:14.5px;font-weight:500;overflow-wrap:anywhere;line-height:1.3}
+.up__tx span{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.up__pg{height:4px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin-top:4px}
+.up__pg i{display:block;height:100%;width:var(--p);background:var(--ink);border-radius:9px;transition:width .25s}
+.up__rm{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer}
+.up__rm:hover{background:var(--card2);color:var(--bad)}
+.up__rm svg,.up__ok svg{width:20px;height:20px}
+.up__ok{width:36px;height:36px;flex:none;display:grid;place-items:center;color:var(--ok)}
+.up__em{text-align:center;padding:6px 0 2px;color:var(--mut);font-size:13px}
+.up__em b{display:block;font-size:18px;font-weight:600;color:var(--ink);line-height:1.2;margin-bottom:2px}
+.up__go{height:46px;border:0;border-radius:999px;background:var(--accent);color:var(--onAccent);font:600 15px/1 inherit;cursor:pointer;transition:opacity .15s,transform .12s}
+.up__go:active{transform:scale(.98)}
+.up__go:disabled{opacity:.35;cursor:default;transform:none}
+@media (prefers-reduced-motion:reduce){.up *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -209,6 +244,11 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
       <div class="ch"><div class="seg" id="cst"><button class="on" data-s="talk">Разговор</button><button data-s="mute">Без звука</button><button data-s="call">Вызов</button><button data-s="end">Завершён</button></div></div>
       <div class="stage" id="cwide"></div>
       <div class="cf"><div class="t"><b>Плашка звонка</b><span class="okm">одобрено</span></div><span>Тёмная капсула: значок трубки и время разговора, справа волна голоса. Время идёт, волна двигается. Нажмите на плашку: звук выключится и включится.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="ust"><button class="on" data-s="pick">Выбрано</button><button data-s="empty">Пусто</button><button data-s="load">Загрузка</button><button data-s="done">Готово</button></div></div>
+      <div class="stage" id="uwide" style="--h:560px"></div>
+      <div class="cf"><div class="t"><b>Загрузка файлов</b></div><span>Поле для файлов, список с размером и корзиной, кнопка «Загрузить». Всё работает: можно выбрать или перетащить свои файлы, удалить, загрузить.</span></div>
     </article>
   </div>
 </main>
@@ -368,6 +408,46 @@ function call(root,s){
 }
 let cc='talk';const cgo=()=>call(document.getElementById('cwide'),cc);cgo();
 document.getElementById('cst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.s;document.querySelectorAll('#cst button').forEach(x=>x.classList.toggle('on',x===b));cgo()});
+}
+</script>
+<script>
+{
+const SV=(d,w=1.8)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const TRASH=SV('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),OK=SV('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>'),UPI=SV('<path d="M12 16V4M7 9l5-5 5 5M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>');
+const SEED=[{n:'План на третий квартал.pdf',s:16e6},{n:'Заметки со встречи.docx',s:20e6}];
+const size=b=>b>=1e9?(b/1e9).toFixed(1).replace('.',',')+' ГБ':b>=1e6?Math.round(b/1e6)+' МБ':Math.max(1,Math.round(b/1e3))+' КБ';
+const kind=n=>{const e=n.split('.').pop().toLowerCase();return e==='pdf'?['pdf','PDF']:['doc','docx'].includes(e)?['doc','WORD']:['','ФАЙЛ']};
+const word=n=>{const a=n%10,b=n%100;return a===1&&b!==11?'файл':a>=2&&a<=4&&(b<12||b>14)?'файла':'файлов'};
+let ut;
+function upload(root,mode){
+ const st={f:mode==='empty'?[]:SEED.map(x=>({...x,p:mode==='done'?100:mode==='load'?45:null})),run:mode==='load',done:mode==='done'};
+ root.innerHTML=`<div class="up"><div class="up__hd">Загрузка файлов</div>
+ <div class="up__dz" tabindex="0" role="button">${UPI}<b>Перетащите файл сюда или <u>выберите</u></b><span>PDF и Word, до 1 ГБ</span><input type="file" multiple hidden accept=".pdf,.doc,.docx"></div>
+ <div class="up__ls"></div><button class="up__go"></button></div>`;
+ const q=c=>root.querySelector(c),ls=q('.up__ls'),go=q('.up__go'),dz=q('.up__dz'),inp=q('input');
+ const draw=()=>{
+  ls.innerHTML=st.f.length?st.f.map((f,i)=>{const [c,l]=kind(f.n);const tail=f.p===100?`<span class="up__ok" title="Загружен">${OK}</span>`:f.p!=null?'':`<button class="up__rm" data-i="${i}" title="Убрать" aria-label="Убрать">${TRASH}</button>`;
+   return `<div class="up__f"><i class="up__ic ${c}">${l}</i><div class="up__tx"><b>${f.n}</b><span>${f.p!=null&&f.p<100?size(f.s*f.p/100)+' из '+size(f.s)+' · '+f.p+'%':size(f.s)}</span>${f.p!=null&&f.p<100?`<div class="up__pg" style="--p:${f.p}%"><i></i></div>`:''}</div>${tail}</div>`}).join('')
+   :`<div class="up__em"><b>0 файлов</b>Перетащите их в поле выше или нажмите «выберите».</div>`;
+  const n=st.f.length,all=st.f.every(f=>f.p===100);
+  fade();
+  go.disabled=!n||st.run;go.textContent=st.run?'Загружается…':n&&all?'Загрузить ещё':n?`Загрузить ${n} ${word(n)}`:'Загрузить';
+ };
+ const fade=()=>ls.classList.toggle('more',ls.scrollHeight-ls.scrollTop-ls.clientHeight>2);
+ ls.addEventListener('scroll',()=>fade());
+ const tick=()=>{clearInterval(ut);ut=setInterval(()=>{let busy=false;st.f.forEach(f=>{if(f.p!=null&&f.p<100){f.p=Math.min(100,f.p+Math.ceil(Math.random()*9));busy=true}});st.run=busy;draw();if(!busy)clearInterval(ut)},180)};
+ const add=fs=>{if(st.f.length&&st.f.every(f=>f.p===100))st.f=[];[...fs].forEach(f=>st.f.push({n:f.name,s:f.size,p:null}));draw()};
+ dz.addEventListener('click',()=>inp.click());dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click()}});
+ inp.addEventListener('change',()=>{add(inp.files);inp.value=''});
+ dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+ dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');add(e.dataTransfer.files)});
+ ls.addEventListener('click',e=>{const b=e.target.closest('.up__rm');if(!b)return;st.f.splice(+b.dataset.i,1);draw()});
+ go.addEventListener('click',()=>{if(st.f.length&&st.f.every(f=>f.p===100)){inp.click();return}st.f.forEach(f=>{if(f.p==null)f.p=0});st.run=true;draw();tick()});
+ clearInterval(ut);if(st.run)tick();
+ draw();
+}
+let uc='pick';const ugo=()=>upload(document.getElementById('uwide'),uc);ugo();
+document.getElementById('ust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;uc=b.dataset.s;document.querySelectorAll('#ust button').forEach(x=>x.classList.toggle('on',x===b));ugo()});
 }
 </script>
 </body>
