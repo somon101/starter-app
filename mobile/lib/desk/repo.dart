@@ -339,8 +339,14 @@ class Desk extends ChangeNotifier {
   }
 
   Future<String?> accept() async {
+    var stashed = false;
     try {
       final news = [for (final g in upd?.changes ?? const <UGroup>[]) if (g.key.startsWith('m:')) g.key.substring(2)];
+      // свои правки (статусы и заметки макетов) убираем в сторону, чтобы обновление их не затирало
+      if ((await _git(['status', '--porcelain'])).trim().isNotEmpty) {
+        await _git(['stash', 'push', '-u', '-m', 'Студия: до обновления']);
+        stashed = true;
+      }
       final up = await _upstream();
       var moved = false;
       if (up != '@{u}') {
@@ -351,14 +357,23 @@ class Desk extends ChangeNotifier {
         }
       }
       if (!moved) await _git(['merge', '--ff-only', up]);
+      await _restoreStash(stashed);
       marks.addAll(news);
       upd = Upd();
       _load();
       notifyListeners();
       return null;
     } catch (e) {
+      await _restoreStash(stashed);
       return '$e'.replaceFirst('Exception: ', '');
     }
+  }
+
+  // Возвращает отложенные правки; если они спорят с новым, остаётся версия из репозитория, правки лежат в git stash.
+  Future<void> _restoreStash(bool stashed) async {
+    if (!stashed) return;
+    try { await _git(['stash', 'pop']); return; } catch (_) {}
+    try { await _git(['reset', '--hard', 'HEAD']); } catch (_) {}
   }
 
   // ---------- папка ----------

@@ -134,22 +134,38 @@ async function poll() {
 
 ipcMain.handle('catalog', () => catalog());
 ipcMain.handle('updates:check', () => checkUpdates());
+// Возвращает отложенные правки. Если с новым файлом они спорят, остаётся версия из репозитория,
+// а правки лежат в git stash и ничего не теряется.
+async function restoreStash(root, stashed) {
+  if (!stashed) return null;
+  try { await git(['stash', 'pop'], root); return null; } catch {}
+  try { await git(['reset', '--hard', 'HEAD'], root); } catch {}
+  return 'Ваши правки статусов и заметок не легли поверх нового и сохранены в git stash. Показана версия из репозитория.';
+}
 ipcMain.handle('updates:accept', async () => {
   const { root } = source();
+  let stashed = false;
   try {
+    // свои правки (статусы и заметки макетов) убираем в сторону, чтобы обновление их не затирало
+    if ((await git(['status', '--porcelain'], root)).trim()) {
+      await git(['stash', 'push', '-u', '-m', 'Студия: до обновления'], root);
+      stashed = true;
+    }
+    let moved = false;
     const up = await upstreamRef(root);
     // папка стоит не на основной ветке: переходим на неё (правки в файлах сохраняются)
     if (up !== '@{u}') {
       const def = up.replace(/^origin\//, '');
       const cur = (await git(['rev-parse', '--abbrev-ref', 'HEAD'], root)).trim();
       if (cur !== def) {
-        try { await git(['checkout', '-B', def, '--track', up], root); pending = null; return { ok: true }; } catch {}
+        try { await git(['checkout', '-B', def, '--track', up], root); moved = true; } catch {}
       }
     }
-    await git(['merge', '--ff-only', up], root);
+    if (!moved) await git(['merge', '--ff-only', up], root);
     pending = null;
-    return { ok: true };
+    return { ok: true, note: await restoreStash(root, stashed) };
   } catch (e) {
+    await restoreStash(root, stashed);
     return { ok: false, error: e.message };
   }
 });
