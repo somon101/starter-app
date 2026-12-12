@@ -1,0 +1,34 @@
+{
+  "title": "Проект: превью",
+  "section": "Компоненты",
+  "order": 85,
+  "about": "Карточка проекта с наброском приложения сверху: телефон (Flutter), окно браузера (сайт) или терминал (backend). Для списка проектов из GitHub.",
+  "rules": [
+    "Платформа проекта выбирает набросок, цвет проекта берётся только из токенов (plan, info, ok, run)",
+    "Замок — закрытый, глобус — открытый репозиторий",
+    "Жёлтая точка в углу — есть обновления компонентов, подсказка при наведении",
+    "Название не режется: переносится на вторую строку",
+    "Действия проекта в меню «⋯»"
+  ],
+  "web": {
+    "css": "web/project-preview.css"
+  },
+  "flutter": "flutter/project-preview.dart",
+  "variants": [
+    {
+      "name": "Flutter",
+      "html": "<div class=\"pp\" style=\"width:300px;--pc:var(--plan)\"><span class=\"pp-dot\" title=\"Есть обновления: 1\"></span><div class=\"pp-stage\"><div class=\"pp-ph\"><i class=\"pp-h\"></i><i class=\"pp-a\"></i><i></i><i style=\"width:80%\"></i><div class=\"pp-nav\"><b></b><b></b><b></b></div></div></div><div class=\"pp-bd\"><div class=\"pp-w\"><b class=\"pp-name\">Искра</b><span class=\"pp-m\">Flutter · 2 часа назад</span></div><span class=\"pp-vi\" title=\"Закрытый\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span><button class=\"pp-more\" aria-label=\"Ещё\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/></svg></button></div></div>",
+      "dart": "SizedBox(width: 300, child: ProjectPreview(name: 'Искра', meta: 'Flutter · 2 часа назад', kind: ProjectKind.phone, color: context.pal.plan, updates: 1))"
+    },
+    {
+      "name": "Сайт",
+      "html": "<div class=\"pp\" style=\"width:300px;--pc:var(--info)\"><div class=\"pp-stage\"><div class=\"pp-br\"><div class=\"pp-tb\"><b></b><b></b><b></b></div><div class=\"pp-in\"><i class=\"pp-h\"></i><i class=\"pp-t pp-a\"></i><i class=\"pp-t\"></i><i class=\"pp-t\"></i></div></div></div><div class=\"pp-bd\"><div class=\"pp-w\"><b class=\"pp-name\">Лавка</b><span class=\"pp-m\">Сайт · вчера</span></div><span class=\"pp-vi pp-vi--pub\" title=\"Открытый\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18\"/></svg></span><button class=\"pp-more\" aria-label=\"Ещё\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/></svg></button></div></div>",
+      "dart": "SizedBox(width: 300, child: ProjectPreview(name: 'Лавка', meta: 'Сайт · вчера', kind: ProjectKind.web, color: context.pal.info, isPrivate: false))"
+    },
+    {
+      "name": "Backend",
+      "html": "<div class=\"pp\" style=\"width:300px;--pc:var(--run)\"><div class=\"pp-stage\"><div class=\"pp-tm\"><div><span>$</span> python app.py</div><div>Сервер запущен :8000</div><div><span>GET</span> /api/list 200</div><div><span>POST</span> /api/add 201</div></div></div><div class=\"pp-bd\"><div class=\"pp-w\"><b class=\"pp-name\">Семейный планировщик покупок и расходов</b><span class=\"pp-m\">Python backend · месяц назад</span></div><span class=\"pp-vi\" title=\"Закрытый\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg></span><button class=\"pp-more\" aria-label=\"Ещё\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"currentColor\"><circle cx=\"5\" cy=\"12\" r=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"1.6\"/><circle cx=\"19\" cy=\"12\" r=\"1.6\"/></svg></button></div></div>",
+      "dart": "SizedBox(width: 300, child: ProjectPreview(name: 'Семейный планировщик покупок и расходов', meta: 'Python backend · месяц назад', kind: ProjectKind.server, color: context.pal.run))"
+    }
+  ]
+}
