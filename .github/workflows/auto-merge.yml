@@ -1,0 +1,33 @@
+name: Auto merge
+
+# Работа агента лежит в его ветке, а Студия смотрит только основную. Этот процесс сам вливает ветки агентов
+# в основную, чтобы владельцу не приходилось ничего делать и агентам ничего объяснять.
+on:
+  push:
+    branches: ['**']
+  workflow_run:
+    workflows: ['Flutter preview']
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: Влить ветку в основную
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.workflow_run.head_branch || github.ref_name }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: bash tools/auto-merge.sh
