@@ -66,7 +66,7 @@ function pages() {
     .forEach((c) => list.push({ id: c.id, g: s, t: c.title, i: SECTION_ICON[s] || 'box' }));
   list.push({ id: 'projects', g: 'Проекты', t: 'Проекты', i: 'folder' }, { id: 'rules', g: 'Проекты', t: 'Правила студии', i: 'shield' },
     { id: 'mockups', g: 'Проекты', t: 'Макеты', i: 'mock' });
-  if (desk) list.push({ id: 'new', g: '', t: 'Новый компонент', i: 'newc', hidden: true });
+  if (desk) list.push({ id: 'new', g: '', t: 'Новый компонент', i: 'newc', hidden: true }, { id: 'settings', g: '', t: 'Настройки', i: 'gear', hidden: true });
   return list;
 }
 
@@ -242,7 +242,7 @@ function openVMenu(b) {
 // ---------- шапка: разделы, аккаунт ----------
 const TOP = [['chat', 'Чат', 'chat'], ['lib', 'Компоненты', 'lib'], ['mockups', 'Макеты', 'mock'], ['projects', 'Проекты', 'folder'], ['rules', 'Правила', 'shield']];
 // к какому разделу шапки относится страница
-const area = (id) => (id === 'chat' || id === 'mockups' || id === 'projects' || id === 'rules' || id === 'prof' ? id : 'lib');
+const area = (id) => (id === 'chat' || id === 'mockups' || id === 'projects' || id === 'rules' || id === 'prof' || id === 'settings' ? id : 'lib');
 function navHtml() {
   const cur = area(S.page);
   return TOP.map(([id, t, i]) => {
@@ -266,6 +266,8 @@ const ACCT = { open: false, add: false };
 const AV = ['linear-gradient(140deg,#ffb36b,#ff6b3d)', 'linear-gradient(140deg,#8fd3ff,#6b8bff)', 'linear-gradient(140deg,#9ee3c3,#3ddc9a)', 'linear-gradient(140deg,#d7b0ff,#8b5cff)'];
 function accounts() {
   let l = []; try { l = JSON.parse(pref('accounts', '[]')); } catch {}
+  const gu = window.StudioProjects && window.StudioProjects.user();
+  if (gu) l = [gu, ...l.filter((x) => x !== gu)];
   if (!l.length) l = [S.cat.source.owner || 'somon101'];
   const cur = Math.min(+pref('acc', '0') || 0, l.length - 1);
   return { l, cur, name: l[cur] };
@@ -293,7 +295,7 @@ function profPage() {
   const a = accounts(), s = S.cat.source;
   return `<div class="prof">${avHtml(a.name, a.cur, 'huge')}<h2>${esc(a.name)}</h2>
     <p class="lead">Источник: <b>${esc(srcText())}</b>${s.git ? `, ветка <b>${esc(s.branch)}</b>` : ''}.</p>
-    <p class="lead">Здесь будут: вход через GitHub, проекты аккаунта и доступ ИИ. Пока аккаунты хранятся только в этой программе.</p></div>`;
+    <p class="lead">Вход через GitHub и папка Студии: в «Настройках» (меню аккаунта справа вверху). Проекты аккаунта: в разделе «Проекты».</p></div>`;
 }
 
 // ---------- чат ----------
@@ -433,6 +435,7 @@ function render() {
   $('acts').innerHTML = c && repo
     ? `<button class="pill" data-edit="${esc(c.id)}">${ic('code')}Изменить</button><button class="pill" data-open="library/${esc(c.id)}">${ic('open')}Открыть папку</button>`
     : p.id === 'rules' && repo ? `<button class="pill acc add" data-rnew="1">${ic('plus')}Правило</button>`
+    : p.id === 'projects' ? window.StudioProjects.acts()
     : p.id === 'colors' || p.id === 'sizes' ? `<button class="pill" data-tcode="${p.id}">${ic('code')}Код</button>` : '';
   $('helpb').dataset.page = p.id;
   closeHelp();
@@ -448,7 +451,8 @@ function render() {
   else if (p.id === 'prof') B.innerHTML = profPage();
   else if (p.id === 'colors') B.innerHTML = colorsPage();
   else if (p.id === 'sizes') B.innerHTML = sizesPage();
-  else if (p.id === 'projects') B.innerHTML = projectsPage();
+  else if (p.id === 'projects') window.StudioProjects.renderProjects(B);
+  else if (p.id === 'settings') window.StudioProjects.renderSettings(B);
   else if (p.id === 'rules') rulesPage(B);
   else if (p.id === 'mockups') mockupsPage(B);
   else if (p.id === 'new') window.StudioEditor.render(B, S, desk);
@@ -550,22 +554,6 @@ function openTokCode(page) {
 }
 function closeTokCode() { const d = document.getElementById('tcm'); if (d) d.remove(); }
 
-function projectsPage() {
-  const can = desk && S.cat.source.kind === 'repo';
-  const pr = S.cat.projects;
-  return `<p class="lead">Проект берёт компоненты из Студии и добавляет свои правила. Агент проекта читает сначала <b>AGENTS.md</b> Студии, потом <b>projects/имя/RULES.md</b>.</p>
-    <div class="bar">${can ? `<button class="pill acc" data-act="newproj">${ic('plus')}Новый проект</button>` : ''}
-      ${can && S.cat.source.git ? `<button class="pill" data-act="push">${ic('up')}Отправить проекты в GitHub</button>` : ''}
-      ${!can ? '<p class="note">Создавать проекты можно в программе Студии с подключённой папкой репозитория.</p>' : ''}</div>
-    ${pr.length ? `<div class="grid">${pr.map((p) => `<div class="card proj"><h3>${esc(p.name)}${p.platform ? `<small>${esc(p.platform)}</small>` : ''}</h3>
-      <div class="note">Компоненты из Студии</div>
-      <div class="chips">${p.uses.map((u) => `<span>${esc((comp(u) || {}).title || u)}</span>`).join('') || '<span>пока нет</span>'}</div>
-      <div class="md">${md(p.rules)}</div>
-      ${can ? `<form class="addr" data-pr="${esc(p.id)}"><input type="text" placeholder="Новое правило проекта" aria-label="Новое правило"><button class="pill">Добавить</button></form>
-      <div class="bar"><button class="pill sm" data-open="projects/${esc(p.id)}">${ic('open')}Открыть папку</button></div>` : ''}</div>`).join('')}</div>`
-    : '<div class="empty">Проектов пока 0. Нажмите «Новый проект»: создастся папка projects/имя с правилами и списком компонентов.</div>'}`;
-}
-
 // маленький Markdown: заголовки, списки, код, абзацы
 function md(src) {
   const out = [];
@@ -591,12 +579,13 @@ function md(src) {
 const HELP = {
   chat: ['Чат', 'Пишите, что нужно: Студия сама поймёт, найти или создать.', ['Обычный текст ищет компоненты: они появляются над полем живыми карточками.', 'При наборе над полем выходят подходящие компоненты — нажмите, чтобы показать.', '«+» прикрепляет фото. «Создай…» или фото — пока показывает, как это сделает ИИ: его подключим позже.']],
   lib: ['Компоненты', 'Все компоненты Студии живыми карточками. Сверху — категории.', ['Основа: цвета и размеры для всех компонентов.', 'Варианты переключаются прямо в карточке, «Код» — круглая иконка.', '«Открыть» ведёт на страницу компонента. «+ Новый компонент» — слева вверху.']],
-  prof: ['Профиль', 'Аккаунт и источник Студии.', ['Аккаунты переключаются в меню справа вверху.', 'Вход через GitHub подключим вместе с ИИ.']],
+  prof: ['Профиль', 'Аккаунт и источник Студии.', ['Аккаунты переключаются в меню справа вверху.', 'Вход через GitHub: меню аккаунта → «Настройки».']],
   colors: ['Цвета', 'Единый источник: <b>tokens/tokens.json</b>. Из него собираются colors.css (сайт) и colors.dart (Flutter).', ['«Используются»: под каждым цветом пример, где он стоит.', '«Доступные»: свободные цвета. «Взять» — написать, для чего, и цвет сразу попадёт в tokens.json.', 'Нажмите на тёмную или светлую половину: скопируется #цвет. На имя: имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
   sizes: ['Размеры', 'Скругления, отступы, текст и анимация из <b>tokens/tokens.json</b>. Собираются в sizes.css и sizes.dart.', ['Каждый размер показан на живом примере.', 'Нажмите на плитку: скопируется имя для HTML или Dart.', 'Кнопка «Код» показывает весь файл.']],
   comp: ['Компонент', 'Каждая карточка — настоящий живой элемент: нажимайте, переключайте, вводите.', ['<b>Код</b> в карточке: Описание, HTML, CSS, JS и Dart с подсветкой и копированием.', '<b>HTML / Dart</b> вверху: один и тот же компонент на сайте и во Flutter.', '<b>Изменить</b> открывает компонент в редакторе, <b>Открыть папку</b> — его файлы.', 'Устарело: Dart-код изменился, новое Flutter-превью соберётся в GitHub за 2–3 минуты.']],
   phone: ['Экран', 'Шаблон экрана показывается телефоном. Внутри всё работает как в настоящем приложении.', ['Нижнее меню переключает вкладки, задачи отмечаются и добавляются.', '<b>Код</b> в карточке: HTML и Dart этого экрана.', 'HTML и Dart рисуют один и тот же экран.']],
-  projects: ['Проекты', 'Проект берёт компоненты из Студии и добавляет свои правила.', ['Агент проекта читает правила Студии, потом <b>projects/имя/RULES.md</b>.', 'Правила проекта только дополняют правила Студии.']],
+  projects: ['Проекты', 'Твои репозитории на GitHub, созданные из Студии. Студия видит их сама.', ['<b>+ Проект</b> создаёт новый репозиторий (по умолчанию закрытый) или подключает готовый.', 'Нажми на карточку: компоненты, правила проекта, последние изменения, закрыть или открыть репозиторий.', 'Жёлтая точка: в Студии есть более новые версии компонентов проекта.', 'Вход в GitHub: меню аккаунта → «Настройки».']],
+  settings: ['Настройки', 'Вход в GitHub и папка репозитория Студии.', ['<b>GitHub</b>: вход по коду без ключей, обновить список, выйти.', '<b>Папка Студии</b>: откуда Студия берёт компоненты и обновления.']],
   rules: ['Правила студии', 'Правила, которые <b>обязан</b> прочитать каждый агент перед работой со Студией и любым проектом.', ['Хранятся в <b>AGENTS.md</b> в корне Студии. Всё, что меняете здесь, сразу пишется туда.', 'Нажмите на правило: раскроется пояснение и подпункты. <b>Изменить</b> правит каждую деталь.', '<b>+ Правило</b> вверху: раздел, заголовок, пояснение, подпункты.', 'Чтобы агенты увидели правку, отправьте изменения в GitHub (кнопка в окне правила).']],
   mockups: ['Макеты', 'Все макеты, которые агент делает в чате, сохраняются в репозиторий Студии и видны здесь живыми.', ['Каждый макет: <b>mockups/имя/index.html</b> и <b>info.json</b>.', 'Новый макет приходит как обычное «Обновление».', 'Нажмите на карточку: макет откроется целиком, его можно нажимать и смотреть как ПК, планшет или телефон.', '<b>Статус</b> и <b>заметка</b> пишутся в info.json. Агент читает их перед правкой.']],
   new: ['Новый компонент', 'Компонент сохраняется сразу в двух видах: HTML и Dart.', ['HTML-превью видно сразу.', '<b>Компилировать</b> проверяет Dart в DartPad (нужен интернет), там нажмите Run.', '<b>Сохранить</b> пишет папку library/имя и отправляет её в GitHub, там один раз соберётся Flutter-превью.']],
@@ -743,31 +732,6 @@ function updDialog() {
     <div class="row-end"><button class="pill" data-act="close">Позже</button><button class="pill acc" data-act="accept">${ic('check')}Принять</button></div>`);
 }
 
-function settingsDialog() {
-  const s = S.cat.source;
-  dialog(`<h2>Настройки</h2>
-    <p class="note">Сейчас: <b>${esc(s.kind === 'bundled' ? 'копия внутри программы (без обновлений)' : s.root)}</b>${s.git ? ' · ветка ' + esc(s.branch) : ''}</p>
-    <p class="note">Чтобы видеть изменения агентов и принимать обновления, Студии нужна папка репозитория (git). Выберите уже скачанную папку или скачайте заново.</p>
-    <div class="bar"><button class="pill" data-act="choose">${ic('folder')}Выбрать папку</button>${s.kind === 'repo' ? `<button class="pill" data-open="">${ic('open')}Открыть текущую</button>` : ''}</div>
-    <div class="addr"><input type="text" id="curl" value="https://github.com/somon101/starter-app.git" aria-label="Адрес репозитория"><button class="pill" data-act="clone">Скачать</button></div>
-    <p class="note">Для закрытого репозитория git спросит вход в GitHub (на Windows: окно Git Credential Manager). Нужен установленный git.</p>
-    <p class="err" id="serr"></p>
-    <div class="row-end">${s.kind === 'repo' ? '<button class="pill" data-act="reset">Отключить папку</button>' : ''}<button class="pill acc" data-act="close">Готово</button></div>`);
-}
-
-function projDialog() {
-  dialog(`<form id="pf" style="display:grid;gap:14px"><h2>Новый проект</h2>
-    <input type="text" id="pn" placeholder="Название, например «Искра»" aria-label="Название" required>
-    <div class="note">Платформа</div>
-    <div class="opts">${['Flutter', 'Сайт', 'Flutter + сайт', 'Python backend'].map((x, i) => `<label><input type="radio" name="pl" value="${x}"${i ? '' : ' checked'}>${x}</label>`).join('')}</div>
-    <div class="note">Что взять из Студии</div>
-    <div class="opts">${comps().map((c) => `<label><input type="checkbox" name="cp" value="${esc(c.id)}" checked>${esc(c.title)}</label>`).join('')}</div>
-    <p class="note">Создастся папка projects/имя/ с project.json (что взято) и RULES.md (свои правила). Правила Студии подключаются сами.</p>
-    <p class="err" id="perr"></p>
-    <div class="row-end"><button type="button" class="pill" data-act="close">Отмена</button><button class="pill acc">Создать</button></div></form>`);
-  $('pn').focus();
-}
-
 async function check(silent) {
   if (!desk) return;
   const b = $('upd');
@@ -836,6 +800,8 @@ document.addEventListener('change', async (e) => {
   if (t.dataset.mnote && MK.open) { await mockMeta({ note: t.value }); toast('Заметка сохранена'); }
 });
 
+function goPage(id) { $('sheet').hidden = true; S.page = id; setPref('page', id); render(); $('main').scrollTop = 0; }
+
 // ---------- события ----------
 document.addEventListener('click', async (e) => {
   const t = e.target;
@@ -850,7 +816,7 @@ document.addEventListener('click', async (e) => {
   if (q('[data-accb]')) { ACCT.open = !ACCT.open; ACCT.add = false; $('acc').innerHTML = accHtml(); return; }
   if ((el = q('[data-accsw]'))) { setPref('acc', el.dataset.accsw); ACCT.open = false; $('acc').innerHTML = accHtml(); toast('Аккаунт: ' + accounts().name); return; }
   if (q('[data-accnew]')) { ACCT.add = true; $('acc').innerHTML = accHtml(); $('acc').querySelector('input').focus(); return; }
-  if (q('[data-accout]')) { ACCT.open = false; $('acc').innerHTML = accHtml(); toast('Выход появится вместе со входом через GitHub'); return; }
+  if (q('[data-accout]')) { ACCT.open = false; $('acc').innerHTML = accHtml(); if (window.StudioProjects.user()) { await desk.gh.logout(); toast('Вы вышли из GitHub'); } else toast('GitHub не подключён: вход в «Настройках»'); return; }
   if (ACCT.open && !q('.am')) { ACCT.open = false; $('acc').innerHTML = accHtml(); if (!q('[data-go]')) return; }
   if (ACCT.open && q('[data-go]')) ACCT.open = false;
   if ((el = q('[data-cf]'))) { CAT.f = el.dataset.cf; if (S.page !== 'lib') { S.page = 'lib'; setPref('page', 'lib'); } render(); $('main').scrollTop = 0; return; }
@@ -887,8 +853,7 @@ document.addEventListener('click', async (e) => {
   if (!(el = q('[data-act]'))) return;
   const a = el.dataset.act;
   if (a === 'close') { if (t === el || el.tagName === 'BUTTON') { closeLayer(); S.busy = false; R.draft = null; } return; }
-  if (a === 'settings') return settingsDialog();
-  if (a === 'newproj') return projDialog();
+  if (a === 'settings') { ACCT.open = false; $('acc').innerHTML = accHtml(); return goPage('settings'); }
   if (a === 'accept') {
     el.disabled = true;
     const before = new Set(comps().map((c) => c.id));
@@ -912,12 +877,6 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (a === 'reset') { await desk.resetRepo(); closeLayer(); load(); return; }
-  if (a === 'push') {
-    el.disabled = true;
-    const r = await desk.pushProjects();
-    el.disabled = false;
-    toast(r.ok ? (r.nothing ? 'Нечего отправлять: всё уже в GitHub' : 'Проекты отправлены в GitHub') : 'Ошибка: ' + r.error);
-  }
 });
 
 document.addEventListener('submit', async (e) => {
@@ -946,21 +905,6 @@ document.addEventListener('submit', async (e) => {
     doc.sections[si].rules.push(r); R.open.add(rkey(si, doc.sections[si].rules.length - 1)); closeLayer();
     if (await saveRules(doc, 'Правило добавлено')) { const el = document.querySelector(`[data-r="${rkey(si, doc.sections[si].rules.length - 1)}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
     return;
-  }
-  if (f.id !== 'pf' && !f.dataset.pr) return;
-  e.preventDefault();
-  if (f.id === 'pf') {
-    const name = $('pn').value.trim();
-    if (!name) return;
-    const r = await desk.createProject({ name, platform: f.querySelector('[name=pl]:checked').value, uses: [...f.querySelectorAll('[name=cp]:checked')].map((x) => x.value) });
-    if (!r.ok) { $('perr').textContent = r.error; return; }
-    closeLayer(); toast(`Проект «${name}» создан`); S.cat = await desk.catalog(); render();
-  } else {
-    const inp = f.querySelector('input'), v = inp.value.trim();
-    if (!v) return;
-    const r = await desk.addRule(f.dataset.pr, v);
-    if (!r.ok) { toast(r.error); return; }
-    S.cat = await desk.catalog(); render();
   }
 });
 document.addEventListener('keydown', (e) => {
@@ -996,5 +940,6 @@ if (desk) {
   desk.onChanged(async () => { S.cat = await desk.catalog(); if (S.page === 'new' || S.busy || MK.open) $('side').innerHTML = navHtml(); else render(); });
   desk.onUpdates((u) => { const had = S.upd && S.upd.changes ? S.upd.changes.length : 0; S.upd = u; updButton(); if (u.changes.length && u.changes.length !== had) toast(`Пришло обновление: ${u.changes.length}`); });
 }
+window.StudioProjects.init({ S, desk, esc, ic, toast, dialog, closeLayer, rerender: () => { if (S.cat) render(); }, go: goPage });
 load();
 }
