@@ -1,0 +1,33 @@
+{
+  "title": "Загрузка",
+  "section": "Компоненты",
+  "order": 90,
+  "height": 260,
+  "about": "Серые заготовки на месте содержимого, мягко пульсируют, пока данные грузятся. Форма заготовки повторяет то, что появится: список, форма, упражнение. Из GuYo (Skeleton).",
+  "rules": [
+    "Вместо крутящегося круга на весь экран",
+    "Форма заготовки как у настоящего содержимого, чтобы экран не прыгал",
+    "Без анимации, если в системе выключено движение"
+  ],
+  "web": {
+    "css": "web/skeleton.css"
+  },
+  "flutter": "flutter/skeleton.dart",
+  "variants": [
+    {
+      "name": "Список",
+      "html": "<div class=\"skel-wrap\" style=\"width:300px\">\n  <div class=\"skel-row\"><span class=\"skel skel--circle\" style=\"width:44px;height:44px\"></span><div><span class=\"skel skel--line\" style=\"width:70%\"></span><span class=\"skel skel--line\" style=\"width:45%;height:10px\"></span></div></div>\n  <div class=\"skel-row\"><span class=\"skel skel--circle\" style=\"width:44px;height:44px\"></span><div><span class=\"skel skel--line\" style=\"width:70%\"></span><span class=\"skel skel--line\" style=\"width:45%;height:10px\"></span></div></div>\n  <div class=\"skel-row\"><span class=\"skel skel--circle\" style=\"width:44px;height:44px\"></span><div><span class=\"skel skel--line\" style=\"width:70%\"></span><span class=\"skel skel--line\" style=\"width:45%;height:10px\"></span></div></div>\n</div>",
+      "dart": "const SizedBox(width: 300, child: SkelList())"
+    },
+    {
+      "name": "Форма",
+      "html": "<div class=\"skel-wrap\" style=\"width:300px\">\n  <span class=\"skel\" style=\"height:48px\"></span>\n  <span class=\"skel\" style=\"height:48px\"></span>\n  <span class=\"skel\" style=\"height:48px\"></span>\n</div>",
+      "dart": "const SizedBox(width: 300, child: SkelForm())"
+    },
+    {
+      "name": "Упражнение",
+      "html": "<div class=\"skel-wrap\" style=\"width:300px\">\n  <span class=\"skel\" style=\"height:44px;margin-bottom:4px\"></span>\n  <span class=\"skel\" style=\"height:54px;border-radius:14px\"></span>\n  <span class=\"skel\" style=\"height:54px;border-radius:14px\"></span>\n</div>",
+      "dart": "const SizedBox(width: 300, child: SkelExercise())"
+    }
+  ]
+}

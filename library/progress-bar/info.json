@@ -1,0 +1,18 @@
+{
+  "title": "Полоса прогресса",
+  "section": "Компоненты",
+  "order": 87,
+  "about": "Тонкая полоса на светлой дорожке, справа «2/5». Из GuYo (QuestProgressBar): квесты, цели, серии. Когда цель достигнута, полоса и подпись зелёные.",
+  "rules": [
+    "Цель 0: полоса пустая, подпись «0/0», а не полная полоса",
+    "Подпись справа не переносится, полоса занимает остальную ширину",
+    "Цвет только brand, готово — ok"
+  ],
+  "web": { "css": "web/progress-bar.css" },
+  "flutter": "flutter/progress_bar.dart",
+  "variants": [
+    { "name": "С подписью", "html": "<div class=\"pbar-card\" style=\"width:300px\">\n  <b>Пройти 5 уроков</b>\n  <div class=\"pbar\"><div class=\"pbar__t\"><span class=\"pbar__f\" style=\"width:40%\"></span></div><span class=\"pbar__l\">2/5</span></div>\n</div>", "dart": "const SizedBox(width: 300, child: ProgressCard(title: 'Пройти 5 уроков', value: 2, target: 5))" },
+    { "name": "Без подписи", "html": "<div class=\"pbar\" style=\"width:300px\"><div class=\"pbar__t\"><span class=\"pbar__f\" style=\"width:72%\"></span></div></div>", "dart": "const SizedBox(width: 300, child: ProgressLine(value: 18, target: 25, showLabel: false))" },
+    { "name": "Готово", "html": "<div class=\"pbar-card\" style=\"width:300px\">\n  <b>Серия 7 дней</b>\n  <div class=\"pbar pbar--done\"><div class=\"pbar__t\"><span class=\"pbar__f\" style=\"width:100%\"></span></div><span class=\"pbar__l\">7/7</span></div>\n</div>", "dart": "const SizedBox(width: 300, child: ProgressCard(title: 'Серия 7 дней', value: 7, target: 7))" }
+  ]
+}

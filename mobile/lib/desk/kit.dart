@@ -403,6 +403,7 @@ void deskSettings(BuildContext context) {
         DPill(busy ? 'Скачиваю…' : 'Скачать', onTap: busy ? null : () => run(() => d.clone(url.text))),
       ]),
       const SizedBox(height: 10),
+      if (d.git) dlgNote(c, 'Папка уже подключена: скачивать не нужно, обновления приходят сами. «Скачать» только подтянет новое, ничего не удалит.'),
       dlgNote(c, 'Для закрытого репозитория git спросит вход в GitHub (на Windows: окно Git Credential Manager). Нужен установленный git.'),
       dlgErr(c, err),
       Row(mainAxisAlignment: MainAxisAlignment.end, children: [

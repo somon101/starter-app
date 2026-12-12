@@ -1,0 +1,34 @@
+{
+  "title": "Группа с выбором",
+  "section": "Компоненты",
+  "order": 36,
+  "about": "Группа строк с подписью капсом и круглой галочкой справа: выбор одного варианта (язык, цель дня, голос). Из GuYo (IosSection, IosCheckRow).",
+  "rules": [
+    "Выбран всегда один вариант",
+    "Недоступная строка бледная и не нажимается, причина в подзаголовке («Скоро»)",
+    "Длинное название переносится, галочка остаётся справа"
+  ],
+  "web": {
+    "css": "web/pick-group.css",
+    "js": "web/pick-group.js"
+  },
+  "flutter": "flutter/pick_group.dart",
+  "height": 300,
+  "variants": [
+    {
+      "name": "Выбор",
+      "html": "<div class=\"pick\" style=\"width:300px\">\n  <div class=\"pick__h\">Язык обучения</div>\n  <div class=\"pick__box\">\n    <div class=\"pick__row pick__row--on\"><div class=\"pick__txt\"><b>Английский</b></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n    <div class=\"pick__row\"><div class=\"pick__txt\"><b>Китайский</b></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n    <div class=\"pick__row\"><div class=\"pick__txt\"><b>Узбекский</b></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n  </div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int>(0, (v, set) => PickGroup(header: 'Язык обучения', value: v, onChanged: set, items: const [PickItem('Английский'), PickItem('Китайский'), PickItem('Узбекский')])))"
+    },
+    {
+      "name": "С описанием",
+      "html": "<div class=\"pick\" style=\"width:300px\">\n  <div class=\"pick__h\">Цель дня</div>\n  <div class=\"pick__box\">\n    <div class=\"pick__row\"><div class=\"pick__txt\"><b>Спокойно</b><small>10 минут в день</small></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n    <div class=\"pick__row pick__row--on\"><div class=\"pick__txt\"><b>Серьёзно</b><small>20 минут в день</small></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n  </div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int>(1, (v, set) => PickGroup(header: 'Цель дня', value: v, onChanged: set, items: const [PickItem('Спокойно', subtitle: '10 минут в день'), PickItem('Серьёзно', subtitle: '20 минут в день')])))"
+    },
+    {
+      "name": "Недоступно",
+      "html": "<div class=\"pick\" style=\"width:300px\">\n  <div class=\"pick__h\">Голос</div>\n  <div class=\"pick__box\">\n    <div class=\"pick__row pick__row--on\"><div class=\"pick__txt\"><b>Женский</b></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n    <div class=\"pick__row pick__row--off\"><div class=\"pick__txt\"><b>Мужской</b><small>Скоро</small></div><span class=\"pick__dot\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span></div>\n  </div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int>(0, (v, set) => PickGroup(header: 'Голос', value: v, onChanged: set, items: const [PickItem('Женский'), PickItem('Мужской', subtitle: 'Скоро', enabled: false)])))"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/* Полоса прогресса (из GuYo). Нужен tokens.css */
+.pbar { display: flex; align-items: center; gap: 10px; font-family: var(--font-family); }
+.pbar__t { flex: 1; min-width: 0; height: 8px; border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
+.pbar__f { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width var(--motion-normal) ease; }
+.pbar__l { flex: none; font-size: 12px; font-weight: 700; color: var(--mut); white-space: nowrap; }
+.pbar--done .pbar__f { background: var(--ok); }
+.pbar--done .pbar__l { color: var(--ok); }
+.pbar-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-lg); font-family: var(--font-family); }
+.pbar-card > b { display: block; margin-bottom: 10px; font-size: var(--font-body); font-weight: 700; color: var(--ink); }

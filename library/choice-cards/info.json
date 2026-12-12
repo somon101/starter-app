@@ -1,0 +1,29 @@
+{
+  "title": "Выбор карточкой",
+  "section": "Компоненты",
+  "order": 91,
+  "height": 260,
+  "about": "Крупные карточки выбора в анкете и настройке: выбранная фиолетовая с рамкой и галочкой. Из GuYo (SelectableCard).",
+  "rules": [
+    "Выбор одного варианта; несколько — другой компонент",
+    "Длинный текст переносится, галочка остаётся справа",
+    "Отдельные карточки с промежутком, не сплошной блок"
+  ],
+  "web": {
+    "css": "web/choice-cards.css",
+    "js": "web/choice-cards.js"
+  },
+  "flutter": "flutter/choice_cards.dart",
+  "variants": [
+    {
+      "name": "Три",
+      "html": "<div class=\"opts\" style=\"width:300px\">\n  <div class=\"opt\"><span>Для работы</span><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i></div>\n  <div class=\"opt opt--on\"><span>Для учёбы</span><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i></div>\n  <div class=\"opt\"><span>Для путешествий</span><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int?>(1, (v, set) => ChoiceCards(options: const ['Для работы', 'Для учёбы', 'Для путешествий'], value: v, onChanged: set)))"
+    },
+    {
+      "name": "Не выбрано",
+      "html": "<div class=\"opts\" style=\"width:300px\">\n  <div class=\"opt\"><span>Спокойно, 10 минут в день</span><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i></div>\n  <div class=\"opt\"><span>Серьёзно, 20 минут в день</span><i><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></i></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int?>(null, (v, set) => ChoiceCards(options: const ['Спокойно, 10 минут в день', 'Серьёзно, 20 минут в день'], value: v, onChanged: set)))"
+    }
+  ]
+}
