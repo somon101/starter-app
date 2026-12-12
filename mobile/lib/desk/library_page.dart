@@ -128,33 +128,7 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
         );
       });
 
-  /// Раскладка по строкам: обычная ячейка, широкая (на всю строку) или телефон 372.
-  List<Widget> _grid(double w, List<(Widget, String)> items, {double min = 300, double gap = 14, bool stretch = false}) {
-    final cols = ((w + gap) / (min + gap)).floor().clamp(1, 99);
-    final cw = (w - gap * (cols - 1)) / cols;
-    final rows = <Widget>[];
-    var cur = <Widget>[];
-    var used = 0.0;
-    void flush() {
-      if (cur.isEmpty) return;
-      final r = Row(crossAxisAlignment: stretch ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: cur);
-      // цвета и размеры: карточки строки одной высоты, как в старой версии
-      rows.add(Padding(padding: EdgeInsets.only(bottom: gap), child: stretch ? IntrinsicHeight(child: r) : r));
-      cur = [];
-      used = 0;
-    }
-
-    for (final (wd, kind) in items) {
-      final iw = kind == 'wide' ? w : kind == 'phone' ? (cw < 372 ? 372.0 : cw) : cw;
-      if (used > 0 && used + gap + iw > w + .5) flush();
-      if (used > 0) cur.add(SizedBox(width: gap));
-      cur.add(SizedBox(width: iw, child: wd));
-      used += (used > 0 ? gap : 0) + iw;
-      if (kind == 'wide') flush();
-    }
-    flush();
-    return rows;
-  }
+  List<Widget> _grid(double w, List<(Widget, String)> items, {double min = 300, double gap = 14, bool stretch = false}) => flowGrid(w, items, min: min, gap: gap, stretch: stretch);
 
   Widget _gh(String t) => Padding(
         padding: const EdgeInsets.only(top: 6, bottom: 16),
@@ -187,7 +161,7 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
         if (list.isEmpty) continue;
         out.add(_gh(k));
         // как в старой версии: в общем списке широкая карточка стоит в обычной ячейке, на всю ширину — только на своей странице
-        out.addAll(_grid(w, [for (final c in list) (_capCard(c), c.phone ? 'phone' : '')]));
+        out.addAll(_grid(w, [for (final c in list) (CapCard(c), c.phone ? 'phone' : '')]));
         out.add(const SizedBox(height: 2));
       }
       return out;
@@ -269,29 +243,6 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
         ]),
       ),
     );
-  }
-
-  /// Карточка с подписью: имя компонента и «Открыть ›».
-  Widget _capCard(DComp c) {
-    final p = dp(context);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-      DCompCard(c, key: ValueKey('card:${c.id}')),
-      const SizedBox(height: 6),
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: Row(children: [
-          Expanded(
-            child: Row(children: [
-              Flexible(child: _Link(c.title, () => LibNav.page.value = c.id, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.ink))),
-              const SizedBox(width: 8),
-              Flexible(child: Text(c.section, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: p.mut))),
-            ]),
-          ),
-          const SizedBox(width: 8),
-          _Link('Открыть ›', () => LibNav.page.value = c.id, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: p.mut)),
-        ]),
-      ),
-    ]);
   }
 
   // ---------- страница компонента ----------
@@ -663,6 +614,64 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
                 (tile(h ? 'var(--motion-$k)' : 'Motion.$k', k, '${mot[k]} мс', mu[k]!, Center(child: _Press(ms: n(mot[k]).toInt(), curve: Cubic(curve[0], curve[1], curve[2], curve[3]), child: zbtn('Нажми'))), hgt: 80), ''),
           ], min: 230, gap: 12, stretch: true),
         ]);
+  }
+}
+
+  /// Раскладка по строкам: обычная ячейка, широкая (на всю строку) или телефон 372.
+List<Widget> flowGrid(double w, List<(Widget, String)> items, {double min = 300, double gap = 14, bool stretch = false}) {
+  final cols = ((w + gap) / (min + gap)).floor().clamp(1, 99);
+  final cw = (w - gap * (cols - 1)) / cols;
+  final rows = <Widget>[];
+  var cur = <Widget>[];
+  var used = 0.0;
+  void flush() {
+    if (cur.isEmpty) return;
+    final r = Row(crossAxisAlignment: stretch ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: cur);
+    // цвета и размеры: карточки строки одной высоты, как в старой версии
+    rows.add(Padding(padding: EdgeInsets.only(bottom: gap), child: stretch ? IntrinsicHeight(child: r) : r));
+    cur = [];
+    used = 0;
+  }
+
+  for (final (wd, kind) in items) {
+    final iw = kind == 'wide' ? w : kind == 'phone' ? (cw < 372 ? 372.0 : cw) : cw;
+    if (used > 0 && used + gap + iw > w + .5) flush();
+    if (used > 0) cur.add(SizedBox(width: gap));
+    cur.add(SizedBox(width: iw, child: wd));
+    used += (used > 0 ? gap : 0) + iw;
+    if (kind == 'wide') flush();
+  }
+  flush();
+  return rows;
+}
+
+/// Карточка с подписью: имя компонента и «Открыть ›».
+class CapCard extends StatelessWidget {
+  const CapCard(this.c, {super.key, this.onOpen});
+  final DComp c;
+  final VoidCallback? onOpen;
+  @override
+  Widget build(BuildContext context) {
+    final p = dp(context);
+    final open = onOpen ?? () => LibNav.page.value = c.id;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      DCompCard(c, key: ValueKey('card:${c.id}')),
+      const SizedBox(height: 6),
+      Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(children: [
+          Expanded(
+            child: Row(children: [
+              Flexible(child: _Link(c.title, open, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.ink))),
+              const SizedBox(width: 8),
+              Flexible(child: Text(c.section, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: p.mut))),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          _Link('Открыть ›', open, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500, color: p.mut)),
+        ]),
+      ),
+    ]);
   }
 }
 
