@@ -95,7 +95,15 @@ class _DeskRulesPageState extends State<DeskRulesPage> {
   }
 
   @override
+  void dispose() {
+    d.holds.remove(this);
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // пока правится правило, обновление само не принимается
+    edit != null ? d.holds.add(this) : d.holds.remove(this);
     final p = dp(context);
     return ListenableBuilder(
       listenable: d,

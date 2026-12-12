@@ -3,7 +3,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:path/path.dart' as pth;
 import '../data.dart';
 
@@ -158,6 +158,20 @@ class Desk extends ChangeNotifier {
     }
   }
 
+  Map<String, dynamic> settings() => _settings();
+  void saveSettings(Map<String, dynamic> s) => _saveSettings(s);
+
+  /// Имя репозитория самой Студии на GitHub (его нельзя сделать проектом).
+  Future<String?> originRepoName() async {
+    if (!git) return null;
+    try {
+      final u = (await _git(['remote', 'get-url', 'origin'])).trim();
+      return RegExp(r'github\.com[/:][^/]+/([^/\s]+?)(?:\.git)?$').firstMatch(u)?.group(1);
+    } catch (_) {
+      return null;
+    }
+  }
+
   void _saveSettings(Map<String, dynamic> s) {
     _cfg.parent.createSync(recursive: true);
     _cfg.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(s));
@@ -172,8 +186,28 @@ class Desk extends ChangeNotifier {
     cat = c;
     await reload();
     _poll?.cancel();
-    Timer(const Duration(seconds: 3), check);
-    _poll = Timer.periodic(const Duration(minutes: 5), (_) => check());
+    Timer(const Duration(seconds: 3), _tick);
+    _poll = Timer.periodic(const Duration(minutes: 5), (_) => _tick());
+  }
+
+  // ---------- автоприём, как в старой версии ----------
+  /// Что сейчас занято: правка правила, создание компонента. Пока занято, обновление ждёт.
+  final holds = <Object>{};
+  /// Навигатор программы: открытое окно или макет тоже значит «занято».
+  GlobalKey<NavigatorState>? nav;
+  /// Сообщить программе: принято само, N изменений.
+  void Function(int n)? onAuto;
+  bool _autoRun = false;
+  bool get free => holds.isEmpty && !(nav?.currentState?.canPop() ?? false);
+
+  Future<void> _tick() async {
+    final u = await check();
+    if (!u.ok || u.changes.isEmpty || _autoRun || !free) return;
+    _autoRun = true;
+    final n = u.changes.length;
+    final e = await accept();
+    _autoRun = false;
+    if (e == null) onAuto?.call(n);
   }
 
   Future<void> reload() async {
