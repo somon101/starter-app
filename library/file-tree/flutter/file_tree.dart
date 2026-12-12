@@ -1,5 +1,6 @@
 // Дерево файлов: папки и файлы с линиями вложенности, поиск, метки происхождения. Нужен tokens.dart.
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'tokens.dart';
 
@@ -66,7 +67,7 @@ class _FileTreeState extends State<FileTree> {
   void didUpdateWidget(FileTree old) {
     super.didUpdateWidget(old);
     if (old.selected != widget.selected) _sel = widget.selected;
-    if (old.open != widget.open) _open = {...widget.open};
+    if (!setEquals(old.open, widget.open)) _open = {...widget.open};
   }
 
   @override
