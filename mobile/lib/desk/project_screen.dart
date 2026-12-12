@@ -24,9 +24,10 @@ extension _ProjectScreen on _DeskProjectsPageState {
     // путь «Проекты › название» и «Обновить» — в общей шапке (HeadNav), своей строки сверху нет
     return LayoutBuilder(builder: (c, box) {
       final narrow = box.maxWidth < 1000;
-      final pad = box.maxWidth < 700 ? 16.0 : 32.0;
+      final pad = box.maxWidth < 700 ? 16.0 : 20.0;
       final t = _tabOn(r, ptab) ? ptab : 'ov';
-      Widget frame(Widget child) => Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1240), child: child));
+      // без предела по ширине: меню прижато к левому краю, содержимое занимает всё остальное
+      Widget frame(Widget child) => child;
       Widget side() => SizedBox(width: 210, child: Column(children: [for (final x in _tabs) _tabBtn(c, r, old, x)]));
       // «Файлы» занимают всю высоту окна: дерево и файл прокручиваются сами
       if (t == 'files') {
