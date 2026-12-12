@@ -16,6 +16,7 @@ import 'desk/settings_page.dart';
 import 'desk/account.dart';
 import 'desk/github.dart';
 import 'desk/library_page.dart';
+import 'desk/chat_page.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -110,7 +111,10 @@ class Shell extends StatelessWidget {
     }
 
     final deskPages = [
-      const ChatPage(),
+      DeskChatPage(goLib: (pg) {
+        LibNav.page.value = pg;
+        go(1);
+      }),
       const DeskLibraryPage(),
       const DeskMockupsPage(),
       DeskProjectsPage(cat: s.cat, goSettings: () => go(5)),
@@ -214,7 +218,7 @@ class Shell extends StatelessWidget {
                 ),
               ]),
             ),
-            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk && tab >= 1 ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
+            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
           ]),
         ),
       );
