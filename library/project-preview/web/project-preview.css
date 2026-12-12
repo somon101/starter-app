@@ -1,0 +1,30 @@
+/* Карточка проекта: превью. Нужен tokens.css */
+.pp { position: relative; width: 100%; overflow: hidden; border-radius: var(--radius-card); background: var(--card); border: 1px solid var(--line); font-family: var(--font-family); color: var(--ink); text-align: left; }
+.pp-dot { position: absolute; top: 10px; right: 10px; z-index: 1; width: 9px; height: 9px; border-radius: 50%; background: var(--run); box-shadow: 0 0 0 3px var(--bg); }
+.pp-stage { height: 150px; display: grid; place-items: end center; padding-top: 18px; overflow: hidden; background: var(--bg); border-bottom: 1px solid var(--line); }
+.pp-bd { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) 6px var(--space-md) var(--space-lg); }
+.pp-w { flex: 1; display: grid; gap: 2px; }
+.pp-name { font-size: var(--font-body); font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }
+.pp-m { font-size: var(--font-small); color: var(--mut); }
+.pp-vi { display: inline-grid; color: var(--mut); }
+.pp-vi--pub { color: var(--info); }
+.pp-more { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--mut); cursor: pointer; }
+.pp-more:hover { background: var(--line); color: var(--ink); }
+/* наброски: телефон, окно браузера, терминал */
+.pp-ph, .pp-br, .pp-tm { --fr: color-mix(in srgb, var(--ink) 20%, transparent); --sh: color-mix(in srgb, var(--ink) 12%, transparent); background: var(--card); border: 1px solid var(--fr); border-bottom: 0; }
+.pp-ph i, .pp-br i { display: block; height: 8px; border-radius: 4px; background: var(--sh); }
+.pp-ph { position: relative; width: 96px; height: 132px; padding: 10px 8px 0; border-width: 3px; border-bottom: 0; border-radius: 16px 16px 0 0; display: grid; gap: 6px; align-content: start; }
+.pp-ph .pp-h, .pp-br .pp-h { width: 55%; height: 9px; background: color-mix(in srgb, var(--ink) 30%, transparent); }
+.pp-ph .pp-a, .pp-br .pp-a { background: var(--pc); }
+.pp-ph .pp-a { height: 22px; border-radius: 7px; }
+.pp-nav { position: absolute; left: 8px; right: 8px; bottom: 8px; height: 14px; border-radius: 7px; background: var(--sh); display: flex; justify-content: space-around; align-items: center; }
+.pp-nav b { width: 5px; height: 5px; border-radius: 50%; background: var(--mut); }
+.pp-nav b:first-child { background: var(--pc); }
+.pp-br { width: 200px; height: 128px; border-radius: 12px 12px 0 0; overflow: hidden; }
+.pp-tb { display: flex; gap: 4px; padding: 7px 9px; border-bottom: 1px solid var(--fr); }
+.pp-tb b { width: 7px; height: 7px; border-radius: 50%; background: var(--mut); }
+.pp-in { padding: 10px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.pp-in .pp-h { grid-column: 1 / -1; width: 45%; height: 10px; }
+.pp-in .pp-t { height: 36px; border-radius: 7px; }
+.pp-tm { width: 210px; height: 124px; padding: 12px; border-radius: 12px 12px 0 0; font: 11px/1.7 ui-monospace, monospace; color: var(--mut); overflow: hidden; white-space: nowrap; }
+.pp-tm span { color: var(--pc); }
