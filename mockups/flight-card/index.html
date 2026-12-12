@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Набор макетов компонентов. 1: карточка рейса: коды аэропортов вылета и прилёта, города, время вылета и прилёта с часовым поясом, между ними полоса прогресса с самолётом и мигающими бортовыми огнями. Состояния переключаются, тёмная и светлая тема, узкая карточка для телефона. 2: панель фильтров: кнопка «Фильтры», поиск по полям, список полей со значками и числом выбранных, вход в значения поля с галочками.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--off:#3A3A40;--blue:#5B86F5;--cyan:#5CE1E6;--plan:#B99DFF;--pink:#FF7AB6}
-[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5;--off:#C9CBD3;--blue:#2F5DE0;--cyan:#0E9AA7;--plan:#7C5CFF;--pink:#D6337A}
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--off:#3A3A40;--blue:#5B86F5;--plan:#B99DFF;--pink:#FF7AB6}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5;--off:#C9CBD3;--blue:#2F5DE0;--plan:#7C5CFF;--pink:#D6337A}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -305,48 +305,32 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .rd__cap span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
 @media (prefers-reduced-motion:reduce){.rd *{animation:none!important}}
 
-/* ---- компонент: выделение текста с панелью ---- */
-.tp{--sc:var(--blue);position:relative;width:100%;max-width:440px;container-type:inline-size;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:44px 6px 8px}
-.tp__p{margin:0;font-size:23px;line-height:1.5;font-weight:400;letter-spacing:-.01em;color:color-mix(in srgb,var(--ink) 78%,var(--bg));overflow-wrap:anywhere}
-.tp__p.fd{font-size:23px;color:color-mix(in srgb,var(--ink) 30%,var(--bg));-webkit-mask-image:linear-gradient(to var(--dir),transparent,#000);mask-image:linear-gradient(to var(--dir),transparent,#000);user-select:none}
-.tp__p.tp__u{--dir:bottom;margin-bottom:18px}.tp__p.tp__d{--dir:top;margin-top:22px}
-.tp__sel{background:color-mix(in srgb,var(--sc) 30%,transparent);color:color-mix(in srgb,var(--sc) 45%,var(--ink));border-radius:.3em;padding:.04em .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone;cursor:pointer;transition:background .2s,color .2s}
-.tp__h{position:absolute;width:2px;background:var(--sc);border-radius:2px;pointer-events:none;transition:background .2s}
-.tp__h:before{content:"";position:absolute;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--sc)}
-.tp__h.s:before{top:-8px}.tp__h.e:before{bottom:-8px}
-.tp__pop{position:absolute;z-index:5;width:var(--w);border-radius:22px;padding:12px;background:color-mix(in srgb,var(--card2) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);
-  box-shadow:0 16px 40px color-mix(in srgb,var(--bg) 75%,transparent),inset 0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent);display:grid;gap:10px;animation:tp-in .18s cubic-bezier(.2,.9,.3,1.1)}
-[data-theme=light] .tp__pop{box-shadow:0 16px 40px color-mix(in srgb,var(--ink) 18%,transparent)}
-.tp__pop[hidden]{display:none}
-@keyframes tp-in{from{opacity:0;transform:translateY(6px) scale(.96)}}
-.tp__pop:after{content:"";position:absolute;left:var(--ax);bottom:-7px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);background:inherit;border:inherit;border-width:0 1px 1px 0;border-radius:0 0 4px 0;backdrop-filter:inherit}
-.tp__pop.dn:after{bottom:auto;top:-7px;transform:rotate(225deg)}
-.tp__top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
-.tp__sw{display:grid;grid-template-columns:repeat(3,32px);gap:8px 10px}
-.tp__c{width:32px;height:32px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--c) 45%,white),var(--c) 55%,color-mix(in srgb,var(--c) 70%,black));box-shadow:inset 0 -2px 4px color-mix(in srgb,black 25%,transparent);transition:transform .12s}
-.tp__c:hover{transform:scale(1.08)}
-.tp__c.on{box-shadow:0 0 0 2px var(--card2),0 0 0 4px var(--c)}
-.tp__c.rb{background:conic-gradient(var(--bad),var(--run),var(--ok),var(--cyan),var(--indigo),var(--pink),var(--bad));-webkit-mask:radial-gradient(circle,transparent 9px,#000 10px);mask:radial-gradient(circle,transparent 9px,#000 10px)}
-.tp__c.rb.on{box-shadow:none;transform:scale(1.12)}
-.tp__sg{display:grid;gap:5px;min-width:0}
-.tp__sg button{display:block;width:100%;text-align:left;border:0;border-radius:7px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:12.5px/1.3 inherit;padding:5px 8px;white-space:nowrap;overflow:hidden;cursor:pointer;
-  -webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent)}
-.tp__sg button:hover,.tp__sg button.on{background:color-mix(in srgb,var(--sc) 30%,transparent)}
-.tp__bar{display:flex;align-items:center;gap:6px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line)}
-.tp__tn{position:relative;flex:1 1 auto;min-width:0}
-.tp__tn>button{width:100%;height:36px;border:0;border-radius:10px;background:var(--card2);color:var(--ink);font:500 13.5px/1 inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 8px;white-space:nowrap}
-.tp__tn>button svg{width:14px;height:14px;flex:none;color:var(--mut)}
-.tp__tm{position:absolute;left:0;bottom:calc(100% + 6px);min-width:100%;z-index:6;padding:5px;border-radius:14px;background:var(--card2);border:1px solid var(--line);box-shadow:0 12px 30px color-mix(in srgb,var(--bg) 70%,transparent);display:grid;gap:2px;animation:tp-in .15s ease-out}
-.tp__tm[hidden]{display:none}
-.tp__tm button{border:0;background:none;color:var(--ink);font:500 13.5px/1 inherit;text-align:left;padding:9px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
-.tp__tm button:hover{background:var(--card)}.tp__tm button.on{color:var(--sc)}
-.tp__ib{width:36px;height:36px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:var(--card2);color:var(--ink);cursor:pointer;transition:transform .12s}
-.tp__ib:hover{background:color-mix(in srgb,var(--card2) 80%,var(--ink))}.tp__ib:active{transform:scale(.92)}
-.tp__ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.tp__ib.ok{color:var(--ok)}
-.tp__sp{width:1px;height:20px;background:var(--line);flex:none}
-@container (max-width:340px){.tp__p,.tp__p.fd{font-size:19px}.tp__top{grid-template-columns:1fr}.tp__sw{justify-content:center;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}.tp__c{width:100%;height:auto;aspect-ratio:1}.tp__bar{gap:4px}}
-@media (prefers-reduced-motion:reduce){.tp *{animation:none!important;transition:none!important}}
+/* ---- компонент: выделение текста ---- */
+.tx{position:relative;width:100%;max-width:440px;font-family:Inter,system-ui,sans-serif;color:var(--ink);padding:70px 4px 10px}
+.tx__p{margin:0 0 16px;font-size:21px;line-height:1.55;letter-spacing:-.01em;overflow-wrap:anywhere}
+.tx__p:last-of-type{margin:0;color:color-mix(in srgb,var(--ink) 62%,var(--bg))}
+.tx__p::selection,.tx__p *::selection{background:color-mix(in srgb,var(--blue) 40%,transparent)}
+.tx mark{color:inherit;background:color-mix(in srgb,var(--c) 40%,transparent);border-radius:4px;padding:.02em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .2s}
+.tx__pop{position:absolute;z-index:5;display:flex;align-items:center;gap:6px;padding:6px;border-radius:16px;background:var(--card2);border:1px solid var(--line);
+  box-shadow:0 12px 30px color-mix(in srgb,var(--bg) 75%,transparent);animation:tx-in .16s cubic-bezier(.2,.9,.3,1.1);white-space:nowrap}
+[data-theme=light] .tx__pop{background:var(--card);box-shadow:0 12px 30px color-mix(in srgb,var(--ink) 16%,transparent)}
+.tx__pop[hidden]{display:none}
+@keyframes tx-in{from{opacity:0;transform:translateY(4px) scale(.95)}}
+.tx__pop:after{content:"";position:absolute;left:var(--ax);bottom:-6px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:inherit;border:1px solid var(--line);border-width:0 1px 1px 0;border-radius:0 0 3px 0}
+.tx__pop.dn:after{bottom:auto;top:-6px;transform:rotate(225deg)}
+.tx__c{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;padding:0;border-radius:10px;background:none;cursor:pointer}
+.tx__c:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tx__c i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent);transition:transform .12s}
+.tx__c:hover i{transform:scale(1.15)}
+.tx__sp{width:1px;height:20px;background:var(--line);flex:none;margin:0 2px}
+.tx__ib{width:34px;height:34px;flex:none;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:var(--ink);cursor:pointer}
+.tx__ib:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.tx__ib svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tx__ib.ok{color:var(--ok)}
+.tx__ib[data-a=clear]{color:var(--mut)}
+.tx__hint{margin-top:18px;font-size:13px;color:var(--mut);text-align:center}
+@media (max-width:420px){.tx__c,.tx__ib{width:30px;height:30px}.tx__pop{gap:3px;padding:5px}.tx__p{font-size:19px}}
+@media (prefers-reduced-motion:reduce){.tx *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -395,9 +379,9 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
       <div class="cf"><div class="t"><b>Радар поиска</b><span class="okm">одобрено</span></div><span>Круги, центр и найденные значки. Луч вращается, значки вспыхивают, когда он проходит. Значки нажимаются, внизу подпись о том, что найдено.</span></div>
     </article>
     <article class="card">
-      <div class="ch"><div class="seg" id="tst"><button class="on" data-s="open">Выделено</button><button data-s="color">Цвет</button><button data-s="shut">Закрыто</button></div></div>
-      <div class="stage" id="twide" style="--h:700px"></div>
-      <div class="cf"><div class="t"><b>Выделение с панелью</b></div><span>Выделенный фрагмент с ручками и панелью над ним: цвет выделения, варианты фразы, тон, быстрые правки и копирование. Всё нажимается. Нажмите на выделенное: панель закроется и откроется.</span></div>
+      <div class="ch"><div class="seg" id="tst"><button class="on" data-s="sel">Выделено</button><button data-s="done">Раскрашено</button></div></div>
+      <div class="stage" id="twide" style="--h:520px"></div>
+      <div class="cf"><div class="t"><b>Выделение текста</b></div><span>Выделите любой кусок текста: над ним появится окошко с цветами и кнопкой «Копировать». Цвет закрашивает выделенное как маркер, перечёркнутый кружок убирает цвет.</span></div>
     </article>
   </div>
 </main>
@@ -665,53 +649,47 @@ sw('rst',b=>rc=b.dataset.s);
 <script>
 {
 const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
-const IC={wand:L('<path d="M5 19L16 8M14.5 6.5l3 3"/><path d="M19 3v3M17.5 4.5h3M8 3v2M7 4h2M20 13v2M19 14h2"/>'),
- more:L('<path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'),
- less:L('<path d="M12 7l1.2 3.3L16.5 11.5l-3.3 1.2L12 16l-1.2-3.3L7.5 11.5l3.3-1.2zM4 4l1 2M20 4l-1 2M4 19l1-2M20 19l-1-2"/>'),
- copy:L('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
- chev:L('<path d="M6 9l6 6 6-6"/>'),ok:L('<path d="M5 12.5l4.5 4.5L19 7.5"/>')};
-const BASE='благодаря проверке орфографии: я регулярно выдумываю слова.';
-const SG=['из-за проверки орфографии: я постоянно сочиняю слова.','от автопроверки: я нередко придумываю слова сам.','на практике: я то и дело выдумываю слова.','с проверкой орфографии: я часто изобретаю слова.'];
-const TONE={'Обычный':BASE,'Деловой':'по итогам проверки орфографии: я регулярно использую несуществующие слова.','Дружеский':'прикинь, со спеллчеком: я постоянно выдумываю слова!','Короткий':'я регулярно выдумываю слова.'};
-const COL=[['--run','Жёлтый'],['--mut','Серый'],['--bad','Красный'],['--plan','Фиолетовый'],['--cyan','Голубой'],['--indigo','Синий'],['--pink','Розовый'],['--ok','Зелёный']];
-function text(root,mode){
- const st={open:mode!=='shut',txt:BASE,tone:'Обычный',col:mode==='color'?'--ok':null,k:-1,menu:false};
- root.innerHTML=`<div class="tp"><p class="tp__p fd tp__u">…идеально, вы не будете любить это так же, как несовершенное. Именно оно часто и становится тем самым, которое было нужно.</p>
- <p class="tp__p">Одну вещь я узнал <span class="tp__sel" tabindex="0"></span> Я набираю слово, а компьютер говорит, что его не существует. Но раз оно звучит как то, что я хочу сказать, иногда я всё равно оставляю его.</p>
- <p class="tp__p fd tp__d">Я знаю, что оно значит, и, возможно, читатели поймут смысл лучше, чем если бы я взял обычное слово.</p>
- <i class="tp__h s"></i><i class="tp__h e"></i>
- <div class="tp__pop"><div class="tp__top"><div class="tp__sw">${COL.map(([v,n])=>`<button class="tp__c" data-c="${v}" style="--c:var(${v})" title="${n}" aria-label="${n}"></button>`).join('')}<button class="tp__c rb" data-c="" title="Обычное выделение" aria-label="Обычное выделение"></button></div><div class="tp__sg"></div></div>
- <div class="tp__bar"><div class="tp__tn"><button data-a="tone"><span></span>${IC.chev}</button><div class="tp__tm" hidden>${Object.keys(TONE).map(t=>`<button data-t="${t}">${t}</button>`).join('')}</div></div><i class="tp__sp"></i>
- <button class="tp__ib" data-a="wand" title="Улучшить" aria-label="Улучшить">${IC.wand}</button><button class="tp__ib" data-a="more" title="Расширить" aria-label="Расширить">${IC.more}</button><button class="tp__ib" data-a="less" title="Сократить" aria-label="Сократить">${IC.less}</button><i class="tp__sp"></i><button class="tp__ib" data-a="copy" title="Копировать" aria-label="Копировать">${IC.copy}</button></div></div></div>`;
- const q=c=>root.querySelector(c),tp=q('.tp'),sel=q('.tp__sel'),pop=q('.tp__pop'),hs=q('.tp__h.s'),he=q('.tp__h.e'),menu=q('.tp__tm');
- const place=()=>{const c=tp.getBoundingClientRect(),rs=[...sel.getClientRects()].filter(r=>r.width>1);if(!rs.length)return;const f=rs[0],l=rs[rs.length-1];
-  hs.style.cssText=`left:${f.left-c.left-1}px;top:${f.top-c.top}px;height:${f.height}px`;he.style.cssText=`left:${l.right-c.left-1}px;top:${l.top-c.top}px;height:${l.height}px`;
-  if(!st.open)return;const W=Math.min(340,c.width-4);pop.style.setProperty('--w',W+'px');const ax=Math.min(Math.max(f.left-c.left+Math.min(f.width,120)/2,28),c.width-28);
-  const left=Math.min(Math.max(ax-W/2,2),c.width-W-2);pop.style.left=left+'px';pop.style.setProperty('--ax',(ax-left)+'px');
-  const h=pop.offsetHeight;let top=f.top-c.top-h-14;pop.classList.remove('dn');if(top<-30){top=l.bottom-c.top+14;pop.classList.add('dn')}pop.style.top=top+'px'};
- const sc=()=>tp.style.setProperty('--sc',st.col?`var(${st.col})`:'var(--blue)');
- const draw=()=>{sel.textContent=st.txt+' ';pop.hidden=!st.open;sc();
-  root.querySelectorAll('.tp__c').forEach(b=>b.classList.toggle('on',(b.dataset.c||null)===st.col));
-  q('.tp__tn span').textContent=st.tone;menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===st.tone));menu.hidden=!st.menu;
-  q('.tp__sg').innerHTML=SG.map((t,i)=>`<button data-k="${i}" class="${i===st.k?'on':''}" title="${t}">${t}</button>`).join('');place()};
- const set=(t,k=-1)=>{st.txt=t;st.k=k;draw()};
- pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c!=null&&b.classList.contains('tp__c')){st.col=b.dataset.c||null;return draw()}
-  if(b.dataset.k!=null){return set(SG[+b.dataset.k],+b.dataset.k)}
-  if(b.dataset.t){st.tone=b.dataset.t;st.menu=false;return set(TONE[b.dataset.t])}
-  const a=b.dataset.a;
-  if(a==='tone'){st.menu=!st.menu;return draw()}
-  st.menu=false;
-  if(a==='wand'){const k=(st.k+1)%SG.length;return set(SG[k],k)}
-  if(a==='more'){return set(st.txt.replace(/ Иногда сам не замечаю\\.$/,'')+' Иногда сам не замечаю.')}
-  if(a==='less'){return set(TONE['Короткий'])}
-  if(a==='copy'){try{navigator.clipboard&&navigator.clipboard.writeText(st.txt)}catch(_){}b.classList.add('ok');b.innerHTML=IC.ok;setTimeout(()=>{b.classList.remove('ok');b.innerHTML=IC.copy},1200)}});
- const tgl=()=>{st.open=!st.open;st.menu=false;draw()};
- sel.addEventListener('click',tgl);sel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tgl()}});
- document.addEventListener('keydown',function f(e){if(!root.isConnected)return document.removeEventListener('keydown',f);if(e.key==='Escape'&&st.open){st.open=false;draw()}});
- new ResizeObserver(place).observe(tp);draw();
+const COPY=L('<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),OK=L('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),CLR=L('<circle cx="12" cy="12" r="8"/><path d="M6.5 17.5l11-11"/>');
+const COL=[['--run','Жёлтый'],['--ok','Зелёный'],['--blue','Синий'],['--pink','Розовый'],['--plan','Фиолетовый'],['--orange','Оранжевый']];
+const P1='Одну вещь я узнал благодаря проверке орфографии: я регулярно выдумываю слова. Я набираю слово, а компьютер говорит, что его не существует.';
+const P2='Но раз оно звучит как то, что я хочу сказать, иногда я всё равно оставляю его.';
+function texts(root,mode){
+ root.innerHTML=`<div class="tx"><p class="tx__p">${P1}</p><p class="tx__p">${P2}</p>
+ <div class="tx__pop" hidden>${COL.map(([v,n])=>`<button class="tx__c" data-c="${v}" style="--c:var(${v})" title="${n}" aria-label="${n}"><i></i></button>`).join('')}
+ <button class="tx__ib" data-a="clear" title="Убрать цвет" aria-label="Убрать цвет">${CLR}</button><i class="tx__sp"></i><button class="tx__ib" data-a="copy" title="Копировать" aria-label="Копировать">${COPY}</button></div>
+ <div class="tx__hint">Выделите текст мышкой или пальцем</div></div>`;
+ const tx=root.querySelector('.tx'),pop=root.querySelector('.tx__pop'),ps=[...root.querySelectorAll('.tx__p')];
+ const inside=r=>r&&ps.some(p=>p.contains(r.commonAncestorContainer)||r.commonAncestorContainer.contains&&r.commonAncestorContainer.contains(p)&&tx.contains(r.commonAncestorContainer));
+ const cur=()=>{const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const r=s.getRangeAt(0);return tx.contains(r.commonAncestorContainer)?r:null};
+ const place=()=>{const r=cur();if(!r){pop.hidden=true;return}const rs=[...r.getClientRects()].filter(x=>x.width>1);if(!rs.length){pop.hidden=true;return}
+  pop.hidden=false;const c=tx.getBoundingClientRect(),f=rs[0],l=rs[rs.length-1];const W=pop.offsetWidth,H=pop.offsetHeight;
+  const ax0=(rs.length>1?(f.left+Math.max(...rs.map(x=>x.right)))/2:(f.left+f.right)/2)-c.left;
+  const left=Math.min(Math.max(ax0-W/2,0),c.width-W);pop.style.left=left+'px';pop.style.setProperty('--ax',Math.min(Math.max(ax0-left,16),W-16)+'px');
+  let top=f.top-c.top-H-10;pop.classList.toggle('dn',top<0);if(top<0)top=l.bottom-c.top+10;pop.style.top=top+'px'};
+ // текстовые узлы внутри выделения
+ const nodes=r=>{const out=[];const w=document.createTreeWalker(tx,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tx__p')&&r.intersectsNode(n)&&n.data.length?1:2});let n;while(n=w.nextNode())out.push(n);return out};
+ const paint=(r,v)=>{const ns=nodes(r);let first,last;ns.forEach(n=>{let s=n===r.startContainer?r.startOffset:0,e=n===r.endContainer?r.endOffset:n.data.length;if(e<=s)return;
+   if(e<n.data.length)n.splitText(e);if(s>0)n=n.splitText(s);
+   const m=n.parentElement.tagName==='MARK'?n.parentElement:null;
+   if(m){ // кусок внутри старой метки: выносим его наружу
+     const after=document.createElement('mark');after.style.cssText=m.style.cssText;let x=n.nextSibling;while(x){const y=x.nextSibling;after.appendChild(x);x=y}
+     if(after.firstChild)m.after(after);m.after(n);if(!m.firstChild)m.remove()}
+   let t=n;if(v){const mk=document.createElement('mark');mk.style.setProperty('--c',`var(${v})`);n.before(mk);mk.appendChild(n);t=mk}
+   first=first||t;last=t});
+  ps.forEach(p=>p.normalize());getSelection().removeAllRanges();pop.hidden=true};
+ pop.addEventListener('mousedown',e=>e.preventDefault());
+ pop.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const r=cur();if(!r)return;
+  if(b.dataset.c)return paint(r,b.dataset.c);if(b.dataset.a==='clear')return paint(r,null);
+  if(b.dataset.a==='copy'){const t=r.toString();try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(_){}b.classList.add('ok');b.innerHTML=OK;setTimeout(()=>{b.classList.remove('ok');b.innerHTML=COPY;getSelection().removeAllRanges();pop.hidden=true},700)}});
+ const onSel=()=>{if(!root.isConnected)return document.removeEventListener('selectionchange',onSel);requestAnimationFrame(place)};
+ document.addEventListener('selectionchange',onSel);
+ new ResizeObserver(()=>{if(!pop.hidden)place()}).observe(tx);
+ const sel=(p,a,b)=>{const t=p.firstChild,r=document.createRange();r.setStart(t,a);r.setEnd(t,b);return r};
+ const i1=P1.indexOf('благодаря'),i2=P1.indexOf('слова.')+6;
+ if(mode==='done'){paint(sel(ps[0],i1,i2),'--run');const j=ps[1].textContent.indexOf('звучит'),r2=sel(ps[1],j,j+'звучит как то, что я хочу сказать'.length);paint(r2,'--ok')}
+ else{const s=getSelection();s.removeAllRanges();s.addRange(sel(ps[0],i1,i2));requestAnimationFrame(place)}
 }
-let tc='open';const tgo=()=>text(document.getElementById('twide'),tc);tgo();
+let tc='sel';const tgo=()=>texts(document.getElementById('twide'),tc);tgo();
 document.getElementById('tst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tc=b.dataset.s;document.querySelectorAll('#tst button').forEach(x=>x.classList.toggle('on',x===b));tgo()});
 }
 </script>
