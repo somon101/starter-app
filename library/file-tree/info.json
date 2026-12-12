@@ -1,0 +1,42 @@
+{
+  "title": "Дерево файлов",
+  "section": "Компоненты",
+  "order": 93,
+  "height": 480,
+  "about": "Папки и файлы с линиями вложенности. Открытая папка закрашена, у папки число файлов в овальной рамке, у файла точка — откуда он: из Студии, правили в проекте, создал агент. Нажатие на папку открывает и закрывает её, на файл — выбирает. Встроены поиск, пустое состояние и клавиатура. Используется во вкладке «Файлы» экрана проекта.",
+  "rules": [
+    "Имя не обрезается: длинное переносится на следующую строку",
+    "Подсветка выбранного и наведения начинается от значка и не заходит на линии и край",
+    "Сначала папки, потом файлы; у папки число файлов внутри, у файла — нет",
+    "Точка у файла только когда есть что сказать; подсказка при наведении",
+    "Пусто: «0 файлов» и что сделать, не прочерк; ничего не найдено: «Найдено 0» и подсказка",
+    "Клавиатура: стрелки вверх-вниз, вправо открыть, влево закрыть, Enter выбрать"
+  ],
+  "web": {
+    "css": "web/file-tree.css",
+    "js": "web/file-tree.js"
+  },
+  "flutter": "flutter/file_tree.dart",
+  "variants": [
+    {
+      "name": "Проект",
+      "html": "<div style=\"width:300px;max-width:100%;height:420px\" data-file-tree='{\"items\": [{\"name\": \".github\", \"children\": [{\"name\": \"workflows\", \"children\": [{\"name\": \"build.yml\"}]}]}, {\"name\": \"assets\", \"children\": [{\"name\": \"icon.png\"}]}, {\"name\": \"lib\", \"children\": [{\"name\": \"screens\", \"children\": [{\"name\": \"timer_screen.dart\", \"mark\": \"agent\"}, {\"name\": \"stats_screen.dart\", \"mark\": \"agent\"}]}, {\"name\": \"ui\", \"children\": [{\"name\": \"tokens.dart\", \"mark\": \"studio\"}, {\"name\": \"buttons.dart\", \"mark\": \"studio\"}, {\"name\": \"inputs.dart\", \"mark\": \"edit\"}, {\"name\": \"very_long_component_name_for_wrap.dart\", \"mark\": \"studio\"}]}, {\"name\": \"main.dart\"}]}, {\"name\": \"AGENTS.md\", \"mark\": \"studio\"}, {\"name\": \"README.md\"}, {\"name\": \"pubspec.yaml\"}], \"open\": [\"lib\", \"lib/screens\", \"lib/ui\"], \"selected\": \"lib/screens/timer_screen.dart\", \"search\": true, \"legend\": true}'></div>",
+      "dart": "SizedBox(width: 300, height: 420, child: FileTree(items: [FileNode('.github', children: [FileNode('workflows', children: [FileNode('build.yml')])]), FileNode('assets', children: [FileNode('icon.png')]), FileNode('lib', children: [FileNode('screens', children: [FileNode('timer_screen.dart', mark: FileMark.agent), FileNode('stats_screen.dart', mark: FileMark.agent)]), FileNode('ui', children: [FileNode('tokens.dart', mark: FileMark.studio), FileNode('buttons.dart', mark: FileMark.studio), FileNode('inputs.dart', mark: FileMark.edit), FileNode('very_long_component_name_for_wrap.dart', mark: FileMark.studio)]), FileNode('main.dart')]), FileNode('AGENTS.md', mark: FileMark.studio), FileNode('README.md'), FileNode('pubspec.yaml')], open: {'lib', 'lib/screens', 'lib/ui'}, selected: 'lib/screens/timer_screen.dart', search: true, legend: true))"
+    },
+    {
+      "name": "Папки",
+      "html": "<div style=\"width:300px;max-width:100%;height:420px\" data-file-tree='{\"items\": [{\"name\": \"General Knowledge\", \"children\": [{\"name\": \"Onboarding\", \"children\": [{\"name\": \"Subfolder 1\", \"children\": [{\"name\": \"note-1.md\"}, {\"name\": \"note-2.md\"}, {\"name\": \"note-3.md\"}, {\"name\": \"note-4.md\"}, {\"name\": \"note-5.md\"}]}, {\"name\": \"Subfolder 2\", \"children\": [{\"name\": \"doc-1.md\"}, {\"name\": \"doc-2.md\"}, {\"name\": \"doc-3.md\"}, {\"name\": \"doc-4.md\"}, {\"name\": \"doc-5.md\"}, {\"name\": \"doc-6.md\"}, {\"name\": \"doc-7.md\"}, {\"name\": \"doc-8.md\"}, {\"name\": \"doc-9.md\"}, {\"name\": \"doc-10.md\"}]}]}, {\"name\": \"Integrations\", \"children\": []}, {\"name\": \"Documents\", \"children\": []}]}, {\"name\": \"Onboarding Design\", \"children\": []}, {\"name\": \"Team Interviews\", \"children\": []}], \"open\": [\"General Knowledge\", \"General Knowledge/Onboarding\"], \"selected\": \"General Knowledge\"}'></div>",
+      "dart": "SizedBox(width: 300, height: 420, child: FileTree(items: [FileNode('General Knowledge', children: [FileNode('Onboarding', children: [FileNode('Subfolder 1', children: [FileNode('note-1.md'), FileNode('note-2.md'), FileNode('note-3.md'), FileNode('note-4.md'), FileNode('note-5.md')]), FileNode('Subfolder 2', children: [FileNode('doc-1.md'), FileNode('doc-2.md'), FileNode('doc-3.md'), FileNode('doc-4.md'), FileNode('doc-5.md'), FileNode('doc-6.md'), FileNode('doc-7.md'), FileNode('doc-8.md'), FileNode('doc-9.md'), FileNode('doc-10.md')])]), FileNode('Integrations', children: []), FileNode('Documents', children: [])]), FileNode('Onboarding Design', children: []), FileNode('Team Interviews', children: [])], open: {'General Knowledge', 'General Knowledge/Onboarding'}, selected: 'General Knowledge'))"
+    },
+    {
+      "name": "Поиск",
+      "html": "<div style=\"width:300px;max-width:100%;height:420px\" data-file-tree='{\"items\": [{\"name\": \".github\", \"children\": [{\"name\": \"workflows\", \"children\": [{\"name\": \"build.yml\"}]}]}, {\"name\": \"assets\", \"children\": [{\"name\": \"icon.png\"}]}, {\"name\": \"lib\", \"children\": [{\"name\": \"screens\", \"children\": [{\"name\": \"timer_screen.dart\", \"mark\": \"agent\"}, {\"name\": \"stats_screen.dart\", \"mark\": \"agent\"}]}, {\"name\": \"ui\", \"children\": [{\"name\": \"tokens.dart\", \"mark\": \"studio\"}, {\"name\": \"buttons.dart\", \"mark\": \"studio\"}, {\"name\": \"inputs.dart\", \"mark\": \"edit\"}, {\"name\": \"very_long_component_name_for_wrap.dart\", \"mark\": \"studio\"}]}, {\"name\": \"main.dart\"}]}, {\"name\": \"AGENTS.md\", \"mark\": \"studio\"}, {\"name\": \"README.md\"}, {\"name\": \"pubspec.yaml\"}], \"search\": true, \"legend\": true, \"query\": \"screen\"}'></div>",
+      "dart": "SizedBox(width: 300, height: 420, child: FileTree(items: [FileNode('.github', children: [FileNode('workflows', children: [FileNode('build.yml')])]), FileNode('assets', children: [FileNode('icon.png')]), FileNode('lib', children: [FileNode('screens', children: [FileNode('timer_screen.dart', mark: FileMark.agent), FileNode('stats_screen.dart', mark: FileMark.agent)]), FileNode('ui', children: [FileNode('tokens.dart', mark: FileMark.studio), FileNode('buttons.dart', mark: FileMark.studio), FileNode('inputs.dart', mark: FileMark.edit), FileNode('very_long_component_name_for_wrap.dart', mark: FileMark.studio)]), FileNode('main.dart')]), FileNode('AGENTS.md', mark: FileMark.studio), FileNode('README.md'), FileNode('pubspec.yaml')], search: true, legend: true, query: 'screen'))"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div style=\"width:300px;max-width:100%;height:420px\" data-file-tree='{\"items\": [], \"search\": true}'></div>",
+      "dart": "SizedBox(width: 300, height: 420, child: FileTree(items: [], search: true))"
+    }
+  ]
+}

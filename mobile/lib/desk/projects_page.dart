@@ -1,5 +1,6 @@
 // Студия для ПК: раздел «Проекты» — репозитории GitHub карточками «Превью». Как studio/ui/projects.js.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../gen/tokens.dart';
 import '../ui.dart';
 import '../data.dart';
@@ -10,6 +11,7 @@ import 'lib_card.dart';
 import 'lib_data.dart';
 import 'repo.dart';
 import 'editor_page.dart';
+import '../gen/c_file_tree.dart';
 
 part 'project_screen.dart';
 
@@ -43,6 +45,14 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
   bool detLoading = false;
   // экран проекта: вкладка, переключатель компонентов, фильтры макетов и истории
   String ptab = 'ov', cseg = 'studio', mflt = 'all', hflt = 'all';
+  // вкладка «Файлы»: выбранный путь, открытые папки, последний коммит по пути
+  String? fsel;
+  final fopen = <String>{};
+  final flast = <String, GhCommit?>{};
+  bool fview = false;
+  List<FileNode>? fitems;
+  GhDetail? fitemsOf;
+  final ftext = <String, (String?, List<int>?, String?)>{};
   void _set(VoidCallback f) => setState(f);
 
   Gh get g => Gh.i;
@@ -60,6 +70,13 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
 
   Future<void> openSheet(String id, {bool keepTab = false}) async {
     setState(() {
+      if (open != id) {
+        fsel = null;
+        fopen.clear();
+        fview = false;
+      }
+      flast.clear();
+      ftext.clear();
       if (open != id || !keepTab) {
         ptab = 'ov';
         cseg = 'studio';
@@ -72,6 +89,7 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
     });
     final r = find(id);
     if (r == null) return;
+    HeadNav.set(3, HeadSlot([('Проекты', closeSheet)], r.name, onRefresh: () => openSheet(id, keepTab: true), refreshTip: 'Обновить: проект и Студия'));
     setState(() => detLoading = true);
     final (d, e) = await g.detail(id, r.branch);
     if (!mounted || open != id) return;
@@ -82,10 +100,13 @@ class _DeskProjectsPageState extends State<DeskProjectsPage> {
     });
   }
 
-  void closeSheet() => setState(() {
-        open = null;
-        det = null;
-      });
+  void closeSheet() {
+    HeadNav.set(3, null);
+    setState(() {
+      open = null;
+      det = null;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
