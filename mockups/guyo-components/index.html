@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Компоненты из GuYo</title>
+<meta name="claude:search" content="Каталог интерфейсных компонентов, найденных в приложении для изучения языков, предложенных для библиотеки Студии. Карточки с живыми превью и переключателем вариантов: игровая кнопка, награды, прогресс, сегменты, варианты ответа, карточка слова, пустой экран, загрузка. Светлая и тёмная тема.">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.5 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.app{--surface:#fff;--canvas:#F8F8FD;--primary:#5862DD;--ink:#101B63;--sub:#7180B0;--violet:#EEF0FF;--border:#EDEFF7;--track:#E4E7F5;--thumb:#fff;--muted:#B9BEDA;--sep:#E6E8F2;--ok:#0A9C5D;--okL:#E8F8F1;--bad:#E0454B;--badL:#FCEAEA;--action:#62C94A;--actionEdge:#47A72F;--onAction:#123D0A;--soft:#F0F1F7;--studio:#fff;--studioInk:#1d2340;
+  background:var(--canvas);color:var(--ink);min-height:100vh}
+.app.dark{--surface:#1C1F2E;--canvas:#11131C;--primary:#7C84F0;--ink:#E9EBFA;--sub:#9AA3CC;--violet:#262A46;--border:#2A2E45;--track:#2C3150;--thumb:#3B4166;--muted:#5A6188;--sep:#2A2E45;--ok:#2FCB86;--okL:#143327;--bad:#FF6B70;--badL:#3A1D22;--action:#7BDA5E;--actionEdge:#4FA936;--onAction:#10300A;--soft:#23273A}
+header{background:linear-gradient(135deg,#5862DD,#8B5CF6);color:#fff;padding:28px 20px 30px}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.5px}
+header p{margin:0;max-width:64ch;opacity:.92;font-size:16px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.fig{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 14px}
+.fig b{display:block;font-size:24px;line-height:1.1}
+.fig span{font-size:13px;opacity:.9}
+.theme{display:flex;background:rgba(255,255,255,.18);border-radius:12px;padding:3px}
+.theme button{border:0;background:none;color:#fff;font:600 14px/1 inherit;padding:11px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.theme button.on{background:#fff;color:#3b3fa8}
+main{padding:22px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.head{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 12px 10px 16px;border-bottom:1px solid var(--sep)}
+.head h2{font-size:15px;margin:0;font-weight:800;flex:1 1 auto;line-height:1.25}
+.head h2 small{display:block;font-weight:500;font-size:12px;color:var(--sub);font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.vs{display:flex;background:var(--track);border-radius:10px;padding:2px;flex:1 1 100%;overflow-x:auto;scrollbar-width:none}.vs::-webkit-scrollbar{display:none}.vs.more{-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent)}
+.vs button{flex:1 0 auto;border:0;background:none;color:var(--ink);font:500 12.5px/1 inherit;padding:8px 9px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.vs button.on{background:var(--thumb);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pv{height:236px;display:flex;align-items:center;justify-content:center;padding:16px;background:var(--canvas);position:relative}
+.pv>div{width:100%}
+.foot{padding:10px 16px 14px;font-size:13px;color:var(--sub);display:flex;gap:8px;align-items:flex-start}
+.tag{flex:none;font-size:11.5px;font-weight:700;border-radius:30px;padding:3px 9px;background:var(--violet);color:var(--primary)}
+.tag.like{background:var(--soft);color:var(--sub)}
+.note{margin-top:22px;font-size:13px;color:var(--sub)}
+svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.15em}
+/* GuYo components */
+.g-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.g-card.tap{cursor:pointer;transition:transform .1s}.g-card.tap:active{transform:scale(.98)}
+.sec{display:flex;align-items:center;gap:8px;margin-bottom:10px}.sec b{flex:1;font-size:17px;font-weight:800}
+.pill{background:var(--violet);color:var(--primary);font-size:12px;font-weight:700;border-radius:30px;padding:4px 10px;white-space:nowrap}
+.gbtn{display:flex;align-items:center;justify-content:center;border-radius:14px;border:2px solid #0F6B1D;background:linear-gradient(#9DFF72,#3FD43A 48%,#1EA82C);box-shadow:0 4px 0 #0F6B1D,0 8px 12px rgba(0,0,0,.25);color:#fff;font:900 14px/1 inherit;letter-spacing:.6px;text-transform:uppercase;padding:12px 18px;text-shadow:0 2px 0 #0F6B1D;cursor:pointer;user-select:none;transition:transform .08s,box-shadow .08s}
+.gbtn:active{transform:translateY(4px);box-shadow:0 0 0 #0F6B1D}
+.gbtn.c{border-radius:11px;border-width:1.5px;font-size:12.5px;padding:7px 14px;box-shadow:0 3px 0 #0F6B1D,0 5px 8px rgba(0,0,0,.25)}
+.fbtn{height:54px;border-radius:16px;background:var(--action);box-shadow:0 4px 0 var(--actionEdge);color:var(--onAction);font:800 15.5px/54px inherit;letter-spacing:.4px;text-transform:uppercase;text-align:center;cursor:pointer;user-select:none;transition:transform .08s,box-shadow .08s}
+.fbtn:active{transform:translateY(4px);box-shadow:none}
+.off{opacity:.45;pointer-events:none}
+.chip{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--violet);color:var(--primary)}
+.chip.gr{background:linear-gradient(90deg,#5862DD,#8B5CF6);color:#fff}
+.chip.dq{background:linear-gradient(90deg,#F74D8F,#B434C8);color:#fff}
+.rb{display:inline-flex;align-items:center;gap:3px;border-radius:30px;padding:5px 10px;background:linear-gradient(135deg,#34D17F,#14A85C);color:#fff;font-weight:800;font-size:12px}
+.rb img{width:16px;height:16px}
+.slots{display:flex;gap:14px;overflow-x:auto;padding:6px 8px 10px;justify-content:center}
+.slot{width:56px;height:56px;flex:none;border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(#3B2D96,#1A1247);border:2px solid rgba(255,213,79,.85);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.slot img{width:42px;height:42px;object-fit:contain}
+.slot i{position:absolute;right:-5px;bottom:-5px;min-width:18px;padding:1px 5px;border-radius:99px;background:#1B1247;color:#fff;font:900 11px/1.2 inherit;font-style:normal;text-align:center;box-shadow:0 0 0 1.5px rgba(255,213,79,.85)}
+.slot.s{border-color:rgba(200,210,235,.85)}.slot.s i{box-shadow:0 0 0 1.5px rgba(200,210,235,.85)}
+.slot.m{background:var(--violet);border:0;box-shadow:none}.slot.m i{background:var(--primary);box-shadow:none}
+.bar{display:flex;align-items:center;gap:10px}
+.bar .t{flex:1;height:8px;border-radius:8px;background:var(--track);overflow:hidden}
+.bar .t span{display:block;height:100%;border-radius:8px;background:var(--primary);transition:width .5s}
+.bar em{font-style:normal;font-size:12px;font-weight:700;color:var(--sub)}
+.stats{display:flex;align-items:center;justify-content:space-around;text-align:center}
+.stats .col{flex:1;display:flex;flex-direction:column;align-items:center}
+.stats b{font-size:16px;font-weight:800;margin-top:8px}.stats small{font-size:11px;color:var(--sub)}
+.vd{width:1px;height:44px;background:var(--border)}
+.seg{display:flex;background:var(--track);border-radius:9px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--ink);font:500 14.5px/1 inherit;padding:10px 4px;border-radius:7px;cursor:pointer}
+.seg button.on{background:var(--thumb);font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.1)}
+.ios h6{margin:0 0 6px 16px;font-size:12.5px;letter-spacing:.4px;font-weight:600;color:var(--sub);text-transform:uppercase}
+.ios .box{background:var(--surface);border-radius:14px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.03)}
+.row{display:flex;align-items:center;gap:12px;padding:11px 16px;cursor:pointer;position:relative}
+.row+.row::before{content:"";position:absolute;left:16px;right:0;top:0;height:.6px;background:var(--sep)}
+.row div{flex:1}.row b{display:block;font-size:16px;font-weight:600}.row small{font-size:13.5px;color:var(--sub)}
+.cc{width:24px;height:24px;border-radius:50%;border:1.6px solid var(--muted);display:flex;align-items:center;justify-content:center;color:#fff;flex:none;transition:.16s}
+.cc.on{background:var(--primary);border-color:var(--primary)}
+.row.dis{opacity:.4;pointer-events:none}
+.choice{display:flex;align-items:center;gap:8px;min-height:54px;padding:14px 18px;border-radius:14px;background:var(--surface);border:1.6px solid transparent;box-shadow:0 4px 12px rgba(0,0,0,.03);font-size:16.5px;font-weight:600;margin-bottom:10px;cursor:pointer;transition:.15s}
+.choice span{flex:1}.choice svg{font-size:22px}
+.choice.sel{background:var(--violet);border-color:var(--primary);color:var(--primary)}
+.choice.ok{background:var(--okL);border-color:var(--ok);color:var(--ok);box-shadow:none}
+.choice.bad{background:var(--badL);border-color:var(--bad);color:var(--bad);box-shadow:none}
+.choice.dim{color:var(--muted);box-shadow:none}
+.wc{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:8px;box-shadow:0 3px 10px rgba(0,0,0,.03);cursor:pointer}
+.wc.sel{background:color-mix(in srgb,var(--primary) 6%,var(--surface));border-color:color-mix(in srgb,var(--primary) 35%,transparent)}
+.wc>i{width:5px;flex:none}
+.wc .in{flex:1;display:flex;align-items:center;gap:6px;padding:10px 10px 10px 12px}
+.wc .w{flex:4}.wc .w b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc .w small{font-size:12px;color:var(--sub)}
+.wc .au{width:34px;display:flex;justify-content:center;color:var(--primary);font-size:18px}
+.wc .tr{flex:4;font-size:13px;color:var(--sub)}
+.lv{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;border-radius:20px;padding:4px 8px;white-space:nowrap}
+.lv::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.empty{text-align:center;max-width:300px;margin:0 auto}
+.empty .halo{width:96px;height:96px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;background:radial-gradient(color-mix(in srgb,var(--primary) 20%,transparent),transparent 70%)}
+.empty .halo span{width:62px;height:62px;border-radius:50%;background:var(--surface);border:1px solid color-mix(in srgb,var(--primary) 18%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--primary) 18%,transparent);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:28px}
+.empty b{display:block;font-size:18px;font-weight:800;margin-top:12px;line-height:1.25}
+.empty p{margin:6px 0 0;font-size:14px;color:var(--sub);line-height:1.4}
+.empty button{margin-top:14px;border:0;border-radius:99px;background:var(--primary);color:#fff;font:700 15px/1 inherit;padding:13px 26px;cursor:pointer}
+.sk{background:var(--soft);border-radius:16px;animation:pulse 1.2s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:1}to{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}*{transition:none!important}}
+.skr{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.eh{display:flex;align-items:center;gap:6px;padding:12px 16px}
+.eh img{width:20px;height:20px}.eh b{font-size:15px;font-weight:800}
+.eh .sp{flex:1}.eh .d{width:1px;height:20px;background:var(--border);margin-left:8px}
+.selc{display:flex;align-items:center;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--border);margin-bottom:8px;cursor:pointer;font-size:15px;font-weight:700;transition:.15s}
+.selc span:first-child{flex:1}.selc .cc{border-color:var(--muted)}
+.selc.on{background:var(--violet);border:1.5px solid var(--primary)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+<header><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Компоненты из GuYo для Студии</h1>
+      <p>Нашёл в коде приложения (mobile/lib/widgets) 14 общих элементов. Они повторяются на многих экранах, поэтому их стоит сделать компонентами Студии. Переключайте варианты в шапке каждой карточки, нажимайте на кнопки и варианты ответа.</p>
+    </div>
+    <div class="theme" id="theme"><button data-t="light" class="on">Светлая</button><button data-t="dark">Тёмная</button></div>
+  </div>
+  <div class="figs">
+    <div class="fig"><b>14</b><span>компонентов</span></div>
+    <div class="fig"><b>10</b><span>новых для Студии</span></div>
+    <div class="fig"><b>4</b><span>похожи на уже имеющиеся</span></div>
+    <div class="fig"><b>2</b><span>темы, цвета из app_colors.dart</span></div>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <div class="grid" id="grid"></div>
+  <p class="note">Цвета, радиусы и тени взяты из GuYo (theme/app_colors.dart, AppShapes). Картинки звезды, бриллианта, «x2» и сундуков взяты из mobile/assets приложения.</p>
+</div></main>
+</div>
+<script>
+{
+const I={
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ x:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>',
+ okc:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+ sound:'<path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 010 6M19 6.5a7.5 7.5 0 010 11"/>',
+ book:'<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 23H20v-5"/>',
+ flame:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 01-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.5 2 3 .5-3-.5-5.5.5-8z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',
+ inbox:'<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 2.5h6l1-2.5h5"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'
+};
+const ic=(n,s)=>`<svg class="i" viewBox="0 0 24 24"${s?` style="font-size:${s}px"`:''}>${I[n]}</svg>`;
+const chip=(n,s=44,c='')=>`<span class="chip ${c}" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.46)}px">${ic(n)}</span>`;
+const img=n=>`img/${n}.png`;
+const card=(inner,extra='')=>`<div class="g-card ${extra}">${inner}</div>`;
+const LV={a:['A1','#0A9C5D'],b:['B1','#F59E0B'],c:['Новое','#5862DD']};
+const word=(w,t,tr,lv,o={})=>`<div class="wc${o.sel?' sel':''}"><i style="background:${LV[lv][1]}"></i><div class="in"><div class="w"><b>${w}</b>${t?`<small>${t}</small>`:''}</div><div class="au">${o.noAudio?'':ic('sound')}</div><div class="tr">${tr}</div><span class="lv" style="color:${LV[lv][1]};background:color-mix(in srgb,${LV[lv][1]} 12%,transparent)">${LV[lv][0]}</span></div></div>`;
+const row=(t,s,on,dis)=>`<div class="row${dis?' dis':''}" data-pick><div><b>${t}</b>${s?`<small>${s}</small>`:''}</div><span class="cc${on?' on':''}">${on?ic('check',16):''}</span></div>`;
+const choice=(t,c,i)=>`<div class="choice ${c}" data-choice>${'<span>'+t+'</span>'}${i?ic(i):''}</div>`;
+
+const C=[
+ {id:'game-button',n:'Игровая кнопка',src:'GreenButton, FlatGreenButton',tag:'Похоже на button',like:1,
+  about:'Зелёная кнопка «Получить», «Открыть», «Готово». В Студии кнопка другая по виду, поэтому предлагаю отдельный компонент.',
+  v:{'Глянцевая':()=>`<div style="display:flex;justify-content:center"><div class="gbtn">Открыть сундук</div></div>`,
+     'Плоская':()=>`<div class="fbtn">Готово</div>`,
+     'Компактная':()=>card(`<div style="display:flex;align-items:center;gap:12px"><img src="${img('chest-wood')}" width="44" height="44" alt=""><div style="flex:1"><b style="display:block;font-size:15px">Деревянный сундук</b><small style="color:var(--sub)">Можно открыть</small></div><div class="gbtn c">Получить</div></div>`),
+     'Недоступна':()=>`<div class="fbtn off">Готово</div>`}},
+ {id:'guyo-card',n:'Карточка и заголовок',src:'GuyoCard, SectionHeader',tag:'Новый',
+  about:'Белая карточка с тонкой рамкой и почти невидимой тенью, заголовок раздела с меткой справа.',
+  v:{'Обычная':()=>card(`<b style="font-size:16px">Цель дня</b><p style="margin:4px 0 0;color:var(--sub);font-size:14px">Пройдите 2 урока, чтобы сохранить серию.</p>`),
+     'С заголовком':()=>`<div class="sec"><b>Квесты сезона</b><span class="pill">3 из 5</span></div>`+card(`<div class="bar"><div class="t"><span style="width:60%"></span></div><em>3/5</em></div>`),
+     'Нажимаемая':()=>card(`<div style="display:flex;align-items:center;gap:12px">${chip('book')}<div style="flex:1"><b>Уроки</b><br><small style="color:var(--sub)">Продолжить с урока 4</small></div><span style="color:var(--muted);font-size:20px">›</span></div>`,'tap')}},
+ {id:'icon-chip',n:'Значок в круге',src:'RoundIconChip',tag:'Новый',
+  about:'Иконка в мягком фиолетовом круге. Градиент бренда для ИИ, тёплый градиент для квеста дня.',
+  v:{'Мягкий':()=>`<div style="display:flex;gap:14px;justify-content:center">${chip('book')}${chip('target')}${chip('flame')}</div>`,
+     'Градиент':()=>`<div style="display:flex;gap:14px;justify-content:center">${chip('bolt',44,'gr')}${chip('target',44,'dq')}</div>`,
+     'Размеры':()=>`<div style="display:flex;gap:14px;justify-content:center;align-items:center">${chip('book',32)}${chip('book',44)}${chip('book',60)}</div>`}},
+ {id:'reward',n:'Награда',src:'RewardBadge, RewardSlot',tag:'Новый',
+  about:'Метка «+20» у квеста и слот награды: тёмно-фиолетовая плитка, золотая рамка, число на плашке в углу.',
+  v:{'Метка':()=>card(`<div style="display:flex;align-items:center;gap:10px">${chip('target',40)}<b style="flex:1">Выучить 10 слов</b><span class="rb"><img src="${img('points')}" alt="">+20</span></div>`),
+     'Слот':()=>`<div class="slots"><div class="slot"><img src="${img('chest-gold')}" alt=""><i>2</i></div><div class="slot"><img src="${img('diamond')}" alt=""><i>1к</i></div><div class="slot"><img src="${img('points')}" alt=""><i>50</i></div><div class="slot"><img src="${img('x2')}" alt=""><i>1ч</i></div></div>`,
+     'Ничья':()=>`<div class="slots"><div class="slot s"><img src="${img('chest-wood')}" alt=""><i>1</i></div><div class="slot s"><img src="${img('points')}" alt=""><i>10</i></div></div>`,
+     'Мягкий':()=>`<div class="slots"><div class="slot m"><img src="${img('diamond')}" alt=""><i>250</i></div><div class="slot m"><img src="${img('points')}" alt=""><i>30</i></div></div>`}},
+ {id:'quest-progress',n:'Полоса прогресса',src:'QuestProgressBar',tag:'Похоже на level-slider',like:1,
+  about:'Тонкая полоса на светлой дорожке, подпись справа. При цели 0 полоса пустая, а не полная.',
+  v:{'С подписью':()=>card(`<b style="display:block;margin-bottom:10px">Пройти 5 уроков</b><div class="bar"><div class="t"><span style="width:40%"></span></div><em>2/5</em></div>`),
+     'Без подписи':()=>card(`<div class="bar"><div class="t"><span style="width:72%"></span></div></div>`),
+     'Готово':()=>card(`<b style="display:block;margin-bottom:10px">Серия 7 дней</b><div class="bar"><div class="t"><span style="width:100%;background:var(--ok)"></span></div><em style="color:var(--ok)">7/7</em></div>`)}},
+ {id:'stat-row',n:'Строка статистики',src:'StatColumn, StatDivider',tag:'Новый',
+  about:'Колонки «значок, число, подпись» с тонкими разделителями. Пусто: 0, а не прочерк.',
+  v:{'Три':()=>card(`<div class="stats"><div class="col">${chip('flame',40)}<b>12</b><small>дней подряд</small></div><div class="vd"></div><div class="col">${chip('book',40)}<b>340</b><small>слов</small></div><div class="vd"></div><div class="col"><img src="${img('points')}" width="40" height="40" alt=""><b>1 250</b><small>очков</small></div></div>`),
+     'Пусто':()=>card(`<div class="stats"><div class="col">${chip('flame',40)}<b>0</b><small>Начните урок</small></div><div class="vd"></div><div class="col">${chip('book',40)}<b>0</b><small>Добавьте слова</small></div></div>`)}},
+ {id:'segmented',n:'Сегменты',src:'IosSegmented',tag:'Похоже на variant-switch',like:1,
+  about:'Переключатель в стиле iOS: светлая «таблетка» едет под выбранным. Лёгкая вибрация при выборе.',
+  v:{'Два':()=>`<div class="seg" data-seg><button class="on">Слова</button><button>Фразы</button></div>`,
+     'Три':()=>`<div class="seg" data-seg><button>Как в системе</button><button class="on">Светлая</button><button>Тёмная</button></div>`}},
+ {id:'check-group',n:'Группа с выбором',src:'IosSection, IosCheckRow',tag:'Похоже на list',like:1,
+  about:'Группа строк с заголовком капсом и круглыми галочками. Недоступная строка бледная.',
+  v:{'Выбор':()=>`<div class="ios"><h6>Язык обучения</h6><div class="box" data-one>${row('Английский','',1)}${row('Китайский','',0)}${row('Узбекский','',0)}</div></div>`,
+     'С описанием':()=>`<div class="ios"><h6>Цель дня</h6><div class="box" data-one>${row('Спокойно','10 минут в день',0)}${row('Серьёзно','20 минут в день',1)}</div></div>`,
+     'Недоступно':()=>`<div class="ios"><h6>Голос</h6><div class="box" data-one>${row('Женский','',1)}${row('Мужской','Скоро',0,1)}</div></div>`}},
+ {id:'choice-tile',n:'Вариант ответа',src:'ChoiceTile',tag:'Новый',
+  about:'Плитка ответа в упражнении. Нажмите на плитку в «Обычный»: она станет выбранной.',
+  v:{'Обычный':()=>choice('собака','')+choice('кошка','')+choice('птица',''),
+     'Выбран':()=>choice('собака','')+choice('кошка','sel')+choice('птица',''),
+     'Верно':()=>choice('собака','dim')+choice('кошка','ok','okc')+choice('птица','dim'),
+     'Ошибка':()=>choice('собака','bad','x')+choice('кошка','ok','okc')+choice('птица','dim')}},
+ {id:'word-card',n:'Карточка слова',src:'WordCard',tag:'Новый',
+  about:'Полоска уровня слева, слово с транскрипцией, звук, перевод, метка уровня. Длинное слово не ломает строку.',
+  v:{'Обычная':()=>word('apple','[ˈæp.əl]','яблоко','a')+word('environment','[ɪnˈvaɪ.rən.mənt]','окружающая среда','b'),
+     'Выбрана':()=>word('apple','[ˈæp.əl]','яблоко','a',{sel:1})+word('library','[ˈlaɪ.brər.i]','библиотека','c'),
+     'Без звука':()=>word('serendipity','','счастливая случайность','c',{noAudio:1})}},
+ {id:'empty-state',n:'Пустой экран',src:'GuyoEmptyState',tag:'Новый',
+  about:'Иконка в светящемся круге, заголовок, подсказка и одна кнопка. Плавно появляется.',
+  v:{'С кнопкой':()=>`<div class="empty"><div class="halo"><span>${ic('inbox')}</span></div><b>Пока нет слов</b><p>Добавьте первое слово, и оно появится здесь.</p><button>Добавить слово</button></div>`,
+     'Без кнопки':()=>`<div class="empty"><div class="halo"><span>${ic('search')}</span></div><b>Ничего не найдено</b><p>Попробуйте другое слово.</p></div>`}},
+ {id:'skeleton',n:'Загрузка',src:'Skeleton*',tag:'Новый',
+  about:'Серые заготовки на месте содержимого, мягко пульсируют, пока данные грузятся.',
+  v:{'Список':()=>[0,1,2].map(()=>`<div class="skr"><div class="sk" style="width:44px;height:44px;border-radius:50%"></div><div style="flex:1"><div class="sk" style="height:12px;width:70%;border-radius:6px"></div><div class="sk" style="height:10px;width:45%;margin-top:8px;border-radius:6px"></div></div></div>`).join(''),
+     'Форма':()=>[0,1,2].map(()=>`<div class="sk" style="height:48px;margin-bottom:12px"></div>`).join(''),
+     'Упражнение':()=>`<div class="sk" style="height:44px;margin-bottom:16px"></div><div class="sk" style="height:54px;margin-bottom:10px;border-radius:14px"></div><div class="sk" style="height:54px;border-radius:14px"></div>`}},
+ {id:'exercise-header',n:'Шапка упражнения',src:'ExerciseProgressHeader',tag:'Новый',
+  about:'Очки слева, «Слова 3 из 10» в фиолетовой метке справа.',
+  v:{'Обычная':()=>`<div class="g-card" style="padding:0"><div class="eh"><img src="${img('points')}" alt=""><b>120</b><span class="d"></span><span class="sp"></span><span class="pill" style="color:var(--ink);font-size:13px">Слова 3 из 10</span></div></div>`,
+     'Начало':()=>`<div class="g-card" style="padding:0"><div class="eh"><img src="${img('points')}" alt=""><b>0</b><span class="d"></span><span class="sp"></span><span class="pill" style="color:var(--ink);font-size:13px">Слова 1 из 10</span></div></div>`}},
+ {id:'selectable-card',n:'Выбор карточкой',src:'SelectableCard',tag:'Новый',
+  about:'Крупные карточки выбора в анкете: выбранная фиолетовая с рамкой. Нажимайте.',
+  v:{'Один':()=>`<div data-sel>${['Для работы','Для учёбы','Для путешествий'].map((t,i)=>`<div class="selc${i==1?' on':''}"><span>${t}</span><span class="cc${i==1?' on':''}">${i==1?ic('check',16):''}</span></div>`).join('')}</div>`}}
+];
+
+const grid=document.getElementById('grid');
+grid.innerHTML=C.map((c,k)=>{const names=Object.keys(c.v);return `<article class="card" data-k="${k}">
+ <div class="head"><h2>${c.n}<small>${c.src}</small></h2>${names.length>1?`<div class="vs">${names.map((n,i)=>`<button class="${i?'':'on'}" data-v="${n}">${n}</button>`).join('')}</div>`:''}</div>
+ <div class="pv"><div>${c.v[names[0]]()}</div></div>
+ <div class="foot"><span class="tag${c.like?' like':''}">${c.tag}</span><span>${c.about}</span></div></article>`}).join('');
+
+grid.addEventListener('click',e=>{
+ const v=e.target.closest('.vs button');
+ if(v){const a=v.closest('.card');a.querySelectorAll('.vs button').forEach(b=>b.classList.toggle('on',b===v));a.querySelector('.pv>div').innerHTML=C[a.dataset.k].v[v.dataset.v]();v.scrollIntoView({block:'nearest',inline:'center'});return}
+ const s=e.target.closest('.seg button');
+ if(s){s.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===s));return}
+ const r=e.target.closest('[data-pick]');
+ if(r){r.parentNode.querySelectorAll('[data-pick]').forEach(x=>{const on=x===r;x.querySelector('.cc').className='cc'+(on?' on':'');x.querySelector('.cc').innerHTML=on?ic('check',16):''});return}
+ const ch=e.target.closest('[data-choice]');
+ if(ch&&!ch.parentNode.querySelector('.ok')){ch.parentNode.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('sel',x===ch));return}
+ const sc=e.target.closest('.selc');
+ if(sc){sc.parentNode.querySelectorAll('.selc').forEach(x=>{const on=x===sc;x.classList.toggle('on',on);x.querySelector('.cc').className='cc'+(on?' on':'');x.querySelector('.cc').innerHTML=on?ic('check',16):''})}
+});
+
+const fit=()=>document.querySelectorAll('.vs').forEach(v=>v.classList.toggle('more',v.scrollWidth>v.clientWidth+1&&v.scrollLeft+v.clientWidth<v.scrollWidth-1));
+document.querySelectorAll('.vs').forEach(v=>v.addEventListener('scroll',fit));addEventListener('resize',fit);fit();
+const app=document.getElementById('app'),th=document.getElementById('theme');
+const set=t=>{app.classList.toggle('dark',t==='dark');th.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t===t))};
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.t)});
+const root=document.documentElement.dataset.theme;
+set(root==='dark'||(!root&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light');
+}
+</script>
+</body>
+</html>
