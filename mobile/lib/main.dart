@@ -102,7 +102,8 @@ class Shell extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = pal(context);
     final s = StoreScope.of(context);
-    final disc = s.cat.mockups.where((m) => s.statusOf(m) == 'run').length;
+    final discCat = s.cat.mockups.where((m) => s.statusOf(m) == 'run').length;
+    final disc = discCat;
     const pages = [ChatPage(), LibraryPage(), MockupsPage(), ProjectsPage(), RulesPage()];
     void go(int i) {
       Nav.tab.value = i;
@@ -123,104 +124,109 @@ class Shell extends StatelessWidget {
       const DeskProfilePage(),
     ];
     if (isWide(context)) {
-      return ValueListenableBuilder<int>(
-        valueListenable: Nav.tab,
-        builder: (context, tab, _) => Scaffold(
-          body: Column(children: [
-            Container(
-              height: 60,
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
-              child: Row(children: [
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: isDesk && tab == 1
-                        ? ListenableBuilder(
-                            listenable: Listenable.merge([Desk.i, LibNav.page]),
-                            builder: (context, _) => Desk.i.repo
-                                ? Material(
-                                    color: LibNav.page.value == 'new' ? p.card2 : p.accent,
-                                    borderRadius: BorderRadius.circular(11),
-                                    child: InkWell(
+      // на ПК «Обсуждаем» считается по папке репозитория, как в самом разделе «Макеты»
+      return ListenableBuilder(
+        listenable: Listenable.merge([Nav.tab, Desk.i]),
+        builder: (context, _) {
+          final tab = Nav.tab.value;
+          final disc = isDesk ? Desk.i.mockups.where((m) => m.status == 'run').length : discCat;
+          return Scaffold(
+            body: Column(children: [
+              Container(
+                height: 60,
+                padding: const EdgeInsets.symmetric(horizontal: 18),
+                decoration: BoxDecoration(border: Border(bottom: BorderSide(color: p.line))),
+                child: Row(children: [
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: isDesk && tab == 1
+                          ? ListenableBuilder(
+                              listenable: Listenable.merge([Desk.i, LibNav.page]),
+                              builder: (context, _) => Desk.i.repo
+                                  ? Material(
+                                      color: LibNav.page.value == 'new' ? p.card2 : p.accent,
                                       borderRadius: BorderRadius.circular(11),
-                                      onTap: () => LibNav.go('new'),
-                                      child: Container(
-                                        height: 38,
-                                        padding: const EdgeInsets.fromLTRB(12, 0, 15, 0),
-                                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-                                          Icon(Icons.add_rounded, size: 16, color: LibNav.page.value == 'new' ? p.ink : p.onAccent),
-                                          const SizedBox(width: 8),
-                                          Text('Новый компонент', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: LibNav.page.value == 'new' ? p.ink : p.onAccent)),
-                                        ]),
+                                      child: InkWell(
+                                        borderRadius: BorderRadius.circular(11),
+                                        onTap: () => LibNav.go('new'),
+                                        child: Container(
+                                          height: 38,
+                                          padding: const EdgeInsets.fromLTRB(12, 0, 15, 0),
+                                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                            Icon(Icons.add_rounded, size: 16, color: LibNav.page.value == 'new' ? p.ink : p.onAccent),
+                                            const SizedBox(width: 8),
+                                            Text('Новый компонент', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: LibNav.page.value == 'new' ? p.ink : p.onAccent)),
+                                          ]),
+                                        ),
                                       ),
-                                    ),
-                                  )
-                                : const SizedBox(),
-                          )
-                        : const SizedBox(),
+                                    )
+                                  : const SizedBox(),
+                            )
+                          : const SizedBox(),
+                    ),
                   ),
-                ),
-                for (var i = 0; i < tabs.length; i++)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 2),
-                    child: Material(
-                      color: i == tab ? p.card2 : Colors.transparent,
-                      borderRadius: BorderRadius.circular(12),
-                      child: InkWell(
+                  for (var i = 0; i < tabs.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      child: Material(
+                        color: i == tab ? p.card2 : Colors.transparent,
                         borderRadius: BorderRadius.circular(12),
-                        onTap: () => go(i),
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
-                          child: Row(children: [
-                            Icon(i == tab ? tabs[i].$2 : tabs[i].$1, size: 18, color: i == tab ? p.ink : p.mut),
-                            const SizedBox(width: 7),
-                            Text(tabs[i].$3, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: i == tab ? p.ink : p.mut)),
-                            if (i == 2 && disc > 0) ...[
-                              const SizedBox(width: 6),
-                              Container(
-                                constraints: const BoxConstraints(minWidth: 18),
-                                height: 18,
-                                alignment: Alignment.center,
-                                padding: const EdgeInsets.symmetric(horizontal: 5),
-                                decoration: BoxDecoration(color: p.run.withValues(alpha: .18), borderRadius: BorderRadius.circular(9)),
-                                child: Text('$disc', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.run)),
-                              ),
-                            ],
-                          ]),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(12),
+                          onTap: () => go(i),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 8),
+                            child: Row(children: [
+                              Icon(i == tab ? tabs[i].$2 : tabs[i].$1, size: 18, color: i == tab ? p.ink : p.mut),
+                              const SizedBox(width: 7),
+                              Text(tabs[i].$3, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: i == tab ? p.ink : p.mut)),
+                              if (i == 2 && disc > 0) ...[
+                                const SizedBox(width: 6),
+                                Container(
+                                  constraints: const BoxConstraints(minWidth: 18),
+                                  height: 18,
+                                  alignment: Alignment.center,
+                                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                                  decoration: BoxDecoration(color: p.run.withValues(alpha: .18), borderRadius: BorderRadius.circular(9)),
+                                  child: Text('$disc', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: p.run)),
+                                ),
+                              ],
+                            ]),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                Expanded(
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: isDesk
-                        ? DeskAccount(go: go)
-                        : Material(
-                            color: p.card,
-                            shape: StadiumBorder(side: BorderSide(color: p.line)),
-                            child: InkWell(
-                              customBorder: const StadiumBorder(),
-                              onTap: () => accountSheet(context),
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
-                                child: Row(mainAxisSize: MainAxisSize.min, children: [
-                                  Avatar(s.account, size: 30),
-                                  const SizedBox(width: 9),
-                                  Text(s.account, style: const TextStyle(fontWeight: FontWeight.w600)),
-                                  Icon(Icons.expand_more_rounded, color: p.mut, size: 20),
-                                ]),
+                  Expanded(
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: isDesk
+                          ? DeskAccount(go: go)
+                          : Material(
+                              color: p.card,
+                              shape: StadiumBorder(side: BorderSide(color: p.line)),
+                              child: InkWell(
+                                customBorder: const StadiumBorder(),
+                                onTap: () => accountSheet(context),
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(5, 5, 12, 5),
+                                  child: Row(mainAxisSize: MainAxisSize.min, children: [
+                                    Avatar(s.account, size: 30),
+                                    const SizedBox(width: 9),
+                                    Text(s.account, style: const TextStyle(fontWeight: FontWeight.w600)),
+                                    Icon(Icons.expand_more_rounded, color: p.mut, size: 20),
+                                  ]),
+                                ),
                               ),
                             ),
-                          ),
+                    ),
                   ),
-                ),
-              ]),
-            ),
-            Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
-          ]),
-        ),
+                ]),
+              ),
+              Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
+            ]),
+          );
+        },
       );
     }
     return ValueListenableBuilder<int>(
@@ -303,9 +309,7 @@ class TopBar extends StatelessWidget {
         height: 52,
         child: Row(children: [
           const SizedBox(width: 18),
-          Expanded(
-              child: Text(title,
-                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: isWide(context) ? 24 : 19, fontWeight: FontWeight.w700))),
+          Expanded(child: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: isWide(context) ? 24 : 19, fontWeight: FontWeight.w700))),
           ...actions,
           if (avatar && !isWide(context)) IconButton(onPressed: () => accountSheet(context), icon: Avatar(s.account)),
           const SizedBox(width: 6),
