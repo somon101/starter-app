@@ -2,8 +2,6 @@
 // Шапка: имя, полоска вариантов или список «Главная 1 из 6», иконка кода. Внизу живой элемент:
 // HTML (WebView2) или Dart (виджет, собранный в программу). Код открывается в той же карточке, размер не меняется.
 import 'dart:async';
-import 'dart:io';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:webview_windows/webview_windows.dart';
@@ -13,6 +11,7 @@ import '../ui.dart';
 import 'kit.dart';
 import 'lib_data.dart';
 import 'repo.dart';
+import 'web_view.dart';
 
 /// Общие для раздела настройки: HTML или Dart, тема превью, выбранные варианты.
 class LibView extends ChangeNotifier {
@@ -146,55 +145,23 @@ class HtmlStage extends StatefulWidget {
   State<HtmlStage> createState() => _HtmlStageState();
 }
 
-class _HtmlStageState extends State<HtmlStage> {
-  WebviewController? _c;
-  bool _ready = false;
-  String _err = '';
-  bool get _supported => !kIsWeb && Platform.isWindows;
-
+class _HtmlStageState extends State<HtmlStage> with LiveWeb<HtmlStage> {
   @override
-  void initState() {
-    super.initState();
-    if (_supported) _init();
-  }
-
-  Future<void> _init() async {
-    try {
-      final c = WebviewController();
-      await c.initialize();
-      if (!mounted) {
-        unawaited(c.dispose());
-        return;
-      }
-      await c.setBackgroundColor(Colors.transparent);
-      await c.setPopupWindowPolicy(WebviewPopupWindowPolicy.deny);
-      await c.loadStringContent(widget.doc);
-      _c = c;
-      if (mounted) setState(() => _ready = true);
-    } catch (e) {
-      if (mounted) setState(() => _err = 'Нужен Microsoft Edge WebView2: $e');
-    }
-  }
+  Future<void> fill(WebviewController c) => c.loadStringContent(widget.doc);
 
   @override
   void didUpdateWidget(HtmlStage old) {
     super.didUpdateWidget(old);
-    if (old.doc != widget.doc && _c != null) _c!.loadStringContent(widget.doc);
-  }
-
-  @override
-  void dispose() {
-    _c?.dispose();
-    super.dispose();
+    if (old.doc != widget.doc && web != null) web!.loadStringContent(widget.doc);
   }
 
   @override
   Widget build(BuildContext context) {
     final p = dp(context);
-    if (!_supported) return _msg(p, null, 'HTML-превью видно в программе для Windows', 'Переключите вверху на Dart, чтобы увидеть Flutter-вид.');
-    if (_err.isNotEmpty) return _msg(p, null, 'HTML-превью недоступно', _err);
-    if (!_ready || _c == null) return const SizedBox.expand();
-    return Webview(_c!);
+    if (!WebPool.ok) return _msg(p, null, 'HTML-превью видно в программе для Windows', 'Переключите вверху на Dart, чтобы увидеть Flutter-вид.');
+    if (webErr.isNotEmpty) return _msg(p, null, 'HTML-превью недоступно', webErr);
+    if (!webReady || web == null) return const SizedBox.expand();
+    return Webview(web!);
   }
 }
 

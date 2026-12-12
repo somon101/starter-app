@@ -264,10 +264,75 @@ class Gh extends ChangeNotifier {
       _token = _unprotect(enc);
       if (_token != null) user = GhUser('${u['login']}', '${u['name'] ?? ''}');
     }
-    // список обновляется сам раз в минуту
+    // список обновляется сам раз в минуту; проекты синхронизируются со Студией сами
     _auto = Timer.periodic(const Duration(minutes: 1), (_) {
       if (connected && items != null && autoRefresh) load(force: true);
+      _autoSync();
     });
+    Timer(const Duration(seconds: 20), _autoSync);
+  }
+
+  // ---------- синхронизация проектов со Студией ----------
+  /// Сообщить программе: проекты обновлены сами (сколько проектов, сколько файлов).
+  void Function(int projects, int files)? onSynced;
+  bool syncing = false;
+
+  /// Студия поменялась (другая версия папки) — обновить все проекты. Пока программа открыта.
+  Future<void> _autoSync() async {
+    if (!connected || syncing || !Desk.i.repo) return;
+    final h = await Desk.i.head();
+    if (h.isEmpty || h == Desk.i.settings()['syncedHead']) return;
+    final (np, nf, e) = await syncAll();
+    if (e != null) return; // попробуем через минуту
+    final s = Desk.i.settings();
+    s['syncedHead'] = h;
+    Desk.i.saveSettings(s);
+    if (np > 0) onSynced?.call(np, nf);
+  }
+
+  /// Положить в каждый проект Студии свежие правила Студии (AGENTS.md), компоненты и токены.
+  /// Файлы, которые правили в самом проекте, не трогаются: их видно оранжевой точкой на экране проекта.
+  /// RULES.md проекта и свои файлы проекта не меняются никогда.
+  Future<(int, int, String?)> syncAll() async {
+    if (syncing) return (0, 0, null);
+    syncing = true;
+    notifyListeners();
+    var np = 0, nf = 0;
+    final e = await _run(() async {
+      final (tok, owner) = _need();
+      if (items == null) await load(force: true);
+      for (final r in [...(items ?? <GhRepo>[]).where((x) => x.studio && !x.self)]) {
+        try {
+          final meta = await _metaOf(tok, owner, r.id);
+          final br = r.branch.isEmpty ? 'main' : r.branch;
+          final have = await _tree(tok, owner, r.id, br);
+          final out = <_File>[];
+          for (final f in _componentFiles('${meta['platform'] ?? ''}', [for (final u in (meta['uses'] as List? ?? [])) '$u'])) {
+            final cur = have[f.path];
+            if (cur == _blobSha(f.content)) continue;
+            if (cur != null && !(await _history(f.src)).contains(cur)) continue; // правили в проекте
+            out.add(f);
+          }
+          // правила Студии: только если AGENTS.md — наша копия (её узнаём по первой строке)
+          final ag = _File('AGENTS.md', utf8.encode(_agentsText('${meta['name'] ?? r.id}')), 'meta');
+          final curAg = have['AGENTS.md'];
+          if (curAg != _blobSha(ag.content)) {
+            final f = curAg == null ? null : await _readFile(tok, owner, r.id, 'AGENTS.md');
+            if (f == null || utf8.decode(f.content, allowMalformed: true).contains(_agentsMark)) out.add(ag);
+          }
+          if (out.isEmpty) continue;
+          await _commitFiles(tok, owner, r.id, br, out, 'Студия: синхронизация (правила и компоненты)');
+          np++;
+          nf += out.length;
+        } catch (_) {
+          // один проект не получился — остальные всё равно обновляем
+        }
+      }
+      if (np > 0) _drop();
+    });
+    syncing = false;
+    notifyListeners();
+    return (np, nf, e);
   }
 
   /// Пока открыты «Проекты» или «Настройки».
@@ -504,12 +569,13 @@ class Gh extends ChangeNotifier {
       '${const JsonEncoder.withIndent('  ').convert({'studio': 1, 'name': name, 'platform': plat, 'uses': uses})}\n';
   static String _rulesTemplate(String name, String plat, List<String> uses) =>
       '# $name: правила проекта\n\nСначала прочитай правила Студии: AGENTS.md в этом репозитории. Эти правила их дополняют и не отменяют.\n\nПлатформа: $plat.\nКомпоненты из Студии: ${uses.isEmpty ? 'пока нет' : uses.join(', ')}.\n\n## Правила\n';
+  static const _agentsMark = 'Это проект Студии.';
   String _agentsText(String name) {
     var rules = '';
     try {
       rules = File(pth.join(Desk.i.root, 'AGENTS.md')).readAsStringSync();
     } catch (_) {}
-    return '# Проект «$name»\n\nЭто проект Студии. Сначала правила Студии (ниже), потом RULES.md этого проекта. Компоненты из Студии лежат в lib/ui (Flutter) и studio (сайт): не придумывай своих.\n\n---\n\n${rules.isEmpty ? '(копия правил Студии не найдена, возьми AGENTS.md из репозитория Студии)' : rules}\n';
+    return '# Проект «$name»\n\n$_agentsMark Сначала правила Студии (ниже), потом RULES.md этого проекта. Компоненты из Студии лежат в lib/ui (Flutter) и studio (сайт): не придумывай своих и не правь их здесь, правка делается в Студии.\n\nЭтот файл программа Студии обновляет сама, когда меняются правила Студии. Свои правила проекта пиши в RULES.md.\n\n---\n\n${rules.isEmpty ? '(копия правил Студии не найдена, возьми AGENTS.md из репозитория Студии)' : rules}\n';
   }
 
   List<_File> _projectFiles(String name, String plat, List<String> uses) => [
