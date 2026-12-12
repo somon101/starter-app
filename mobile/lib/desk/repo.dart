@@ -276,16 +276,23 @@ class Desk extends ChangeNotifier {
     }
   }
 
+  // Сравниваем с основной веткой репозитория (origin/HEAD), а не с веткой папки.
+  Future<String> _upstream() async {
+    try { await _git(['remote', 'set-head', 'origin', '-a']); } catch (_) {}
+    try { return (await _git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])).trim(); } catch (_) { return '@{u}'; }
+  }
+
   Future<Upd> check() async {
     if (!git) return upd = Upd(ok: false, error: 'Папка Студии не подключена к git.');
     try {
       await _git(['fetch', '--quiet']);
-      final behind = int.tryParse((await _git(['rev-list', '--count', 'HEAD..@{u}'])).trim()) ?? 0;
+      final up = await _upstream();
+      final behind = int.tryParse((await _git(['rev-list', '--count', 'HEAD..$up'])).trim()) ?? 0;
       if (behind == 0) {
         upd = Upd();
       } else {
         final commits = [
-          for (final l in (await _git(['log', 'HEAD..@{u}', '--format=%h%x09%an%x09%ar%x09%s'])).trim().split('\n'))
+          for (final l in (await _git(['log', 'HEAD..$up', '--format=%h%x09%an%x09%ar%x09%s'])).trim().split('\n'))
             if (l.isNotEmpty)
               () {
                 final p = l.split('\t');
@@ -299,7 +306,7 @@ class Desk extends ChangeNotifier {
           g.files.add(file);
         }
 
-        for (final l in (await _git(['diff', '--name-status', 'HEAD...@{u}'])).trim().split('\n')) {
+        for (final l in (await _git(['diff', '--name-status', 'HEAD...$up'])).trim().split('\n')) {
           if (l.isEmpty) continue;
           final p = l.split('\t'), st = p[0][0], file = p.last;
           final kind = st == 'A' ? 'new' : st == 'D' ? 'del' : 'mod';
@@ -334,7 +341,16 @@ class Desk extends ChangeNotifier {
   Future<String?> accept() async {
     try {
       final news = [for (final g in upd?.changes ?? const <UGroup>[]) if (g.key.startsWith('m:')) g.key.substring(2)];
-      await _git(['merge', '--ff-only', '@{u}']);
+      final up = await _upstream();
+      var moved = false;
+      if (up != '@{u}') {
+        final def = up.replaceFirst('origin/', '');
+        final cur = (await _git(['rev-parse', '--abbrev-ref', 'HEAD'])).trim();
+        if (cur != def) {
+          try { await _git(['checkout', '-B', def, '--track', up]); moved = true; } catch (_) {}
+        }
+      }
+      if (!moved) await _git(['merge', '--ff-only', up]);
       marks.addAll(news);
       upd = Upd();
       _load();

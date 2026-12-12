@@ -80,17 +80,25 @@ async function catalog() {
   return { ...cat, source: { root: src.root, kind: src.kind, git: gitOk, branch, owner } };
 }
 
+// С чем сравнивать: с основной веткой репозитория на GitHub (origin/HEAD), а не с веткой, на которой стоит папка.
+// Тогда не важно, как называется локальная ветка: Студия всегда видит то, что влито в основную.
+async function upstreamRef(root) {
+  try { await git(['remote', 'set-head', 'origin', '-a'], root); } catch {}
+  try { return (await git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'], root)).trim(); } catch { return '@{u}'; }
+}
+
 // Что пришло в удалённой ветке: группируем по компонентам
 async function checkUpdates() {
   const { root, kind } = source();
   if (kind !== 'repo' || !(await isGit(root))) return { ok: false, reason: 'nogit' };
   try {
     await git(['fetch', '--quiet'], root);
-    const behind = +(await git(['rev-list', '--count', 'HEAD..@{u}'], root)).trim();
+    const up = await upstreamRef(root);
+    const behind = +(await git(['rev-list', '--count', `HEAD..${up}`], root)).trim();
     if (!behind) { pending = null; return { ok: true, behind: 0, changes: [], commits: [] }; }
-    const commits = (await git(['log', 'HEAD..@{u}', '--format=%h%x09%an%x09%ar%x09%s'], root))
+    const commits = (await git(['log', `HEAD..${up}`, '--format=%h%x09%an%x09%ar%x09%s'], root))
       .trim().split('\n').filter(Boolean).map((l) => { const [hash, who, when, msg] = l.split('\t'); return { hash, who, when, msg }; });
-    const files = (await git(['diff', '--name-status', 'HEAD...@{u}'], root)).trim().split('\n').filter(Boolean)
+    const files = (await git(['diff', '--name-status', `HEAD...${up}`], root)).trim().split('\n').filter(Boolean)
       .map((l) => { const [st, ...p] = l.split('\t'); return { st: st[0], file: p[p.length - 1] }; });
     const groups = new Map();
     const put = (key, title, kind2, file) => {
@@ -129,7 +137,16 @@ ipcMain.handle('updates:check', () => checkUpdates());
 ipcMain.handle('updates:accept', async () => {
   const { root } = source();
   try {
-    await git(['merge', '--ff-only', '@{u}'], root);
+    const up = await upstreamRef(root);
+    // папка стоит не на основной ветке: переходим на неё (правки в файлах сохраняются)
+    if (up !== '@{u}') {
+      const def = up.replace(/^origin\//, '');
+      const cur = (await git(['rev-parse', '--abbrev-ref', 'HEAD'], root)).trim();
+      if (cur !== def) {
+        try { await git(['checkout', '-B', def, '--track', up], root); pending = null; return { ok: true }; } catch {}
+      }
+    }
+    await git(['merge', '--ff-only', up], root);
     pending = null;
     return { ok: true };
   } catch (e) {
