@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Студия · Карточка проекта</title>
-<meta name="claude:search" content="Четыре варианта карточки проекта для раздела «Проекты» Студии: минимальная, с обложкой, плитка со счётчиками и строка списка. Переключатель сверху меняет вид, карточки показаны с длинным названием и в узкой колонке. Тёмный интерфейс.">
+<meta name="claude:search" content="Ещё четыре варианта карточки проекта для раздела «Проекты» Студии: превью приложения в рамке телефона, окна браузера или терминала; значок как на рабочем столе телефона; карточка с состоянием и кнопкой «Обновить»; карточка с активностью за 8 недель и последним изменением. Переключатель сверху, проверка в колонке 300 px. Тёмный интерфейс.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0D0D0D;--panel:#141414;--card:#1A1A1A;--card2:#232323;--ink:#F2F2F2;--mut:#8C8C8C;--line:#ffffff12;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D;--info:#6FB0FF;--vio:#B99DFF}
+:root{color-scheme:dark;--bg:#0D0D0D;--card:#1A1A1A;--card2:#232323;--ink:#F2F2F2;--mut:#8C8C8C;--line:#ffffff12;--ok:#3DDC7A;--run:#FFD25F;--info:#6FB0FF}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 "Plus Jakarta Sans",Inter,system-ui,sans-serif;overflow-x:clip}
@@ -17,74 +17,80 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .page{max-width:1240px;margin:0 auto;padding:28px clamp(14px,3vw,34px) 60px;display:grid;gap:22px}
 h1{margin:0;font-size:26px;line-height:1.1}
 .lead{margin:6px 0 0;color:var(--mut);max-width:640px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.seg{display:flex;padding:3px;border-radius:11px;background:var(--card);border:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
-.seg button{flex:none;height:32px;padding:0 13px;border:0;border-radius:8px;background:none;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
+.seg{justify-self:start;display:flex;padding:3px;border-radius:11px;background:var(--card);border:1px solid var(--line);max-width:100%}
+.seg button{flex:1;height:32px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--mut);font-weight:600;font-size:13px;white-space:nowrap}
 .seg button.on{background:#fff;color:#000}
 .about{color:#ccc;font-size:13.5px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .about b{color:#fff}
 .lbl{font-size:13px;color:var(--mut);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:14px}
+.grid.icons{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
 .narrow{width:300px;max-width:100%}
-.list{display:grid;border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden}
-.ic{width:15px;height:15px;flex:none}
 .mb{position:relative;flex:none;width:32px;height:32px;border-radius:50%;border:0;background:none;color:var(--mut);display:grid;place-items:center;padding:0}
 .mb:hover{background:#ffffff10;color:#fff}.mb svg{width:17px;height:17px}
 [data-tip]{position:relative}
 [data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);right:-4px;white-space:nowrap;background:#2a2a2a;border:1px solid var(--line);padding:5px 9px;border-radius:8px;font-size:12px;font-weight:500;color:#eee;z-index:20;pointer-events:none}
-.upd{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--run);box-shadow:0 0 0 3px var(--card)}
-.lockic{color:var(--mut);display:inline-grid}.lockic svg{width:14px;height:14px}
-.pubic{color:var(--info);display:inline-grid}.pubic svg{width:14px;height:14px}
+.vi{display:inline-grid;color:var(--mut)}.vi svg{width:14px;height:14px}.vi.pub{color:var(--info)}
 .name{font-weight:700;font-size:16px;overflow-wrap:anywhere;line-height:1.25}
 .mut{color:var(--mut);font-size:12.5px}
-.card{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,transform .15s;text-align:left}
+.card{position:relative;border-radius:18px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .15s}
 .card:hover{border-color:#ffffff2c}
-/* A: минимальная */
-.a{padding:16px;display:grid;gap:6px}
-.a .t{display:flex;align-items:center;gap:8px}.a .t .name{flex:1}
-.a .ft{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px}
-.a .ft span{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:var(--card2);font-size:12px;color:#ccc}
-.a .ft span.y{color:var(--run)}
-.a .ft svg{width:12px;height:12px}
-/* B: с обложкой */
-.b{overflow:hidden;display:grid}
-.b .cv{height:92px;position:relative}
-.b .cv .lt{position:absolute;right:16px;bottom:4px;font-weight:700;font-size:44px;line-height:1;color:#111;opacity:.85}
-.b .cv .pl{position:absolute;left:12px;bottom:10px;display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:#000a;color:#fff;font-size:12px;font-weight:600}
-.b .cv .pl svg{width:12px;height:12px}
-.b .cv .mb{position:absolute;top:8px;right:8px;background:#0006;color:#fff}
-.b .bd{padding:13px 16px 15px;display:grid;gap:4px}
-.b .bd .t{display:flex;align-items:center;gap:7px}.b .bd .name{flex:1}
-.b .upd{top:12px;left:12px;right:auto;box-shadow:0 0 0 3px #0006}
-/* C: плитка со счётчиками */
-.c{padding:16px;display:grid;gap:14px}
-.c .t{display:flex;align-items:center;gap:12px}
-.c .sq{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#111;font-weight:700;font-size:18px;flex:none}
-.c .t .w{flex:1;display:grid;gap:1px}
-.c .st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:12px;background:var(--card2);overflow:hidden}
-.c .st div{padding:9px 10px;display:grid;gap:1px}
-.c .st div+div{border-left:1px solid var(--line)}
-.c .st b{font-size:16px}.c .st small{font-size:11.5px;color:var(--mut)}
-.c .st .y b{color:var(--run)}
-/* D: строка */
-.d{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
-.d+.d{border-top:1px solid var(--line)}
-.d:hover{background:#ffffff06}
-.d .sq{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#111;font-weight:700;font-size:15px;flex:none}
-.d .w{flex:1;display:grid;gap:1px}
-.d .w .name{font-size:14.5px}
-.d .r{display:flex;align-items:center;gap:10px;flex:none}
-.d .ydot{width:8px;height:8px;border-radius:50%;background:var(--run)}
-.d .pf{font-size:12.5px;color:var(--mut);white-space:nowrap}
-@media(max-width:600px){.d .pf{display:none}}
+.upd{position:absolute;top:10px;right:10px;width:9px;height:9px;border-radius:50%;background:var(--run);box-shadow:0 0 0 3px var(--card);z-index:2}
+/* E: превью */
+.e{overflow:hidden;display:grid}
+.e .st{height:150px;background:#111;display:grid;place-items:end center;padding-top:18px;overflow:hidden;border-bottom:1px solid var(--line)}
+.e .bd{display:flex;align-items:center;gap:8px;padding:12px 10px 12px 16px}
+.e .bd .w{flex:1;display:grid;gap:1px}
+.ph{width:96px;height:136px;border-radius:16px 16px 0 0;border:3px solid #333;border-bottom:0;background:#1b1b1b;padding:10px 8px 0;display:grid;gap:6px;align-content:start;position:relative}
+.ph i,.br i,.tm i{display:block;height:8px;border-radius:4px;background:#2c2c2c}
+.ph .h{width:55%;height:9px;background:#555}
+.ph .acc,.br .acc{background:var(--c)}
+.ph .nav{position:absolute;left:8px;right:8px;bottom:8px;height:14px;border-radius:7px;background:#2c2c2c;display:flex;justify-content:space-around;align-items:center}
+.ph .nav b{width:5px;height:5px;border-radius:50%;background:#555}.ph .nav b:first-child{background:var(--c)}
+.br{width:200px;height:128px;border-radius:12px 12px 0 0;border:1px solid #333;border-bottom:0;background:#1b1b1b;overflow:hidden}
+.br .tb{display:flex;gap:4px;padding:7px 9px;border-bottom:1px solid #2c2c2c}.br .tb b{width:7px;height:7px;border-radius:50%;background:#444}
+.br .in{padding:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.br .in .h{grid-column:1/-1;width:45%;height:10px;background:#555}
+.br .in .tl{height:36px;border-radius:7px}
+.tm{width:210px;height:124px;border-radius:12px 12px 0 0;border:1px solid #333;border-bottom:0;background:#141414;padding:12px;font:11px/1.7 ui-monospace,monospace;color:#888;overflow:hidden}
+.tm .gr{color:var(--c)}
+/* F: значок */
+.f{display:grid;justify-items:center;align-content:start;gap:6px;padding:16px 10px 14px;text-align:center}
+.f .ico{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;color:#111;position:relative}
+.f .ico svg{width:30px;height:30px;stroke-width:2}
+.f .ico .lt{position:absolute;right:7px;bottom:4px;font-weight:700;font-size:13px}
+.f .name{font-size:13.5px;margin-top:4px}
+.f .mb{position:absolute;top:4px;right:4px;width:28px;height:28px}
+.f .lock{position:absolute;top:10px;left:10px}
+.f .upd{right:auto;left:calc(50% + 28px);top:12px;box-shadow:0 0 0 3px var(--card)}
+/* G: состояние */
+.g{padding:16px;display:grid;gap:12px}
+.g .t{display:flex;align-items:center;gap:8px}.g .t .name{flex:1}
+.g .stt{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 12px;border-radius:12px;background:var(--card2)}
+.g .stt .d{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ok)}
+.g .stt.y .d{background:var(--run)}
+.g .stt span{flex:1;font-size:13px}
+.g .stt button{flex:none;height:30px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:#000;font-weight:600;font-size:12.5px}
+.g .ft{display:flex;gap:6px 14px;flex-wrap:wrap}
+.g .ft span{display:inline-flex;align-items:center;gap:5px;color:var(--mut);font-size:12.5px}.g .ft svg{width:13px;height:13px}
+/* H: активность */
+.h{padding:16px;display:grid;gap:12px}
+.h .t{display:flex;align-items:center;gap:8px}.h .t .name{flex:1}
+.h .bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;height:42px;align-items:end}
+.h .bars i{display:block;border-radius:4px;background:#2c2c2c;min-height:4px}
+.h .bars i.on{background:var(--c)}
+.h .cap{display:flex;justify-content:space-between;color:var(--mut);font-size:11.5px;margin-top:-6px}
+.h .last{display:flex;align-items:center;gap:9px;padding-top:11px;border-top:1px solid var(--line);font-size:13px}
+.h .last svg{width:14px;height:14px;color:var(--mut);flex:none}
+.h .last span{flex:1;overflow-wrap:anywhere}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;background:#fff;color:#000;padding:10px 16px;border-radius:12px;font-weight:600;font-size:13.5px;box-shadow:0 10px 30px #000a;max-width:calc(100% - 32px)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <div class="page">
-  <div><h1>Карточка проекта</h1><p class="lead">4 вида, переключай сверху. Внизу та же карточка в самой узкой колонке, 300 px, с длинным названием.</p></div>
-  <div class="bar"><div class="seg" id="seg"></div></div>
+  <div><h1>Карточка проекта: ещё 4 вида</h1><p class="lead">Совсем другие подходы. Переключай сверху. Внизу та же карточка в самой узкой колонке, 300 px, с длинным названием. Прошлые 4 вида остались в версиях макета.</p></div>
+  <div class="seg" id="seg"></div>
   <div class="about" id="about"></div>
   <div id="main"></div>
   <div class="lbl">Самая узкая колонка, 300 px</div>
@@ -94,56 +100,65 @@ h1{margin:0;font-size:26px;line-height:1.1}
 {
 const P = {lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>', globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
   more:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>', box:'<path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/>',
-  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', up:'<path d="M12 19V5M6 11l6-6 6 6"/>', phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>', web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>', srv:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/>'};
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>', web:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/>',
+  srv:'<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/>', both:'<rect x="2" y="5" width="14" height="11" rx="2"/><rect x="15" y="9" width="7" height="12" rx="1.5"/>',
+  branch:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/>'};
 const ic = (n) => `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const PI = {'Flutter':'phone', 'Сайт':'web', 'Flutter + сайт':'phone', 'Python backend':'srv'};
+const PI = {'Flutter':'phone', 'Сайт':'web', 'Flutter + сайт':'both', 'Python backend':'srv'};
 const R = [
-  {name:'Искра', id:'iskra', priv:true, plat:'Flutter', when:'2 часа назад', sh:'2 ч', n:4, old:1, col:'#B99DFF'},
-  {name:'Лавка', id:'lavka-site', priv:false, plat:'Сайт', when:'вчера', sh:'1 дн', n:5, old:0, col:'#6FB0FF'},
-  {name:'Задачи', id:'zadachi', priv:true, plat:'Flutter + сайт', when:'5 дней назад', sh:'5 дн', n:4, old:2, col:'#3DDC7A'},
-  {name:'Семейный планировщик покупок и расходов', id:'semeyny-planirovshchik-pokupok', priv:true, plat:'Python backend', when:'месяц назад', sh:'1 мес', n:7, old:0, col:'#FFD25F'},
+  {name:'Искра', id:'iskra', priv:true, plat:'Flutter', when:'2 часа назад', n:4, old:1, col:'#B99DFF', act:[1,0,2,3,1,4,2,5], last:'Экран профиля'},
+  {name:'Лавка', id:'lavka-site', priv:false, plat:'Сайт', when:'вчера', n:5, old:0, col:'#6FB0FF', act:[0,0,1,0,3,2,4,2], last:'Каталог товаров'},
+  {name:'Задачи', id:'zadachi', priv:true, plat:'Flutter + сайт', when:'5 дней назад', n:4, old:2, col:'#3DDC7A', act:[3,4,2,1,0,1,0,1], last:'Список задач'},
+  {name:'Семейный планировщик покупок и расходов', id:'semeyny-planirovshchik', priv:true, plat:'Python backend', when:'месяц назад', n:7, old:0, col:'#FFD25F', act:[2,5,3,1,0,0,0,0], last:'Отчёт по расходам за месяц'},
 ];
-const vis = (r) => r.priv ? `<span class="lockic" data-tip="Закрытый">${ic('lock')}</span>` : `<span class="pubic" data-tip="Открытый">${ic('globe')}</span>`;
+const vis = (r) => r.priv ? `<span class="vi" data-tip="Закрытый">${ic('lock')}</span>` : `<span class="vi pub" data-tip="Открытый">${ic('globe')}</span>`;
 const more = `<button class="mb" data-tip="Ещё" aria-label="Ещё">${ic('more')}</button>`;
-const updDot = (r) => r.old ? `<span class="upd" data-tip="Обновления компонентов: ${r.old}"></span>` : '';
+const dot = (r) => r.old ? `<span class="upd" data-tip="Обновления компонентов: ${r.old}"></span>` : '';
 const comps = (n) => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'компонент' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'компонента' : 'компонентов');
+const upds = (n) => n + ' ' + (n === 1 ? 'обновление' : n < 5 ? 'обновления' : 'обновлений');
+
+function stage(r) {
+  if (r.plat === 'Сайт') return `<div class="br"><div class="tb"><b></b><b></b><b></b></div><div class="in"><i class="h"></i><i class="tl acc"></i><i class="tl"></i><i class="tl"></i><i></i><i></i><i></i></div></div>`;
+  if (r.plat === 'Python backend') return `<div class="tm"><div><span class="gr">$</span> python app.py</div><div>Сервер запущен :8000</div><div><span class="gr">GET</span> /api/spend 200</div><div><span class="gr">POST</span> /api/list 201</div></div>`;
+  return `<div class="ph"><i class="h"></i><i class="acc" style="height:22px;border-radius:7px"></i><i></i><i style="width:80%"></i><i></i><div class="nav"><b></b><b></b><b></b></div></div>`;
+}
 
 const V = [
-  {k:'A', t:'Минимум', about:'<b>Минимальная.</b> Название, замок или глобус, адрес и одна строка: платформа, сколько компонентов, когда менялся. Жёлтая точка в углу — есть обновления. Список компонентов виден в шторке проекта.',
-   card:(r) => `<div class="card a">${updDot(r)}<div class="t"><span class="name">${esc(r.name)}</span>${vis(r)}${more}</div>
-     <div class="mut">github.com/somon101/${esc(r.id)}</div>
-     <div class="ft"><span>${ic(PI[r.plat])}${esc(r.plat)}</span><span>${comps(r.n)}</span>${r.old ? `<span class="y">${ic('up')}${r.old}</span>` : ''}<span>${ic('clock')}${esc(r.when)}</span></div></div>`},
-  {k:'B', t:'Обложка', about:'<b>С обложкой.</b> Сверху цветная обложка с первой буквой и платформой, ниже название и одна строка. Проекты легко узнать по цвету. Карточка выше остальных.',
-   card:(r) => `<div class="card b"><div class="cv" style="background:${r.col}"><span class="lt">${esc(r.name[0])}</span><span class="pl">${ic(PI[r.plat])}${esc(r.plat)}</span>${more}${r.old ? `<span class="upd" data-tip="Обновления компонентов: ${r.old}"></span>` : ''}</div>
-     <div class="bd"><div class="t"><span class="name">${esc(r.name)}</span>${vis(r)}</div><div class="mut">${comps(r.n)} · ${esc(r.when)}</div></div></div>`},
-  {k:'C', t:'Плитка', about:'<b>Плитка со счётчиками.</b> Цветной квадрат с буквой, название и платформа. Ниже три числа: компоненты, обновления, когда менялся. Видно главное без чтения.',
-   card:(r) => `<div class="card c"><div class="t"><span class="sq" style="background:${r.col}">${esc(r.name[0])}</span><div class="w"><span class="name">${esc(r.name)}</span><span class="mut">${esc(r.plat)}</span></div>${vis(r)}${more}</div>
-     <div class="st"><div><b>${r.n}</b><small>компоненты</small></div><div class="${r.old ? 'y' : ''}"><b>${r.old}</b><small>обновления</small></div><div><b>${esc(r.sh)}</b><small>назад</small></div></div></div>`},
-  {k:'D', t:'Строка', list:true, about:'<b>Строка списка.</b> Проекты идут списком, как файлы. Квадрат с буквой, название, компоненты и дата; справа платформа, жёлтая точка и «⋯». Помещается больше всего проектов. На телефоне платформа прячется.',
-   card:(r) => `<div class="d"><span class="sq" style="background:${r.col}">${esc(r.name[0])}</span><div class="w"><span class="name">${esc(r.name)}</span><span class="mut">${comps(r.n)} · ${esc(r.when)}</span></div>
-     <div class="r"><span class="pf">${esc(r.plat)}</span>${r.old ? `<span class="ydot" data-tip="Обновления компонентов: ${r.old}"></span>` : ''}${vis(r)}${more}</div></div>`},
+  {t:'Превью', about:'<b>Превью.</b> Сверху набросок самого приложения: телефон для Flutter, окно браузера для сайта, терминал для backend. Цвет проекта внутри. Снизу название, замок и одна строка. Сразу видно, что это за проект.',
+   card:(r) => `<div class="card e" style="--c:${r.col}">${dot(r)}<div class="st">${stage(r)}</div>
+     <div class="bd"><div class="w"><span class="name">${esc(r.name)}</span><span class="mut">${esc(r.plat)} · ${esc(r.when)}</span></div>${vis(r)}${more}</div></div>`},
+  {t:'Значок', icons:true, about:'<b>Значок.</b> Как приложения на рабочем столе телефона: большой цветной значок платформы и название под ним. В ряд помещается 6–8 проектов. Замок в углу, жёлтая точка у значка — есть обновления. Подробности в шторке.',
+   card:(r) => `<div class="card f"><span class="lock">${vis(r)}</span>${more}${dot(r)}<span class="ico" style="background:${r.col}">${ic(PI[r.plat])}</span><span class="name">${esc(r.name)}</span><span class="mut">${esc(r.plat)}</span></div>`},
+  {t:'Статус', about:'<b>Статус.</b> Главное в карточке — свежий ли проект. Зелёная строка «Всё свежее» или жёлтая «2 обновления» с кнопкой «Обновить» прямо в карточке. Ниже платформа, компоненты и дата.',
+   card:(r) => `<div class="card g"><div class="t"><span class="name">${esc(r.name)}</span>${vis(r)}${more}</div>
+     <div class="stt${r.old ? ' y' : ''}"><i class="d"></i><span>${r.old ? upds(r.old) + ' из Студии' : 'Всё свежее'}</span>${r.old ? '<button data-upd>Обновить</button>' : ''}</div>
+     <div class="ft"><span>${ic(PI[r.plat])}${esc(r.plat)}</span><span>${ic('box')}${comps(r.n)}</span><span>${ic('clock')}${esc(r.when)}</span></div></div>`},
+  {t:'Активность', about:'<b>Активность.</b> Столбики — сколько изменений было за последние 8 недель: видно, над чем работаешь сейчас, а что заброшено. Внизу последнее изменение и когда. Жёлтая точка — есть обновления.',
+   card:(r) => { const m = Math.max(...r.act, 1); return `<div class="card h" style="--c:${r.col}">${dot(r)}<div class="t"><span class="name">${esc(r.name)}</span>${vis(r)}${more}</div>
+     <div class="mut" style="margin-top:-8px">${esc(r.plat)} · ${comps(r.n)}</div>
+     <div class="bars" aria-label="Изменения за 8 недель">${r.act.map((v) => `<i class="${v ? 'on' : ''}" style="height:${Math.max(10, v / m * 100)}%" title="${v}"></i>`).join('')}</div>
+     <div class="cap"><span>8 недель назад</span><span>сейчас</span></div>
+     <div class="last">${ic('branch')}<span>${esc(r.last)}</span><span class="mut" style="flex:none">${esc(r.when)}</span></div></div>`; }},
 ];
 let cur = 0;
-try { cur = +(localStorage.getItem('pcard') || 0) || 0; } catch {}
+try { cur = +(localStorage.getItem('pcard2') || 0) || 0; } catch {}
 function draw() {
   const v = V[cur];
   document.getElementById('seg').innerHTML = V.map((x, i) => `<button class="${i === cur ? 'on' : ''}" data-v="${i}">${x.t}</button>`).join('');
   document.getElementById('about').innerHTML = v.about;
-  const all = R.map(v.card).join('');
-  document.getElementById('main').innerHTML = v.list ? `<div class="list">${all}</div>` : `<div class="grid">${all}</div>`;
-  const one = v.card(R[3]);
-  document.getElementById('narrow').innerHTML = v.list ? `<div class="list">${one}</div>` : one;
+  document.getElementById('main').innerHTML = `<div class="grid${v.icons ? ' icons' : ''}">${R.map(v.card).join('')}</div>`;
+  document.getElementById('narrow').innerHTML = v.icons ? `<div class="grid icons">${v.card(R[3])}${v.card(R[0])}</div>` : v.card(R[3]);
 }
 let tt;
 function toast(t) { document.querySelectorAll('.toast').forEach((x) => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2000); }
 document.addEventListener('click', (e) => {
   const b = e.target.closest('[data-v]');
-  if (b) { cur = +b.dataset.v; try { localStorage.setItem('pcard', cur); } catch {} draw(); return; }
+  if (b) { cur = +b.dataset.v; try { localStorage.setItem('pcard2', cur); } catch {} draw(); return; }
+  if (e.target.closest('[data-upd]')) { toast('Свежий код компонентов отправлен в репозиторий'); return; }
   if (e.target.closest('.mb')) { toast('Меню: открыть на GitHub, переименовать, закрыть или открыть, удалить'); return; }
-  if (e.target.closest('.card,.d')) toast('Откроется шторка проекта');
+  if (e.target.closest('.card')) toast('Откроется шторка проекта');
 });
-document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (!e.target.closest || !e.target.closest('.seg')) return; cur = (cur + (e.key === 'ArrowRight' ? 1 : V.length - 1)) % V.length; draw(); document.querySelector('.seg .on').focus(); } });
 draw();
 }
 </script>
