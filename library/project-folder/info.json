@@ -1,0 +1,40 @@
+{
+  "title": "Папка проекта",
+  "section": "Компоненты",
+  "order": 90,
+  "height": 330,
+  "about": "Карточка проекта в виде папки: из неё выглядывают листы с превью компонентов, на передней створке значки платформ и число компонентов, под папкой название и подпись. При наведении листы веером выезжают (на телефоне по нажатию). Пустой проект и «Новый проект» — пунктирная папка.",
+  "rules": [
+    "Значки платформ: web, app, pc — по одному на каждую платформу проекта",
+    "Число на створке — сколько компонентов Студии берёт проект",
+    "Пусто: пунктирная папка, ноль и подсказка «добавьте первый»",
+    "Цвета только из палитры: листы info, plan, run, ok, accent"
+  ],
+  "web": {
+    "css": "web/project-folder.css",
+    "js": "web/project-folder.js"
+  },
+  "flutter": "flutter/project_folder.dart",
+  "variants": [
+    {
+      "name": "Приложение",
+      "html": "<div style=\"width:240px;margin:0 auto\"><button class=\"pf\" type=\"button\"><span class=\"pf__scene\"><span class=\"pf__back\"></span><span class=\"pf__sheet pf__sheet--1\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--2\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--3\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__front\"></span><span class=\"pf__src\"><span class=\"pf__i--app\"></span></span><span class=\"pf__cnt\">6</span></span><span class=\"pf__meta\"><b>Искра</b><small>Flutter · 6 компонентов</small></span></button></div>",
+      "dart": "const SizedBox(width: 240, child: ProjectFolder(title: 'Искра', subtitle: 'Flutter · 6 компонентов', kinds: [ProjectKind.app], count: 6))"
+    },
+    {
+      "name": "Сайт и ПК",
+      "html": "<div style=\"width:240px;margin:0 auto\"><button class=\"pf\" type=\"button\"><span class=\"pf__scene\"><span class=\"pf__back\"></span><span class=\"pf__sheet pf__sheet--1\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--2\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--3\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__front\"></span><span class=\"pf__src\"><span class=\"pf__i--web\"></span><span class=\"pf__i--pc\"></span></span><span class=\"pf__cnt\">12</span></span><span class=\"pf__meta\"><b>Корпоративный портал с очень длинным названием</b><small>Сайт, ПК · 12 компонентов</small></span></button></div>",
+      "dart": "const SizedBox(width: 240, child: ProjectFolder(title: 'Корпоративный портал с очень длинным названием', subtitle: 'Сайт, ПК · 12 компонентов', kinds: [ProjectKind.web, ProjectKind.pc], count: 12))"
+    },
+    {
+      "name": "Пустой",
+      "html": "<div style=\"width:240px;margin:0 auto\"><button class=\"pf pf--empty\" type=\"button\"><span class=\"pf__scene\"><span class=\"pf__back\"></span><span class=\"pf__sheet pf__sheet--1\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--2\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__sheet pf__sheet--3\"><b></b><i></i><i></i><i></i><em></em></span><span class=\"pf__front\"></span><span class=\"pf__src\"><span class=\"pf__i--web\"></span></span></span><span class=\"pf__meta\"><b>Пустой проект</b><small>0 компонентов · добавьте первый</small></span></button></div>",
+      "dart": "const SizedBox(width: 240, child: ProjectFolder(title: 'Пустой проект', subtitle: '0 компонентов · добавьте первый', kinds: [ProjectKind.web]))"
+    },
+    {
+      "name": "Новый проект",
+      "html": "<div style=\"width:240px;margin:0 auto\"><button class=\"pf pf--empty pf--add\" type=\"button\"><span class=\"pf__scene\"><span class=\"pf__back\"></span><span class=\"pf__front\"></span><span class=\"pf__plus\"></span></span><span class=\"pf__meta\"><b>Новый проект</b><small>Папка с правилами и компонентами</small></span></button></div>",
+      "dart": "const SizedBox(width: 240, child: ProjectFolder.add())"
+    }
+  ]
+}

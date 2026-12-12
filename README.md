@@ -35,3 +35,7 @@ npm run dist:win             # сборка для Windows (лучше в GitHub
 ```
 
 Без программы: после `node tools/build.js` откройте `studio/ui/index.html` в браузере (только просмотр).
+
+## Для агентов
+
+Любой агент начинает с `AGENTS.md` (правила владельца) и `docs/LESSONS.md` (прошлые ошибки). Для Claude Code то же самое подтягивает `CLAUDE.md`.

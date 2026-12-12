@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия · Проекты папками (макет)</title>
+<meta name="claude:search" content="Макет раздела «Проекты» для программы Студия: крупные карточки-папки со стеклянной передней створкой, из которых выглядывают листы с превью компонентов проекта. При наведении листы веером выезжают. Тёмная и светлая тема, ПК и телефон. Похоже на карточку папки с файлами.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+}
+
+[data-theme="dark"]{--paper:color-mix(in srgb,var(--ink) 94%,var(--card));--fb:color-mix(in srgb,var(--card2) 72%,var(--ink));--bk:color-mix(in srgb,var(--card) 70%,var(--ink));--hi:color-mix(in srgb,var(--ink) 22%,transparent)}
+[data-theme="light"]{--paper:var(--card);--fb:color-mix(in srgb,var(--card2) 80%,var(--ink));--bk:color-mix(in srgb,var(--card2) 88%,var(--ink));--hi:color-mix(in srgb,var(--card) 90%,transparent)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:24px clamp(16px,3vw,32px) 72px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{margin:0 auto 0 0;font-size:var(--font-title);line-height:1.1;letter-spacing:-.02em}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+.pill.acc{background:var(--accent);color:var(--onAccent);border-color:transparent}
+.pill svg,.icb svg{width:16px;height:16px;display:block}
+.icb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;color:var(--mut);padding:0}
+.icb svg{width:18px;height:18px}
+.lead{color:var(--mut);margin:14px 0 44px;max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:40px 24px}
+h2{font-size:13px;color:var(--mut);font-weight:600;margin:48px 0 28px}
+
+/* папка */
+.proj{all:unset;box-sizing:border-box;display:grid;gap:18px;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:28px;padding:4px}
+.proj:focus-visible{outline:2px solid var(--ok);outline-offset:4px}
+.scene{position:relative;aspect-ratio:1/.8;width:100%;container-type:inline-size;margin-top:9%}
+.scene::after{content:"";position:absolute;left:8%;right:8%;bottom:-7%;height:12%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ink) 14%,transparent),transparent);filter:blur(4px);z-index:0}
+.back{position:absolute;inset:0;border-radius:7cqw;background:var(--bk);z-index:1}
+.back::before{content:"";position:absolute;left:0;top:-7.5cqw;width:34cqw;height:10cqw;border-radius:6cqw 6cqw 0 0;background:var(--bk)}
+.sheet{position:absolute;bottom:20%;width:40cqw;height:46cqw;border-radius:4cqw;background:var(--paper);box-shadow:0 0 0 1px var(--line),0 6px 18px color-mix(in srgb,var(--bg) 55%,transparent);padding:5cqw 4.5cqw;display:grid;align-content:start;gap:2.6cqw;z-index:2;transition:transform 420ms cubic-bezier(.2,.9,.3,1.1);transform-origin:50% 100%}
+.sheet b{display:block;height:3.4cqw;width:55%;border-radius:2cqw;background:var(--c1)}
+.sheet i{display:block;height:2.2cqw;border-radius:2cqw;background:color-mix(in srgb,var(--bg) 14%,transparent)}
+.sheet i:nth-of-type(2){width:80%}.sheet i:nth-of-type(3){width:50%}
+.sheet em{display:block;height:7cqw;border-radius:2.4cqw;background:var(--c2);width:46%;margin-top:1.4cqw}
+.sh1{left:8%;--c1:var(--info);--c2:var(--accent);transform:rotate(-4deg) translateY(0)}
+.sh2{left:30%;--c1:var(--plan);--c2:var(--ok);transform:rotate(3deg) translateY(-4%)}
+.sh3{left:52%;--c1:var(--run);--c2:var(--info);transform:rotate(7deg) translateY(2%)}
+.front{position:absolute;left:0;right:0;bottom:0;height:66%;border-radius:7cqw;background:var(--fb);z-index:3;transition:transform 420ms cubic-bezier(.2,.9,.3,1.1);transform-origin:50% 100%;box-shadow:inset 0 1px 0 var(--hi),inset 0 0 0 1px var(--line),0 -8px 24px color-mix(in srgb,var(--bg) 35%,transparent)}
+.front::before{content:"";position:absolute;right:0;top:-6.5cqw;width:46cqw;height:9cqw;border-radius:6cqw 6cqw 0 0;background:var(--fb);box-shadow:inset 0 1px 0 var(--hi)}
+.src{position:absolute;left:6cqw;bottom:6cqw;display:flex;z-index:4}
+.src span{width:9.5cqw;height:9.5cqw;min-width:26px;min-height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;border:2px solid var(--fb);margin-right:-7px}
+.src svg{width:55%;height:55%;display:block}
+.cnt{position:absolute;right:6cqw;bottom:6.5cqw;z-index:4;font-size:12px;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--bg) 50%,transparent);padding:2px 10px;border-radius:var(--radius-pill)}
+.proj:hover .sh1,.proj:focus-visible .sh1,.proj.open .sh1{transform:rotate(-11deg) translate(-8%,-26%)}
+.proj:hover .sh2,.proj:focus-visible .sh2,.proj.open .sh2{transform:rotate(0deg) translateY(-36%)}
+.proj:hover .sh3,.proj:focus-visible .sh3,.proj.open .sh3{transform:rotate(12deg) translate(8%,-24%)}
+.proj:hover .front,.proj:focus-visible .front,.proj.open .front{transform:perspective(600px) rotateX(-12deg)}
+.proj:active .scene{transform:scale(.985)}
+.scene{transition:transform 180ms cubic-bezier(.2,.9,.3,1.1)}
+.meta{display:grid;gap:2px;justify-items:center;text-align:center}
+.meta b,.meta small{max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.meta b{font-size:17px;font-weight:600;line-height:1.3}
+.meta small{font-size:14px;color:var(--mut)}
+/* пусто и новый */
+.proj.empty .sheet{display:none}
+.proj.empty .back{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+.proj.empty .back::before{background:none;box-shadow:inset 0 1.5px 0 var(--line),inset 1.5px 0 0 var(--line),inset -1.5px 0 0 var(--line)}
+.proj.empty .front{background:color-mix(in srgb,var(--card) 60%,transparent);box-shadow:none;border:1.5px dashed color-mix(in srgb,var(--mut) 60%,transparent)}
+.proj.empty .front::before{display:none}
+.proj.empty .scene::after{display:none}
+.proj.new .meta b{color:var(--mut)}
+.plus{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:14cqw;height:14cqw;min-width:40px;min-height:40px;border-radius:50%;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;z-index:4}
+.plus svg{width:46%;height:46%;display:block}
+@media (max-width:520px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}.top h1{font-size:24px}.meta b{font-size:15px}.meta small{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.sheet,.front,.scene{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-web" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 2.6 15.3 0 18M12 3c-2.6 2.7-2.6 15.3 0 18"/></symbol>
+<symbol id="i-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</defs></svg>
+<div class="wrap">
+  <div class="top">
+    <h1>Проекты</h1>
+    <button class="pill acc"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg>Проект</button>
+    <button class="icb" id="th" aria-label="Тема"><svg viewBox="0 0 24 24"><use href="#i-sun"/></svg></button>
+  </div>
+  <p class="lead">Проект берёт компоненты из Студии и добавляет свои правила. Каждый проект — папка, на листах превью его компонентов. Наведите, чтобы открыть.</p>
+  <div class="grid" id="grid"></div>
+  <h2>Состояния</h2>
+  <div class="grid" id="states"></div>
+</div>
+<script>
+const PROJ=[
+  {n:'Искра',p:['app'],c:6,s:'Flutter · 6 компонентов'},
+  {n:'Сайт студии',p:['web'],c:3,s:'Сайт · 3 компонента'},
+  {n:'Корпоративный портал с очень длинным названием',p:['web','pc'],c:12,s:'Сайт, ПК · 12 компонентов'},
+  {n:'Дневник',p:['app','web'],c:1,s:'Flutter, сайт · 1 компонент'},
+];
+const sheet=(k)=>`<div class="sheet sh${k}"><b></b><i></i><i></i><i></i><em></em></div>`;
+function card(x){
+  const empty=!x.c;
+  return `<button class="proj${empty?' empty':''}" aria-label="${x.n}"><div class="scene">
+    <div class="back"></div>${sheet(1)}${sheet(2)}${sheet(3)}
+    <div class="front"></div>
+    <div class="src">${x.p.map(k=>`<span><svg viewBox="0 0 24 24"><use href="#i-${k}"/></svg></span>`).join('')}</div>
+    ${empty?'':`<span class="cnt">${x.c}</span>`}
+  </div><div class="meta"><b>${x.n}</b><small>${x.s}</small></div></button>`;
+}
+function newCard(){
+  return `<button class="proj empty new" aria-label="Новый проект"><div class="scene"><div class="back"></div><div class="front"></div>
+    <span class="plus"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+    <div class="meta"><b>Новый проект</b><small>Папка с правилами и компонентами</small></div></button>`;
+}
+grid.innerHTML=PROJ.map(card).join('')+newCard();
+states.innerHTML=card({n:'Пустой проект',p:['web'],c:0,s:'0 компонентов · добавьте первый'})+card({n:'Один значок',p:['app'],c:2,s:'Flutter · 2 компонента'});
+document.addEventListener('click',e=>{const b=e.target.closest('.proj');if(!b||!matchMedia('(hover:none)').matches)return;document.querySelectorAll('.proj.open').forEach(x=>x!==b&&x.classList.remove('open'));b.classList.toggle('open')});
+th.onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+</script>
+</body>
+</html>

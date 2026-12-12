@@ -1,0 +1,466 @@
+// Студия для ПК: папка репозитория, git, правила (AGENTS.md) и макеты (mockups/).
+// Повторяет studio/main.js и studio/lib/rules.js из старой версии (Electron).
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/foundation.dart';
+import 'package:path/path.dart' as pth;
+import '../data.dart';
+
+// ---------- правила ----------
+class RRule {
+  RRule(this.t, this.x, this.s);
+  String t, x;
+  List<String> s;
+  RRule copy() => RRule(t, x, [...s]);
+}
+
+class RSection {
+  RSection(this.name, this.intro, this.rules);
+  String name;
+  List<String> intro;
+  List<RRule> rules;
+  RSection copy() => RSection(name, [...intro], [for (final r in rules) r.copy()]);
+}
+
+class RulesDoc {
+  RulesDoc(this.preamble, this.sections);
+  String preamble;
+  List<RSection> sections;
+  RulesDoc copy() => RulesDoc(preamble, [for (final s in sections) s.copy()]);
+
+  /// Формат: «## Раздел», «1. **Заголовок.** Пояснение», подпункты «   - текст».
+  static RulesDoc parse(String md) {
+    final pre = <String>[];
+    final secs = <RSection>[];
+    RSection? sec;
+    RRule? rule;
+    final h2 = RegExp(r'^##\s+(.*)$'), num = RegExp(r'^\d+\.\s+\*\*(.+?)\*\*\s*(.*)$'), sub = RegExp(r'^\s+[-*]\s+(.*)$');
+    for (final l in md.replaceAll('\r', '').split('\n')) {
+      RegExpMatch? m;
+      if ((m = h2.firstMatch(l)) != null) {
+        sec = RSection(m!.group(1)!.trim(), [], []);
+        secs.add(sec);
+        rule = null;
+        continue;
+      }
+      if (sec == null) {
+        pre.add(l);
+        continue;
+      }
+      if ((m = num.firstMatch(l)) != null) {
+        rule = RRule(m!.group(1)!.trim().replaceFirst(RegExp(r'\.$'), ''), m.group(2)!.trim(), []);
+        sec.rules.add(rule);
+        continue;
+      }
+      if (rule != null && (m = sub.firstMatch(l)) != null) {
+        rule.s.add(m!.group(1)!.trim());
+        continue;
+      }
+      if (l.trim().isEmpty) continue;
+      if (rule == null) {
+        sec.intro.add(l.trim());
+      } else {
+        rule.x = '${rule.x} ${l.trim()}'.trim();
+      }
+    }
+    return RulesDoc(pre.join('\n').trim(), secs);
+  }
+
+  String serialize() {
+    final out = <String>[preamble.trim(), ''];
+    for (final s in sections) {
+      out.addAll(['## ${s.name}', '']);
+      if (s.intro.isNotEmpty) out.addAll([s.intro.join(' '), '']);
+      for (var i = 0; i < s.rules.length; i++) {
+        final r = s.rules[i], t = r.t.trim(), end = RegExp(r'[.!?:…]$').hasMatch(t) ? '' : '.';
+        final x = r.x.trim().replaceAll(RegExp(r'\n+'), ' ');
+        out.add('${i + 1}. **$t$end**${x.isNotEmpty ? ' $x' : ''}');
+        for (final y in r.s) {
+          if (y.trim().isNotEmpty) out.add('   - ${y.trim().replaceAll(RegExp(r'\n+'), ' ')}');
+        }
+      }
+      if (s.rules.isNotEmpty) out.add('');
+    }
+    return '${out.join('\n').replaceAll(RegExp(r'\n{3,}'), '\n\n').trimRight()}\n';
+  }
+}
+
+// ---------- макеты ----------
+class DVersion {
+  const DVersion(this.name, this.file);
+  final String name, file;
+}
+
+class DMock {
+  DMock({required this.id, required this.title, required this.about, required this.status, required this.devices, required this.date, required this.chat, required this.note, required this.versions});
+  final String id, title, about, status, date, chat, note;
+  final List<String> devices;
+  final List<DVersion> versions;
+}
+
+// ---------- обновления ----------
+class UCommit {
+  const UCommit(this.hash, this.who, this.when, this.msg);
+  final String hash, who, when, msg;
+}
+
+class UGroup {
+  UGroup(this.key, this.title, this.kind);
+  final String key, title;
+  String kind;
+  final files = <String>[];
+}
+
+class Upd {
+  Upd({this.ok = true, this.error = '', this.behind = 0, this.commits = const [], this.changes = const []});
+  final bool ok;
+  final String error;
+  final int behind;
+  final List<UCommit> commits;
+  final List<UGroup> changes;
+}
+
+const defaultRepoUrl = 'https://github.com/somon101/starter-app.git';
+
+class Desk extends ChangeNotifier {
+  Desk._();
+  static final i = Desk._();
+
+  late Catalog cat;
+  String root = '';
+  bool repo = false, git = false;
+  String branch = '';
+  RulesDoc rules = RulesDoc('', []);
+  List<DMock> mockups = [];
+  Upd? upd;
+  bool rulesDirty = false;
+  final marks = <String>{}; // «новое» у макетов после «Принять»
+  StreamSubscription? _watch;
+  Timer? _deb, _poll;
+
+  bool get canEdit => repo;
+
+  // настройки общие со старой версией: %APPDATA%/Studio/settings.json
+  static String get _cfgDir {
+    final e = Platform.environment;
+    if (Platform.isWindows) return pth.join(e['APPDATA'] ?? '.', 'Studio');
+    if (Platform.isMacOS) return pth.join(e['HOME'] ?? '.', 'Library', 'Application Support', 'Studio');
+    return pth.join(e['XDG_CONFIG_HOME'] ?? pth.join(e['HOME'] ?? '.', '.config'), 'Studio');
+  }
+
+  static File get _cfg => File(pth.join(_cfgDir, 'settings.json'));
+  Map<String, dynamic> _settings() {
+    try {
+      return Map<String, dynamic>.from(jsonDecode(_cfg.readAsStringSync()) as Map);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  void _saveSettings(Map<String, dynamic> s) {
+    _cfg.parent.createSync(recursive: true);
+    _cfg.writeAsStringSync(const JsonEncoder.withIndent('  ').convert(s));
+  }
+
+  static bool isStudio(String? d) => d != null && d.isNotEmpty && File(pth.join(d, 'tokens', 'tokens.json')).existsSync();
+
+  /// Копия внутри программы: assets/ рядом с exe.
+  static String get _bundled => pth.join(pth.dirname(Platform.resolvedExecutable), 'data', 'flutter_assets', 'assets');
+
+  Future<void> init(Catalog c) async {
+    cat = c;
+    await reload();
+    _poll?.cancel();
+    Timer(const Duration(seconds: 3), check);
+    _poll = Timer.periodic(const Duration(minutes: 5), (_) => check());
+  }
+
+  Future<void> reload() async {
+    final s = _settings();
+    final r = s['repo'] as String?;
+    repo = isStudio(r);
+    root = repo ? r! : _bundled;
+    git = repo && await _isGit();
+    branch = '';
+    if (git) {
+      try {
+        branch = (await _git(['rev-parse', '--abbrev-ref', 'HEAD'])).trim();
+      } catch (_) {}
+    }
+    _load();
+    _watchRoot();
+    notifyListeners();
+  }
+
+  void _load() {
+    // правила
+    final agents = File(pth.join(root, 'AGENTS.md'));
+    if (repo && agents.existsSync()) {
+      rules = RulesDoc.parse(agents.readAsStringSync());
+    } else {
+      rules = RulesDoc('', [
+        for (final s in cat.rules) RSection(s.name, [], [for (final r in s.rules) RRule(r.title, r.text, [...r.sub])]),
+      ]);
+    }
+    // макеты
+    final list = <DMock>[];
+    final dir = Directory(pth.join(root, 'mockups'));
+    if (dir.existsSync()) {
+      for (final d in dir.listSync().whereType<Directory>()) {
+        final id = pth.basename(d.path);
+        final index = File(pth.join(d.path, 'index.html'));
+        if (id.startsWith('_') || !index.existsSync()) continue;
+        Map m = {};
+        try {
+          m = jsonDecode(File(pth.join(d.path, 'info.json')).readAsStringSync()) as Map;
+        } catch (_) {}
+        final vs = (m['versions'] as List? ?? const []);
+        list.add(DMock(
+          id: id,
+          title: (m['title'] ?? id).toString(),
+          about: (m['about'] ?? '').toString(),
+          status: const ['ok', 'run', 'bad'].contains(m['status']) ? m['status'] : 'run',
+          devices: (m['devices'] is List && (m['devices'] as List).isNotEmpty) ? List<String>.from(m['devices']) : const ['pc'],
+          date: (m['date'] ?? index.lastModifiedSync().toIso8601String().substring(0, 10)).toString(),
+          chat: RegExp(r'^https://').hasMatch((m['chat'] ?? '').toString()) ? m['chat'] : '',
+          note: (m['note'] ?? '').toString(),
+          versions: [
+            for (var k = 0; k < vs.length; k++)
+              vs[k] is String
+                  ? DVersion(vs[k], k == 0 ? 'index.html' : '')
+                  : DVersion(
+                      (vs[k]['name'] ?? '').toString(),
+                      RegExp(r'^[\w./-]+\.html$').hasMatch((vs[k]['file'] ?? '').toString()) && !(vs[k]['file'] as String).contains('..') ? vs[k]['file'] : '',
+                    ),
+          ],
+        ));
+      }
+    }
+    list.sort((a, b) {
+      final c = b.date.compareTo(a.date);
+      return c != 0 ? c : a.title.compareTo(b.title);
+    });
+    mockups = list;
+  }
+
+  void _watchRoot() {
+    _watch?.cancel();
+    if (!repo) return;
+    try {
+      _watch = Directory(root).watch(recursive: true).listen((e) {
+        final rel = pth.relative(e.path, from: root).replaceAll('\\', '/');
+        if (RegExp(r'^(\.git|studio/|node_modules|mobile/)').hasMatch(rel)) return;
+        _deb?.cancel();
+        _deb = Timer(const Duration(milliseconds: 300), () {
+          _load();
+          notifyListeners();
+        });
+      });
+    } catch (_) {}
+  }
+
+  // ---------- git ----------
+  Future<String> _git(List<String> a, [String? cwd]) async {
+    final r = await Process.run('git', a, workingDirectory: cwd ?? root, stdoutEncoding: utf8, stderrEncoding: utf8);
+    if (r.exitCode != 0) throw Exception(((r.stderr as String).trim().isEmpty ? 'git ${a.first}: код ${r.exitCode}' : (r.stderr as String).trim()));
+    return r.stdout as String;
+  }
+
+  Future<bool> _isGit() async {
+    try {
+      await _git(['rev-parse', '--is-inside-work-tree']);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // Сравниваем с основной веткой репозитория (origin/HEAD), а не с веткой папки.
+  Future<String> _upstream() async {
+    try { await _git(['remote', 'set-head', 'origin', '-a']); } catch (_) {}
+    try { return (await _git(['symbolic-ref', '--short', 'refs/remotes/origin/HEAD'])).trim(); } catch (_) { return '@{u}'; }
+  }
+
+  Future<Upd> check() async {
+    if (!git) return upd = Upd(ok: false, error: 'Папка Студии не подключена к git.');
+    try {
+      await _git(['fetch', '--quiet']);
+      final up = await _upstream();
+      final behind = int.tryParse((await _git(['rev-list', '--count', 'HEAD..$up'])).trim()) ?? 0;
+      if (behind == 0) {
+        upd = Upd();
+      } else {
+        final commits = [
+          for (final l in (await _git(['log', 'HEAD..$up', '--format=%h%x09%an%x09%ar%x09%s'])).trim().split('\n'))
+            if (l.isNotEmpty)
+              () {
+                final p = l.split('\t');
+                return UCommit(p[0], p.length > 1 ? p[1] : '', p.length > 2 ? p[2] : '', p.length > 3 ? p.sublist(3).join('\t') : '');
+              }(),
+        ];
+        final groups = <String, UGroup>{};
+        void put(String key, String title, String kind, String file) {
+          final g = groups.putIfAbsent(key, () => UGroup(key, title, kind));
+          if (kind == 'new' || kind == 'del') g.kind = kind;
+          g.files.add(file);
+        }
+
+        for (final l in (await _git(['diff', '--name-status', 'HEAD...$up'])).trim().split('\n')) {
+          if (l.isEmpty) continue;
+          final p = l.split('\t'), st = p[0][0], file = p.last;
+          final kind = st == 'A' ? 'new' : st == 'D' ? 'del' : 'mod';
+          RegExpMatch? m;
+          if ((m = RegExp(r'^library/([^/]+)/').firstMatch(file)) != null && !m!.group(1)!.startsWith('_')) {
+            put('c:${m.group(1)}', m.group(1)!, file.endsWith('info.json') ? kind : 'mod', file);
+          } else if (file.startsWith('tokens/')) {
+            put('tokens', 'Токены (цвета, размеры)', 'mod', file);
+          } else if (file == 'AGENTS.md') {
+            put('rules', 'Правила студии', 'mod', file);
+          } else if ((m = RegExp(r'^mockups/([^/]+)/').firstMatch(file)) != null) {
+            put('m:${m!.group(1)}', m.group(1)!, file.endsWith('index.html') ? kind : 'mod', file);
+          } else if ((m = RegExp(r'^projects/([^/]+)/').firstMatch(file)) != null) {
+            put('p:${m!.group(1)}', 'Проект ${m.group(1)}', file.endsWith('project.json') ? kind : 'mod', file);
+          } else if (file.startsWith('previews/')) {
+            put('previews', 'Flutter-превью (собраны в GitHub)', 'mod', file);
+          } else if (file.startsWith('studio/') || file.startsWith('mobile/')) {
+            put('app', 'Программа Студии (нужна новая сборка)', 'mod', file);
+          } else {
+            put('other', 'Прочие файлы', 'mod', file);
+          }
+        }
+        upd = Upd(behind: behind, commits: commits, changes: groups.values.toList());
+      }
+    } catch (e) {
+      upd = Upd(ok: false, error: '$e'.replaceFirst('Exception: ', ''));
+    }
+    notifyListeners();
+    return upd!;
+  }
+
+  Future<String?> accept() async {
+    try {
+      final news = [for (final g in upd?.changes ?? const <UGroup>[]) if (g.key.startsWith('m:')) g.key.substring(2)];
+      final up = await _upstream();
+      var moved = false;
+      if (up != '@{u}') {
+        final def = up.replaceFirst('origin/', '');
+        final cur = (await _git(['rev-parse', '--abbrev-ref', 'HEAD'])).trim();
+        if (cur != def) {
+          try { await _git(['checkout', '-B', def, '--track', up]); moved = true; } catch (_) {}
+        }
+      }
+      if (!moved) await _git(['merge', '--ff-only', up]);
+      marks.addAll(news);
+      upd = Upd();
+      _load();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return '$e'.replaceFirst('Exception: ', '');
+    }
+  }
+
+  // ---------- папка ----------
+  Future<String?> useFolder(String dir) async {
+    if (!isStudio(dir)) return 'В этой папке нет tokens/tokens.json: это не репозиторий Студии.';
+    _saveSettings({..._settings(), 'repo': dir});
+    await reload();
+    unawaited(check());
+    return null;
+  }
+
+  Future<String?> clone(String url) async {
+    final dest = pth.join(_cfgDir, 'repo');
+    try {
+      if (Directory(dest).existsSync()) Directory(dest).deleteSync(recursive: true);
+      Directory(_cfgDir).createSync(recursive: true);
+      await _git(['clone', url.trim().isEmpty ? defaultRepoUrl : url.trim(), dest], _cfgDir);
+      _saveSettings({..._settings(), 'repo': dest});
+      await reload();
+      unawaited(check());
+      return null;
+    } catch (e) {
+      return '$e'.replaceFirst('Exception: ', '');
+    }
+  }
+
+  Future<void> resetFolder() async {
+    final s = _settings()..remove('repo');
+    _saveSettings(s);
+    upd = null;
+    await reload();
+  }
+
+  Future<void> openPath(String rel) async {
+    final f = pth.join(root, rel);
+    if (Platform.isWindows) {
+      await Process.run('explorer', [pth.normalize(f)]);
+    } else if (Platform.isMacOS) {
+      await Process.run('open', [f]);
+    } else {
+      await Process.run('xdg-open', [f]);
+    }
+  }
+
+  // ---------- запись ----------
+  Future<String?> saveRules(RulesDoc doc) async {
+    if (!repo) return 'Подключите папку репозитория в настройках.';
+    try {
+      final f = File(pth.join(root, 'AGENTS.md'));
+      final cur = RulesDoc.parse(f.existsSync() ? f.readAsStringSync() : '# Правила Студии (обязательны для всех агентов)');
+      final out = RulesDoc(cur.preamble, [
+        for (final s in doc.sections)
+          RSection(s.name.trim().isEmpty ? 'Раздел' : s.name.trim(), s.intro, [
+            for (final r in s.rules)
+              if (r.t.trim().isNotEmpty) RRule(r.t.trim(), r.x, r.s),
+          ]),
+      ]);
+      f.writeAsStringSync(out.serialize());
+      rules = RulesDoc.parse(f.readAsStringSync());
+      rulesDirty = true;
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return '$e';
+    }
+  }
+
+  /// null — отправлено; '' — нечего отправлять; иначе текст ошибки.
+  Future<String?> pushRules() async {
+    try {
+      if ((await _git(['status', '--porcelain', '--', 'AGENTS.md'])).trim().isEmpty) {
+        rulesDirty = false;
+        notifyListeners();
+        return '';
+      }
+      await _git(['add', '--', 'AGENTS.md']);
+      await _git(['commit', '-m', 'Студия: правила обновлены', '--', 'AGENTS.md']);
+      await _git(['push']);
+      rulesDirty = false;
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return '$e'.replaceFirst('Exception: ', '');
+    }
+  }
+
+  Future<String?> mockMeta(String id, {String? status, String? note}) async {
+    if (!repo) return 'Подключите папку репозитория в настройках.';
+    if (!RegExp(r'^[\w.-]+$').hasMatch(id)) return 'Неверное имя макета.';
+    final f = File(pth.join(root, 'mockups', id, 'info.json'));
+    try {
+      final cur = f.existsSync() ? Map<String, dynamic>.from(jsonDecode(f.readAsStringSync()) as Map) : <String, dynamic>{'title': id};
+      if (status != null && const ['ok', 'run', 'bad'].contains(status)) cur['status'] = status;
+      if (note != null) cur['note'] = note;
+      f.writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(cur)}\n');
+      _load();
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return '$e';
+    }
+  }
+
+  String mockFile(String id, String file) => pth.join(root, 'mockups', id, file);
+}

@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'desk/kit.dart' show deskSettings;
 // Проекты, Правила, аккаунт и настройки.
 import 'package:flutter/material.dart';
 import 'data.dart';
@@ -108,6 +111,11 @@ void accountSheet(BuildContext context) {
                 },
         ),
       RowItem(icon: Icons.add_rounded, title: 'Добавить аккаунт', onTap: () => _addAccount(ctx)),
+      if (isWide(context) && !kIsWeb && (Platform.isWindows || Platform.isMacOS || Platform.isLinux))
+        RowItem(icon: Icons.folder_outlined, title: 'Папка Студии', onTap: () {
+          Navigator.pop(ctx);
+          deskSettings(context);
+        }),
       RowItem(icon: Icons.settings_outlined, title: 'Настройки', onTap: () {
         Navigator.pop(ctx);
         _settings(context);
