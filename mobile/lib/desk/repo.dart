@@ -212,10 +212,32 @@ class Desk extends ChangeNotifier {
     final u = await check();
     if (!u.ok || u.changes.isEmpty || _autoRun || !free) return;
     _autoRun = true;
-    final n = u.changes.length;
-    final e = await accept();
-    _autoRun = false;
-    if (e == null) onAuto?.call(n);
+    try {
+      // сам принимаем только безопасное: папка на основной ветке и свои правки не пересекаются с обновлением.
+      // Иначе остаётся кнопка «Обновление · N»: решает владелец (правило «Не удаляй и не затирай данные владельца»).
+      if (!await _autoSafe()) return;
+      final n = u.changes.length;
+      final e = await accept();
+      if (e == null) onAuto?.call(n);
+    } finally {
+      _autoRun = false;
+    }
+  }
+
+  Future<bool> _autoSafe() async {
+    try {
+      final up = await _upstream();
+      if (up != '@{u}') {
+        final cur = (await _git(['rev-parse', '--abbrev-ref', 'HEAD'])).trim();
+        if (cur != up.replaceFirst('origin/', '')) return false;
+      }
+      final st = (await _git(['status', '--porcelain'])).split('\n').where((l) => l.trim().isNotEmpty).map((l) => l.substring(3).split(' -> ').last.replaceAll('"', '').trim()).toSet();
+      if (st.isEmpty) return true;
+      final inc = (await _git(['diff', '--name-only', 'HEAD', up])).split('\n').map((l) => l.trim()).where((l) => l.isNotEmpty).toSet();
+      return st.intersection(inc).isEmpty;
+    } catch (_) {
+      return false;
+    }
   }
 
   /// Версия папки Студии (коммит git): по ней проекты понимают, что пора синхронизироваться.
@@ -448,7 +470,11 @@ class Desk extends ChangeNotifier {
     if (!stashed) return;
     try { await _git(['stash', 'pop']); return; } catch (_) {}
     try { await _git(['reset', '--hard', 'HEAD']); } catch (_) {}
+    onStash?.call();
   }
+
+  /// Свои правки не легли поверх обновления: они целы и лежат в git stash «Студия: до обновления».
+  void Function()? onStash;
 
   // ---------- папка ----------
   Future<String?> useFolder(String dir) async {
