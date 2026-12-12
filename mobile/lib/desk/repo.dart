@@ -3,6 +3,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/widgets.dart';
 import 'lib_data.dart';
 import 'package:path/path.dart' as pth;
@@ -94,8 +96,10 @@ class DVersion {
 }
 
 class DMock {
-  DMock({required this.id, required this.title, required this.about, required this.status, required this.devices, required this.date, required this.chat, required this.note, required this.versions});
+  DMock({required this.id, required this.title, required this.about, required this.status, required this.devices, required this.date, required this.chat, required this.note, required this.versions, this.thumb});
   final String id, title, about, status, date, chat, note;
+  /// Картинка-превью (thumb.jpg), если она снята с текущего index.html; иначе null — показываем вживую.
+  final Uint8List? thumb;
   final List<String> devices;
   final List<DVersion> versions;
 }
@@ -266,6 +270,7 @@ class Desk extends ChangeNotifier {
         } catch (_) {}
         final vs = (m['versions'] as List? ?? const []);
         list.add(DMock(
+          thumb: _thumbOf(d.path, index),
           id: id,
           title: (m['title'] ?? id).toString(),
           about: (m['about'] ?? '').toString(),
@@ -307,6 +312,26 @@ class Desk extends ChangeNotifier {
         });
       });
     } catch (_) {}
+  }
+
+  /// thumb.jpg макета, если он снят с текущего index.html (sha в thumb.sha). Картинка читается один раз
+  /// и берётся из памяти, пока файлы не поменялись: карточки не перерисовываются заново.
+  static final _thumbs = <String, (String, Uint8List?)>{};
+  Uint8List? _thumbOf(String dir, File index) {
+    try {
+      final jpg = File(pth.join(dir, 'thumb.jpg')), shaF = File(pth.join(dir, 'thumb.sha'));
+      if (!jpg.existsSync() || !shaF.existsSync()) return null;
+      final stamp = '${index.lastModifiedSync().microsecondsSinceEpoch}:${jpg.lastModifiedSync().microsecondsSinceEpoch}:${shaF.lastModifiedSync().microsecondsSinceEpoch}';
+      final hit = _thumbs[dir];
+      if (hit != null && hit.$1 == stamp) return hit.$2;
+      final sha = sha1.convert(utf8.encode(index.readAsStringSync().replaceAll('\r\n', '\n'))).toString();
+      final ok = shaF.readAsStringSync().trim() == sha;
+      final bytes = ok ? jpg.readAsBytesSync() : null;
+      _thumbs[dir] = (stamp, bytes);
+      return bytes;
+    } catch (_) {
+      return null;
+    }
   }
 
   // ---------- git ----------

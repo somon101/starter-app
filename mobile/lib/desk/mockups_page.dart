@@ -174,7 +174,10 @@ class _MockCardState extends State<_MockCard> {
                         child: FittedBox(
                           fit: BoxFit.fitWidth,
                           alignment: Alignment.topLeft,
-                          child: SizedBox(width: 1440, height: 900, child: MockWeb(root: d.root, rel: 'mockups/${m.id}/index.html', interactive: false)),
+                          // картинка показывается сразу; живой макет — только если картинки ещё нет
+                          child: m.thumb != null
+                              ? Image.memory(m.thumb!, width: 1440, height: 900, fit: BoxFit.cover, alignment: Alignment.topCenter, gaplessPlayback: true, filterQuality: FilterQuality.medium)
+                              : SizedBox(width: 1440, height: 900, child: MockWeb(root: d.root, rel: 'mockups/${m.id}/index.html', interactive: false)),
                         ),
                       ),
                     ),

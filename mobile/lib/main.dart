@@ -15,6 +15,7 @@ import 'desk/projects_page.dart';
 import 'desk/settings_page.dart';
 import 'desk/account.dart';
 import 'desk/github.dart';
+import 'desk/web_view.dart';
 import 'desk/library_page.dart';
 import 'desk/chat_page.dart';
 import 'dart:io' show Platform;
@@ -27,6 +28,7 @@ Future<void> main() async {
   if (isDesk) {
     await Desk.i.init(cat);
     Gh.i.init();
+    WebPool.warm(); // один встроенный браузер готовится заранее: макет откроется без ожидания
   }
   runApp(StoreScope(store: store, child: const StudioApp()));
 }
@@ -234,7 +236,7 @@ class Shell extends StatelessWidget {
                   ),
                 ]),
               ),
-              Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk ? 0 : 16), child: IndexedStack(index: tab, children: isDesk ? deskPages : pages))),
+              Expanded(child: Padding(padding: EdgeInsets.symmetric(horizontal: isDesk ? 0 : 16), child: isDesk ? LazyTabs(index: tab, children: deskPages) : IndexedStack(index: tab, children: pages))),
             ]),
           );
         },
@@ -327,5 +329,26 @@ class TopBar extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+/// Разделы ПК: раздел строится при первом открытии (а не все при запуске) и остаётся в памяти,
+/// чтобы возврат был мгновенным. Скрытые разделы «спят»: анимации и встроенные браузеры в них стоят.
+class LazyTabs extends StatefulWidget {
+  const LazyTabs({super.key, required this.index, required this.children});
+  final int index;
+  final List<Widget> children;
+  @override
+  State<LazyTabs> createState() => _LazyTabsState();
+}
+
+class _LazyTabsState extends State<LazyTabs> {
+  final _seen = <int>{};
+  @override
+  Widget build(BuildContext context) {
+    _seen.add(widget.index);
+    return IndexedStack(index: widget.index, children: [
+      for (var i = 0; i < widget.children.length; i++) TickerMode(enabled: i == widget.index, child: _seen.contains(i) ? widget.children[i] : const SizedBox.shrink()),
+    ]);
   }
 }
