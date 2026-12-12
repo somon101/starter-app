@@ -18,6 +18,7 @@ import 'desk/github.dart';
 import 'desk/web_view.dart';
 import 'desk/library_page.dart';
 import 'desk/chat_page.dart';
+import 'desk/kit.dart';
 import 'dart:io' show Platform;
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -67,6 +68,10 @@ class StudioApp extends StatelessWidget {
       Desk.i.onAuto = (n) {
         final c = deskNav.currentContext;
         if (c != null) toast(c, 'Обновлено автоматически: $n');
+      };
+      Desk.i.onStash = () {
+        final c = deskNav.currentContext;
+        if (c != null) toast(c, 'Ваши правки не легли поверх обновления. Они целы: git stash, «Студия: до обновления»');
       };
       Gh.i.onSynced = (np, nf) {
         final c = deskNav.currentContext;
@@ -139,7 +144,7 @@ class Shell extends StatelessWidget {
     if (isWide(context)) {
       // на ПК «Обсуждаем» считается по папке репозитория, как в самом разделе «Макеты»
       return ListenableBuilder(
-        listenable: Listenable.merge([Nav.tab, Desk.i]),
+        listenable: Listenable.merge([Nav.tab, Desk.i, HeadNav.slots]),
         builder: (context, _) {
           final tab = Nav.tab.value;
           final disc = isDesk ? Desk.i.mockups.where((m) => m.status == 'run').length : discCat;
@@ -176,7 +181,9 @@ class Shell extends StatelessWidget {
                                     )
                                   : const SizedBox(),
                             )
-                          : const SizedBox(),
+                          : isDesk && HeadNav.slots.value[tab] != null
+                              ? HeadCrumbs(HeadNav.slots.value[tab]!)
+                              : const SizedBox(),
                     ),
                   ),
                   for (var i = 0; i < tabs.length; i++)
@@ -214,7 +221,11 @@ class Shell extends StatelessWidget {
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: isDesk
-                          ? DeskAccount(go: go)
+                          ? Row(mainAxisSize: MainAxisSize.min, children: [
+                              _Refresh(slot: HeadNav.slots.value[tab]),
+                              const SizedBox(width: 8),
+                              DeskAccount(go: go),
+                            ])
                           : Material(
                               color: p.card,
                               shape: StadiumBorder(side: BorderSide(color: p.line)),
@@ -351,4 +362,48 @@ class _LazyTabsState extends State<LazyTabs> {
       for (var i = 0; i < widget.children.length; i++) TickerMode(enabled: i == widget.index, child: _seen.contains(i) ? widget.children[i] : const SizedBox.shrink()),
     ]);
   }
+}
+
+/// «Обновить» в шапке: одна кнопка на все разделы. Экран может дать своё действие (проект перечитывается),
+/// иначе проверяются обновления Студии и список проектов.
+class _Refresh extends StatefulWidget {
+  const _Refresh({this.slot});
+  final HeadSlot? slot;
+  @override
+  State<_Refresh> createState() => _RefreshState();
+}
+
+class _RefreshState extends State<_Refresh> with SingleTickerProviderStateMixin {
+  late final _spin = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  bool _busy = false;
+
+  @override
+  void dispose() {
+    _spin.dispose();
+    super.dispose();
+  }
+
+  Future<void> _go() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    _spin.repeat();
+    try {
+      final own = widget.slot?.onRefresh;
+      await Future.wait([
+        if (own != null) own(),
+        if (Desk.i.git) Desk.i.check(),
+        if (Gh.i.connected) Gh.i.load(force: true),
+      ]);
+    } finally {
+      _spin.stop();
+      _spin.reset();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => RotationTransition(
+        turns: _spin,
+        child: DIcb(Icons.refresh_rounded, big: true, tip: widget.slot?.refreshTip ?? 'Обновить: Студия и проекты с GitHub', onTap: _go),
+      );
 }

@@ -120,6 +120,49 @@ const deskHelp = {
   'new': ('Новый компонент', 'Компонент сохраняется сразу в двух видах: HTML и Dart.', ['HTML-превью видно сразу.', 'Компилировать проверяет Dart в DartPad (нужен интернет), там нажмите Run.', 'Сохранить пишет папку library/имя и отправляет её в GitHub, там один раз соберётся Flutter-превью.']),
 };
 
+/// Общая шапка программы: путь открытого экрана слева и «Обновить» справа (правило «Шапка программы»).
+class HeadSlot {
+  const HeadSlot(this.crumbs, this.title, {this.onRefresh, this.refreshTip = 'Обновить', this.actions = const []});
+  /// Круглые кнопки справа от названия
+  final List<Widget> actions;
+  final List<(String, VoidCallback)> crumbs;
+  final String title;
+  final Future<void> Function()? onRefresh;
+  final String refreshTip;
+}
+
+class HeadNav {
+  /// Что показать в шапке для раздела: номер вкладки → путь и своё «Обновить».
+  static final slots = ValueNotifier<Map<int, HeadSlot>>({});
+  static void set(int tab, HeadSlot? s) {
+    final m = {...slots.value};
+    if (s == null) {
+      m.remove(tab);
+    } else {
+      m[tab] = s;
+    }
+    slots.value = m;
+  }
+}
+
+/// Путь в шапке: «Проекты › FinTrack».
+class HeadCrumbs extends StatelessWidget {
+  const HeadCrumbs(this.slot, {super.key});
+  final HeadSlot slot;
+  @override
+  Widget build(BuildContext context) {
+    final p = dp(context);
+    return Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+      for (final (t, f) in slot.crumbs) ...[
+        _Crumb(t, f),
+        Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Text('›', style: TextStyle(fontSize: 14, color: p.mut.withValues(alpha: .5)))),
+      ],
+      Padding(padding: const EdgeInsets.symmetric(horizontal: 5), child: Text(slot.title, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.ink))),
+      for (final a in slot.actions) Padding(padding: const EdgeInsets.only(left: 6), child: a),
+    ]);
+  }
+}
+
 /// Шапка страницы: заголовок 28, действия, «?», «Обновление».
 class DTop extends StatefulWidget {
   const DTop(this.title, {super.key, this.actions = const [], this.help, this.crumbs = const [], this.after = const []});
@@ -227,13 +270,7 @@ class _DTopState extends State<DTop> {
               const SizedBox(width: 10),
             ],
             for (final a in widget.after) ...[a, const SizedBox(width: 10)],
-            if (d.git)
-              n > 0
-                  ? DPill('Обновление · $n', acc: true, dot: p.run, onTap: () => updDialog(context))
-                  : DIcb(Icons.sync_rounded, big: true, tip: 'Проверить обновления', onTap: () async {
-                      await d.check();
-                      if (context.mounted) updDialog(context);
-                    }),
+            if (d.git && n > 0) DPill('Обновление · $n', acc: true, dot: p.run, onTap: () => updDialog(context)),
           ]),
         );
       },

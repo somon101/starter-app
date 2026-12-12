@@ -179,7 +179,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .hide{display:none!important}
 
 /* файлы */
-.fx{display:grid;grid-template-columns:270px minmax(0,1fr);border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;height:min(640px,calc(100vh - 120px));min-height:440px}
+.fx{display:grid;grid-template-columns:270px minmax(0,1fr);border-radius:18px;background:var(--card);border:1px solid var(--line);overflow:hidden;height:calc(100vh - 110px);min-height:440px}
 .ftree{border-right:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;min-height:0;background:#161616}
 .fsr{padding:10px;border-bottom:1px solid var(--line)}
 .fsr label{display:flex;align-items:center;gap:8px;height:34px;border-radius:10px;background:#111;border:1px solid var(--line);padding:0 10px;color:var(--mut)}
@@ -246,6 +246,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 @media (max-width:1000px){
   .body{grid-template-columns:minmax(0,1fr)}
   .side{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding-bottom:2px;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .side.l{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 88%,transparent)}.side.l.e{mask-image:linear-gradient(90deg,transparent,#000 22px)}.side.e:not(.l){mask-image:none}
   .tb{flex:none;height:38px}.tb span{flex:none}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -276,29 +277,6 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 </header>
 
 <main class="page">
-  <section class="hero">
-    <div class="shot"><div class="ph"><i class="a"></i><i class="s"></i><div class="rw"><i></i><i></i></div><i></i><i class="s"></i><i></i></div></div>
-    <div class="hi">
-      <div class="ht">
-        <h1>focus-timer</h1>
-        <button class="icb" data-tip="Открыть на GitHub" onclick="toast('Открывается github.com/somon101/focus-timer')"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
-        <button class="icb" data-tip="Ещё: переименовать, кто видит, удалить" onclick="toast('Меню: переименовать, открыть/закрыть, удалить')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
-      </div>
-      <div class="meta">
-        <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Закрытый</span>
-        <span><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>Flutter</span>
-        <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>изменён 2 часа назад</span>
-        <span><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v6a4 4 0 0 1-4 4H7"/></svg>main</span>
-      </div>
-      <div class="stats">
-        <button class="st" onclick="go('comp')"><b>8</b><span>из Студии</span><em>3 устарели</em></button>
-        <button class="st" onclick="go('comp','own')"><b>3</b><span>созданы в проекте</span><em style="color:var(--plan)">1 новый</em></button>
-        <button class="st" onclick="go('mock')"><b>4</b><span>макета</span><em>1 обсуждаем</em></button>
-        <button class="st" onclick="go('rules')"><b id="rcount">5</b><span>правил проекта</span></button>
-      </div>
-    </div>
-  </section>
-
   <div class="body">
     <nav class="side" id="side">
       <button class="tb" data-t="ov" onclick="go('ov')"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg><span>Обзор</span></button>
@@ -312,6 +290,28 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
     <div class="main">
       <!-- ОБЗОР -->
       <section data-p="ov" class="main hide">
+      <section class="hero">
+        <div class="shot"><div class="ph"><i class="a"></i><i class="s"></i><div class="rw"><i></i><i></i></div><i></i><i class="s"></i><i></i></div></div>
+        <div class="hi">
+          <div class="ht">
+            <h1>focus-timer</h1>
+            <button class="icb" data-tip="Открыть на GitHub" onclick="toast('Открывается github.com/somon101/focus-timer')"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></button>
+            <button class="icb" data-tip="Ещё: переименовать, кто видит, удалить" onclick="toast('Меню: переименовать, открыть/закрыть, удалить')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+          </div>
+          <div class="meta">
+            <span><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Закрытый</span>
+            <span><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/></svg>Flutter</span>
+            <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>изменён 2 часа назад</span>
+            <span><svg viewBox="0 0 24 24"><path d="M7 4v16M17 4v6a4 4 0 0 1-4 4H7"/></svg>main</span>
+          </div>
+          <div class="stats">
+            <button class="st" onclick="go('comp')"><b>8</b><span>из Студии</span><em>3 устарели</em></button>
+            <button class="st" onclick="go('comp','own')"><b>3</b><span>созданы в проекте</span><em style="color:var(--plan)">1 новый</em></button>
+            <button class="st" onclick="go('mock')"><b>4</b><span>макета</span><em>1 обсуждаем</em></button>
+            <button class="st" onclick="go('rules')"><b id="rcount">5</b><span>правил проекта</span></button>
+          </div>
+        </div>
+      </section>
         <div class="warn"><svg viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><span>3 компонента в Студии стали новее, 1 из них правили в проекте.</span><button class="pri" onclick="go('comp')">Посмотреть</button></div>
         <div class="ov">
           <div class="tile">
@@ -678,6 +678,7 @@ function code(t,k){const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');let
   const L=t.split('\n').length;return `<div class="cv"><div class="ln">${Array.from({length:L},(_,i)=>i+1).join('<br>')}</div><pre>${h}</pre></div>`}
 OPEN.add('lib/screens');show(find('lib/screens/timer_screen.dart'));ftree();if(innerWidth<=1000)$('#fx').classList.remove('open');
 go('files');
+{const sd=$('#side'),f=()=>{sd.classList.toggle('l',sd.scrollLeft>2);sd.classList.toggle('e',sd.scrollLeft+sd.clientWidth>=sd.scrollWidth-2)};sd.addEventListener('scroll',f);addEventListener('resize',f);setTimeout(f,400)}
 
 </script>
 </body>

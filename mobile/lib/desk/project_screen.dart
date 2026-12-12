@@ -7,6 +7,7 @@ const _tabs = [
   ('comp', Icons.grid_view_rounded, 'Компоненты'),
   ('mock', Icons.web_outlined, 'Макеты'),
   ('rules', Icons.shield_outlined, 'Правила'),
+  ('files', Icons.folder_outlined, 'Файлы'),
   ('hist', Icons.schedule_rounded, 'История'),
 ];
 const _mst = {'ok': 'Одобрен', 'run': 'Обсуждаем', 'no': 'Отклонён', 'bad': 'Отклонён'};
@@ -18,45 +19,37 @@ extension _ProjectScreen on _DeskProjectsPageState {
   IconData _kindIc(String k) => k == 'ag' ? Icons.smart_toy_outlined : k == 'st' ? Icons.grid_view_rounded : Icons.person_outline_rounded;
 
   Widget _screen(BuildContext c, GhRepo r) {
-    final p = dp(c);
     final d = det;
     final old = d?.old ?? r.old;
-    final more = GlobalKey();
-    return Column(children: [
-      DTop(r.name, crumbs: [('Проекты', closeSheet)], actions: [
-        _icb(p, Icons.refresh_rounded, 'Перечитать проект', () => openSheet(r.id, keepTab: true)),
-        _icb(p, Icons.open_in_new_rounded, 'Открыть на GitHub', () => g.openUrl(r.url)),
-        _icb(p, Icons.more_horiz, 'Ещё: переименовать, кто видит, удалить', () => _menu(c, r, more), key: more),
-      ]),
-      Expanded(
-        child: LayoutBuilder(builder: (c, box) {
-          final narrow = box.maxWidth < 1000;
-          final pad = box.maxWidth < 700 ? 16.0 : 32.0;
-          return SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(pad, 20, pad, 48),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1240),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  _hero(c, r, old, box.maxWidth < 700),
-                  const SizedBox(height: 20),
-                  if (narrow) ...[
-                    _tabStrip(c, r, old),
-                    const SizedBox(height: 16),
-                    _tabBody(c, r, old),
-                  ] else
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      SizedBox(width: 210, child: Column(children: [for (final t in _tabs) _tabBtn(c, r, old, t)])),
-                      const SizedBox(width: 22),
-                      Expanded(child: _tabBody(c, r, old)),
-                    ]),
-                ]),
-              ),
-            ),
-          );
-        }),
-      ),
-    ]);
+    // путь «Проекты › название» и «Обновить» — в общей шапке (HeadNav), своей строки сверху нет
+    return LayoutBuilder(builder: (c, box) {
+      final narrow = box.maxWidth < 1000;
+      final pad = box.maxWidth < 700 ? 16.0 : 20.0;
+      final t = _tabOn(r, ptab) ? ptab : 'ov';
+      // без предела по ширине: меню прижато к левому краю, содержимое занимает всё остальное
+      Widget frame(Widget child) => child;
+      Widget side() => SizedBox(width: 210, child: Column(children: [for (final x in _tabs) _tabBtn(c, r, old, x)]));
+      // «Файлы» занимают всю высоту окна: дерево и файл прокручиваются сами
+      if (t == 'files') {
+        return Padding(
+          padding: EdgeInsets.fromLTRB(pad, 16, pad, 16),
+          child: frame(narrow
+              ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_tabStrip(c, r, old), const SizedBox(height: 12), Expanded(child: _filesTab(c, r, true))])
+              : Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [Align(alignment: Alignment.topCenter, child: side()), const SizedBox(width: 22), Expanded(child: _filesTab(c, r, false))])),
+        );
+      }
+      final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // большая карточка проекта — только в «Обзоре»
+        if (t == 'ov') ...[_hero(c, r, old, box.maxWidth < 700), const SizedBox(height: 16)],
+        _tabBody(c, r, old),
+      ]);
+      return SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(pad, 16, pad, 48),
+        child: frame(narrow
+            ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [_tabStrip(c, r, old), const SizedBox(height: 16), body])
+            : Row(crossAxisAlignment: CrossAxisAlignment.start, children: [side(), const SizedBox(width: 22), Expanded(child: body)])),
+      );
+    });
   }
 
   Widget _icb(Pal p, IconData ic, String tip, VoidCallback on, {Key? key}) => Padding(
@@ -88,6 +81,10 @@ extension _ProjectScreen on _DeskProjectsPageState {
           ]
         : [(d == null ? '…' : '${d.commits.length}', 'последних изменений', '', p.mut, 'hist', '')];
     final info = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: Text(r.name, style: TextStyle(fontSize: phone ? 22 : 28, height: 1.15, fontWeight: FontWeight.w700, letterSpacing: -.5, color: p.ink))),
+      ]),
+      const SizedBox(height: 10),
       Wrap(spacing: 16, runSpacing: 6, children: [
         meta(r.priv ? Icons.lock_outline : Icons.public, r.priv ? 'Закрытый' : 'Открытый', r.priv ? null : p.info),
         meta(Icons.inventory_2_outlined, _platOf(r)),
@@ -150,7 +147,7 @@ extension _ProjectScreen on _DeskProjectsPageState {
     return null;
   }
 
-  bool _tabOn(GhRepo r, String t) => r.studio || t == 'ov' || t == 'hist';
+  bool _tabOn(GhRepo r, String t) => r.studio || t == 'ov' || t == 'hist' || t == 'files';
 
   Widget _tabBtn(BuildContext c, GhRepo r, List<String> old, (String, IconData, String) t, {bool strip = false}) {
     final p = dp(c);
@@ -218,6 +215,12 @@ extension _ProjectScreen on _DeskProjectsPageState {
   }
 
   // ---------- общие куски ----------
+  /// Строка над содержимым вкладки: фильтр слева (у него свой отступ снизу), «+ Слово» справа.
+  /// Заголовка нет: открытую вкладку видно в меню.
+  Widget _bar(Widget left, Widget right, {double gap = 0}) => Padding(
+        padding: EdgeInsets.only(bottom: gap),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: left), const SizedBox(width: 10), right]),
+      );
   Widget _secHead(Pal p, String t, [Widget? act]) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Row(children: [Expanded(child: Text(t, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: p.ink))), if (act != null) act]),
@@ -403,8 +406,8 @@ extension _ProjectScreen on _DeskProjectsPageState {
     final ed = d?.edited ?? const <String>[];
     final upd = old.where((u) => !ed.contains(u)).length;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _secHead(p, 'Компоненты', DPill('Компонент', icon: Icons.add_rounded, sm: true, onTap: () => _addcDlg(c, r))),
-      _seg(p, [('studio', 'Из Студии', r.uses.length), ('own', 'Созданы в проекте', d?.own.length)], cseg, (k) => _set(() => cseg = k)),
+      _bar(_seg(p, [('studio', 'Из Студии', r.uses.length), ('own', 'Созданы в проекте', d?.own.length)], cseg, (k) => _set(() => cseg = k)),
+          DPill('Компонент', icon: Icons.add_rounded, sm: true, onTap: () => _addcDlg(c, r))),
       if (cseg == 'studio') ...[
         if (old.isNotEmpty)
           _warn(
@@ -603,7 +606,6 @@ extension _ProjectScreen on _DeskProjectsPageState {
     int n(String k) => all.where((m) => k == 'all' || m.status == k || (k == 'no' && m.status == 'bad')).length;
     final list = all.where((m) => mflt == 'all' || m.status == mflt || (mflt == 'no' && m.status == 'bad')).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _secHead(p, 'Макеты проекта'),
       _seg(p, [('all', 'Все', n('all')), ('run', 'Обсуждаем', n('run')), ('ok', 'Одобрены', n('ok')), ('no', 'Отклонены', n('no'))], mflt, (k) => _set(() => mflt = k)),
       if (list.isEmpty)
         Container(
@@ -732,7 +734,7 @@ extension _ProjectScreen on _DeskProjectsPageState {
     if (d == null) return _loading(c);
     final rules = d.rules;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _secHead(p, 'Правила проекта', DPill('Правило', icon: Icons.add_rounded, sm: true, onTap: () => _ruleDlg(c, r, null))),
+      _bar(const SizedBox(), gap: 14, DPill('Правило', icon: Icons.add_rounded, sm: true, onTap: () => _ruleDlg(c, r, null))),
       Container(
         padding: const EdgeInsets.all(12),
         margin: const EdgeInsets.only(bottom: 12),
@@ -874,8 +876,8 @@ extension _ProjectScreen on _DeskProjectsPageState {
     if (d == null) return _loading(c);
     final list = d.commits.where((cm) => hflt == 'all' || cm.kind == hflt).toList();
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-      _secHead(p, 'История', _Link('Все на GitHub ›', () => g.openUrl('${r.url}/commits'))),
-      _seg(p, [('all', 'Все', d.commits.length), for (final k in ['ag', 'me', 'st']) (k, k == 'ag' ? 'Агенты' : _kindName[k]!, d.commits.where((cm) => cm.kind == k).length)], hflt, (k) => _set(() => hflt = k)),
+      _bar(_seg(p, [('all', 'Все', d.commits.length), for (final k in ['ag', 'me', 'st']) (k, k == 'ag' ? 'Агенты' : _kindName[k]!, d.commits.where((cm) => cm.kind == k).length)], hflt, (k) => _set(() => hflt = k)),
+          _Link('Все на GitHub ›', () => g.openUrl('${r.url}/commits'))),
       Container(
         decoration: BoxDecoration(color: p.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: p.line)),
         padding: const EdgeInsets.symmetric(vertical: 6),
@@ -962,6 +964,395 @@ class _LinkState extends State<_Link> {
       onEnter: (_) => setState(() => h = true),
       onExit: (_) => setState(() => h = false),
       child: GestureDetector(onTap: widget.on, child: Text(widget.t, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: h ? p.ink : p.mut))),
+    );
+  }
+}
+
+// ---------- Файлы (макет mockups/project-files, одобрен) ----------
+const _textExt = {'dart', 'js', 'ts', 'css', 'html', 'htm', 'json', 'yaml', 'yml', 'md', 'txt', 'gradle', 'xml', 'kt', 'swift', 'py', 'sh', 'toml', 'lock', 'gitignore', 'env', 'csv', 'svg', 'properties', 'plist', 'cfg', 'ini'};
+const _imgExt = {'png', 'jpg', 'jpeg', 'gif', 'webp'};
+String _ext(String path) {
+  final n = path.split('/').last;
+  final i = n.lastIndexOf('.');
+  return i <= 0 ? n.toLowerCase().replaceFirst('.', '') : n.substring(i + 1).toLowerCase();
+}
+
+String _fsize(int b) => b < 1024 ? '$b Б' : b < 1024 * 1024 ? '${(b / 1024).toStringAsFixed(1).replaceAll('.', ',')} КБ' : '${(b / 1024 / 1024).toStringAsFixed(1).replaceAll('.', ',')} МБ';
+
+extension _FilesTab on _DeskProjectsPageState {
+  List<FileNode> _fileItems(GhDetail d) {
+    if (fitems != null && identical(fitemsOf, d)) return fitems!;
+    final agent = {for (final o in d.own) if (o.kind == 'ag') o.path};
+    // дерево из списка путей
+    final root = <String, dynamic>{};
+    for (final path in d.files.keys) {
+      var m = root;
+      final parts = path.split('/');
+      for (var i = 0; i < parts.length - 1; i++) {
+        m = (m[parts[i]] ??= <String, dynamic>{}) as Map<String, dynamic>;
+      }
+      m[parts.last] = path;
+    }
+    List<FileNode> build(Map<String, dynamic> m) {
+      final keys = m.keys.toList()..sort((a, b) => a.toLowerCase().compareTo(b.toLowerCase()));
+      return [
+        for (final k in keys)
+          if (m[k] is Map)
+            FileNode(k, children: build(m[k] as Map<String, dynamic>))
+          else
+            FileNode(k,
+                mark: d.editedFiles.contains(m[k])
+                    ? FileMark.edit
+                    : d.fromStudio.contains(m[k])
+                        ? FileMark.studio
+                        : agent.contains(m[k])
+                            ? FileMark.agent
+                            : null),
+      ];
+    }
+
+    fitemsOf = d;
+    fitems = build(root);
+    if (fopen.isEmpty && fitems!.any((n) => n.name == 'lib' && n.isDir)) fopen.add('lib');
+    return fitems!;
+  }
+
+  FileNode? _fnode(List<FileNode> items, String path) {
+    var list = items;
+    FileNode? n;
+    for (final part in path.split('/')) {
+      n = list.where((x) => x.name == part).firstOrNull;
+      if (n == null) return null;
+      list = n.children ?? const [];
+    }
+    return n;
+  }
+
+  void _fpick(GhRepo r, String path, FileNode n) {
+    _set(() {
+      fsel = path;
+      fview = true;
+    });
+    _fneed(r, path);
+    if (n.isDir) {
+      for (final c in n.children!.take(30)) {
+        _fneed(r, path.isEmpty ? c.name : '$path/${c.name}');
+      }
+    } else {
+      _fload(r, path);
+    }
+  }
+
+  /// последний коммит по пути: один раз, потом из памяти
+  void _fneed(GhRepo r, String path) {
+    if (path.isEmpty || flast.containsKey(path)) return;
+    flast[path] = null;
+    g.lastCommit(r.id, path).then((cm) {
+      if (mounted && cm != null) _set(() => flast[path] = cm);
+    });
+  }
+
+  void _fload(GhRepo r, String path) {
+    if (ftext.containsKey(path)) return;
+    final size = det?.files[path] ?? 0;
+    final ext = _ext(path);
+    if (size > 1000000) {
+      ftext[path] = (null, null, 'Файл ${_fsize(size)}: здесь показываются файлы до 1 МБ. Откройте его на GitHub.');
+      return;
+    }
+    if (_imgExt.contains(ext)) {
+      ftext[path] = (null, null, null);
+      g.readBytes(r.id, path).then((x) {
+        if (mounted) _set(() => ftext[path] = (null, x.$1, x.$2 ?? (x.$1 == null ? 'Файл не нашёлся' : null)));
+      });
+    } else if (_textExt.contains(ext) || !path.split('/').last.contains('.') || size < 200000) {
+      ftext[path] = (null, null, null);
+      g.readText(r.id, path).then((x) {
+        if (!mounted) return;
+        final t = x.$1;
+        final bin = t != null && t.contains('\u0000');
+        _set(() => ftext[path] = bin ? (null, null, 'Это не текст. Откройте файл на GitHub.') : (t, null, x.$2 ?? (t == null ? 'Файл не нашёлся' : null)));
+      });
+    } else {
+      ftext[path] = (null, null, 'Это не текст. Откройте файл на GitHub.');
+    }
+  }
+
+  Widget _filesTab(BuildContext c, GhRepo r, bool narrow) {
+    final d = det;
+    if (d == null) return Align(alignment: Alignment.topLeft, child: _loading(c));
+    final items = _fileItems(d);
+    final sel = fsel != null && _fnode(items, fsel!) != null ? fsel! : null;
+    final tree = FileTree(
+      key: ValueKey('ft-${r.id}'),
+      items: items,
+      open: {...fopen},
+      selected: sel,
+      search: true,
+      legend: true,
+      onPick: (path, n) {
+        if (n.isDir) {
+          fopen.contains(path) && fsel == path ? fopen.remove(path) : fopen.add(path);
+        }
+        _fpick(r, path, n);
+      },
+    );
+    final view = _fileView(c, r, items, sel ?? '', narrow);
+    if (narrow) return fview ? view : tree;
+    return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      SizedBox(width: 300, child: tree),
+      const SizedBox(width: 12),
+      Expanded(child: view),
+    ]);
+  }
+
+  Widget _fileView(BuildContext c, GhRepo r, List<FileNode> items, String path, bool narrow) {
+    final p = dp(c);
+    final n = path.isEmpty ? null : _fnode(items, path);
+    final isDir = n == null || n.isDir;
+    final parts = path.isEmpty ? <String>[] : path.split('/');
+    final br = r.branch.isEmpty ? 'HEAD' : r.branch;
+    final cm = path.isEmpty ? (det!.commits.isEmpty ? null : det!.commits.first) : flast[path];
+    final tx = isDir ? null : ftext[path];
+    void go(String to) {
+      final nn = to.isEmpty ? null : _fnode(items, to);
+      if (to.isEmpty) {
+        _set(() {
+          fsel = null;
+          fview = true;
+        });
+        for (final x in items.take(30)) {
+          _fneed(r, x.name);
+        }
+      } else if (nn != null) {
+        fopen.add(to);
+        _fpick(r, to, nn);
+      }
+    }
+
+    // путь: «проект › lib › ui › файл»
+    final crumbs = ShaderMask(
+      shaderCallback: (b) => LinearGradient(colors: const [Colors.transparent, Colors.white], stops: [0, b.width <= 0 ? 0 : 8 / b.width]).createShader(b),
+      blendMode: BlendMode.dstIn,
+      child: LayoutBuilder(builder: (_, k) => SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        reverse: true,
+        child: ConstrainedBox(constraints: BoxConstraints(minWidth: k.maxWidth), child: Row(children: [
+          const SizedBox(width: 8),
+          _Link(r.name, () => go('')),
+          for (var i = 0; i < parts.length; i++) ...[
+            Padding(padding: const EdgeInsets.symmetric(horizontal: 2), child: Text('›', style: TextStyle(fontSize: 13, color: p.mut))),
+            i == parts.length - 1
+                ? Padding(padding: const EdgeInsets.symmetric(horizontal: 5), child: Text(parts[i], style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600, color: p.ink)))
+                : _Link(parts[i], () => go(parts.sublist(0, i + 1).join('/'))),
+          ],
+        ])),
+      )),
+    );
+    final mark = n?.mark;
+    final markT = switch (mark) { FileMark.studio => 'Из Студии', FileMark.edit => 'Из Студии, правили в проекте', FileMark.agent => 'Создал агент', null => '' };
+    final markC = switch (mark) { FileMark.studio => p.info, FileMark.edit => p.edit, FileMark.agent => p.plan, null => p.mut };
+    Widget info(IconData ic, String t) => Row(mainAxisSize: MainAxisSize.min, children: [Icon(ic, size: 13, color: p.mut), const SizedBox(width: 6), Flexible(child: Text(t, style: TextStyle(fontSize: 12.5, color: p.mut)))]);
+    final meta = Wrap(spacing: 14, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      if (mark != null)
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
+          decoration: BoxDecoration(color: markC.withValues(alpha: .13), borderRadius: BorderRadius.circular(999)),
+          child: Text(markT, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: markC)),
+        ),
+      if (isDir) Text(n == null ? 'Файлов: ${det!.files.length}' : 'В папке: ${n.children!.length} · файлов всего: ${n.count}', style: TextStyle(fontSize: 12.5, color: p.mut)),
+      if (!isDir) Text(_fsize(det!.files[path] ?? 0), style: TextStyle(fontSize: 12.5, color: p.mut)),
+      if (cm != null) info(Icons.schedule_rounded, '${cm.msg} · ${ghAgo(cm.when)}'),
+    ]);
+
+    Widget body;
+    if (isDir) {
+      final list = [...(n?.children ?? items)]..sort((a, b) => a.isDir == b.isDir ? a.name.toLowerCase().compareTo(b.name.toLowerCase()) : (a.isDir ? -1 : 1));
+      body = list.isEmpty
+          ? Center(child: Text('Файлов 0. Здесь появятся файлы, когда агент их добавит.', style: TextStyle(color: p.mut)))
+          : ListView(children: [
+              if (parts.isNotEmpty) _fRow(p, Icons.arrow_back_rounded, '..', '', '', () => go(parts.sublist(0, parts.length - 1).join('/'))),
+              for (final x in list)
+                Builder(builder: (_) {
+                  final xp = path.isEmpty ? x.name : '$path/${x.name}';
+                  final xc = flast[xp];
+                  return _fRow(p, x.isDir ? Icons.folder_outlined : Icons.description_outlined, x.name, xc?.msg ?? '', xc == null ? '' : ghAgo(xc.when), () => go(xp), dir: x.isDir);
+                }),
+            ]);
+    } else if (tx == null || (tx.$1 == null && tx.$2 == null && tx.$3 == null)) {
+      body = Center(child: Text('Читаю файл…', style: TextStyle(color: p.mut)));
+    } else if (tx.$3 != null) {
+      body = Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(tx.$3!, textAlign: TextAlign.center, style: TextStyle(color: p.mut))));
+    } else if (tx.$2 != null) {
+      body = Container(
+        color: p.bg,
+        alignment: Alignment.center,
+        padding: const EdgeInsets.all(24),
+        child: Image.memory(Uint8List.fromList(tx.$2!), fit: BoxFit.contain, errorBuilder: (_, __, ___) => Text('Картинку не получилось показать. Откройте её на GitHub.', style: TextStyle(color: p.mut))),
+      );
+    } else if (_ext(path) == 'md') {
+      body = _Markdown(tx.$1!);
+    } else {
+      body = _Lines(tx.$1!, switch (_ext(path)) { 'dart' => 'dart', 'js' || 'ts' || 'json' => 'js', 'css' => 'css', 'html' || 'htm' || 'svg' || 'xml' => 'html', _ => null });
+    }
+
+    return Container(
+      decoration: BoxDecoration(color: p.card, borderRadius: BorderRadius.circular(18), border: Border.all(color: p.line)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(2, 8, 10, 8),
+          child: Row(children: [
+            if (narrow) ...[DIcb(Icons.arrow_back_rounded, tip: 'К списку', onTap: () => _set(() => fview = false)), const SizedBox(width: 6)],
+            Expanded(child: crumbs),
+            if (tx?.$1 != null) ...[
+              const SizedBox(width: 6),
+              DIcb(Icons.copy_rounded, tip: 'Скопировать текст', onTap: () {
+                Clipboard.setData(ClipboardData(text: tx!.$1!));
+                toast(c, 'Текст файла скопирован');
+              }),
+            ],
+            const SizedBox(width: 6),
+            DIcb(Icons.open_in_new_rounded, tip: 'Открыть на GitHub', onTap: () => g.openUrl(path.isEmpty ? r.url : '${r.url}/${isDir ? 'tree' : 'blob'}/$br/$path')),
+          ]),
+        ),
+        Container(
+          padding: const EdgeInsets.fromLTRB(14, 9, 14, 9),
+          decoration: BoxDecoration(border: Border.symmetric(horizontal: BorderSide(color: p.line))),
+          child: meta,
+        ),
+        Expanded(child: body),
+      ]),
+    );
+  }
+
+  Widget _fRow(Pal p, IconData ic, String name, String msg, String when, VoidCallback on, {bool dir = false}) => _Hover(
+        onTap: on,
+        builder: (h) => Container(
+          padding: const EdgeInsets.fromLTRB(16, 9, 16, 9),
+          decoration: BoxDecoration(color: h ? p.card2 : Colors.transparent, border: Border(bottom: BorderSide(color: p.line))),
+          child: LayoutBuilder(builder: (_, box) {
+            final wide = box.maxWidth > 560;
+            return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Icon(ic, size: 16, color: p.mut),
+              const SizedBox(width: 10),
+              Expanded(flex: 2, child: Text(name, style: TextStyle(fontSize: 13.5, color: p.ink))),
+              if (wide) ...[const SizedBox(width: 10), Expanded(flex: 3, child: Text(msg, style: TextStyle(fontSize: 12.5, color: p.mut)))],
+              const SizedBox(width: 10),
+              Text(when, style: TextStyle(fontSize: 12.5, color: p.mut)),
+            ]);
+          }),
+        ),
+      );
+}
+
+/// Код с номерами строк и подсветкой; прокрутка в обе стороны.
+class _Lines extends StatelessWidget {
+  const _Lines(this.code, this.lang);
+  final String code;
+  final String? lang;
+  @override
+  Widget build(BuildContext context) {
+    final p = dp(context);
+    final src = code.replaceAll('\r\n', '\n');
+    final n = '\n'.allMatches(src).length + 1;
+    final st = monoFont.copyWith(fontSize: 12.5, height: 1.65, color: p.ink);
+    return Container(
+      color: p.bg,
+      child: Scrollbar(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 10),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 12, 0),
+                child: Text(List.generate(n, (i) => '${i + 1}').join('\n'), textAlign: TextAlign.right, style: st.copyWith(color: p.mut.withValues(alpha: .55))),
+              ),
+              Padding(padding: const EdgeInsets.only(right: 20), child: SelectableText.rich(highlight(src, lang, st))),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// README и другие .md: заголовки, списки, `код` и **жирный**.
+class _Markdown extends StatelessWidget {
+  const _Markdown(this.md);
+  final String md;
+  @override
+  Widget build(BuildContext context) {
+    final p = dp(context);
+    final base = TextStyle(fontSize: 14, height: 1.6, color: p.ink);
+    TextSpan inline(String t) {
+      final out = <InlineSpan>[];
+      final re = RegExp(r'`([^`]+)`|\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]+\)');
+      var last = 0;
+      for (final m in re.allMatches(t)) {
+        if (m.start > last) out.add(TextSpan(text: t.substring(last, m.start)));
+        if (m.group(1) != null) {
+          out.add(TextSpan(text: m.group(1), style: monoFont.copyWith(fontSize: 12.5, backgroundColor: p.card2, color: p.ink)));
+        } else if (m.group(2) != null) {
+          out.add(TextSpan(text: m.group(2), style: const TextStyle(fontWeight: FontWeight.w700)));
+        } else {
+          out.add(TextSpan(text: m.group(3), style: TextStyle(color: p.info)));
+        }
+        last = m.end;
+      }
+      if (last < t.length) out.add(TextSpan(text: t.substring(last)));
+      return TextSpan(style: base, children: out);
+    }
+
+    final kids = <Widget>[];
+    var code = false;
+    final buf = <String>[];
+    for (final raw in md.replaceAll('\r\n', '\n').split('\n')) {
+      if (raw.trimLeft().startsWith('```')) {
+        if (code) {
+          kids.add(Container(
+            margin: const EdgeInsets.symmetric(vertical: 6),
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: p.card2, borderRadius: BorderRadius.circular(10)),
+            child: SelectableText(buf.join('\n'), style: monoFont.copyWith(fontSize: 12.5, height: 1.55, color: p.ink)),
+          ));
+          buf.clear();
+        }
+        code = !code;
+        continue;
+      }
+      if (code) {
+        buf.add(raw);
+        continue;
+      }
+      final l = raw.trimRight();
+      if (l.isEmpty) {
+        kids.add(const SizedBox(height: 6));
+      } else if (RegExp(r'^#{1,6}\s').hasMatch(l)) {
+        final lvl = l.indexOf(' ');
+        kids.add(Padding(
+          padding: EdgeInsets.only(top: lvl == 1 ? 4 : 12, bottom: 4),
+          child: Text(l.substring(lvl + 1), style: TextStyle(fontSize: lvl == 1 ? 22 : lvl == 2 ? 17 : 15, fontWeight: FontWeight.w700, color: p.ink)),
+        ));
+      } else if (RegExp(r'^\s*([-*]|\d+\.)\s').hasMatch(l)) {
+        final m = RegExp(r'^(\s*)([-*]|\d+\.)\s(.*)$').firstMatch(l)!;
+        final num = m.group(2)!.endsWith('.');
+        kids.add(Padding(
+          padding: EdgeInsets.only(left: 6.0 + m.group(1)!.length * 6, top: 2),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            SizedBox(width: 22, child: Text(num ? m.group(2)! : '•', style: base.copyWith(color: p.mut))),
+            Expanded(child: Text.rich(inline(m.group(3)!))),
+          ]),
+        ));
+      } else {
+        kids.add(Text.rich(inline(l)));
+      }
+    }
+    return SelectionArea(
+      child: ListView(padding: const EdgeInsets.fromLTRB(26, 20, 26, 26), children: [
+        Align(alignment: Alignment.topLeft, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 760), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: kids))),
+      ]),
     );
   }
 }

@@ -182,7 +182,8 @@ class GhMock {
 }
 
 class GhDetail {
-  GhDetail(this.commits, this.rules, this.old, {this.edited = const [], this.own = const [], this.mocks = const [], this.studio = true});
+  GhDetail(this.commits, this.rules, this.old,
+      {this.edited = const [], this.own = const [], this.mocks = const [], this.studio = true, this.files = const {}, this.fromStudio = const {}, this.editedFiles = const {}});
   final List<GhCommit> commits;
   final List<String> rules, old;
   /// из old: компоненты, чьи файлы правили в самом проекте
@@ -190,6 +191,10 @@ class GhDetail {
   final List<GhOwn> own;
   final List<GhMock> mocks;
   final bool studio;
+  /// все файлы репозитория: путь → размер в байтах
+  final Map<String, int> files;
+  /// файлы, которые положила Студия, и те из них, что правили в проекте
+  final Set<String> fromStudio, editedFiles;
 }
 
 String ghKind(String name, String email, String msg) {
@@ -231,6 +236,7 @@ String ghAgo(String iso) {
 }
 
 /// GitHub для Студии: состояние входа и проекты.
+
 class Gh extends ChangeNotifier {
   Gh._();
   static final i = Gh._();
@@ -714,18 +720,21 @@ class Gh extends ChangeNotifier {
       final rules = rf == null ? <String>[] : _bullets(utf8.decode(rf.content));
       final have = res[2] as Map<String, String>;
       if (meta == null) {
-        d = GhDetail(commits, rules, const [], studio: false);
+        d = GhDetail(commits, rules, const [], studio: false, files: await _sizes(tok, owner, id, br));
         return;
       }
       // компоненты из Студии: устарели и правили ли их в проекте
       final plat = '${meta['platform'] ?? ''}';
       final files = _componentFiles(plat, [for (final u in (meta['uses'] as List? ?? [])) '$u']);
-      final old = <String>{}, edited = <String>{};
+      final old = <String>{}, edited = <String>{}, editedFiles = <String>{};
       for (final f in files) {
         final cur = have[f.path];
         if (cur == _blobSha(f.content)) continue;
         old.add(f.group);
-        if (cur != null && !(await _history(f.src)).contains(cur)) edited.add(f.group);
+        if (cur != null && !(await _history(f.src)).contains(cur)) {
+          edited.add(f.group);
+          editedFiles.add(f.path);
+        }
       }
       // свои файлы интерфейса проекта
       final mine = files.map((f) => f.path).toSet();
@@ -766,7 +775,8 @@ class Gh extends ChangeNotifier {
           }).catchError((_) {}),
       ]);
       mocks.sort((a, b) => b.date.compareTo(a.date));
-      d = GhDetail(commits, rules, old.toList(), edited: edited.toList(), own: own, mocks: mocks);
+      final fromStudio = {...mine, 'AGENTS.md', 'studio.json'}.where(have.containsKey).toSet();
+      d = GhDetail(commits, rules, old.toList(), edited: edited.toList(), own: own, mocks: mocks, files: sizes, fromStudio: fromStudio, editedFiles: editedFiles);
     });
     return (d, e);
   }
@@ -784,6 +794,31 @@ class Gh extends ChangeNotifier {
 
   static final _bullet = RegExp(r'^\s*-\s+');
   static List<String> _bullets(String md) => md.split('\n').where((l) => _bullet.hasMatch(l)).map((l) => l.replaceFirst(_bullet, '').trim()).toList();
+
+  /// Последний коммит, который менял файл или папку. null — не нашёлся.
+  Future<GhCommit?> lastCommit(String id, String path) async {
+    GhCommit? out;
+    await _run(() async {
+      final (tok, owner) = _need();
+      final r = await _call(tok, 'GET', '/repos/$owner/$id/commits?per_page=1&path=${_enc(path)}', null, [409]);
+      if (!r.ok || r.data is! List || (r.data as List).isEmpty) return;
+      final c = (r.data as List).first;
+      final m = '${c['commit']['message']}';
+      final a = c['commit']['author'] as Map? ?? {};
+      out = GhCommit(m.split('\n').first, '${a['date'] ?? ''}', '${a['name'] ?? ''}', ghKind('${a['name'] ?? ''}', '${a['email'] ?? ''}', m), '');
+    });
+    return out;
+  }
+
+  /// Файл проекта как есть (картинки). null — файла нет.
+  Future<(List<int>?, String?)> readBytes(String id, String path) async {
+    List<int>? out;
+    final e = await _run(() async {
+      final (tok, owner) = _need();
+      out = (await _readFile(tok, owner, id, path))?.content;
+    });
+    return (out, e);
+  }
 
   /// Текст файла проекта (код своего компонента, макет). null — файла нет.
   Future<(String?, String?)> readText(String id, String path) async {

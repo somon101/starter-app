@@ -23,6 +23,7 @@
   --teal: #2DD4BF;
   --cyan: #5CE1E6;
   --indigo: #8B93FF;
+  --edit: #FF9A5F;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -48,6 +49,7 @@
   --teal: #0F9488;
   --cyan: #0E9AA7;
   --indigo: #4F46E5;
+  --edit: #E0702A;
 }
 :root {
   --radius-item: 15px;
