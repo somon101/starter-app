@@ -7,8 +7,8 @@
 <meta name="claude:search" content="Набор макетов компонентов. 1: карточка рейса: коды аэропортов вылета и прилёта, города, время вылета и прилёта с часовым поясом, между ними полоса прогресса с самолётом и мигающими бортовыми огнями. Состояния переключаются, тёмная и светлая тема, узкая карточка для телефона. 2: панель фильтров: кнопка «Фильтры», поиск по полям, список полей со значками и числом выбранных, вход в значения поля с галочками.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F}
-[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00}
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
@@ -122,6 +122,62 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .fp__ft button{border:0;background:none;color:var(--ink);font:500 13px/1 inherit;padding:8px;border-radius:8px;cursor:pointer}
 .fp__ft button:hover{background:var(--card2)}
 @media (prefers-reduced-motion:reduce){.fp,.fp__lv{animation:none!important}}
+
+/* ---- компонент: плеер ---- */
+.mp{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:380px;container-type:inline-size;border-radius:34px;padding:18px 20px 20px;background:var(--card);border:1px solid var(--line);box-shadow:0 18px 40px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+[data-theme=light] .mp{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.mp__hd{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;align-items:start;gap:6px}
+.mp__ti{text-align:center;padding-top:6px}
+.mp__ti b{display:block;font-size:19px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.mp__ti span{display:block;font-size:13.5px;color:var(--mut);margin-top:3px;overflow-wrap:anywhere}
+.mp__ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;position:relative;transition:color .12s,background .12s}
+.mp__ib:hover{background:var(--card2);color:var(--ink)}
+.mp__ib svg{width:20px;height:20px}
+.mp__ib.on{color:var(--orange)}
+.mp__ib sup{position:absolute;right:5px;top:6px;font-size:9px;font-weight:700;line-height:1}
+.mp__tm{display:flex;justify-content:space-between;margin-top:14px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.mp__sl{position:relative;height:24px;margin:2px 0 8px;cursor:pointer;touch-action:none}
+.mp__sl:before{content:"";position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:9px;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.mp__fi{position:absolute;left:0;top:50%;height:4px;margin-top:-2px;border-radius:9px;width:var(--p);background:linear-gradient(90deg,transparent,var(--orange))}
+.mp__kn{position:absolute;top:50%;left:var(--p);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 18%,transparent);transition:transform .12s}
+.mp__sl:hover .mp__kn,.mp__sl.drag .mp__kn{transform:scale(1.15)}
+.mp__ct{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mp__mid{display:flex;align-items:center;gap:8px}
+.mp__rb{height:52px;min-width:52px;display:grid;place-items:center;border:0;border-radius:999px;background:var(--card2);color:var(--ink);cursor:pointer;transition:transform .12s,background .12s}
+.mp__rb:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.mp__rb:active{transform:scale(.94)}
+.mp__rb svg{width:20px;height:20px}
+.mp__pp{min-width:100px}
+@container (max-width:280px){.mp__pp{min-width:72px}.mp__rb{height:46px;min-width:46px}.mp__mid{gap:6px}}
+
+/* ---- компонент: плашка звонка ---- */
+.cp{width:100%;max-width:360px;height:60px;display:flex;align-items:center;gap:10px;padding:0 20px 0 18px;border-radius:999px;background:var(--bg);border:1px solid var(--line);
+  box-shadow:0 16px 34px color-mix(in srgb,var(--bg) 70%,transparent);font-family:Inter,system-ui,sans-serif;transition:width .3s cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light] .cp{background:var(--ink);border-color:transparent;box-shadow:0 14px 30px color-mix(in srgb,var(--ink) 22%,transparent)}
+.cp__ic{width:24px;height:24px;flex:none;color:var(--ok)}
+.cp__t{font-size:24px;font-weight:500;color:var(--ok);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cp__sp{flex:1}
+.cp__wv{display:flex;align-items:center;gap:3px;height:28px;flex:none}
+.cp__wv i{width:3px;height:var(--h);border-radius:3px;background:var(--ok);animation:cp-wv 1s ease-in-out infinite alternate;animation-delay:var(--d)}
+.cp__wv i.dot{--h:3px!important;background:color-mix(in srgb,var(--ok) 35%,var(--ink));animation:none}
+[data-theme=light] .cp__wv i.dot{background:color-mix(in srgb,var(--ok) 30%,var(--card))}
+@keyframes cp-wv{to{transform:scaleY(.35)}}
+.cp--mute .cp__wv i{animation:none;transform:scaleY(.2);opacity:.5}
+.cp__mic{width:22px;height:22px;color:var(--mut);flex:none;display:none}
+.cp--mute .cp__mic{display:block}
+.cp--call .cp__t{color:var(--card2);font-size:18px}
+[data-theme=dark] .cp--call .cp__t{color:var(--ink)}
+.cp--call .cp__ic{animation:cp-ring .9s ease-in-out infinite}
+@keyframes cp-ring{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}}
+.cp--call .cp__wv{display:none}
+.cp__dots{display:none;gap:5px}
+.cp--call .cp__dots{display:flex}
+.cp__dots i{width:6px;height:6px;border-radius:50%;background:var(--ok);animation:cp-dot 1.2s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes cp-dot{0%,100%{opacity:.25}50%{opacity:1}}
+.cp--end .cp__ic,.cp--end .cp__t{color:var(--mut)}
+.cp--end .cp__wv i{animation:none;transform:scaleY(.2);background:var(--mut)}
+.cp--end .cp__t{font-size:18px}
+@media (prefers-reduced-motion:reduce){.cp *,.mp *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -143,6 +199,16 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
       <div class="ch"><div class="seg" id="fst"><button class="on" data-s="list">Список</button><button data-s="search">Поиск</button><button data-s="empty">Ничего</button><button data-s="values">Значения</button></div></div>
       <div class="stage fstage" id="fwide"></div>
       <div class="cf"><div class="t"><b>Панель фильтров</b><span class="okm">одобрено</span></div><span>Кнопка «Фильтры» с числом выбранного, поиск по полям, вход в поле со значениями и галочками. Всё нажимается.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="mst"><button class="on" data-s="play">Играет</button><button data-s="pause">Пауза</button><button data-s="rep">Повтор</button><button data-s="long">Длинное</button></div></div>
+      <div class="stage" id="mwide"></div>
+      <div class="cf"><div class="t"><b>Плеер</b></div><span>Название, исполнитель, время и полоса перемотки. Всё нажимается: пауза, назад, вперёд, перемотка (можно тянуть), перемешать, повтор, в очередь.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="cst"><button class="on" data-s="talk">Разговор</button><button data-s="mute">Без звука</button><button data-s="call">Вызов</button><button data-s="end">Завершён</button></div></div>
+      <div class="stage" id="cwide"></div>
+      <div class="cf"><div class="t"><b>Плашка звонка</b></div><span>Тёмная капсула: значок трубки и время разговора, справа волна голоса. Время идёт, волна двигается. Нажмите на плашку: звук выключится и включится.</span></div>
     </article>
   </div>
 </main>
@@ -241,6 +307,67 @@ let cur='list';
 const go=()=>{mount(document.getElementById('fwide'),PRESET[cur])};
 go();
 document.getElementById('fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#fst button').forEach(x=>x.classList.toggle('on',x===b));go()});
+}
+</script>
+<script>
+{
+const I=(d,x='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${x}>${d}</svg>`;
+const F=d=>`<svg viewBox="0 0 24 24" fill="currentColor">${d}</svg>`;
+const IC={
+ queue:I('<circle cx="11" cy="12" r="8"/><path d="M9.5 9v6l4.5-3z"/><path d="M19 15v6M16 18h6"/>'),
+ shuf:I('<path d="M3 7h3.5c2.5 0 4 1.3 5.5 5s3 5 5.5 5H21M18 14l3 3-3 3M3 17h3.5c1.4 0 2.5-.4 3.4-1.2M14.1 8.2C15 7.4 16.1 7 17.5 7H21M18 4l3 3-3 3"/>'),
+ rep:I('<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>'),
+ prev:F('<rect x="5" y="5" width="2.6" height="14" rx="1"/><path d="M19 6.2v11.6c0 .8-.9 1.3-1.6.8L9.6 13a1.2 1.2 0 0 1 0-2l7.8-5.6c.7-.5 1.6 0 1.6.8z"/>'),
+ next:F('<rect x="16.4" y="5" width="2.6" height="14" rx="1"/><path d="M5 6.2v11.6c0 .8.9 1.3 1.6.8l7.8-5.6a1.2 1.2 0 0 0 0-2L6.6 5.4C5.9 4.9 5 5.4 5 6.2z"/>'),
+ pause:F('<rect x="7" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.6" y="5" width="3.4" height="14" rx="1.2"/>'),
+ play:F('<path d="M8 5.8v12.4c0 .9 1 1.4 1.7.9l8.9-6.2a1.1 1.1 0 0 0 0-1.8L9.7 4.9C9 4.4 8 4.9 8 5.8z"/>')
+};
+const TR=[{t:'Neon Rain',a:'Рок · Velvet Horizon',d:163},{t:'Тихий вечер над рекой, который никак не хотел заканчиваться',a:'Инди · Оркестр северного побережья',d:215},{t:'Glass City',a:'Электроника · Nova',d:198}];
+const PS={play:{k:0,t:145,on:1},pause:{k:0,t:145,on:0},rep:{k:0,t:60,on:1,rep:2,shuf:1},long:{k:1,t:40,on:1}};
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+let timer;
+function player(root,p){
+ const st={...p,rep:p.rep||0,shuf:!!p.shuf};
+ root.innerHTML=`<div class="mp"><div class="mp__hd"><span></span><div class="mp__ti"><b></b><span></span></div><button class="mp__ib" data-a="queue" title="В очередь" aria-label="В очередь">${IC.queue}</button></div>
+ <div class="mp__tm"><span class="c"></span><span class="d"></span></div><div class="mp__sl" role="slider" aria-label="Перемотка"><div class="mp__fi"></div><div class="mp__kn"></div></div>
+ <div class="mp__ct"><button class="mp__ib" data-a="shuf" title="Перемешать" aria-label="Перемешать">${IC.shuf}</button><div class="mp__mid"><button class="mp__rb" data-a="prev" aria-label="Назад">${IC.prev}</button><button class="mp__rb mp__pp" data-a="pp"></button><button class="mp__rb" data-a="next" aria-label="Вперёд">${IC.next}</button></div><button class="mp__ib" data-a="rep" title="Повтор" aria-label="Повтор">${IC.rep}<sup></sup></button></div></div>`;
+ const q=c=>root.querySelector(c),mp=q('.mp');
+ const draw=()=>{const tr=TR[st.k];q('.mp__ti b').textContent=tr.t;q('.mp__ti span').textContent=tr.a;q('.c').textContent=fmt(st.t);q('.d').textContent=fmt(tr.d);
+  mp.style.setProperty('--p',(st.t/tr.d*100)+'%');q('[data-a=pp]').innerHTML=st.on?IC.pause:IC.play;q('[data-a=pp]').setAttribute('aria-label',st.on?'Пауза':'Играть');
+  q('[data-a=shuf]').classList.toggle('on',st.shuf);q('[data-a=rep]').classList.toggle('on',!!st.rep);q('sup').textContent=st.rep===2?'1':''};
+ const nx=d=>{st.k=(st.k+d+TR.length)%TR.length;st.t=0;draw()};
+ mp.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+  if(a==='pp')st.on=!st.on;if(a==='shuf')st.shuf=!st.shuf;if(a==='rep')st.rep=(st.rep+1)%3;
+  if(a==='prev'){if(st.t>3)st.t=0;else return nx(-1)}if(a==='next')return nx(1);draw()});
+ const sl=q('.mp__sl');const seek=e=>{const r=sl.getBoundingClientRect();st.t=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*TR[st.k].d;draw()};
+ sl.addEventListener('pointerdown',e=>{sl.setPointerCapture(e.pointerId);sl.classList.add('drag');seek(e)});
+ sl.addEventListener('pointermove',e=>{if(sl.classList.contains('drag'))seek(e)});
+ sl.addEventListener('pointerup',()=>sl.classList.remove('drag'));
+ clearInterval(timer);timer=setInterval(()=>{if(!st.on||sl.classList.contains('drag'))return;st.t+=1;if(st.t>=TR[st.k].d){if(st.rep===2)st.t=0;else return nx(1)}draw()},1000);
+ draw();
+}
+let mc='play';const mgo=()=>player(document.getElementById('mwide'),PS[mc]);mgo();
+document.getElementById('mst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mc=b.dataset.s;document.querySelectorAll('#mst button').forEach(x=>x.classList.toggle('on',x===b));mgo()});
+
+/* плашка звонка */
+const PH='<svg class="cp__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>';
+const MIC='<svg class="cp__mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9V6a3 3 0 0 1 5.8-1M15 11v0a3 3 0 0 1-4.7 2.5M5 11a7 7 0 0 0 11.2 5.6M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/></svg>';
+const H=[8,14,20,12,24,16,26,18,22,10,16,12,8];
+const wave=H.map((h,i)=>`<i style="--h:${h}px;--d:${(i*-.17).toFixed(2)}s"></i>`).join('')+'<i class="dot"></i>'.repeat(5);
+let ct;
+function call(root,s){
+ const st={s,sec:s==='end'?42:2};
+ root.innerHTML=`<div class="cp" role="button" tabindex="0" aria-label="Звонок">${PH}<span class="cp__t"></span><span class="cp__sp"></span>${MIC}<span class="cp__wv">${wave}</span><span class="cp__dots"><i style="--d:0s"></i><i style="--d:.2s"></i><i style="--d:.4s"></i></span></div>`;
+ const cp=root.querySelector('.cp'),t=root.querySelector('.cp__t');
+ const draw=()=>{cp.className='cp'+(st.s==='mute'?' cp--mute':st.s==='call'?' cp--call':st.s==='end'?' cp--end':'');
+  t.textContent=st.s==='call'?'Вызов':st.s==='end'?'Завершён · '+fmt(st.sec):fmt(st.sec)};
+ cp.addEventListener('click',()=>{if(st.s==='talk')st.s='mute';else if(st.s==='mute')st.s='talk';draw()});
+ cp.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cp.click()}});
+ clearInterval(ct);ct=setInterval(()=>{if(st.s==='talk'||st.s==='mute'){st.sec++;draw()}},1000);
+ draw();
+}
+let cc='talk';const cgo=()=>call(document.getElementById('cwide'),cc);cgo();
+document.getElementById('cst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc=b.dataset.s;document.querySelectorAll('#cst button').forEach(x=>x.classList.toggle('on',x===b));cgo()});
 }
 </script>
 </body>
