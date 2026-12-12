@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -17,6 +17,9 @@ class Pal extends ThemeExtension<Pal> {
   final Color info; // только данные (графики)
   final Color plan; // только данные (метки)
   final Color off; // выключенный тумблер
+  final Color brand; // фиолетовый GuYo: выбранное, прогресс
+  final Color brandSoft; // мягкий фиолетовый: фон выбранного
+  final Color track; // дорожка прогресса, заготовки загрузки
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -33,6 +36,9 @@ class Pal extends ThemeExtension<Pal> {
     info: Color(0xFF6FB0FF),
     plan: Color(0xFFB99DFF),
     off: Color(0xFF3A3A40),
+    brand: Color(0xFF7C84F0),
+    brandSoft: Color(0xFF262A46),
+    track: Color(0xFF2C3150),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -49,6 +55,9 @@ class Pal extends ThemeExtension<Pal> {
     info: Color(0xFF2F6BFF),
     plan: Color(0xFF7C5CFF),
     off: Color(0xFFC9CBD3),
+    brand: Color(0xFF5862DD),
+    brandSoft: Color(0xFFEEF0FF),
+    track: Color(0xFFE4E7F5),
   );
 
   @override

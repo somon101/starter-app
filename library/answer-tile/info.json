@@ -1,0 +1,39 @@
+{
+  "title": "Вариант ответа",
+  "section": "Компоненты",
+  "order": 88,
+  "height": 300,
+  "about": "Плитка ответа в упражнении: обычная, выбранная, верная (зелёная с галочкой), ошибка (красная с крестиком). После ответа остальные плитки бледнеют. Из GuYo (ChoiceTile).",
+  "rules": [
+    "Красный здесь только для неверного ответа",
+    "После ответа плитки не нажимаются",
+    "Длинный ответ переносится, значок остаётся справа"
+  ],
+  "web": {
+    "css": "web/answer-tile.css",
+    "js": "web/answer-tile.js"
+  },
+  "flutter": "flutter/answer_tile.dart",
+  "variants": [
+    {
+      "name": "Обычный",
+      "html": "<div class=\"ans-list\" style=\"width:300px\">\n  <div class=\"ans\"><span>собака</span></div>\n  <div class=\"ans\"><span>кошка</span></div>\n  <div class=\"ans\"><span>птица</span></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int?>(null, (v, set) => AnswerList(options: const ['собака', 'кошка', 'птица'], selected: v, onSelect: set)))"
+    },
+    {
+      "name": "Выбран",
+      "html": "<div class=\"ans-list\" style=\"width:300px\">\n  <div class=\"ans\"><span>собака</span></div>\n  <div class=\"ans ans--sel\"><span>кошка</span></div>\n  <div class=\"ans\"><span>птица</span></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Live<int?>(1, (v, set) => AnswerList(options: const ['собака', 'кошка', 'птица'], selected: v, onSelect: set)))"
+    },
+    {
+      "name": "Верно",
+      "html": "<div class=\"ans-list\" style=\"width:300px\">\n  <div class=\"ans ans--dim\"><span>собака</span></div>\n  <div class=\"ans ans--ok\"><span>кошка</span><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l3 3 5-6\"/></svg></div>\n  <div class=\"ans ans--dim\"><span>птица</span></div>\n</div>",
+      "dart": "const SizedBox(width: 300, child: AnswerList(options: ['собака', 'кошка', 'птица'], selected: 1, answer: 1, revealed: true))"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div class=\"ans-list\" style=\"width:300px\">\n  <div class=\"ans ans--bad\"><span>собака</span><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9 9l6 6M15 9l-6 6\"/></svg></div>\n  <div class=\"ans ans--ok\"><span>кошка</span><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8 12.5l3 3 5-6\"/></svg></div>\n  <div class=\"ans ans--dim\"><span>птица</span></div>\n</div>",
+      "dart": "const SizedBox(width: 300, child: AnswerList(options: ['собака', 'кошка', 'птица'], selected: 0, answer: 1, revealed: true))"
+    }
+  ]
+}

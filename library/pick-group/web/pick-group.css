@@ -1,0 +1,14 @@
+/* Группа с выбором (из GuYo). Нужен tokens.css */
+.pick { font-family: var(--font-family); }
+.pick__h { margin: 0 0 6px 16px; font-size: 12.5px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; color: var(--mut); }
+.pick__box { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-item); overflow: hidden; }
+.pick__row { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 16px; cursor: pointer; position: relative; }
+.pick__row + .pick__row::before { content: ""; position: absolute; left: 16px; right: 0; top: 0; border-top: 1px solid var(--line); }
+.pick__txt { flex: 1; min-width: 0; }
+.pick__txt b { display: block; font-size: 16px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.pick__txt small { display: block; margin-top: 2px; font-size: 13.5px; color: var(--mut); }
+.pick__dot { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 1.6px solid var(--off); display: flex; align-items: center; justify-content: center; transition: background var(--motion-normal), border-color var(--motion-normal); }
+.pick__dot svg { width: 16px; height: 16px; fill: none; stroke: var(--card); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.pick__row--on .pick__dot { background: var(--brand); border-color: var(--brand); }
+.pick__row--on .pick__dot svg { opacity: 1; }
+.pick__row--off { opacity: .4; pointer-events: none; }
