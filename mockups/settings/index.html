@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Студия · Настройки</title>
-<meta name="claude:search" content="Макет раздела «Настройки» Студии: вход в GitHub без ключей через код подтверждения, состояние подключения, обновить список, выйти, какие права получает Студия. Тёмный интерфейс.">
+<meta name="claude:search" content="Макет раздела «Настройки» Студии на всю страницу: слева разделы «GitHub» (вход без ключей через код, подключён, обновить, выйти, права) и «Папка Студии» (текущая папка репозитория, выбрать, открыть, скачать, отключить). На телефоне разделы полоской сверху. Тёмный интерфейс.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0D0D0D;--panel:#141414;--card:#1A1A1A;--card2:#232323;--ink:#F2F2F2;--mut:#8C8C8C;--line:#ffffff12;--acc:#fff;--onacc:#000;--ok:#3DDC7A;--run:#FFD25F;--bad:#FF6B7D;--info:#6FB0FF;--plan:#B99DFF}
@@ -200,6 +200,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .st i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btn.out{color:var(--bad)}
+.btn svg{flex:none}
 .ctr{display:grid;gap:14px;justify-items:center;text-align:center;padding:6px 0}
 .code{font:700 34px/1 ui-monospace,monospace;letter-spacing:.12em;padding:18px 22px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
 .perm{display:grid;gap:8px}
@@ -207,61 +208,110 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .perm svg{width:15px;height:15px;flex:none;margin-top:2px;color:var(--ok)}
 .perm .m svg{color:var(--mut)}
 .muted{color:var(--mut);font-size:12.5px}
+
+.sl{display:grid;grid-template-columns:200px minmax(0,1fr);gap:26px;align-items:start;max-width:960px;margin:0 auto;width:100%}
+.sl h1{grid-column:1/-1;margin:0;font-size:26px}
+.sm{display:grid;gap:2px;position:sticky;top:10px}
+.sm button{display:flex;align-items:center;gap:9px;height:40px;padding:0 12px;border:0;border-radius:11px;background:none;color:#bdbdbd;font-weight:500;font-size:13.5px;text-align:left}
+.sm button svg{width:16px;height:16px;flex:none}.sm button:hover{background:#1b1b1b;color:#fff}.sm button.on{background:#262626;color:#fff}
+.sm .dt{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.sb{display:grid;gap:16px;min-width:0}
+.kv{display:grid;gap:2px}.kv small{color:var(--mut);font-size:12.5px}.kv b{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.addr{display:flex;gap:8px}.addr .inp{flex:1;height:40px}
+.apop{position:absolute;right:0;top:46px;z-index:30;width:250px;padding:6px;border-radius:16px;border:1px solid var(--line);background:#1a1a1a;box-shadow:0 20px 50px #000c;display:grid;gap:2px}
+.apop button{display:flex;align-items:center;gap:10px;height:40px;padding:0 10px;border-radius:10px;border:0;background:none;text-align:left;font-size:13.5px;width:100%}
+.apop button:hover,.apop button.on{background:#ffffff0b}.apop svg{width:16px;height:16px;color:var(--mut)}
+.apop .o,.apop .o svg{color:var(--bad)}.apop hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.apop .me{display:flex;gap:10px;align-items:center;padding:8px 10px;font-size:14px}.apop .me .av{width:32px;height:32px}.apop .me small{display:block;color:var(--mut);font-size:12px}
+@media(max-width:820px){
+  .sl{grid-template-columns:1fr;gap:14px}
+  .sm{display:flex;position:static;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .sm button{flex:none;white-space:nowrap}
+}
+@media(max-width:600px){.addr{flex-wrap:wrap}.addr .inp{flex-basis:100%}}
 </style>
 </head>
 <body>
-<div class="demo" id="demo">Только для показа:<button data-demo="out">Не подключён</button><button data-demo="code">Ввод кода</button><button data-demo="in">Подключён</button></div>
+<div class="demo" id="demo">Только для показа:<span>GitHub</span><button data-g="out">Не подключён</button><button data-g="code">Ввод кода</button><button data-g="in">Подключён</button><span>Папка</span><button data-f="on">Есть</button><button data-f="off">Нет</button></div>
 <div class="app">
   <header class="top">
     <div class="logo"><i></i><span>Студия</span></div>
     <nav class="nav" id="nav"></nav>
-    <div class="right"><button class="accb" id="accb"><span class="av">S</span><span class="nm">somon101</span></button></div>
+    <div class="right"><button class="accb" id="accb" aria-haspopup="menu"><span class="av">S</span><span class="nm">somon101</span></button><div id="apop"></div></div>
   </header>
-  <main class="panel"><div class="set" id="page"></div></main>
+  <main class="panel"><div class="sl" id="page"></div></main>
 </div>
 <script>
 {
 const P = {chat:'<path d="M4 5h16v11H9l-5 4z"/>', lib:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
   mock:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>', folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>', shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
   sync:'<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>', check:'<path d="M5 12l5 5 9-10"/>', dash:'<path d="M6 12h12"/>', out:'<path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10"/>',
-  gh:'<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>'};
+  open:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>', user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',
+  warn:'<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>', gh:'<path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>', down:'<path d="M12 5v14M6 13l6 6 6-6"/>'};
 const ic = (n, z) => `<svg viewBox="0 0 24 24" aria-hidden="true"${z ? ` style="width:${z}px;height:${z}px"` : ''}>${P[n]}</svg>`;
 const $ = (id) => document.getElementById(id);
 $('nav').innerHTML = [['chat','Чат','chat'],['lib','Компоненты','lib'],['mock','Макеты','mock'],['proj','Проекты','folder'],['rules','Правила','shield']].map(([id, t, i]) => `<button class="nv" title="${t}">${ic(i)}<span>${t}</span></button>`).join('');
-let st = 'out', sync = '2 мин назад';
+let g = 'in', f = 'on', sec = 'gh', sync = '2 мин назад', menu = false;
 const perms = `<div class="perm"><div>${ic('check')}Читать твои репозитории, включая закрытые</div><div>${ic('check')}Создавать репозитории и менять в них файлы</div><div>${ic('check')}Переименовывать и делать закрытыми или открытыми</div><div>${ic('check')}Удалять репозиторий, только после ввода названия</div><div class="m">${ic('dash')}Другие твои данные на GitHub Студия не видит</div></div>`;
-function render() {
-  document.querySelectorAll('[data-demo]').forEach((b) => b.classList.toggle('on', b.dataset.demo === st));
-  let h = '<div class="head"><h1>Настройки</h1></div>';
-  if (st === 'out') h += `<div class="sc"><h2>GitHub</h2><div class="ctr"><p class="muted" style="margin:0;max-width:420px">Студия сама увидит твои репозитории и сможет создавать новые. Ключи создавать и копировать не нужно.</p>
+function github() {
+  if (g === 'out') return `<div class="sc"><h2>GitHub</h2><div class="ctr"><p class="muted" style="margin:0;max-width:420px">Студия сама увидит твои репозитории и сможет создавать новые. Ключи создавать и копировать не нужно.</p>
       <button class="btn acc" data-act="login" style="height:46px;padding:0 22px;display:inline-flex;align-items:center;gap:8px">${ic('gh', 18)}Войти через GitHub</button></div></div>
     <div class="sc"><h2>Что разрешишь Студии</h2>${perms}<div class="muted">Отозвать доступ можно в любой момент в настройках GitHub.</div></div>`;
-  else if (st === 'code') h += `<div class="sc"><h2>GitHub</h2><div class="ctr"><p class="muted" style="margin:0">Мы открыли github.com/login/device. Введи там этот код:</p><div class="code">7F3K-QX2M</div>
+  if (g === 'code') return `<div class="sc"><h2>GitHub</h2><div class="ctr"><p class="muted" style="margin:0">Мы открыли github.com/login/device. Введи там этот код:</p><div class="code">7F3K-QX2M</div>
       <button class="btn" data-act="copy">Скопировать код</button>
       <div class="steps" style="justify-self:center"><div class="now"><i></i>Жду подтверждения на GitHub…</div></div>
-      <div class="btns"><button class="btn acc" data-act="approve">Я подтвердил (для показа)</button><button class="btn" data-act="cancel">Отмена</button></div>
+      <div class="btns"><button class="btn" data-act="cancel">Отмена</button><button class="btn" data-act="approve">Я подтвердил (для показа)</button></div>
       <div class="muted">В программе кнопки «Я подтвердил» не будет: Студия сама заметит подтверждение.</div></div></div>`;
-  else h += `<div class="sc"><h2>GitHub</h2><div class="acc"><span class="av">S</span><div class="w"><b>somon101</b><span class="st"><i></i>Подключён · синхронизировано ${sync}</span></div>
-      <div class="btns"><button class="btn" data-act="sync" id="syncb" style="display:inline-flex;align-items:center;gap:6px">${ic('sync', 15)}Обновить сейчас</button><button class="btn out" data-act="logout" style="display:inline-flex;align-items:center;gap:6px">${ic('out', 15)}Выйти</button></div></div>
+  return `<div class="sc"><h2>GitHub</h2><div class="acc"><span class="av">S</span><div class="w"><b>somon101</b><span class="st"><i></i>Подключён · синхронизировано ${sync}</span></div>
+      <div class="btns"><button class="btn" data-act="sync" style="display:inline-flex;align-items:center;gap:6px">${ic('sync', 15)}Обновить сейчас</button><button class="btn out" data-act="logout" style="display:inline-flex;align-items:center;gap:6px">${ic('out', 15)}Выйти</button></div></div>
+      <div class="kv"><small>Найдено</small><b>Репозиториев: 7 · проектов Студии: 3</b></div>
       <div class="muted">Список проектов обновляется сам. «Выйти» убирает доступ из Студии, твои репозитории остаются на GitHub.</div></div>
     <div class="sc"><h2>Что разрешено Студии</h2>${perms}<div class="muted">Отозвать доступ совсем можно в настройках GitHub.</div></div>`;
-  $('page').innerHTML = h;
+}
+function folderSec() {
+  const cur = f === 'on'
+    ? `<div class="kv"><small>Сейчас</small><b>C:\\Студия\\starter-app</b></div><div class="kv"><small>Ветка</small><b>ccr-e98896e5-5f6yw9</b></div><div class="st"><i></i>Подключена · обновления видны</div>
+       <div class="btns"><button class="btn" data-act="choose">${ic('folder', 15)} Выбрать другую</button><button class="btn" data-act="openf">${ic('open', 15)} Открыть папку</button><button class="btn" data-act="detach">Отключить папку</button></div>`
+    : `<div class="kv"><small>Сейчас</small><b>Копия внутри программы</b></div><div class="warn">${ic('warn')}<span>Без папки репозитория нет обновлений и изменений агентов. Выбери уже скачанную папку или скачай заново.</span></div>
+       <div class="btns"><button class="btn" data-act="choose">${ic('folder', 15)} Выбрать папку</button></div>`;
+  return `<div class="sc"><h2>Папка Студии</h2>${cur}</div>
+    <div class="sc"><h2>Скачать репозиторий</h2><div class="addr"><input class="inp" value="https://github.com/somon101/starter-app.git" aria-label="Адрес репозитория"><button class="btn" data-act="clone">Скачать</button></div>
+      <div class="muted">Для закрытого репозитория git спросит вход в GitHub. Нужен установленный git.</div></div>`;
+}
+function render() {
+  document.querySelectorAll('[data-g]').forEach((b) => b.classList.toggle('on', b.dataset.g === g));
+  document.querySelectorAll('[data-f]').forEach((b) => b.classList.toggle('on', b.dataset.f === f));
+  $('page').innerHTML = `<h1>Настройки</h1>
+    <nav class="sm" aria-label="Разделы настроек"><button class="${sec === 'gh' ? 'on' : ''}" data-sec="gh">${ic('gh')}GitHub${g === 'in' ? '<i class="dt"></i>' : ''}</button><button class="${sec === 'fo' ? 'on' : ''}" data-sec="fo">${ic('folder')}Папка Студии</button></nav>
+    <div class="sb">${sec === 'gh' ? github() : folderSec()}</div>`;
+  $('apop').innerHTML = menu ? `<div class="apop" role="menu"><div class="me"><span class="av">S</span><span><b>somon101</b><small>Открыть профиль</small></span></div><hr>
+    <button class="on" data-sec="gh">${ic('gear')}Настройки</button><button class="o" data-act="out">${ic('out')}Выйти</button></div>` : '';
 }
 let tt;
 function toast(t) { document.querySelectorAll('.toast').forEach((x) => x.remove()); const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); clearTimeout(tt); tt = setTimeout(() => d.remove(), 2400); }
 document.addEventListener('click', (e) => {
-  const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.demo) { st = t.dataset.demo; render(); return; }
-  switch (t.dataset.act) {
-    case 'login': st = 'code'; render(); break;
-    case 'cancel': st = 'out'; render(); break;
-    case 'approve': st = 'in'; sync = 'только что'; render(); toast('GitHub подключён'); break;
-    case 'logout': st = 'out'; render(); toast('Вы вышли из GitHub'); break;
+  const t = e.target.closest('button'); if (!t) { if (menu && !e.target.closest('.apop')) { menu = false; render(); } return; }
+  const d = t.dataset;
+  if (t.id === 'accb') { menu = !menu; render(); return; }
+  if (menu && !t.closest('.apop')) menu = false;
+  if (d.g) { g = d.g; render(); return; }
+  if (d.f) { f = d.f; render(); return; }
+  if (d.sec) { sec = d.sec; menu = false; render(); return; }
+  switch (d.act) {
+    case 'login': g = 'code'; render(); break;
+    case 'cancel': g = 'out'; render(); break;
+    case 'approve': g = 'in'; sync = 'только что'; render(); toast('GitHub подключён'); break;
+    case 'logout': g = 'out'; render(); toast('Вы вышли из GitHub'); break;
     case 'sync': t.disabled = true; setTimeout(() => { sync = 'только что'; render(); toast('Список проектов обновлён'); }, 900); break;
     case 'copy': try { navigator.clipboard.writeText('7F3K-QX2M').catch(() => {}); } catch {} toast('Код скопирован'); break;
+    case 'choose': toast('Откроется окно выбора папки'); break;
+    case 'openf': toast('Папка откроется в проводнике'); break;
+    case 'detach': f = 'off'; render(); toast('Папка отключена'); break;
+    case 'clone': toast('Скачиваю репозиторий…'); setTimeout(() => { f = 'on'; render(); toast('Репозиторий скачан'); }, 900); break;
+    case 'out': menu = false; render(); toast('Выйти из аккаунта Студии'); break;
+    default: render();
   }
 });
-$('accb').onclick = () => toast('Меню аккаунта: Настройки, Выйти');
 render();
 }
 </script>
