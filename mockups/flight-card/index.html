@@ -348,9 +348,8 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="rst"><button class="on" data-s="seek">Поиск</button><button data-s="found">Найдено</button><button data-s="empty">Пусто</button></div></div>
-      <div class="ch"><div class="seg" id="ran"><button class="on" data-a="beam">Луч</button><button data-a="wave">Волны</button><button data-a="orbit">Орбита</button><button data-a="breath">Дыхание</button></div></div>
       <div class="stage" id="rwide" style="--h:600px"></div>
-      <div class="cf"><div class="t"><b>Радар поиска</b></div><span>Круги, центр и найденные значки. Второй переключатель: 4 вида движения, выберите один. Значки нажимаются, внизу подпись о том, что найдено.</span></div>
+      <div class="cf"><div class="t"><b>Радар поиска</b><span class="okm">одобрено</span></div><span>Круги, центр и найденные значки. Луч вращается, значки вспыхивают, когда он проходит. Значки нажимаются, внизу подпись о том, что найдено.</span></div>
     </article>
   </div>
 </main>
@@ -612,7 +611,7 @@ function radar(root,mode,anim){
 }
 let rc='seek',ra='beam';const rgo=()=>radar(document.getElementById('rwide'),rc,ra);rgo();
 const sw=(id,f)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;f(b);document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.toggle('on',x===b));rgo()});
-sw('rst',b=>rc=b.dataset.s);sw('ran',b=>ra=b.dataset.a);
+sw('rst',b=>rc=b.dataset.s);
 }
 </script>
 </body>
