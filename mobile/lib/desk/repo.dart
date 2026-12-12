@@ -385,13 +385,31 @@ class Desk extends ChangeNotifier {
     return null;
   }
 
+  static String _norm(String u) => u.trim().toLowerCase().replaceFirst(RegExp(r'\.git/?$'), '').replaceFirst(RegExp(r'/+$'), '');
+
+  // Скачать репозиторий. Существующую папку не удаляем никогда: её держит открытой сама программа,
+  // и Windows не даёт её удалить (EPERM), а в ней могут быть правки владельца.
   Future<String?> clone(String url) async {
+    final u = url.trim().isEmpty ? defaultRepoUrl : url.trim();
     final dest = pth.join(_cfgDir, 'repo');
     try {
-      if (Directory(dest).existsSync()) Directory(dest).deleteSync(recursive: true);
       Directory(_cfgDir).createSync(recursive: true);
-      await _git(['clone', url.trim().isEmpty ? defaultRepoUrl : url.trim(), dest], _cfgDir);
-      _saveSettings({..._settings(), 'repo': dest});
+      // папка уже скачана из этого репозитория: просто подтягиваем новое (свои правки откладываются в accept)
+      if (isStudio(dest)) {
+        var origin = '';
+        try { origin = (await _git(['remote', 'get-url', 'origin'], dest)).trim(); } catch (_) {}
+        if (origin.isNotEmpty && _norm(origin) == _norm(u)) {
+          _saveSettings({..._settings(), 'repo': dest});
+          await reload();
+          final c = await check();
+          if (!c.ok) return c.error;
+          return c.behind > 0 ? await accept() : null;
+        }
+      }
+      // иначе скачиваем в новую папку рядом; старую не трогаем
+      final target = Directory(dest).existsSync() ? pth.join(_cfgDir, 'repo-${DateTime.now().millisecondsSinceEpoch}') : dest;
+      await _git(['clone', u, target], _cfgDir);
+      _saveSettings({..._settings(), 'repo': target});
       await reload();
       unawaited(check());
       return null;
