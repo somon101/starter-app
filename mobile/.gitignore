@@ -15,3 +15,5 @@ android/app/debug
 *.iml
 .idea/
 .metadata
+linux/
+test/
