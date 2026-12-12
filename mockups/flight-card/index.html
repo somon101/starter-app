@@ -18,18 +18,16 @@ h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margi
 .seg::-webkit-scrollbar{display:none}
 .seg button{flex:1 0 auto;border:0;background:none;color:var(--mut);font:600 14px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
 .seg button.on{background:var(--accent);color:var(--onAccent)}
-main{max-width:1240px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
 .ch{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
 .ch .seg{flex:1 1 auto}
 .ch .seg button{padding:8px 12px;font-size:13px;min-height:32px}
-.stage{min-height:300px;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
-.cf{padding:12px 16px 16px;color:var(--mut);font-size:13.5px}
-.cf b{color:var(--ink);font-size:15px;display:block}
-.row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-@media(max-width:820px){.row{grid-template-columns:minmax(0,1fr)}}
-.narrow .stage{min-height:300px}
-.narrow .flt{width:268px}
+.stage{flex:1 0 auto;min-height:var(--h,320px);display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.cf{padding:12px 16px 16px;min-height:104px}
+.cf .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cf b{display:block;font-size:15px}.cf>span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
 
 /* ---- компонент: карточка рейса ---- */
 .flt{--trk:color-mix(in srgb,var(--ink) 14%,transparent);--sd:color-mix(in srgb,var(--bg) 70%,transparent);
@@ -73,19 +71,12 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:16px
   .flt__time span{flex-basis:100%;font-size:11.5px;line-height:1}
 }
 
-.sec{max-width:1240px;margin:0 auto;padding:22px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
-.sec h2{margin:0;font-size:22px;letter-spacing:-.01em}
-.sec .n{color:var(--mut);font-weight:500}
-.okm{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ok)}
+.okm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok)}
 .okm:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
-.runm{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--run)}
-.runm:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--run)}
-.fstage{min-height:560px;align-items:flex-start;justify-content:flex-end;padding:24px 24px 28px}
-.narrow .fstage{justify-content:center;padding:20px 12px 24px}
+.fstage{--h:620px;align-items:flex-start;justify-content:center;padding:24px 16px}
 
 /* ---- компонент: панель фильтров ---- */
 .fw{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:10px;width:340px;max-width:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
-.narrow .fw{width:100%}
 .fbtn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 16px 0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:500 15px/1 inherit;cursor:pointer}
 .fbtn svg{width:20px;height:20px;flex:none}
 .fbtn em{font-style:normal;font-size:12px;font-weight:600;min-width:22px;height:22px;padding:0 6px;border-radius:7px;display:grid;place-items:center;background:var(--accent);color:var(--onAccent)}
@@ -137,37 +128,21 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px;display:grid;gap:16px
 <div class="top">
   <div>
     <h1>Новые компоненты</h1>
-    <p>Набор: каждый компонент отдельный и ни от кого не зависит. Одобренные отмечены зелёным, их я больше не меняю. Когда скажете «делай компоненты», сделаю все сразу.</p>
+    <p>Набор: каждый компонент отдельный и ни от кого не зависит. Одобренные отмечены зелёной точкой, их я больше не меняю. Когда скажете «делай компоненты», сделаю все сразу.</p>
   </div>
   <div class="seg" id="theme"><button data-t="dark" class="on">Тёмная</button><button data-t="light">Светлая</button></div>
 </div>
-<div class="sec"><h2><span class="n">1 · </span>Карточка рейса</h2><span class="okm">одобрено</span></div>
 <main>
-  <div class="row">
+  <div class="grid">
     <article class="card">
       <div class="ch"><div class="seg" id="st"><button class="on" data-s="air">В пути</button><button data-s="wait">Ожидание</button><button data-s="late">Задержка</button><button data-s="landed">Прилетел</button></div></div>
       <div class="stage" id="wide"></div>
-      <div class="cf"><b>Обычная ширина</b>Нажмите на полосу: самолёт переедет в это место (в компоненте прогресс задаётся числом).</div>
+      <div class="cf"><div class="t"><b>Карточка рейса</b><span class="okm">одобрено</span></div><span>Откуда и куда, время с часовым поясом. Самолёт едет по полосе, остаток заштрихован и движется, огни мигают. Нажмите на полосу: самолёт переедет туда.</span></div>
     </article>
-    <article class="card narrow">
-      <div class="ch"><div class="seg" style="pointer-events:none"><button class="on">300 px</button></div></div>
-      <div class="stage" id="narrow"></div>
-      <div class="cf"><b>Узкая карточка</b>Города в одну строку, полоса под ними. Ничего не режется.</div>
-    </article>
-  </div>
-</main>
-<div class="sec"><h2><span class="n">2 · </span>Панель фильтров</h2><span class="runm">обсуждаем</span></div>
-<main>
-  <div class="row">
     <article class="card">
       <div class="ch"><div class="seg" id="fst"><button class="on" data-s="list">Список</button><button data-s="search">Поиск</button><button data-s="empty">Ничего</button><button data-s="values">Значения</button></div></div>
       <div class="stage fstage" id="fwide"></div>
-      <div class="cf"><b>Обычная ширина</b>Всё нажимается: поиск, вход в поле, галочки, назад, крестик и кнопка «Фильтры». Число у поля и на кнопке считает выбранное.</div>
-    </article>
-    <article class="card narrow">
-      <div class="ch"><div class="seg" style="pointer-events:none"><button class="on">300 px</button></div></div>
-      <div class="stage fstage" id="fnarrow"></div>
-      <div class="cf"><b>Узкая карточка</b>Панель на всю ширину. Длинные названия переносятся, число и стрелка остаются на месте.</div>
+      <div class="cf"><div class="t"><b>Панель фильтров</b><span class="okm">одобрено</span></div><span>Кнопка «Фильтры» с числом выбранного, поиск по полям, вход в поле со значениями и галочками. Всё нажимается.</span></div>
     </article>
   </div>
 </main>
@@ -186,7 +161,7 @@ const flt=s=>`<div class="flt${s.landed?' flt--landed':''}" style="--p:${s.p}%">
  <div class="flt__pt"><div class="flt__code">OPO</div><div class="flt__city">Порту, PT</div><div class="flt__time${s.late?' late':''}"><span>Прилёт</span><b>${s.arr}</b><i>GMT+1</i></div></div>
 </div></div>`;
 let cur='air';
-const draw=()=>{document.getElementById('wide').innerHTML=flt(S[cur]);document.getElementById('narrow').innerHTML=flt(S[cur])};
+const draw=()=>{document.getElementById('wide').innerHTML=flt(S[cur])};
 draw();
 document.getElementById('st').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#st button').forEach(x=>x.classList.toggle('on',x===b));
  // самолёт едет к новому месту: сначала рисуем старое, потом меняем число
@@ -263,7 +238,7 @@ function mount(root,preset){
  draw();
 }
 let cur='list';
-const go=()=>{mount(document.getElementById('fwide'),PRESET[cur]);mount(document.getElementById('fnarrow'),PRESET[cur])};
+const go=()=>{mount(document.getElementById('fwide'),PRESET[cur])};
 go();
 document.getElementById('fst').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.s;document.querySelectorAll('#fst button').forEach(x=>x.classList.toggle('on',x===b));go()});
 }
