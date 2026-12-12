@@ -361,6 +361,26 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .cl__em{text-align:center;color:var(--mut);font-size:13.5px;flex:1}
 .cl__em b{display:block;color:var(--ink);font-size:16px}
 @container (max-width:340px){.cl__d{border-radius:10px;font-size:12px}.cl__w{font-size:10.5px;height:24px}.cl__g{gap:3px}}
+
+/* ---- компонент: подсказка у кнопки ---- */
+.tt{position:relative;width:100%;max-width:380px;height:300px;font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+.tt__b{position:absolute;left:24px;bottom:24px;width:52px;height:52px;border:0;border-radius:16px;background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 70%,transparent),inset 0 0 0 1px var(--line);transition:transform .12s}
+[data-theme=light] .tt__b{box-shadow:0 10px 24px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px var(--line)}
+.tt__b:active{transform:scale(.94)}
+.tt__b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tt__bb{--tb:var(--card);--tt:var(--ink);--tm:var(--mut);position:absolute;left:0;bottom:92px;width:min(100%,300px);padding:16px 18px 18px;border-radius:24px;background:var(--tb);color:var(--tt);
+  box-shadow:0 14px 34px color-mix(in srgb,var(--bg) 70%,transparent),inset 0 0 0 1px var(--line);transform-origin:var(--ax) 100%;animation:tt-in .18s cubic-bezier(.2,.9,.3,1.1)}
+[data-theme=light] .tt__bb{box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 12%,transparent),inset 0 0 0 1px var(--line)}
+.tt--inv .tt__bb{--tb:var(--ink);--tt:var(--bg);--tm:color-mix(in srgb,var(--bg) 62%,var(--ink));box-shadow:0 14px 34px color-mix(in srgb,var(--bg) 60%,transparent)}
+.tt--inv .tt__b{background:var(--ink);color:var(--bg);box-shadow:0 10px 24px color-mix(in srgb,var(--bg) 60%,transparent)}
+.tt__bb[hidden]{display:none}
+@keyframes tt-in{from{opacity:0;transform:translateY(6px) scale(.94)}}
+.tt__bb:after{content:"";position:absolute;left:var(--ax);bottom:-9px;width:18px;height:12px;margin-left:-9px;background:var(--tb);clip-path:polygon(0 0,100% 0,58% 92%,50% 100%,42% 92%)}
+.tt__bb b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+.tt__bb p{margin:0;font-size:13.5px;line-height:1.5;color:var(--tm);overflow-wrap:anywhere}
+.tt__hint{position:absolute;left:92px;bottom:40px;right:0;font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.tt *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -401,7 +421,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     <article class="card">
       <div class="ch"><div class="seg" id="ost"><button class="on" data-s="ok">Успех</button><button data-s="wait">Ожидание</button><button data-s="bad">Ошибка</button><button data-s="long">Длинное</button></div></div>
       <div class="stage" id="owide" style="--h:560px"></div>
-      <div class="cf"><div class="t"><b>Заказ оформлен</b></div><span>Шторка с зелёным значком-галочкой, заголовком, таблицей данных заказа и главной кнопкой. Галочка рисуется при появлении. Кнопка нажимается и пишет, что произошло.</span></div>
+      <div class="cf"><div class="t"><b>Заказ оформлен</b><span class="okm">одобрено</span></div><span>Шторка с зелёным значком-галочкой, заголовком, таблицей данных заказа и главной кнопкой. Галочка рисуется при появлении. Кнопка нажимается и пишет, что произошло.</span></div>
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="rst"><button class="on" data-s="seek">Поиск</button><button data-s="found">Найдено</button><button data-s="empty">Пусто</button></div></div>
@@ -416,7 +436,12 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     <article class="card">
       <div class="ch"><div class="seg" id="cls"><button class="on" data-s="month">Месяц</button><button data-s="day">День</button><button data-s="empty">Пусто</button></div></div>
       <div class="stage" id="clwide" style="--h:600px"></div>
-      <div class="cf"><div class="t"><b>Календарь платежей</b></div><span>Месяц плитками: в дни списаний значок подписки и точка состояния. Нажмите на день со значком: внизу покажется, что и сколько списывается.</span></div>
+      <div class="cf"><div class="t"><b>Календарь платежей</b><span class="okm">одобрено</span></div><span>Месяц плитками: в дни списаний значок подписки и точка состояния. Нажмите на день со значком: внизу покажется, что и сколько списывается.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="tts"><button class="on" data-s="open">Открыта</button><button data-s="inv">Контраст</button><button data-s="shut">Закрыта</button></div></div>
+      <div class="stage" id="ttwide" style="--h:380px"></div>
+      <div class="cf"><div class="t"><b>Подсказка у кнопки</b></div><span>Квадратная кнопка со значком лампочки, над ней облачко с заголовком и текстом и хвостиком к кнопке. Появляется при наведении или нажатии, закрывается нажатием мимо или Esc.</span></div>
     </article>
   </div>
 </main>
@@ -763,6 +788,27 @@ function cal(root,mode){
 }
 let cc2='month';const cgo2=()=>cal(document.getElementById('clwide'),cc2);cgo2();
 document.getElementById('cls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cc2=b.dataset.s;document.querySelectorAll('#cls button').forEach(x=>x.classList.toggle('on',x===b));cgo2()});
+}
+</script>
+<script>
+{
+const BULB='<svg viewBox="0 0 24 24"><path d="M9 18h5M9.5 21h4M8.5 15.5c-1.6-1.2-2.5-2.9-2.5-4.8a5.6 5.6 0 0 1 9.4-4.1"/><path d="M15 15.5c1.1-.8 1.8-1.8 2.2-3"/><path d="M18.5 3v4M16.5 5h4"/></svg>';
+function tip(root,mode){
+ let open=mode!=='shut';
+ root.innerHTML=`<div class="tt${mode==='inv'?' tt--inv':''}"><div class="tt__bb" role="tooltip" id="tt1"><b>Подсказка</b><p>Попробуйте подключиться к другому серверу. Если ошибка повторится, подождите немного, а если ничего не изменится, напишите нам на почту.</p></div>
+ <button class="tt__b" aria-label="Подсказка" aria-describedby="tt1">${BULB}</button><span class="tt__hint"></span></div>`;
+ const tt=root.querySelector('.tt'),bb=root.querySelector('.tt__bb'),b=root.querySelector('.tt__b'),hint=root.querySelector('.tt__hint');
+ const draw=()=>{bb.hidden=!open;hint.textContent=open?'':'Наведите или нажмите';const ax=b.offsetLeft+b.offsetWidth/2-bb.offsetLeft;bb.style.setProperty('--ax',ax+'px')};
+ let hov=false;
+ b.addEventListener('mouseenter',()=>{hov=true;open=true;draw()});
+ tt.addEventListener('mouseleave',()=>{if(hov){hov=false;open=false;draw()}});
+ b.addEventListener('click',()=>{hov=false;open=!open;draw()});
+ document.addEventListener('pointerdown',function f(e){if(!root.isConnected)return document.removeEventListener('pointerdown',f);if(open&&!tt.contains(e.target)){open=false;draw()}});
+ document.addEventListener('keydown',function f(e){if(!root.isConnected)return document.removeEventListener('keydown',f);if(e.key==='Escape'&&open){open=false;draw()}});
+ draw();
+}
+let tm='open';const tgo2=()=>tip(document.getElementById('ttwide'),tm);tgo2();
+document.getElementById('tts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tm=b.dataset.s;document.querySelectorAll('#tts button').forEach(x=>x.classList.toggle('on',x===b));tgo2()});
 }
 </script>
 </body>
