@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новые компоненты 2</title>
-<meta name="claude:search" content="Набор макетов компонентов 2. 1: схема сценария: блоки-шаги, соединённые пунктирными линиями с условиями; пройденный путь зелёный, остальное серое; запуск, условия, A/B тест, шлюзы оплаты, проверка, списание.">
+<meta name="claude:search" content="Набор макетов компонентов 2. 1: схема сценария: блоки-шаги, соединённые пунктирными линиями с условиями; пройденный путь зелёный, остальное серое. 2: доставка: заказ в пути, время прибытия, курьер, чат, грузовик едет по полосе. 3: бюджет на месяц: потрачено из бюджета, полоса по категориям, категории с суммами, плашка экономии, переключатель лимита трат.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--blue:#5B86F5;--teal:#2DD4BF;--cyan:#5CE1E6;--plan:#B99DFF;--pink:#FF7AB6}
@@ -73,6 +73,81 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
 .fg__em b{display:block;font-size:18px;color:var(--ink);font-weight:600}
 .fg__add{position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;z-index:2}
 @media (prefers-reduced-motion:reduce){.fg *{animation:none!important}}
+.okm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok)}
+.okm:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.cf .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---- компонент: доставка ---- */
+.dl{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:540px;container-type:inline-size;border-radius:32px;padding:30px 30px 28px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+[data-theme=light] .dl{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.dl__h{margin:0 0 16px;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dl__row{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.dl__eta{display:flex;align-items:center;gap:12px}
+.dl__t{display:grid;line-height:1;color:var(--s,var(--ok));font-variant-numeric:tabular-nums;text-align:center}
+.dl__t b{font-size:32px;font-weight:500}.dl__t small{font-size:15px;font-weight:500;margin-top:2px}
+.dl__t svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl__el{font-size:17px;line-height:1.25;color:var(--mut);max-width:16ch}
+.dl__who{display:flex;align-items:center;gap:12px;min-width:0}
+.dl__av{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:white;background:linear-gradient(140deg,var(--bad),var(--orange))}
+.dl__nm{min-width:0}.dl__nm b{display:block;font-size:19px;font-weight:600;overflow-wrap:anywhere}.dl__nm span{font-size:13px;color:var(--mut)}
+.dl__ch{width:46px;height:46px;flex:none;border:0;border-radius:12px;margin-left:12px;display:grid;place-items:center;cursor:pointer;color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));transition:background .15s}
+.dl__ch:hover{background:color-mix(in srgb,var(--ok) 26%,var(--card))}
+.dl__ch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl__rd{position:relative;margin-top:30px;padding-top:74px}
+.dl__tr{position:absolute;top:0;left:calc((100% - 124px) * var(--p,0));width:124px;height:72px;transition:left 1.2s cubic-bezier(.3,.7,.3,1)}
+.dl__tr svg{width:100%;height:100%;overflow:visible}
+.dl__tr .bx{fill:color-mix(in srgb,var(--ink) 92%,var(--card))}.dl__tr .sh{fill:color-mix(in srgb,var(--ink) 78%,var(--card))}
+.dl__tr .gl{fill:color-mix(in srgb,var(--mut) 70%,var(--card))}.dl__tr .wh{fill:var(--bg)}.dl__tr .hb{fill:color-mix(in srgb,var(--ink) 70%,var(--card))}
+.dl__tr .lt{fill:var(--run)}
+.dl--go .dl__tr .bd{animation:dl-bm .5s ease-in-out infinite alternate}
+@keyframes dl-bm{to{transform:translateY(-1.2px)}}
+.dl--go .dl__tr .wl{animation:dl-wl .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dl-wl{to{transform:rotate(360deg)}}
+.dl__bar{position:relative;height:16px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.dl__bar i{position:absolute;left:0;top:0;bottom:0;width:calc(124px * .9 + (100% - 124px) * var(--p,0));max-width:100%;border-radius:99px;background:var(--s,var(--ok));transition:width 1.2s cubic-bezier(.3,.7,.3,1)}
+.dl__bar:after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.dl__ms{margin-top:12px;min-height:20px;font-size:13px;color:var(--mut)}
+@container (max-width:420px){.dl{padding:22px 20px 20px}.dl__h{font-size:27px}.dl__who{flex:1 1 100%}.dl__ch{margin-left:auto}.dl__el{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.dl *{animation:none!important;transition:none!important}}
+
+/* ---- компонент: бюджет на месяц ---- */
+.bg{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:400px;container-type:inline-size;border-radius:34px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+[data-theme=light] .bg{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.bg__in{padding:24px 22px 20px;display:grid;gap:16px}
+.bg__hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bg__hd b{font-size:17px;font-weight:600}
+.bg__sk{display:inline-flex;align-items:center;gap:5px;flex:none;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 30%,transparent);white-space:nowrap}
+.bg__sk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bg__sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-variant-numeric:tabular-nums}
+.bg__sum b{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em}.bg__sum span{font-size:21px;color:var(--mut)}
+.bg__bar{display:flex;gap:3px;height:22px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line)}
+.bg__bar i{height:100%;border-radius:99px;background:var(--c);flex:0 0 auto;width:var(--w);transition:width .9s cubic-bezier(.3,.7,.3,1),opacity .2s}
+.bg__bar.pick i:not(.on){opacity:.25}
+.bg__cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.bg__c{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.bg__c:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.bg__c.on{border-color:var(--c)}
+.bg__c i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,var(--card));color:var(--c)}
+.bg__c i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg__c span{flex:1;min-width:0;line-height:1.2}
+.bg__c b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg__ms{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--m) 45%,transparent);background:color-mix(in srgb,var(--m) 14%,var(--card));animation:bg-in .3s ease-out}
+@keyframes bg-in{from{opacity:0;transform:translateY(4px)}}
+.bg__ms i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--m);background:color-mix(in srgb,var(--m) 20%,var(--card));border:1px solid color-mix(in srgb,var(--m) 40%,transparent)}
+.bg__ms svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg__ms b{display:block;font-size:14.5px;color:var(--m)}.bg__ms span{font-size:12.5px;color:color-mix(in srgb,var(--m) 70%,var(--mut))}
+.bg__ft{display:flex;align-items:center;gap:12px;padding:16px 22px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.bg__ft>i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.bg__ft>i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bg__ft div{flex:1;min-width:0}.bg__ft b{display:block;font-size:15px;font-weight:600}.bg__ft span{font-size:13px;color:var(--mut)}
+.bg__tg{width:58px;height:32px;flex:none;border:0;border-radius:99px;padding:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer;transition:background .2s}
+.bg__tg i{display:block;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .2s cubic-bezier(.2,.9,.3,1.2)}
+.bg__tg[aria-checked=true]{background:var(--ok)}.bg__tg[aria-checked=true] i{transform:translateX(26px);background:var(--card)}
+/* узко: у метки серии остаётся огонёк и число, слова — в подсказке */
+@container (max-width:360px){.bg__sk em{display:none}}
+.bg__sk em{font-style:normal}
+.bg__ms{min-height:66px}
+@media (prefers-reduced-motion:reduce){.bg *{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -88,7 +163,17 @@ main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
     <article class="card wide">
       <div class="ch"><div class="seg" id="fgs"><button class="on" data-s="ok">Одобрено</button><button data-s="fail">Отказ</button><button data-s="run">Прогон</button><button data-s="empty">Пусто</button></div></div>
       <div class="stage" style="--h:500px"><div class="fg" id="fg"></div></div>
-      <div class="cf"><b>Схема сценария</b><span>Блоки-шаги соединены пунктиром, на линиях условия перехода. Путь, по которому прошёл платёж, зелёный, по нему бегут точки; остальные ветки серые. Нажатие на блок выделяет его, внизу — что это за шаг. «Прогон» проходит путь шаг за шагом. Не влезает по ширине — схема уменьшается, а на телефоне листается пальцем, край затемняется и появляется стрелка.</span></div>
+      <div class="cf"><div class="t"><b>Схема сценария</b><span class="okm">одобрено</span></div><span>Блоки-шаги соединены пунктиром, на линиях условия перехода. Путь, по которому прошёл платёж, зелёный, по нему бегут точки; остальные ветки серые. Нажатие на блок выделяет его, внизу — что это за шаг. «Прогон» проходит путь шаг за шагом. Не влезает по ширине — схема уменьшается, а на телефоне листается пальцем, край затемняется и появляется стрелка.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="dls"><button class="on" data-s="go">В пути</button><button data-s="near">Рядом</button><button data-s="late">Задержка</button><button data-s="done">Доставлено</button></div></div>
+      <div class="stage" style="--h:420px"><div id="dlw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Доставка</b></div><span>Карточка заказа в пути: сколько осталось до прибытия, курьер и кнопка чата. Грузовик едет по полосе к точке назначения, колёса крутятся. Рядом — 8 минут, задержка — жёлтым, доставлено — галочка и время.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="bgs"><button class="on" data-s="ok">Обычно</button><button data-s="near">Почти</button><button data-s="over">Превышен</button><button data-s="empty">Пусто</button></div></div>
+      <div class="stage" style="--h:620px"><div id="bgw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Бюджет на месяц</b></div><span>Сколько потрачено из бюджета, полоса по категориям и 4 категории с суммами. Нажатие на категорию выделяет её часть полосы. Плашка: экономия, «осталось мало» или «превышен». Внизу переключатель «Лимит трат».</span></div>
     </article>
   </div>
 </main>
@@ -172,6 +257,62 @@ function flow(root,mode){
 }
 let fm='ok';const fgo=()=>flow(document.getElementById('fg'),fm);fgo();
 document.getElementById('fgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.s;document.querySelectorAll('#fgs button').forEach(x=>x.classList.toggle('on',x===b));fgo()});
+}
+</script>
+<script>
+{
+/* доставка */
+const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const CHAT=L('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),OK=L('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>');
+const TRUCK=`<svg viewBox="0 0 124 72"><g class="bd"><rect class="bx" x="0" y="2" width="78" height="50" rx="4"/><rect class="sh" x="0" y="46" width="78" height="6" rx="2"/>
+<path class="bx" d="M81 18h20q5 0 8 5l9 15q2 3 2 7v11H81z"/><path class="gl" d="M87 23h13l8 13H87z"/><rect class="sh" x="81" y="50" width="39" height="6" rx="2"/><rect class="lt" x="116" y="44" width="4" height="4" rx="1"/></g>
+<g class="wl"><circle class="wh" cx="22" cy="60" r="10"/><circle class="hb" cx="22" cy="60" r="4"/><rect class="hb" x="21" y="52" width="2" height="4"/></g>
+<g class="wl"><circle class="wh" cx="102" cy="60" r="10"/><circle class="hb" cx="102" cy="60" r="4"/><rect class="hb" x="101" y="52" width="2" height="4"/></g></svg>`;
+const DL={go:{h:'Заказ в пути',t:['2ч','24м'],el:'Примерное время прибытия',p:.22,ms:'Выехал со склада в 11:40'},
+ near:{h:'Курьер рядом',t:['8','мин'],el:'Примерное время прибытия',p:.86,ms:'Осталось 1,2 км'},
+ late:{h:'Опаздывает',t:['3ч','10м'],el:'Новое время прибытия',p:.4,s:'--run',ms:'Задержка 45 мин: пробка на дороге'},
+ done:{h:'Доставлено',ok:1,el:'Доставлено сегодня в 14:32',p:1,ms:'Оцените доставку в чате с курьером'}};
+function deliv(root,k){const d=DL[k];
+ root.innerHTML=`<div class="dl${d.ok?'':' dl--go'}" style="${d.s?`--s:var(${d.s})`:''}"><h3 class="dl__h">${d.h}</h3>
+ <div class="dl__row"><div class="dl__eta"><span class="dl__t">${d.ok?OK:`<b>${d.t[0]}</b><small>${d.t[1]}</small>`}</span><span class="dl__el">${d.el}</span></div>
+ <div class="dl__who"><span class="dl__av">БА</span><span class="dl__nm"><b>Борис Алиев</b><span>Курьер</span></span><button class="dl__ch" title="Написать курьеру" aria-label="Написать курьеру">${CHAT}</button></div></div>
+ <div class="dl__rd"><div class="dl__tr">${TRUCK}</div><div class="dl__bar"><i></i></div></div><div class="dl__ms">${d.ms}</div></div>`;
+ const dl=root.querySelector('.dl'),ms=root.querySelector('.dl__ms');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>dl.style.setProperty('--p',d.p)));
+ if(!d.ok)setTimeout(()=>dl.isConnected&&dl.classList.remove('dl--go'),1300);
+ let t;root.querySelector('.dl__ch').onclick=()=>{ms.textContent='Открывается чат с курьером';clearTimeout(t);t=setTimeout(()=>ms.textContent=d.ms,1500)};
+}
+let dk='go';const dgo=()=>deliv(document.getElementById('dlw'),dk);dgo();
+document.getElementById('dls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dk=b.dataset.s;document.querySelectorAll('#dls button').forEach(x=>x.classList.toggle('on',x===b));dgo()});
+
+/* бюджет */
+const CI={food:L('<path d="M5 8h14l-1.5 11a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),cafe:L('<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/>'),
+ car:L('<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>'),bag:L('<path d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>')};
+const FIRE=L('<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3-1-5.5 1-8.5z"/>'),STAR=L('<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.6l5.9-.8z"/>'),
+ WARN=L('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),PLUS=L('<path d="M12 5v14M5 12h14"/>'),SIREN=L('<path d="M7 18v-5a5 5 0 0 1 10 0v5M5 18h14v3H5zM12 3v2M4.5 6.5l1.4 1.4M19.5 6.5l-1.4 1.4"/>');
+const CAT=[['food','Продукты','--ink'],['cafe','Кафе','--ok'],['car','Транспорт','--plan'],['bag','Покупки','--orange']];
+const BG={ok:{v:[300,150,120,80],sk:7,m:['--orange',STAR,'Экономия','Траты на 15% ниже среднего']},
+ near:{v:[520,310,180,70],sk:12,m:['--run',WARN,'Осталось 120 $','До конца месяца 9 дней']},
+ over:{v:[610,390,190,120],sk:0,m:['--bad',WARN,'Превышен на 110&nbsp;$','Лимит предупредил 3 дня назад']},
+ empty:{v:[0,0,0,0],sk:0,m:['--mut',PLUS,'0 трат в этом месяце','Добавьте первую трату, и полоса начнёт заполняться']}};
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+function budget(root,k){const d=BG[k],cap=1200,sum=d.v.reduce((a,b)=>a+b,0),sc=Math.max(cap,sum);let pick=null,on=k!=='empty';
+ root.innerHTML=`<div class="bg"><div class="bg__in"><div class="bg__hd"><b>Бюджет на месяц</b>${d.sk?`<span class="bg__sk" title="${d.sk} дней подряд в рамках бюджета">${FIRE}${d.sk}<em> дней подряд</em></span>`:''}</div>
+ <div class="bg__sum"><b>${fmt(sum)} $</b><span>/ ${fmt(cap)} $</span></div>
+ <div class="bg__bar">${CAT.map(([,,c],i)=>`<i style="--c:var(${k==='over'&&i===0?c:c});--w:0%" data-i="${i}"></i>`).join('')}${k==='over'?`<i style="--c:var(--bad);--w:0%" data-x></i>`:''}</div>
+ <div class="bg__cs">${CAT.map(([ic,n,c],i)=>`<button class="bg__c" data-i="${i}" style="--c:var(${c})"><i>${CI[ic]}</i><span>${n}</span><b>${fmt(d.v[i])} $</b></button>`).join('')}</div>
+ <div class="bg__ms" style="--m:var(${d.m[0]})"><i>${d.m[1]}</i><div><b>${d.m[2]}</b><span>${d.m[3]}</span></div></div></div>
+ <div class="bg__ft"><i>${SIREN}</i><div><b>Лимит трат</b><span>Предупредить до превышения</span></div><button class="bg__tg" role="switch" aria-checked="${on}" aria-label="Лимит трат"><i></i></button></div></div>`;
+ const bar=root.querySelector('.bg__bar'),seg=[...bar.querySelectorAll('i[data-i]')];
+ // полоса: доли от бюджета; при превышении красный хвост — то, что сверх лимита
+ const gap=(seg.length-1)*3;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{let used=0;seg.forEach((s,i)=>{let v=d.v[i];if(k==='over'){v=Math.max(0,Math.min(v,cap-used));used+=v}s.style.setProperty('--w',`calc((100% - ${gap+(k==='over'?3:0)}px) * ${v/sc})`)});
+  const x=bar.querySelector('[data-x]');if(x)x.style.setProperty('--w',`calc((100% - ${gap+3}px) * ${(sum-cap)/sc})`)}));
+ root.querySelectorAll('.bg__c').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pick=pick===i?null:i;bar.classList.toggle('pick',pick!=null);seg.forEach((s,j)=>s.classList.toggle('on',j===pick));root.querySelectorAll('.bg__c').forEach((c,j)=>c.classList.toggle('on',j===pick))});
+ const tg=root.querySelector('.bg__tg');tg.onclick=()=>{on=!on;tg.setAttribute('aria-checked',on)};
+}
+let bk='ok';const bgo=()=>budget(document.getElementById('bgw'),bk);bgo();
+document.getElementById('bgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk=b.dataset.s;document.querySelectorAll('#bgs button').forEach(x=>x.classList.toggle('on',x===b));bgo()});
 }
 </script>
 </body>
