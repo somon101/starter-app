@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Новые компоненты 2</title>
-<meta name="claude:search" content="Набор макетов компонентов 2. 1: схема сценария: блоки-шаги, соединённые пунктирными линиями с условиями; пройденный путь зелёный, остальное серое. 2: доставка: заказ в пути, время прибытия, курьер, чат, грузовик едет по полосе. 3: бюджет на месяц: потрачено из бюджета, полоса по категориям, категории с суммами, плашка экономии, переключатель лимита трат. 4: оформление: панель свойств — фон, толщина, стиль и цвет рамки, скругление по углам, прозрачность. 5: история правок: версии на одной линии, ветки дугами своего цвета с метками, свёрнутые правки с числом. 6: настройка с переключателем. 7: чеки на возврат в светящейся рамке. 8: обмен монет. 9: голосовое сообщение с волной. 10: нижнее меню, два вида. 11: уведомления четырёх видов. 12: экранное время. 13: приглашение попробовать функцию. 14: настройки чтения. 15: каталог компонентов. 16: новый пользователь. 17: первые шаги. 18: пригласить в команду. 19: меню контакта. 20: выпадающее меню, четыре вида. 21: ключи API. 22: почта заполнена. 23: таймер. 24: тариф. 25: карточка специалиста.">
+<meta name="claude:search" content="Набор макетов компонентов 2. 1: схема сценария: блоки-шаги, соединённые пунктирными линиями с условиями; пройденный путь зелёный, остальное серое. 2: доставка: заказ в пути, время прибытия, курьер, чат, грузовик едет по полосе. 3: бюджет на месяц: потрачено из бюджета, полоса по категориям, категории с суммами, плашка экономии, переключатель лимита трат. 4: оформление: панель свойств — фон, толщина, стиль и цвет рамки, скругление по углам, прозрачность. 5: история правок: версии на одной линии, ветки дугами своего цвета с метками, свёрнутые правки с числом. 6: настройка с переключателем. 7: чеки на возврат в светящейся рамке. 8: обмен монет. 9: голосовое сообщение с волной. 10: нижнее меню, два вида. 11: уведомления четырёх видов. 12: экранное время. 13: приглашение попробовать функцию. 14: настройки чтения. 15: каталог компонентов. 16: новый пользователь. 17: первые шаги. 18: пригласить в команду. 19: меню контакта. 20: меню действий. 21: переключатель профиля. 22: баланс. 23: выбор компании. 24: ключи API. 25: почта заполнена. 26: таймер. 27: тариф. 28: карточка специалиста.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--blue:#5B86F5;--teal:#2DD4BF;--cyan:#5CE1E6;--plan:#B99DFF;--pink:#FF7AB6}
@@ -702,6 +702,13 @@ button.rd__rw:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .dm__sl button.on{color:var(--blue)}
 .dm__sl p{margin:0;padding:18px 10px;text-align:center;font-size:13px;color:var(--mut)}
 .dm__sl p b{display:block;font-size:15px;color:var(--ink)}
+.dm__cf{display:grid;gap:4px;padding:8px 8px 6px;min-width:210px}.dm__cf b{font-size:14.5px;font-weight:600}.dm__cf span{font-size:13px;color:var(--mut);line-height:1.4}
+.dm__cf div{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.dm__cf button{height:32px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.dm__cf button.bad{background:var(--bad);border-color:transparent;color:white}
+.dm__mn>button:disabled{opacity:.4;cursor:default}
+.dm__ht{margin:2px 0 0;padding:6px 12px 4px;font-size:12.5px;color:var(--mut);line-height:1.4}
+.dm__tr>.cv{flex:none;display:grid;color:var(--mut);transition:transform .2s}.dm__tr>.cv svg{width:18px;height:18px}
+.dm.dots .dm__mn:has(.dm__cf){width:min(270px,100%);margin-right:0;align-self:center}.dm__cf{min-width:0}
 .dm__rs{position:absolute;left:0;right:0;bottom:0;text-align:center;font-size:12.5px;color:var(--mut);min-height:18px}
 
 /* ---- компонент: ключи API ---- */
@@ -777,7 +784,7 @@ button.rd__rw:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 
 /* ---- компонент: тариф ---- */
 .pr{width:100%;max-width:330px;position:relative;filter:drop-shadow(0 18px 30px color-mix(in srgb,black 18%,transparent))}
-.pr__c{position:relative;z-index:1;padding:20px 20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);background-image:radial-gradient(120px 80px at 100% 0,color-mix(in srgb,var(--ok) 12%,transparent),transparent)}
+.pr__c{position:relative;z-index:1;padding:20px 20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
 .pr__hd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .pr__hd b{display:block;font-size:20px;font-weight:600}.pr__hd>div>span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
 .pr__bd{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 4px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}
@@ -793,10 +800,10 @@ button.rd__rw:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
 .pr__tp.on{display:block}.pr__tp{pointer-events:none}
 .pr__tp svg{width:16px;height:16px;display:block;margin-bottom:6px;color:var(--mut)}
 .pr__pr{padding-top:12px}.pr__pr b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.pr__pr span{display:block;font-size:13.5px;color:var(--mut)}
-.pr__go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:-24px;padding:38px 16px 16px;border:0;border-radius:0 0 22px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--ok) 85%,white),var(--ok));color:white;font:500 16px Inter,system-ui,sans-serif;cursor:pointer;background-size:100% 100%}
+.pr__go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:16px;padding:8px 16px;border:0;border-radius:14px;background:var(--accent);color:var(--onAccent);font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer}
 .pr__go svg{width:18px;height:18px;transition:transform .2s}
 .pr__go:hover svg{transform:translateX(3px)}
-.pr__go:disabled{cursor:default;background:color-mix(in srgb,var(--mut) 30%,var(--card2));color:var(--ink)}
+.pr__go:disabled{cursor:default;background:var(--card2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
 .pr__go.ld:before{content:"";width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
 
 /* ---- компонент: карточка специалиста ---- */
@@ -925,9 +932,24 @@ button.rd__rw:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
       <div class="cf"><div class="t"><b>Меню контакта</b></div><span>Карточка человека, под ней меню: три быстрые кнопки (написать, позвонить, открыть профиль), статус, переместить, изменить, поделиться и красное «Удалить» с подтверждением. Статус выбирается во вложенном списке, точка на аватаре меняет цвет.</span></div>
     </article>
     <article class="card">
-      <div class="ch"><div class="seg" id="dms"><button class="on" data-s="act">Действия</button><button data-s="prof">Профиль</button><button data-s="bal">Баланс</button><button data-s="find">Поиск</button></div></div>
-      <div class="stage" style="--h:360px"><div id="dmw" style="width:100%;display:flex;justify-content:center"></div></div>
-      <div class="cf"><div class="t"><b>Выпадающее меню</b></div><span>Четыре вида: меню «…» с действиями и красным «Удалить», переключатель профиля с меню над ним и красным «Выйти», баланс с пополнением и выводом, выбор компании с поиском по списку. Длинные названия переносятся.</span></div>
+      <div class="ch"><div class="seg" id="das"><button class="on" data-s="open">Открыто</button><button data-s="shut">Закрыто</button><button data-s="del">Удаление</button></div></div>
+      <div class="stage" style="--h:360px"><div id="daw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Меню действий</b></div><span>Круглая кнопка «…», под ней меню: изменить, заблокировать и красное «Удалить». «Удалить» сначала спрашивает подтверждение прямо в меню.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="dps"><button class="on" data-s="open">Открыто</button><button data-s="shut">Закрыто</button><button data-s="out">Выход</button></div></div>
+      <div class="stage" style="--h:360px"><div id="dpw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Переключатель профиля</b></div><span>Строка профиля с логотипом, названием и ролью. Меню открывается над ней: профиль и красное «Выйти» с подтверждением.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="dbs"><button class="on" data-s="open">Открыто</button><button data-s="shut">Закрыто</button><button data-s="zero">Ноль</button></div></div>
+      <div class="stage" style="--h:360px"><div id="dbw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Баланс</b></div><span>Кнопка с балансом и стрелкой, под ней пополнить, вывести и реквизиты. При нуле — «0 сум» и подсказка пополнить, вывести нельзя.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="dfs"><button class="on" data-s="open">Открыто</button><button data-s="find">Поиск</button><button data-s="empty">Пусто</button><button data-s="pick">Выбрано</button></div></div>
+      <div class="stage" style="--h:360px"><div id="dfw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Выбор компании</b></div><span>Поле «Выберите компанию», в меню поиск по списку. Длинные названия переносятся. Ничего не нашлось — «0 компаний» и подсказка.</span></div>
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="aks"><button class="on" data-s="ok">Обычно</button><button data-s="hide">Скрыты</button><button data-s="del">Удаление</button><button data-s="empty">Пусто</button></div></div>
@@ -946,13 +968,13 @@ button.rd__rw:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="prs"><button class="on" data-s="year">За год</button><button data-s="month">Помесячно</button><button data-s="tip">Подсказка</button><button data-s="cur">Текущий</button></div></div>
-      <div class="stage" style="--h:480px"><div id="prw" style="width:100%;display:flex;justify-content:center"></div></div>
-      <div class="cf"><div class="t"><b>Тариф</b></div><span>Карточка тарифа: название, способ оплаты, метка «Популярный», что входит, цена. Пункт с пунктиром открывает подсказку при наведении или нажатии. Снизу зелёная полоса-кнопка «Перейти на Бизнес». Текущий тариф — «Ваш тариф».</span></div>
+      <div class="stage" style="--h:520px"><div id="prw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Тариф</b></div><span>Карточка тарифа: название, способ оплаты, метка «Популярный», что входит, цена. Пункт с пунктиром открывает подсказку при наведении или нажатии. Главная кнопка «Перейти на Бизнес» внутри карточки. Текущий тариф — «Ваш тариф».</span></div>
     </article>
     <article class="card">
       <div class="ch"><div class="seg" id="pfs"><button class="on" data-s="free">Свободен</button><button data-s="busy">Занят</button><button data-s="off">Не в сети</button><button data-s="copied">Скопировано</button></div></div>
-      <div class="stage" style="--h:450px"><div id="pfw" style="width:100%;display:flex;justify-content:center"></div></div>
-      <div class="cf"><div class="t"><b>Карточка специалиста</b></div><span>Состояние с цветной точкой и местное время, фото и имя, две кнопки: «Нанять» и «Скопировать почту». Снизу цветная полоса с короткой фразой. Занят — оранжевым, не в сети — серым.</span></div>
+      <div class="stage" style="--h:390px"><div id="pfw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Карточка специалиста</b></div><span>Состояние с цветной точкой и местное время, фото и имя, две кнопки: «Нанять» и «Скопировать почту». Занят — оранжевым, не в сети — серым.</span></div>
     </article>
   </div>
 </main>
@@ -1595,18 +1617,24 @@ safe(()=>{
 const I={blk:L('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),usr:L('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.6 18.4a6.5 6.5 0 0 1 10.8 0"/>'),out:L('<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>'),
  shd:L('<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>'),wal:L('<path d="M4 7a2 2 0 0 1 2-2h11v4"/><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M16 13h.01"/>'),dep:L('<path d="M12 4v10M8 10l4 4 4-4M5 19h14"/>'),wd:L('<path d="M12 14V4M8 8l4-4 4 4M7 13a6 6 0 1 0 10 0"/>'),doc:L('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>')};
 const CO=['ООО «Пикселс Студио»','ООО «Северный ветер»','ООО «Тевавой»','ООО «Глобал Инновейтив Солюшнс»','ООО «Ромашка»','АО «Вектор»'];
-seg('dms','dmw',(root,k)=>{let open=true,pick=null,q='';
+const CF={del:['Удалить запись?','Это действие нельзя отменить.','Удалить'],out:['Выйти из аккаунта?','Вход понадобится снова.','Выйти']};
+const mk=(kind)=>(root,k)=>{let open=k!=='shut'&&k!=='pick',pick=k==='pick'?CO[0]:null,q=k==='find'?'вет':k==='empty'?'Альфа':'',ask=k==='del'?'del':k==='out'?'out':null,zero=k==='zero';
  const draw=()=>{let tr,mn,cls='';
-  if(k==='act'){cls='dots';tr=`<button class="dm__tr dots" aria-label="Действия" aria-expanded="${open}">${MORE}</button>`;mn=`<button data-v="Изменить">${ED}Изменить</button><button data-v="Заблокировать">${I.blk}Заблокировать</button><button class="bad" data-v="Удалить">${TR}Удалить</button>`}
-  if(k==='prof'){cls='up';tr=`<button class="dm__tr" aria-expanded="${open}"><i class="dm__lg"></i><div><b>Пикселс</b><span class="rl">${I.shd}Админ</span></div>${UD}</button>`;mn=`<button data-v="Профиль">${I.usr}Профиль</button><button class="bad" data-v="Выйти">${I.out}Выйти</button>`}
-  if(k==='bal'){tr=`<button class="dm__tr${open?' open':''}" aria-expanded="${open}"><i class="dm__wl">${I.wal}</i><div><small>Баланс</small><b>5 400 000 сум</b></div><span class="cv">${DN}</span></button>`;mn=`<button class="ok" data-v="Пополнить">${I.dep}Пополнить</button><button data-v="Вывести">${I.wd}Вывести</button><button data-v="Реквизиты">${I.doc}Реквизиты</button>`}
-  if(k==='find'){tr=`<button class="dm__tr" aria-expanded="${open}"><div>${pick?`<b>${pick}</b>`:'<b class="ph">Выберите компанию</b>'}</div>${UD}</button>`;
-   const f=CO.filter(c=>c.toLowerCase().includes(q.toLowerCase()));mn=`<label class="dm__sr">${SR}<input placeholder="Поиск" value="${q}" aria-label="Поиск компании"></label><div class="dm__sl">${f.length?f.map(c=>`<button class="${c===pick?'on':''}" data-v="${c}">${c}</button>`).join(''):`<p><b>0 компаний</b>Проверьте название</p>`}</div>`}
-  root.innerHTML=`<div class="dm ${cls}">${tr}${open?`<div class="dm__mn" role="menu">${mn}</div>`:''}<div class="dm__rs">${pick&&k!=='find'?`Выбрано: ${pick}`:''}</div></div>`;
-  const el=root.querySelector('.dm');el.querySelector('.dm__tr').onclick=()=>{open=!open;draw()};
+  if(kind==='act'){cls='dots';tr=`<button class="dm__tr dots" aria-label="Действия" aria-expanded="${open}">${MORE}</button>`;mn=`<button data-v="Изменить">${ED}Изменить</button><button data-v="Заблокировать">${I.blk}Заблокировать</button><button class="bad" data-c="del">${TR}Удалить</button>`}
+  if(kind==='prof'){cls='up';tr=`<button class="dm__tr" aria-expanded="${open}"><i class="dm__lg"></i><div><b>Пикселс</b><span class="rl">${I.shd}Админ</span></div>${UD}</button>`;mn=`<button data-v="Профиль">${I.usr}Профиль</button><button class="bad" data-c="out">${I.out}Выйти</button>`}
+  if(kind==='bal'){tr=`<button class="dm__tr${open?' open':''}" aria-expanded="${open}"><i class="dm__wl">${I.wal}</i><div><small>Баланс</small><b>${zero?'0 сум':'5 400 000 сум'}</b></div><span class="cv">${DN}</span></button>`;mn=`<button class="ok" data-v="Пополнить">${I.dep}Пополнить</button><button data-v="Вывести"${zero?' disabled':''}>${I.wd}Вывести</button><button data-v="Реквизиты">${I.doc}Реквизиты</button>${zero?'<p class="dm__ht">Пополните баланс, чтобы оплачивать заказы</p>':''}`}
+  if(kind==='find'){tr=`<button class="dm__tr" aria-expanded="${open}"><div>${pick?`<b>${pick}</b>`:'<b class="ph">Выберите компанию</b>'}</div>${UD}</button>`;
+   const f=CO.filter(c=>c.toLowerCase().includes(q.toLowerCase()));mn=`<label class="dm__sr">${SR}<input placeholder="Поиск" value="${q}" aria-label="Поиск компании"></label><div class="dm__sl">${f.length?f.map(c=>`<button class="${c===pick?'on':''}" data-v="${c}">${c}</button>`).join(''):`<p><b>0 компаний</b>Проверьте название или очистите поиск</p>`}</div>`}
+  if(ask){const[t,d,y]=CF[ask];mn=`<div class="dm__cf"><b>${t}</b><span>${d}</span><div><button data-n>Отмена</button><button class="bad" data-y>${y}</button></div></div>`}
+  root.innerHTML=`<div class="dm ${cls}">${tr}${open?`<div class="dm__mn" role="menu">${mn}</div>`:''}<div class="dm__rs">${pick&&kind!=='find'?`Выбрано: ${pick}`:''}</div></div>`;
+  const el=root.querySelector('.dm');el.querySelector('.dm__tr').onclick=()=>{open=!open;ask=null;draw()};
   el.querySelectorAll('.dm__mn [data-v]').forEach(b=>b.onclick=()=>{pick=b.dataset.v;open=false;draw()});
-  const si=el.querySelector('.dm__sr input');if(si)si.oninput=()=>{q=si.value;draw();const n=root.querySelector('.dm__sr input');n.focus();n.setSelectionRange(q.length,q.length)}};
- draw()});
+  el.querySelectorAll('.dm__mn [data-c]').forEach(b=>b.onclick=()=>{ask=b.dataset.c;draw()});
+  const n=el.querySelector('[data-n]');if(n)n.onclick=()=>{ask=null;draw()};
+  const y=el.querySelector('[data-y]');if(y)y.onclick=()=>{pick=ask==='del'?'Запись удалена':'Вы вышли';ask=null;open=false;draw()};
+  const si=el.querySelector('.dm__sr input');if(si)si.oninput=()=>{q=si.value;draw();const m=root.querySelector('.dm__sr input');m.focus();m.setSelectionRange(q.length,q.length)}};
+ draw()};
+seg('das','daw',mk('act'));seg('dps','dpw',mk('prof'));seg('dbs','dbw',mk('bal'));seg('dfs','dfw',mk('find'));
 });
 
 /* 21. ключи API */
@@ -1672,7 +1700,7 @@ seg('prs','prw',(root,k)=>{const[per,price]=PR[k];let tip=k==='tip',cur=k==='cur
  root.innerHTML=`<div class="pr"><div class="pr__c"><div class="pr__hd"><div><b>Бизнес</b><span>${per}</span></div><span class="pr__bd"><i>${STAR}</i>Популярный</span></div>
  <div class="pr__in"><b>Входит</b>${FE.map((f,i)=>`<div class="pr__f"><i>${OK}</i>${i===1?`<button aria-describedby="prtp">${f}</button>`:`<span>${f}</span>`}</div>`).join('')}
  <div class="pr__tp" id="prtp" role="tooltip">${INF}Свои интервалы, технические индикаторы и история данных, чтобы принимать точные решения.</div></div>
- <div class="pr__pr"><b>${price}</b><span>за пользователя в месяц</span></div></div><button class="pr__go"></button></div>`;
+ <div class="pr__pr"><b>${price}</b><span>за пользователя в месяц</span></div><button class="pr__go"></button></div></div>`;
  const el=root.querySelector('.pr'),tp=el.querySelector('.pr__tp'),tb=el.querySelector('.pr__f button'),go=el.querySelector('.pr__go');
  const draw=()=>{tp.style.top=(tb.offsetTop+tb.offsetHeight+8)+'px';tp.classList.toggle('on',tip);tb.classList.toggle('on',tip);go.disabled=cur;go.className='pr__go';go.innerHTML=cur?OK+'Ваш тариф':'Перейти на Бизнес'+AR};
  tb.onclick=()=>{tip=!tip;draw()};tb.onmouseenter=()=>{tip=true;draw()};tb.onmouseleave=()=>{if(k!=='tip'){tip=false;draw()}};
@@ -1687,7 +1715,7 @@ const PF={free:['--ok','Открыт для работы','Нанять','Сей
 seg('pfs','pfw',(root,k)=>{const[c,st,hire,strip]=PF[k];
  root.innerHTML=`<div class="pf" style="--s:var(${c})"><div class="pf__c"><div class="pf__tp"><span><i></i>${st}</span><em title="Время у специалиста">${CLK}<b class="pf__tm"></b></em></div>
  <div class="pf__me"><i class="av" style="--a:var(--orange)">ТА</i><div><b>Тимур Алиев</b><span>Дизайнер продукта</span></div></div>
- <div class="pf__bt"><button data-a="hire">${HIRE}${hire}</button><button data-a="mail">${CP}Скопировать почту</button></div></div><div class="pf__st">${BOLT}${strip}</div></div>`;
+ <div class="pf__bt"><button data-a="hire">${HIRE}${hire}</button><button data-a="mail">${CP}Скопировать почту</button></div></div></div>`;
  const el=root.querySelector('.pf'),tm=el.querySelector('.pf__tm'),mb=el.querySelector('[data-a=mail]'),hb=el.querySelector('[data-a=hire]');
  const clock=()=>{if(!el.isConnected)return;tm.textContent=new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});setTimeout(clock,30000)};clock();
  const copied=()=>{copy('timur@example.com');mb.classList.add('ok');mb.innerHTML=OK+'Почта скопирована'};
