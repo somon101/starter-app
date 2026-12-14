@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новые компоненты 2</title>
+<meta name="claude:search" content="Набор макетов компонентов 2. 1: схема сценария: блоки-шаги, соединённые пунктирными линиями с условиями; пройденный путь зелёный, остальное серое. 2: доставка: заказ в пути, время прибытия, курьер, чат, грузовик едет по полосе. 3: бюджет на месяц: потрачено из бюджета, полоса по категориям, категории с суммами, плашка экономии, переключатель лимита трат.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--orange:#FF9F45;--indigo:#8B93FF;--blue:#5B86F5;--teal:#2DD4BF;--cyan:#5CE1E6;--plan:#B99DFF;--pink:#FF7AB6}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--orange:#D9730D;--indigo:#4F46E5;--blue:#2F5DE0;--teal:#0F9488;--cyan:#0E9AA7;--plan:#7C5CFF;--pink:#D6337A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font-family:inherit}
+.top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:var(--mut);max-width:64ch}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;line-height:1;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:1/-1}
+.ch{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}
+.ch .seg{flex:1 1 auto}
+.ch .seg button{padding:8px 12px;font-size:13px;min-height:32px}
+.stage{flex:1 0 auto;min-height:var(--h,320px);display:flex;align-items:center;justify-content:center;padding:24px 16px;background:var(--bg)}
+.cf{padding:12px 16px 16px;min-height:104px}
+.cf b{display:block;font-size:15px}.cf>span{display:block;color:var(--mut);font-size:13.5px;margin-top:2px}
+
+/* ---- компонент: схема сценария ---- */
+.fg{--on:var(--ok);--off:color-mix(in srgb,var(--mut) 55%,transparent);position:relative;width:100%;font-family:Inter,system-ui,sans-serif;color:var(--ink);display:grid;gap:10px}
+.fg__vp{position:relative;border-radius:18px;background:var(--card2);border:1px solid var(--line);overflow:hidden;
+  background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.2px);background-size:22px 22px}
+.fg__sc{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain;cursor:grab}
+.fg__sc.drag{cursor:grabbing;user-select:none}
+.fg__sz{position:relative}
+.fg__cv{position:absolute;left:0;top:0;transform-origin:0 0}
+.fg__ed{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.fg__ed path{fill:none;stroke:var(--off);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:.1 6}
+.fg__ed path.on{stroke:var(--on);animation:fg-fl 1.1s linear infinite}
+@keyframes fg-fl{to{stroke-dashoffset:-12.2}}
+.fg__ed circle{fill:var(--off)}.fg__ed circle.on{fill:var(--on)}
+.fg__lb{position:absolute;transform:translate(-50%,-50%);padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:500;line-height:16px;white-space:nowrap;background:var(--card);border:1px solid var(--line);color:var(--mut);transition:background .25s,color .25s}
+.fg__lb.on{background:var(--on);border-color:transparent;color:var(--bg)}
+.fg__n{position:absolute;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:12px;background:var(--card);border:2px solid var(--off);color:var(--ink);text-align:left;cursor:pointer;transition:border-color .25s,background .15s}
+.fg__n:hover{background:color-mix(in srgb,var(--card) 88%,var(--ink))}
+.fg__n.on{border-color:var(--on)}
+.fg__n.sel{border-color:var(--ink)}
+.fg__n.run{border-color:var(--run);animation:fg-pl 1s ease-in-out infinite}
+@keyframes fg-pl{50%{border-color:color-mix(in srgb,var(--run) 40%,var(--off))}}
+.fg__ic{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,var(--card));color:var(--c)}
+.fg__ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fg__ic b{font-size:13px;font-weight:700}
+.fg__tx{display:grid;gap:1px;min-width:0}
+.fg__tx small{font-size:9.5px;font-weight:600;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:clip}
+.fg__tx span{font-size:14px;font-weight:600;white-space:nowrap}
+.fg__dt{position:absolute;right:8px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.fg__fd{position:absolute;top:0;bottom:0;width:56px;pointer-events:none;opacity:0;transition:opacity .2s}
+.fg__fd.l{left:0;background:linear-gradient(90deg,var(--card2),transparent)}
+.fg__fd.r{right:0;background:linear-gradient(-90deg,var(--card2),transparent)}
+.fg__fd.v{opacity:1}
+.fg__ar{position:absolute;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:none;place-items:center;cursor:pointer;z-index:2}
+.fg__ar.l{left:8px}.fg__ar.r{right:8px}
+.fg__ar.v{display:grid}
+.fg__ar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fg__bt{display:flex;align-items:center;gap:10px;min-height:22px;padding:0 4px;font-size:13px;color:var(--mut)}
+.fg__bt i{width:8px;height:8px;flex:none;border-radius:50%;background:var(--s,var(--ok))}
+.fg__bt b{color:var(--ink);font-weight:500}
+.fg__em{display:grid;place-items:center;align-content:center;gap:4px;height:100%;text-align:center;color:var(--mut);font-size:13.5px;padding:20px}
+.fg__em b{display:block;font-size:18px;color:var(--ink);font-weight:600}
+.fg__add{position:absolute;right:12px;top:12px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;z-index:2}
+@media (prefers-reduced-motion:reduce){.fg *{animation:none!important}}
+.okm{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ok)}
+.okm:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.cf .t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* ---- компонент: доставка ---- */
+.dl{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:540px;container-type:inline-size;border-radius:32px;padding:30px 30px 28px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+[data-theme=light] .dl{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.dl__h{margin:0 0 16px;font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dl__row{display:flex;align-items:center;justify-content:space-between;gap:14px 18px;flex-wrap:wrap}
+.dl__eta{display:flex;align-items:center;gap:12px}
+.dl__t{display:grid;line-height:1;color:var(--s,var(--ok));font-variant-numeric:tabular-nums;text-align:center}
+.dl__t b{font-size:32px;font-weight:500}.dl__t small{font-size:15px;font-weight:500;margin-top:2px}
+.dl__t svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dl__el{font-size:17px;line-height:1.25;color:var(--mut);max-width:16ch}
+.dl__who{display:flex;align-items:center;gap:12px;min-width:0}
+.dl__av{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:white;background:linear-gradient(140deg,var(--bad),var(--orange))}
+.dl__nm{min-width:0}.dl__nm b{display:block;font-size:19px;font-weight:600;overflow-wrap:anywhere}.dl__nm span{font-size:13px;color:var(--mut)}
+.dl__ch{width:46px;height:46px;flex:none;border:0;border-radius:12px;margin-left:12px;display:grid;place-items:center;cursor:pointer;color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));transition:background .15s}
+.dl__ch:hover{background:color-mix(in srgb,var(--ok) 26%,var(--card))}
+.dl__ch svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl__rd{position:relative;margin-top:30px;padding-top:74px}
+.dl__tr{position:absolute;top:0;left:calc((100% - 124px) * var(--p,0));width:124px;height:72px;transition:left 1.2s cubic-bezier(.3,.7,.3,1)}
+.dl__tr svg{width:100%;height:100%;overflow:visible}
+.dl__tr .bx{fill:color-mix(in srgb,var(--ink) 92%,var(--card))}.dl__tr .sh{fill:color-mix(in srgb,var(--ink) 78%,var(--card))}
+.dl__tr .gl{fill:color-mix(in srgb,var(--mut) 70%,var(--card))}.dl__tr .wh{fill:var(--bg)}.dl__tr .hb{fill:color-mix(in srgb,var(--ink) 70%,var(--card))}
+.dl__tr .lt{fill:var(--run)}
+.dl--go .dl__tr .bd{animation:dl-bm .5s ease-in-out infinite alternate}
+@keyframes dl-bm{to{transform:translateY(-1.2px)}}
+.dl--go .dl__tr .wl{animation:dl-wl .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dl-wl{to{transform:rotate(360deg)}}
+.dl__bar{position:relative;height:16px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.dl__bar i{position:absolute;left:0;top:0;bottom:0;width:calc(124px * .9 + (100% - 124px) * var(--p,0));max-width:100%;border-radius:99px;background:var(--s,var(--ok));transition:width 1.2s cubic-bezier(.3,.7,.3,1)}
+.dl__bar:after{content:"";position:absolute;right:4px;top:4px;width:8px;height:8px;border-radius:50%;background:var(--bg)}
+.dl__ms{margin-top:12px;min-height:20px;font-size:13px;color:var(--mut)}
+@container (max-width:420px){.dl{padding:22px 20px 20px}.dl__h{font-size:27px}.dl__who{flex:1 1 100%}.dl__ch{margin-left:auto}.dl__el{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.dl *{animation:none!important;transition:none!important}}
+
+/* ---- компонент: бюджет на месяц ---- */
+.bg{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:400px;container-type:inline-size;border-radius:34px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+[data-theme=light] .bg{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.bg__in{padding:24px 22px 20px;display:grid;gap:16px}
+.bg__hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bg__hd b{font-size:17px;font-weight:600}
+.bg__sk{display:inline-flex;align-items:center;gap:5px;flex:none;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 30%,transparent);white-space:nowrap}
+.bg__sk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bg__sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-variant-numeric:tabular-nums}
+.bg__sum b{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em}.bg__sum span{font-size:21px;color:var(--mut)}
+.bg__bar{display:flex;gap:3px;height:22px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line)}
+.bg__bar i{height:100%;border-radius:99px;background:var(--c);flex:0 0 auto;width:var(--w);transition:width .9s cubic-bezier(.3,.7,.3,1),opacity .2s}
+.bg__bar.pick i:not(.on){opacity:.25}
+.bg__cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.bg__c{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.bg__c:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.bg__c.on{border-color:var(--c)}
+.bg__c i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 26%,var(--card));color:var(--c)}
+.bg__c i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg__c span{flex:1;min-width:0;line-height:1.2}
+.bg__c b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg__ms{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--m) 45%,transparent);background:color-mix(in srgb,var(--m) 14%,var(--card));animation:bg-in .3s ease-out}
+@keyframes bg-in{from{opacity:0;transform:translateY(4px)}}
+.bg__ms i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--m);background:color-mix(in srgb,var(--m) 20%,var(--card));border:1px solid color-mix(in srgb,var(--m) 40%,transparent)}
+.bg__ms svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bg__ms b{display:block;font-size:14.5px;color:var(--m)}.bg__ms span{font-size:12.5px;color:color-mix(in srgb,var(--m) 70%,var(--mut))}
+.bg__ft{display:flex;align-items:center;gap:12px;padding:16px 22px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.bg__ft>i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--ink)}
+.bg__ft>i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bg__ft div{flex:1;min-width:0}.bg__ft b{display:block;font-size:15px;font-weight:600}.bg__ft span{font-size:13px;color:var(--mut)}
+.bg__tg{width:58px;height:32px;flex:none;border:0;border-radius:99px;padding:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer;transition:background .2s}
+.bg__tg i{display:block;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .2s cubic-bezier(.2,.9,.3,1.2)}
+.bg__tg[aria-checked=true]{background:var(--ok)}.bg__tg[aria-checked=true] i{transform:translateX(26px);background:var(--card)}
+/* узко: у метки серии остаётся огонёк и число, слова — в подсказке */
+@container (max-width:360px){.bg__sk em{display:none}}
+.bg__sk em{font-style:normal}
+.bg__ms{min-height:66px}
+@media (prefers-reduced-motion:reduce){.bg *{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div>
+    <h1>Новые компоненты 2</h1>
+    <p>Новый набор: каждый компонент отдельный и ни от кого не зависит. Одобренные отмечаются зелёной точкой. Когда скажете «делай компоненты», сделаю все сразу.</p>
+  </div>
+  <div class="seg" id="theme"><button data-t="dark" class="on">Тёмная</button><button data-t="light">Светлая</button></div>
+</div>
+<main>
+  <div class="grid">
+    <article class="card wide">
+      <div class="ch"><div class="seg" id="fgs"><button class="on" data-s="ok">Одобрено</button><button data-s="fail">Отказ</button><button data-s="run">Прогон</button><button data-s="empty">Пусто</button></div></div>
+      <div class="stage" style="--h:500px"><div class="fg" id="fg"></div></div>
+      <div class="cf"><div class="t"><b>Схема сценария</b><span class="okm">одобрено</span></div><span>Блоки-шаги соединены пунктиром, на линиях условия перехода. Путь, по которому прошёл платёж, зелёный, по нему бегут точки; остальные ветки серые. Нажатие на блок выделяет его, внизу — что это за шаг. «Прогон» проходит путь шаг за шагом. Не влезает по ширине — схема уменьшается, а на телефоне листается пальцем, край затемняется и появляется стрелка.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="dls"><button class="on" data-s="go">В пути</button><button data-s="near">Рядом</button><button data-s="late">Задержка</button><button data-s="done">Доставлено</button></div></div>
+      <div class="stage" style="--h:420px"><div id="dlw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Доставка</b></div><span>Карточка заказа в пути: сколько осталось до прибытия, курьер и кнопка чата. Грузовик едет по полосе к точке назначения, колёса крутятся. Рядом — 8 минут, задержка — жёлтым, доставлено — галочка и время.</span></div>
+    </article>
+    <article class="card">
+      <div class="ch"><div class="seg" id="bgs"><button class="on" data-s="ok">Обычно</button><button data-s="near">Почти</button><button data-s="over">Превышен</button><button data-s="empty">Пусто</button></div></div>
+      <div class="stage" style="--h:620px"><div id="bgw" style="width:100%;display:flex;justify-content:center"></div></div>
+      <div class="cf"><div class="t"><b>Бюджет на месяц</b></div><span>Сколько потрачено из бюджета, полоса по категориям и 4 категории с суммами. Нажатие на категорию выделяет её часть полосы. Плашка: экономия, «осталось мало» или «превышен». Внизу переключатель «Лимит трат».</span></div>
+    </article>
+  </div>
+</main>
+<script>
+const th=document.getElementById('theme');
+th.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.theme=b.dataset.t;th.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+</script>
+<script>
+{
+const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const IC={
+ cart:L('<path d="M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="16.5" cy="19.5" r="1.3"/>'),
+ card:L('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>'),
+ split:L('<path d="M6 4v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4v3M18 4v5a4 4 0 0 1-4 4"/><path d="M4 6l2-2 2 2M16 6l2-2 2 2"/>'),
+ check:L('<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M8.5 12.3l2.3 2.3 4.7-4.8"/>'),
+ wallet:L('<path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M16 13.5h.01"/>'),
+ left:L('<path d="M15 6l-6 6 6 6"/>'),right:L('<path d="M9 6l6 6-6 6"/>')};
+const NW=168,NH=62,COL=200,ROW=92,PAD=28;
+// узлы: колонка, ряд, тип, название, значок, цвет
+const N={
+ start:{c:0,r:1,t:'Запуск',n:'Новый заказ',i:IC.cart,k:'--blue',d:'Покупатель нажал «Оплатить»'},
+ card:{c:1,r:1,t:'Условие',n:'2 условия',i:IC.card,k:'--cyan',d:'Проверяет валюту и страну карты'},
+ ab:{c:2,r:2,t:'A/B тест',n:'50 / 50',i:IC.split,k:'--plan',d:'Делит платежи поровну между шлюзами'},
+ ga:{c:3,r:0,t:'Шлюз А',n:'Авторизация',i:'<b>А</b>',k:'--indigo',d:'Платежи в долларах'},
+ gb:{c:3,r:1,t:'Шлюз Б',n:'Авторизация',i:'<b>Б</b>',k:'--ok',d:'Половина платежей из Великобритании'},
+ gc:{c:3,r:3,t:'Шлюз В',n:'Авторизация',i:'<b>В</b>',k:'--ink',d:'Вторая половина платежей'},
+ pay:{c:4,r:2,t:'Проверка',n:'2 условия',i:IC.check,k:'--teal',d:'Смотрит, одобрен ли платёж'},
+ gd:{c:5,r:1,t:'Шлюз Г',n:'Повтор',i:'<b>Г</b>',k:'--pink',d:'Запасной: повтор, если шлюз отказал'},
+ cap:{c:5,r:3,t:'Действие',n:'Списание',i:IC.wallet,k:'--orange',d:'Деньги списываются с карты'}};
+const X=k=>PAD+N[k].c*COL,Y=k=>PAD+N[k].r*ROW;
+// связи: откуда, куда, подпись, доля пути до поворота
+const E=[
+ ['start','card'],['card','ga','Валюта = USD',.5],['card','ab','Страна = GBR'],['ab','gb','50%'],['ab','gc','50%'],
+ ['ga','pay'],['gb','pay'],['gc','pay'],['pay','gd','Статус = Отказ'],['pay','cap','Статус = Одобрено'],['gd','cap',null,0,'v']];
+const PATH={ok:['start','card','ab','gc','pay','cap'],fail:['start','card','ab','gc','pay','gd','cap']};
+const W=PAD*2+5*COL+NW,H=PAD*2+3*ROW+NH;
+function geo(e){const [a,b,lb,f=.5,v]=e;
+ if(v){const x=X(a)+NW/2,y1=Y(a)+NH,y2=Y(b);return{d:`M${x} ${y1}V${y2}`,p:[[x,y1],[x,y2]],l:[x,(y1+y2)/2]}}
+ const x1=X(a)+NW,y1=Y(a)+NH/2,x2=X(b),y2=Y(b)+NH/2,mx=x1+(x2-x1)*f;
+ if(Math.abs(y1-y2)<1)return{d:`M${x1} ${y1}H${x2}`,p:[[x1,y1],[x2,y2]],l:[(x1+x2)/2,y1]};
+ const s=y2>y1?1:-1,r=Math.min(10,Math.abs(y2-y1)/2,mx-x1,x2-mx);
+ return{d:`M${x1} ${y1}H${mx-r}Q${mx} ${y1} ${mx} ${y1+s*r}V${y2-s*r}Q${mx} ${y2} ${mx+r} ${y2}H${x2}`,p:[[x1,y1],[x2,y2]],l:[mx,(y1+y2)/2]}}
+function flow(root,mode){
+ clearInterval(root._t);root._ro&&root._ro.disconnect();
+ if(mode==='empty'){root.innerHTML=`<div class="fg__vp" style="height:${H*.75}px;max-height:340px"><button class="fg__add">+ Блок</button><div class="fg__em"><b>0 блоков</b>Добавьте первый блок — с него начнётся сценарий</div></div><div class="fg__bt"><i style="--s:var(--mut)"></i>Сценарий пустой</div>`;return}
+ root.innerHTML=`<div class="fg__vp"><div class="fg__sc"><div class="fg__sz"><div class="fg__cv" style="width:${W}px;height:${H}px"><svg class="fg__ed" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"></svg></div></div></div>
+  <i class="fg__fd l"></i><i class="fg__fd r"></i><button class="fg__ar l" aria-label="Влево">${IC.left}</button><button class="fg__ar r" aria-label="Вправо">${IC.right}</button></div><div class="fg__bt"></div>`;
+ const vp=root.querySelector('.fg__vp'),sc=root.querySelector('.fg__sc'),sz=root.querySelector('.fg__sz'),cv=root.querySelector('.fg__cv'),svg=root.querySelector('svg'),bt=root.querySelector('.fg__bt');
+ const G=E.map(geo);
+ svg.innerHTML=G.map((g,i)=>`<path data-e="${i}" d="${g.d}"/>`).join('')+G.map((g,i)=>g.p.map(([x,y])=>`<circle data-e="${i}" cx="${x}" cy="${y}" r="3.6"/>`).join('')).join('');
+ cv.insertAdjacentHTML('beforeend',E.map((e,i)=>e[2]?`<span class="fg__lb" data-e="${i}" style="left:${G[i].l[0]}px;top:${G[i].l[1]}px">${e[2]}</span>`:'').join('')+
+  Object.entries(N).map(([k,n])=>`<button class="fg__n" data-n="${k}" style="left:${X(k)}px;top:${Y(k)}px;width:${NW}px;height:${NH}px;--c:var(${n.k})" title="${n.t}: ${n.d}"><span class="fg__ic">${n.i}</span><span class="fg__tx"><small>${n.t}</small><span>${n.n}</span></span>${mode==='fail'&&k==='gc'?'<i class="fg__dt" title="Отказ: недостаточно средств"></i>':''}</button>`).join(''));
+ let sel=null;
+ // какие блоки и связи на пути
+ const paint=(nodes,cur)=>{const on=new Set();for(let i=0;i+1<nodes.length;i++){const j=E.findIndex(e=>e[0]===nodes[i]&&e[1]===nodes[i+1]);if(j>=0)on.add(j)}
+  root.querySelectorAll('[data-e]').forEach(el=>el.classList.toggle('on',on.has(+el.dataset.e)));
+  // зелёные линии рисуются поверх серых
+  [...svg.querySelectorAll('path.on')].forEach(p=>svg.insertBefore(p,svg.querySelector('circle')));
+  root.querySelectorAll('.fg__n').forEach(b=>{b.classList.toggle('on',nodes.includes(b.dataset.n));b.classList.toggle('run',b.dataset.n===cur);b.classList.toggle('sel',b.dataset.n===sel)})};
+ const say=(s,html)=>bt.innerHTML=`<i style="--s:var(${s})"></i><span>${html}</span>`;
+ const base=()=>{if(sel){const n=N[sel];return say(n.k==='--ink'?'--mut':n.k,`<b>${n.t}</b> · ${n.d}`)}
+  if(mode==='ok')say('--ok','<b>Оплата прошла</b> · Шлюз В одобрил, деньги списаны · 1,2 с');
+  if(mode==='fail')say('--bad','<b>Шлюз В отказал</b> · платёж прошёл через запасной шлюз · 2,8 с')};
+ if(mode==='run'){const P=PATH.ok;let k=0;const tick=()=>{if(!root.isConnected)return clearInterval(root._t);const c=Math.min(k,P.length-1);paint(P.slice(0,c+1),k<P.length?P[c]:null);
+   if(!sel)say(k<P.length?'--run':'--ok',k<P.length?`<b>Идёт · шаг ${c+1} из ${P.length}</b> · ${N[P[c]].t}`:'<b>Готово</b> · все шаги пройдены');k=k>=P.length+1?0:k+1};
+  tick();root._t=setInterval(tick,700)}
+ else{paint(PATH[mode]);base()}
+ root.querySelectorAll('.fg__n').forEach(b=>b.addEventListener('click',()=>{if(sc._moved)return;sel=sel===b.dataset.n?null:b.dataset.n;root.querySelectorAll('.fg__n').forEach(x=>x.classList.toggle('sel',x.dataset.n===sel));if(mode!=='run'||sel)base()}));
+ // вписать по ширине; меньше 62 % не уменьшаем — тогда листается
+ const fit=()=>{const aw=sc.clientWidth;const s=Math.max(.62,Math.min(1,aw/W));cv.style.transform=`scale(${s})`;sz.style.width=W*s+'px';sz.style.height=H*s+'px';
+  if(W*s<aw){sz.style.marginLeft=(aw-W*s)/2+'px'}else sz.style.marginLeft='0';edges()};
+ const edges=()=>{const l=sc.scrollLeft>2,r=sc.scrollLeft+sc.clientWidth<sc.scrollWidth-2;vp.querySelector('.fg__fd.l').classList.toggle('v',l);vp.querySelector('.fg__fd.r').classList.toggle('v',r);vp.querySelector('.fg__ar.l').classList.toggle('v',l);vp.querySelector('.fg__ar.r').classList.toggle('v',r)};
+ sc.addEventListener('scroll',edges);
+ vp.querySelector('.fg__ar.l').onclick=()=>sc.scrollBy({left:-sc.clientWidth*.7,behavior:'smooth'});
+ vp.querySelector('.fg__ar.r').onclick=()=>sc.scrollBy({left:sc.clientWidth*.7,behavior:'smooth'});
+ // перетаскивание мышью
+ let dx=null;sc.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dx={x:e.clientX,s:sc.scrollLeft};sc._moved=false});
+ addEventListener('pointermove',e=>{if(!dx)return;const m=e.clientX-dx.x;if(Math.abs(m)>4){sc._moved=true;sc.classList.add('drag')}sc.scrollLeft=dx.s-m});
+ addEventListener('pointerup',()=>{dx=null;sc.classList.remove('drag');setTimeout(()=>sc._moved=false)});
+ root._ro=new ResizeObserver(fit);root._ro.observe(sc);fit();
+}
+let fm='ok';const fgo=()=>flow(document.getElementById('fg'),fm);fgo();
+document.getElementById('fgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fm=b.dataset.s;document.querySelectorAll('#fgs button').forEach(x=>x.classList.toggle('on',x===b));fgo()});
+}
+</script>
+<script>
+{
+/* доставка */
+const L=d=>`<svg viewBox="0 0 24 24">${d}</svg>`;
+const CHAT=L('<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>'),OK=L('<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16 10"/>');
+const TRUCK=`<svg viewBox="0 0 124 72"><g class="bd"><rect class="bx" x="0" y="2" width="78" height="50" rx="4"/><rect class="sh" x="0" y="46" width="78" height="6" rx="2"/>
+<path class="bx" d="M81 18h20q5 0 8 5l9 15q2 3 2 7v11H81z"/><path class="gl" d="M87 23h13l8 13H87z"/><rect class="sh" x="81" y="50" width="39" height="6" rx="2"/><rect class="lt" x="116" y="44" width="4" height="4" rx="1"/></g>
+<g class="wl"><circle class="wh" cx="22" cy="60" r="10"/><circle class="hb" cx="22" cy="60" r="4"/><rect class="hb" x="21" y="52" width="2" height="4"/></g>
+<g class="wl"><circle class="wh" cx="102" cy="60" r="10"/><circle class="hb" cx="102" cy="60" r="4"/><rect class="hb" x="101" y="52" width="2" height="4"/></g></svg>`;
+const DL={go:{h:'Заказ в пути',t:['2ч','24м'],el:'Примерное время прибытия',p:.22,ms:'Выехал со склада в 11:40'},
+ near:{h:'Курьер рядом',t:['8','мин'],el:'Примерное время прибытия',p:.86,ms:'Осталось 1,2 км'},
+ late:{h:'Опаздывает',t:['3ч','10м'],el:'Новое время прибытия',p:.4,s:'--run',ms:'Задержка 45 мин: пробка на дороге'},
+ done:{h:'Доставлено',ok:1,el:'Доставлено сегодня в 14:32',p:1,ms:'Оцените доставку в чате с курьером'}};
+function deliv(root,k){const d=DL[k];
+ root.innerHTML=`<div class="dl${d.ok?'':' dl--go'}" style="${d.s?`--s:var(${d.s})`:''}"><h3 class="dl__h">${d.h}</h3>
+ <div class="dl__row"><div class="dl__eta"><span class="dl__t">${d.ok?OK:`<b>${d.t[0]}</b><small>${d.t[1]}</small>`}</span><span class="dl__el">${d.el}</span></div>
+ <div class="dl__who"><span class="dl__av">БА</span><span class="dl__nm"><b>Борис Алиев</b><span>Курьер</span></span><button class="dl__ch" title="Написать курьеру" aria-label="Написать курьеру">${CHAT}</button></div></div>
+ <div class="dl__rd"><div class="dl__tr">${TRUCK}</div><div class="dl__bar"><i></i></div></div><div class="dl__ms">${d.ms}</div></div>`;
+ const dl=root.querySelector('.dl'),ms=root.querySelector('.dl__ms');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>dl.style.setProperty('--p',d.p)));
+ if(!d.ok)setTimeout(()=>dl.isConnected&&dl.classList.remove('dl--go'),1300);
+ let t;root.querySelector('.dl__ch').onclick=()=>{ms.textContent='Открывается чат с курьером';clearTimeout(t);t=setTimeout(()=>ms.textContent=d.ms,1500)};
+}
+let dk='go';const dgo=()=>deliv(document.getElementById('dlw'),dk);dgo();
+document.getElementById('dls').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dk=b.dataset.s;document.querySelectorAll('#dls button').forEach(x=>x.classList.toggle('on',x===b));dgo()});
+
+/* бюджет */
+const CI={food:L('<path d="M5 8h14l-1.5 11a2 2 0 0 1-2 1.7h-7a2 2 0 0 1-2-1.7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>'),cafe:L('<path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/>'),
+ car:L('<path d="M5 16V11l2-5h10l2 5v5M3 16h18v3H3zM5 11h14"/><circle cx="7.5" cy="19" r="1"/><circle cx="16.5" cy="19" r="1"/>'),bag:L('<path d="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 8V7a3 3 0 0 1 6 0v1"/>')};
+const FIRE=L('<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 1.5 1 2.5 2 3 0-3-1-5.5 1-8.5z"/>'),STAR=L('<path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.6l5.9-.8z"/>'),
+ WARN=L('<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'),PLUS=L('<path d="M12 5v14M5 12h14"/>'),SIREN=L('<path d="M7 18v-5a5 5 0 0 1 10 0v5M5 18h14v3H5zM12 3v2M4.5 6.5l1.4 1.4M19.5 6.5l-1.4 1.4"/>');
+const CAT=[['food','Продукты','--ink'],['cafe','Кафе','--ok'],['car','Транспорт','--plan'],['bag','Покупки','--orange']];
+const BG={ok:{v:[300,150,120,80],sk:7,m:['--orange',STAR,'Экономия','Траты на 15% ниже среднего']},
+ near:{v:[520,310,180,70],sk:12,m:['--run',WARN,'Осталось 120 $','До конца месяца 9 дней']},
+ over:{v:[610,390,190,120],sk:0,m:['--bad',WARN,'Превышен на 110&nbsp;$','Лимит предупредил 3 дня назад']},
+ empty:{v:[0,0,0,0],sk:0,m:['--mut',PLUS,'0 трат в этом месяце','Добавьте первую трату, и полоса начнёт заполняться']}};
+const fmt=n=>n.toLocaleString('ru-RU').replace(/ /g,' ');
+function budget(root,k){const d=BG[k],cap=1200,sum=d.v.reduce((a,b)=>a+b,0),sc=Math.max(cap,sum);let pick=null,on=k!=='empty';
+ root.innerHTML=`<div class="bg"><div class="bg__in"><div class="bg__hd"><b>Бюджет на месяц</b>${d.sk?`<span class="bg__sk" title="${d.sk} дней подряд в рамках бюджета">${FIRE}${d.sk}<em> дней подряд</em></span>`:''}</div>
+ <div class="bg__sum"><b>${fmt(sum)} $</b><span>/ ${fmt(cap)} $</span></div>
+ <div class="bg__bar">${CAT.map(([,,c],i)=>`<i style="--c:var(${k==='over'&&i===0?c:c});--w:0%" data-i="${i}"></i>`).join('')}${k==='over'?`<i style="--c:var(--bad);--w:0%" data-x></i>`:''}</div>
+ <div class="bg__cs">${CAT.map(([ic,n,c],i)=>`<button class="bg__c" data-i="${i}" style="--c:var(${c})"><i>${CI[ic]}</i><span>${n}</span><b>${fmt(d.v[i])} $</b></button>`).join('')}</div>
+ <div class="bg__ms" style="--m:var(${d.m[0]})"><i>${d.m[1]}</i><div><b>${d.m[2]}</b><span>${d.m[3]}</span></div></div></div>
+ <div class="bg__ft"><i>${SIREN}</i><div><b>Лимит трат</b><span>Предупредить до превышения</span></div><button class="bg__tg" role="switch" aria-checked="${on}" aria-label="Лимит трат"><i></i></button></div></div>`;
+ const bar=root.querySelector('.bg__bar'),seg=[...bar.querySelectorAll('i[data-i]')];
+ // полоса: доли от бюджета; при превышении красный хвост — то, что сверх лимита
+ const gap=(seg.length-1)*3;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{let used=0;seg.forEach((s,i)=>{let v=d.v[i];if(k==='over'){v=Math.max(0,Math.min(v,cap-used));used+=v}s.style.setProperty('--w',`calc((100% - ${gap+(k==='over'?3:0)}px) * ${v/sc})`)});
+  const x=bar.querySelector('[data-x]');if(x)x.style.setProperty('--w',`calc((100% - ${gap+3}px) * ${(sum-cap)/sc})`)}));
+ root.querySelectorAll('.bg__c').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;pick=pick===i?null:i;bar.classList.toggle('pick',pick!=null);seg.forEach((s,j)=>s.classList.toggle('on',j===pick));root.querySelectorAll('.bg__c').forEach((c,j)=>c.classList.toggle('on',j===pick))});
+ const tg=root.querySelector('.bg__tg');tg.onclick=()=>{on=!on;tg.setAttribute('aria-checked',on)};
+}
+let bk='ok';const bgo=()=>budget(document.getElementById('bgw'),bk);bgo();
+document.getElementById('bgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;bk=b.dataset.s;document.querySelectorAll('#bgs button').forEach(x=>x.classList.toggle('on',x===b));bgo()});
+}
+</script>
+</body>
+</html>
