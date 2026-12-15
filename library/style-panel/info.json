@@ -1,0 +1,40 @@
+{
+  "title": "Оформление",
+  "section": "Компоненты",
+  "order": 111,
+  "height": 600,
+  "about": "Панель свойств: фон и цвет рамки (образец и поле HEX), толщина рамки с единицами, стиль рамки списком, скругление и прозрачность. Замок в центре связывает углы; нажатие на угол задаёт его отдельно. Числа меняются стрелками или протяжкой по подписи. Неверный цвет — красная рамка и подсказка. На узком экране подписи встают над полями.",
+  "rules": [
+    "Подпись слева, поле справа; до 340 px подписи встают над полями",
+    "Числа меняются стрелками ↑↓ (Shift — по 10) или протяжкой по подписи",
+    "Замок связывает углы; нажатие на угол задаёт его отдельно",
+    "Неверный HEX — красная рамка поля и подсказка под ним"
+  ],
+  "web": {
+    "css": "web/style-panel.css",
+    "js": "web/style-panel.js"
+  },
+  "flutter": "flutter/style_panel.dart",
+  "variants": [
+    {
+      "name": "Вместе",
+      "html": "<div data-style-panel=\"link\"></div>",
+      "dart": "StylePanel(state: StylePanelState.link)"
+    },
+    {
+      "name": "По углам",
+      "html": "<div data-style-panel=\"corner\"></div>",
+      "dart": "StylePanel(state: StylePanelState.corner)"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div data-style-panel=\"err\"></div>",
+      "dart": "StylePanel(state: StylePanelState.err)"
+    },
+    {
+      "name": "Свёрнут",
+      "html": "<div data-style-panel=\"shut\"></div>",
+      "dart": "StylePanel(state: StylePanelState.shut)"
+    }
+  ]
+}

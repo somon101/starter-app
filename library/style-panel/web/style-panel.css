@@ -1,0 +1,66 @@
+/* Оформление. Сам находит <div data-style-panel="состояние">. Нужен tokens.css. */
+[data-style-panel]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);container-type:inline-size;align-items:flex-start}
+[data-style-panel] *{box-sizing:border-box;min-width:0}
+[data-style-panel] button{font-family:inherit}
+.ap{--hi:var(--blue);--fl:color-mix(in srgb,var(--ink) 5%,var(--card));width:100%;max-width:440px;container-type:inline-size;position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.ap svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ap__hd{display:flex;align-items:center;gap:8px;width:100%;padding:16px 18px 12px;border:0;background:none;color:var(--ink);font-size:17px;font-weight:600;cursor:pointer;text-align:left}
+.ap__hd svg{width:16px;height:16px;color:var(--mut);transition:transform .2s}
+.ap.shut .ap__hd svg{transform:rotate(-90deg)}
+.ap.shut .ap__hd{padding-bottom:16px}
+.ap__bd{display:grid;grid-template-columns:112px 1fr;gap:10px 12px;align-items:center;padding:2px 18px 18px}
+.ap.shut .ap__bd{display:none}
+.ap__l{font-size:14px;color:var(--mut);line-height:1.25;cursor:ew-resize;user-select:none}
+.ap__l.tp{align-self:start;padding-top:10px;cursor:default}
+.ap__l.st{cursor:default}
+.ap__r{display:flex;gap:8px;min-width:0}
+.ap__f{position:relative;flex:1;display:flex;align-items:center;min-width:0;height:40px;padding:0 6px 0 12px;border-radius:10px;background:var(--fl);border:1px solid var(--line);transition:border-color .15s}
+.ap__f:focus-within{border-color:var(--hi)}
+.ap__f.bad{border-color:var(--bad)}
+.ap__f input{flex:1;min-width:0;width:100%;height:100%;border:0;background:none;outline:0;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;padding:0}
+.ap__f.bad input{color:var(--bad)}
+.ap__u{flex:none;display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 6px;border:0;border-radius:7px;background:none;color:var(--mut);font:500 12.5px Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer}
+button.ap__u:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+span.ap__u{cursor:default}
+.ap__u svg{width:14px;height:14px}
+.ap__sw{flex:none;width:40px;height:40px;border-radius:10px;padding:5px;border:1px solid var(--line);background:var(--fl);cursor:pointer;position:relative}
+.ap__sw i{display:block;width:100%;height:100%;border-radius:6px;background:var(--v);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 14%,transparent)}
+.ap__sw input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.ap__sel{flex:1;justify-content:space-between;cursor:pointer;color:var(--ink);font:500 15px Inter,system-ui,sans-serif;text-align:left;padding-right:10px}
+.ap__sel svg{width:16px;height:16px;color:var(--mut);flex:none}
+.ap__sel span{display:flex;align-items:center;gap:10px;min-width:0}
+.ap__ln{width:26px;flex:none;border-top:2px solid var(--ink)}
+.ap__mn{position:absolute;z-index:5;min-width:140px;padding:5px;border-radius:12px;background:var(--card2);border:1px solid var(--line);box-shadow:0 12px 32px color-mix(in srgb,black 40%,transparent);display:grid;gap:2px;animation:ap-in .14s ease-out}
+.ap__mn button{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
+.ap__mn button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ap__mn button.on{color:var(--hi)}
+.ap__mn button svg{width:15px;height:15px;margin-left:auto;padding-left:6px;box-sizing:content-box}
+.ap__rd{position:relative;height:132px;border-radius:12px;background:var(--fl);border:1px solid var(--line)}
+.ap__rb{position:absolute;inset:12px;border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);transition:border-radius .2s}
+.ap__k{position:absolute;width:62px;height:40px;border:0 solid var(--mut);opacity:.45;transition:border-radius .2s,opacity .15s,border-color .15s;pointer-events:none}
+.ap__k.tl{left:12px;top:12px;border-width:2px 0 0 2px}
+.ap__k.tr{right:12px;top:12px;border-width:2px 2px 0 0}
+.ap__k.bl{left:12px;bottom:12px;border-width:0 0 2px 2px}
+.ap__k.br{right:12px;bottom:12px;border-width:0 2px 2px 0}
+.ap__k.on{border-color:var(--hi);opacity:1}
+.ap__h{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:0;padding:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.ap__h:before{content:"";width:18px;height:18px;border-radius:50%;box-sizing:border-box;border:3px solid var(--mut);background:var(--fl);transition:border-color .15s}
+.ap__h.on:before{border-color:var(--hi)}
+.ap__h.sel:before{border-color:var(--hi);background:radial-gradient(circle,var(--hi) 0 3.5px,var(--fl) 4.5px)}
+.ap__h:hover:before{border-color:var(--hi)}
+.ap__h b{position:absolute;top:50%;font-size:11.5px;font-weight:600;color:var(--mut);font-variant-numeric:tabular-nums;transform:translateY(-50%);pointer-events:none}
+.ap__h.l b{left:30px}
+.ap__h.r b{right:30px}
+.ap__h.sel b{color:var(--hi)}
+.ap__lk{position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border:0;border-radius:10px;background:none;color:var(--mut);cursor:pointer;display:grid;place-items:center}
+.ap__lk:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.ap__lk.on{color:var(--hi)}
+.ap__lk svg{width:20px;height:20px}
+.ap__sp{grid-column:2}
+.ap__er{grid-column:2;margin-top:-4px;font-size:12px;color:var(--bad);line-height:1.3}
+@container (max-width:340px){.ap__bd{grid-template-columns:1fr;gap:6px}
+.ap__l{font-size:13px;margin-top:6px}
+.ap__l.tp{padding-top:0}
+.ap__sp,.ap__er{grid-column:1}}
+@media (prefers-reduced-motion:reduce){.ap *{animation:none!important;transition:none!important}}
+@keyframes ap-in{from{opacity:0;transform:translateY(-4px)}}

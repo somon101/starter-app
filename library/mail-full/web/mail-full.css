@@ -1,0 +1,31 @@
+/* Почта заполнена. Сам находит <div data-mail-full="состояние">. Нужен tokens.css. */
+[data-mail-full]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-mail-full] *{box-sizing:border-box;min-width:0}
+[data-mail-full] button{font-family:inherit}
+[data-mail-full] .spin:before{content:"";width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.mf svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mf{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
+.mf{width:100%;max-width:400px;display:grid;justify-items:center;text-align:center;gap:10px;padding:10px 6px}
+.mf__il{position:relative;width:150px;height:118px;margin-bottom:8px}
+.mf__il>svg{width:150px;height:118px;stroke:none}
+.mf__il .e1{fill:color-mix(in srgb,var(--mut) 22%,var(--card2))}
+.mf__il .e2{fill:color-mix(in srgb,var(--mut) 12%,var(--card))}
+.mf__il .e3{fill:var(--card)}
+.mf__il .eo{fill:none;stroke:color-mix(in srgb,var(--mut) 40%,transparent);stroke-width:2}
+.mf__lt{transition:transform .6s cubic-bezier(.3,.7,.3,1)}
+.mf.done .mf__lt{transform:translateY(16px)}
+.mf__bb{position:absolute;right:4px;top:-4px;min-width:42px;height:42px;padding:0 6px;border-radius:21px 21px 21px 6px;display:grid;place-items:center;background:var(--b,var(--mut));color:white;font:800 15px Inter,system-ui,sans-serif;letter-spacing:-.04em;box-shadow:0 0 0 4px var(--bg)}
+.mf__bb svg{width:20px;height:20px;stroke-width:2.6}
+.mf b.t{font-size:20px;font-weight:600}
+.mf p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mut);max-width:34ch;min-height:44px}
+.mf__pb{width:min(240px,90%);height:6px;border-radius:99px;background:color-mix(in srgb,var(--mut) 20%,transparent);overflow:hidden;visibility:hidden}
+.mf__pb i{display:block;height:100%;width:var(--p,0%);border-radius:99px;background:var(--blue);transition:width .3s linear}
+.mf.near .mf__pb,.mf.clean .mf__pb{visibility:visible}
+.mf.near .mf__pb i{background:var(--orange)}
+.mf__bt{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:6px;min-height:42px}
+.mf__bt button{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:12px;font:500 16px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.mf__bt button svg{width:19px;height:19px}
+.mf__bt .up{background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue)}
+.mf__bt .cl{background:color-mix(in srgb,var(--ink) 8%,var(--card));color:var(--ink)}
+.mf__bt button:disabled{opacity:.7;cursor:default}
+@keyframes spin{to{transform:rotate(360deg)}}

@@ -1,0 +1,24 @@
+/* Таймер. Сам находит <div data-countdown="состояние">. Нужен tokens.css. */
+[data-countdown]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-countdown] *{box-sizing:border-box;min-width:0}
+[data-countdown] button{font-family:inherit}
+[data-countdown] .ghost{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+[data-countdown] .ghost:hover{background:color-mix(in srgb,var(--card) 90%,var(--ink))}
+.tmr svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tmr{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
+.tmr{width:100%;max-width:380px;display:grid;justify-items:center;gap:14px}
+.tr__p{position:relative;width:100%;height:132px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,black 40%,var(--card));cursor:pointer;color:white;font:inherit}
+[data-theme=light] .tr__p{background:color-mix(in srgb,var(--ink) 92%,var(--card))}
+.tr__p svg{position:absolute;inset:0;width:100%;height:100%;stroke:none;overflow:visible}
+.tr__p .tk{fill:none;stroke:color-mix(in srgb,white 20%,transparent);stroke-width:12;stroke-linecap:round}
+.tr__p .pg{fill:none;stroke:var(--bad);stroke-width:12;stroke-linecap:round;transition:stroke-dasharray .95s linear}
+.tr__p .in{fill:black}
+.tr__n{position:relative;display:flex;align-items:baseline;justify-content:center;gap:8px}
+.tr__n b{font-size:44px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.tr__n span{font-size:16px;color:color-mix(in srgb,white 60%,transparent)}
+.tmr.low .tr__n b{color:var(--bad);animation:tr-pl 1s ease-in-out infinite}
+.tmr.pause .tr__n{opacity:.55}
+.tr__bt{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-height:36px}
+.tr__bt button{display:inline-flex;align-items:center;gap:6px}
+.tr__bt svg{width:15px;height:15px}
+@keyframes tr-pl{50%{opacity:.55}}

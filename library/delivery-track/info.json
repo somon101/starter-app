@@ -1,0 +1,40 @@
+{
+  "title": "Доставка",
+  "section": "Компоненты",
+  "order": 109,
+  "height": 420,
+  "about": "Карточка заказа в пути: сколько осталось до прибытия, курьер и кнопка чата. Грузовик едет по полосе к точке назначения, колёса крутятся. Рядом — 8 минут, задержка — жёлтым, доставлено — галочка и время.",
+  "rules": [
+    "Сколько осталось — крупно цветом состояния: зелёный, задержка — жёлтый",
+    "Грузовик едет по полосе к своей точке, колёса крутятся, пока едет",
+    "Доставлено — галочка и время",
+    "До 420 px заголовок меньше, курьер на всю строку"
+  ],
+  "web": {
+    "css": "web/delivery-track.css",
+    "js": "web/delivery-track.js"
+  },
+  "flutter": "flutter/delivery_track.dart",
+  "variants": [
+    {
+      "name": "В пути",
+      "html": "<div data-delivery-track=\"go\"></div>",
+      "dart": "DeliveryTrack(state: DeliveryState.go)"
+    },
+    {
+      "name": "Рядом",
+      "html": "<div data-delivery-track=\"near\"></div>",
+      "dart": "DeliveryTrack(state: DeliveryState.near)"
+    },
+    {
+      "name": "Задержка",
+      "html": "<div data-delivery-track=\"late\"></div>",
+      "dart": "DeliveryTrack(state: DeliveryState.late)"
+    },
+    {
+      "name": "Доставлено",
+      "html": "<div data-delivery-track=\"done\"></div>",
+      "dart": "DeliveryTrack(state: DeliveryState.done)"
+    }
+  ]
+}

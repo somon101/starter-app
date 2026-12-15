@@ -1,0 +1,39 @@
+{
+  "title": "Тариф",
+  "section": "Компоненты",
+  "order": 134,
+  "height": 520,
+  "about": "Карточка тарифа: название, способ оплаты, метка «Популярный», что входит, цена. Пункт с пунктиром открывает подсказку при наведении или нажатии. Главная кнопка «Перейти на Бизнес» внутри карточки. Текущий тариф — «Ваш тариф».",
+  "rules": [
+    "Одна главная кнопка внутри карточки",
+    "Пункт с пунктиром открывает подсказку при наведении или нажатии",
+    "Текущий тариф — неактивная «Ваш тариф» с галочкой"
+  ],
+  "web": {
+    "css": "web/pricing-card.css",
+    "js": "web/pricing-card.js"
+  },
+  "flutter": "flutter/pricing_card.dart",
+  "variants": [
+    {
+      "name": "За год",
+      "html": "<div data-pricing-card=\"year\"></div>",
+      "dart": "PricingCard(state: PricingState.year)"
+    },
+    {
+      "name": "Помесячно",
+      "html": "<div data-pricing-card=\"month\"></div>",
+      "dart": "PricingCard(state: PricingState.month)"
+    },
+    {
+      "name": "Подсказка",
+      "html": "<div data-pricing-card=\"tip\"></div>",
+      "dart": "PricingCard(state: PricingState.tip)"
+    },
+    {
+      "name": "Текущий",
+      "html": "<div data-pricing-card=\"cur\"></div>",
+      "dart": "PricingCard(state: PricingState.cur)"
+    }
+  ]
+}

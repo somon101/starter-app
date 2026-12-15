@@ -1,0 +1,40 @@
+{
+  "title": "Таймер",
+  "section": "Компоненты",
+  "order": 133,
+  "height": 280,
+  "about": "Таймер в виде капсулы: число секунд в середине, красная полоса по краю тает вместе со временем. Нажатие ставит на паузу. Последние 5 секунд число мигает. Под капсулой «Пауза» и «Сначала».",
+  "rules": [
+    "Красная полоса по краю капсулы тает вместе со временем",
+    "Нажатие на капсулу — пауза, число бледнеет",
+    "Последние 5 секунд число красное и мигает",
+    "Время вышло — «Ещё раз»"
+  ],
+  "web": {
+    "css": "web/countdown.css",
+    "js": "web/countdown.js"
+  },
+  "flutter": "flutter/countdown.dart",
+  "variants": [
+    {
+      "name": "Идёт",
+      "html": "<div data-countdown=\"run\"></div>",
+      "dart": "Countdown(state: CountdownState.run)"
+    },
+    {
+      "name": "Пауза",
+      "html": "<div data-countdown=\"pause\"></div>",
+      "dart": "Countdown(state: CountdownState.pause)"
+    },
+    {
+      "name": "Мало",
+      "html": "<div data-countdown=\"low\"></div>",
+      "dart": "Countdown(state: CountdownState.low)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div data-countdown=\"done\"></div>",
+      "dart": "Countdown(state: CountdownState.done)"
+    }
+  ]
+}

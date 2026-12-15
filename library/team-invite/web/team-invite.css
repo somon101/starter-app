@@ -13,8 +13,7 @@
 [data-team-invite] .pop button.bad{color:var(--bad)}
 [data-team-invite] .pop button.bad:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 [data-team-invite] .pop button svg{width:17px;height:17px;flex:none}
-[data-team-invite] .av{flex:none;display:grid;place-items:center;border-radius:50%;color:white;font-weight:700;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,white),var(--a))}
-.al__t.tm:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform-origin:left;animation:al-tm 5s linear forwards}
+[data-team-invite] .av{flex:none;font-style:normal;display:grid;place-items:center;border-radius:50%;color:white;font-weight:700;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,white),var(--a))}
 .tm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .tm{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
 .tm{width:100%;max-width:460px;border-radius:24px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px color-mix(in srgb,black 22%,transparent);overflow:hidden;position:relative}
@@ -73,5 +72,4 @@
 .tm__m b{font-size:14px}
 .tm__m span{font-size:12px}
 .tm__hd b{font-size:17px}}
-@keyframes al-tm{to{transform:scaleX(0)}}
 @keyframes pop-in{from{opacity:0;transform:translateY(-4px)}}

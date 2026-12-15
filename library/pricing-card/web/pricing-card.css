@@ -1,0 +1,35 @@
+/* Тариф. Сам находит <div data-pricing-card="состояние">. Нужен tokens.css. */
+[data-pricing-card]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-pricing-card] *{box-sizing:border-box;min-width:0}
+[data-pricing-card] button{font-family:inherit}
+.pr svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pr{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
+.pr{width:100%;max-width:330px;position:relative;filter:drop-shadow(0 18px 30px color-mix(in srgb,black 18%,transparent))}
+.pr__c{position:relative;z-index:1;padding:20px 20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.pr__hd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.pr__hd b{display:block;font-size:20px;font-weight:600}
+.pr__hd>div>span{display:block;font-size:13.5px;color:var(--mut);margin-top:2px}
+.pr__bd{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px 0 4px;border-radius:99px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card));border:1px solid color-mix(in srgb,var(--ok) 25%,transparent)}
+.pr__bd i{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:var(--card)}
+.pr__bd svg{width:11px;height:11px;stroke-width:2.4}
+.pr__in{padding:14px 0 6px;display:grid;gap:9px;position:relative}
+.pr__in>b{font-size:14.5px;font-weight:600;margin-bottom:2px}
+.pr__f{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.pr__f i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.pr__f i svg{width:11px;height:11px;stroke-width:2.6}
+.pr__f button{position:relative;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:help;text-align:left;border-bottom:1px dashed color-mix(in srgb,var(--mut) 70%,transparent)}
+.pr__f button:hover,.pr__f button.on{color:var(--ink)}
+.pr__tp{position:absolute;z-index:3;left:24px;right:0;top:84px;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 30px color-mix(in srgb,black 22%,transparent);font-size:13px;line-height:1.45;color:var(--mut);display:none;animation:pop-in .14s ease-out}
+.pr__tp.on{display:block}
+.pr__tp{pointer-events:none}
+.pr__tp svg{width:16px;height:16px;display:block;margin-bottom:6px;color:var(--mut)}
+.pr__pr{padding-top:12px}
+.pr__pr b{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.pr__pr span{display:block;font-size:13.5px;color:var(--mut)}
+.pr__go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:16px;padding:8px 16px;border:0;border-radius:14px;background:var(--accent);color:var(--onAccent);font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer}
+.pr__go svg{width:18px;height:18px;transition:transform .2s}
+.pr__go:hover svg{transform:translateX(3px)}
+.pr__go:disabled{cursor:default;background:var(--card2);color:var(--mut);box-shadow:inset 0 0 0 1px var(--line)}
+.pr__go.ld:before{content:"";width:15px;height:15px;box-sizing:border-box;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes pop-in{from{opacity:0;transform:translateY(-4px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
