@@ -1,0 +1,40 @@
+{
+  "title": "Карточка специалиста",
+  "section": "Компоненты",
+  "order": 135,
+  "height": 390,
+  "about": "Состояние с цветной точкой и местное время, фото и имя, две кнопки: «Нанять» и «Скопировать почту». Занят — оранжевым, не в сети — серым.",
+  "rules": [
+    "Состояние — точка с подсветкой: зелёный — открыт, оранжевый — занят, серый — не в сети",
+    "Местное время специалиста обновляется само",
+    "Нажатая кнопка показывает галочку и итог зелёным",
+    "До 330 px кнопки встают в столбик"
+  ],
+  "web": {
+    "css": "web/specialist-card.css",
+    "js": "web/specialist-card.js"
+  },
+  "flutter": "flutter/specialist_card.dart",
+  "variants": [
+    {
+      "name": "Свободен",
+      "html": "<div data-specialist-card=\"free\"></div>",
+      "dart": "SpecialistCard(state: SpecialistState.free)"
+    },
+    {
+      "name": "Занят",
+      "html": "<div data-specialist-card=\"busy\"></div>",
+      "dart": "SpecialistCard(state: SpecialistState.busy)"
+    },
+    {
+      "name": "Не в сети",
+      "html": "<div data-specialist-card=\"off\"></div>",
+      "dart": "SpecialistCard(state: SpecialistState.off)"
+    },
+    {
+      "name": "Скопировано",
+      "html": "<div data-specialist-card=\"copied\"></div>",
+      "dart": "SpecialistCard(state: SpecialistState.copied)"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+/* Бюджет на месяц. Сам находит <div data-month-budget="состояние">. Нужен tokens.css. */
+[data-month-budget]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-month-budget] *{box-sizing:border-box;min-width:0}
+[data-month-budget] button{font-family:inherit}
+.bg{--sd:color-mix(in srgb,var(--bg) 70%,transparent);width:100%;max-width:400px;container-type:inline-size;border-radius:34px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 44px var(--sd);font-family:Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+[data-theme=light] .bg{--sd:color-mix(in srgb,var(--ink) 12%,transparent)}
+.bg__in{padding:24px 22px 20px;display:grid;gap:16px}
+.bg__hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bg__hd b{font-size:17px;font-weight:600}
+.bg__sk{display:inline-flex;align-items:center;gap:5px;flex:none;padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--orange);background:color-mix(in srgb,var(--orange) 16%,var(--card));border:1px solid color-mix(in srgb,var(--orange) 30%,transparent);white-space:nowrap}
+.bg__sk svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bg__sum{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;font-variant-numeric:tabular-nums}
+.bg__sum b{font-size:44px;line-height:1;font-weight:700;letter-spacing:-.02em}
+.bg__sum span{font-size:21px;color:var(--mut)}
+.bg__bar{display:flex;gap:3px;height:22px;padding:3px;border-radius:99px;background:color-mix(in srgb,var(--ink) 6%,transparent);border:1px solid var(--line)}
+.bg__bar i{height:100%;border-radius:99px;background:var(--c);flex:0 0 auto;width:var(--w);transition:width .9s cubic-bezier(.3,.7,.3,1),opacity .2s}
+.bg__bar.pick i:not(.on){opacity:.25}
+.bg__cs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.bg__c{display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 12px 4px 4px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.bg__c:hover{background:color-mix(in srgb,var(--card2) 85%,var(--ink))}
+.bg__c.on{border-color:var(--c)}
+.bg__c i{width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--c);background:linear-gradient(150deg,color-mix(in srgb,var(--c) 34%,var(--card)),color-mix(in srgb,var(--c) 10%,var(--card)));box-shadow:inset 0 1px 0 color-mix(in srgb,white 12%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--c) 34%,transparent)}
+.bg__c i svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bg svg .f{fill:currentColor;fill-opacity:.22;stroke:none}
+.bg__c span{flex:1;min-width:0;line-height:1.2}
+.bg__c b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bg__ms{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--m) 45%,transparent);background:color-mix(in srgb,var(--m) 14%,var(--card));animation:bg-in .3s ease-out}
+.bg__ms i{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--m);background:linear-gradient(150deg,color-mix(in srgb,var(--m) 34%,var(--card)),color-mix(in srgb,var(--m) 10%,var(--card)));box-shadow:inset 0 1px 0 color-mix(in srgb,white 12%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--m) 34%,transparent)}
+.bg__ms svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bg__ms b{display:block;font-size:14.5px;color:var(--m)}
+.bg__ms span{font-size:12.5px;color:color-mix(in srgb,var(--m) 70%,var(--mut))}
+.bg__ft{display:flex;align-items:center;gap:12px;padding:16px 22px 20px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--bg))}
+.bg__ft>i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--ok);background:linear-gradient(150deg,color-mix(in srgb,var(--ok) 34%,var(--card)),color-mix(in srgb,var(--ok) 10%,var(--card)));box-shadow:inset 0 1px 0 color-mix(in srgb,white 12%,transparent),inset 0 0 0 1px color-mix(in srgb,var(--ok) 34%,transparent)}
+.bg__ft>i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bg__ft div{flex:1;min-width:0}
+.bg__ft b{display:block;font-size:15px;font-weight:600}
+.bg__ft span{font-size:13px;color:var(--mut)}
+.bg__tg{width:58px;height:32px;flex:none;border:0;border-radius:99px;padding:3px;background:color-mix(in srgb,var(--ink) 12%,transparent);cursor:pointer;transition:background .2s}
+.bg__tg i{display:block;width:26px;height:26px;border-radius:50%;background:var(--ink);transition:transform .2s cubic-bezier(.2,.9,.3,1.2)}
+.bg__tg[aria-checked=true]{background:var(--ok)}
+.bg__tg[aria-checked=true] i{transform:translateX(26px);background:var(--card)}
+@container (max-width:360px){.bg__sk em{display:none}}
+.bg__sk em{font-style:normal}
+.bg__ms{min-height:66px}
+@media (prefers-reduced-motion:reduce){.bg *{animation:none!important;transition:none!important}}
+@keyframes bg-in{from{opacity:0;transform:translateY(4px)}}

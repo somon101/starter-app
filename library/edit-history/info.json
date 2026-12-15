@@ -1,0 +1,40 @@
+{
+  "title": "История правок",
+  "section": "Компоненты",
+  "order": 112,
+  "height": 560,
+  "about": "Версии сверху вниз по одной линии. Пунктирный кружок — несохранённые правки, большое кольцо — текущая версия. Ветка отходит дугой своего цвета и возвращается слиянием, рядом метка с её названием. Свёрнутые правки — кружок с числом, по нажатию раскрываются. Нажатие на строку показывает внизу, что это за версия.",
+  "rules": [
+    "Одна линия версий сверху вниз; ветка — дуга своего цвета с меткой названия",
+    "Пунктирный кружок — несохранённые правки, большое кольцо — текущая версия",
+    "Свёрнутые правки — кружок с числом, по нажатию раскрываются",
+    "Не влезает: у ветки остаётся метка, длинный текст мельче и в две строки"
+  ],
+  "web": {
+    "css": "web/edit-history.css",
+    "js": "web/edit-history.js"
+  },
+  "flutter": "flutter/edit_history.dart",
+  "variants": [
+    {
+      "name": "Ветки",
+      "html": "<div data-edit-history=\"br\"></div>",
+      "dart": "EditHistory(state: EditHistoryState.br)"
+    },
+    {
+      "name": "Раскрыто",
+      "html": "<div data-edit-history=\"open\"></div>",
+      "dart": "EditHistory(state: EditHistoryState.open)"
+    },
+    {
+      "name": "Без правок",
+      "html": "<div data-edit-history=\"clean\"></div>",
+      "dart": "EditHistory(state: EditHistoryState.clean)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-edit-history=\"empty\"></div>",
+      "dart": "EditHistory(state: EditHistoryState.empty)"
+    }
+  ]
+}

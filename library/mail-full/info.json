@@ -1,0 +1,39 @@
+{
+  "title": "Почта заполнена",
+  "section": "Компоненты",
+  "order": 132,
+  "height": 470,
+  "about": "Пустой экран с картинкой конверта и меткой: заголовок, пояснение и две кнопки — «Увеличить место» и «Освободить место». Очистка показывает полоску, потом «Место освобождено» и кнопку «К письмам».",
+  "rules": [
+    "Метка на конверте: «!!!» — заполнена, оранжевая «!» — почти, кружок — очистка, зелёная галочка — готово",
+    "«Освободить место» показывает полоску, потом «Место освобождено» и «К письмам»",
+    "«Увеличить место» после нажатия — «Тариф выбран»"
+  ],
+  "web": {
+    "css": "web/mail-full.css",
+    "js": "web/mail-full.js"
+  },
+  "flutter": "flutter/mail_full.dart",
+  "variants": [
+    {
+      "name": "Заполнена",
+      "html": "<div data-mail-full=\"full\"></div>",
+      "dart": "MailFull(state: MailFullState.full)"
+    },
+    {
+      "name": "Почти",
+      "html": "<div data-mail-full=\"near\"></div>",
+      "dart": "MailFull(state: MailFullState.near)"
+    },
+    {
+      "name": "Очистка",
+      "html": "<div data-mail-full=\"clean\"></div>",
+      "dart": "MailFull(state: MailFullState.clean)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div data-mail-full=\"done\"></div>",
+      "dart": "MailFull(state: MailFullState.done)"
+    }
+  ]
+}

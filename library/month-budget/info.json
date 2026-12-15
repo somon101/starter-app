@@ -1,0 +1,40 @@
+{
+  "title": "Бюджет на месяц",
+  "section": "Компоненты",
+  "order": 110,
+  "height": 620,
+  "about": "Сколько потрачено из бюджета, полоса по категориям и 4 категории с суммами. Нажатие на категорию выделяет её часть полосы. Плашка: экономия, «осталось мало» или «превышен». Внизу переключатель «Лимит трат».",
+  "rules": [
+    "Полоса — доли трат от бюджета по цветам категорий; превышение — красный хвост",
+    "Нажатие на категорию выделяет её часть полосы, остальные бледнеют",
+    "Плашка: экономия, «осталось мало» или «превышен»",
+    "Пусто: 0 трат и подсказка, переключатель выключен"
+  ],
+  "web": {
+    "css": "web/month-budget.css",
+    "js": "web/month-budget.js"
+  },
+  "flutter": "flutter/month_budget.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-month-budget=\"ok\"></div>",
+      "dart": "MonthBudget(state: MonthBudgetState.ok)"
+    },
+    {
+      "name": "Почти",
+      "html": "<div data-month-budget=\"near\"></div>",
+      "dart": "MonthBudget(state: MonthBudgetState.near)"
+    },
+    {
+      "name": "Превышен",
+      "html": "<div data-month-budget=\"over\"></div>",
+      "dart": "MonthBudget(state: MonthBudgetState.over)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-month-budget=\"empty\"></div>",
+      "dart": "MonthBudget(state: MonthBudgetState.empty)"
+    }
+  ]
+}

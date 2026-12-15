@@ -4,7 +4,7 @@
 [data-contact-menu] button{font-family:inherit}
 [data-contact-menu] .ghost{height:34px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
 [data-contact-menu] .ghost:hover{background:color-mix(in srgb,var(--card) 90%,var(--ink))}
-[data-contact-menu] .av{flex:none;display:grid;place-items:center;border-radius:50%;color:white;font-weight:700;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,white),var(--a))}
+[data-contact-menu] .av{flex:none;font-style:normal;display:grid;place-items:center;border-radius:50%;color:white;font-weight:700;background:linear-gradient(150deg,color-mix(in srgb,var(--a) 70%,white),var(--a))}
 .cm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .cm{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
 .cm{width:100%;max-width:300px;display:grid;gap:8px;justify-items:start;position:relative}

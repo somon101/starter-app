@@ -125,7 +125,7 @@ class _TeamInviteState extends State<TeamInvite> {
   }
 
   void _copy() {
-    Clipboard.setData(ClipboardData(text: widget.shareLink));
+    Clipboard.setData(ClipboardData(text: widget.shareLink)).catchError((_) {});
     setState(() => _copied = true);
     Future.delayed(const Duration(milliseconds: 1800), () {
       if (mounted) setState(() => _copied = false);

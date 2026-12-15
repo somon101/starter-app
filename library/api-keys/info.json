@@ -1,0 +1,40 @@
+{
+  "title": "Ключи API",
+  "section": "Компоненты",
+  "order": 131,
+  "height": 480,
+  "about": "Карточки ключей: название, ключ (показать или скрыть), кнопка «Скопировать», права цветными метками и дата. Корзина спрашивает подтверждение. «+ Ключ» вверху справа. На узком экране ключ сокращается.",
+  "rules": [
+    "«+ Ключ» вверху справа, новый ключ появляется первым",
+    "Глаз показывает и скрывает ключ, «Скопировать» на миг становится зелёной галочкой",
+    "Корзина сначала спрашивает подтверждение прямо в карточке",
+    "На узком экране (до 340 px) ключ сокращается"
+  ],
+  "web": {
+    "css": "web/api-keys.css",
+    "js": "web/api-keys.js"
+  },
+  "flutter": "flutter/api_keys.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-api-keys=\"ok\"></div>",
+      "dart": "ApiKeys(state: ApiKeysState.ok)"
+    },
+    {
+      "name": "Скрыты",
+      "html": "<div data-api-keys=\"hide\"></div>",
+      "dart": "ApiKeys(state: ApiKeysState.hide)"
+    },
+    {
+      "name": "Удаление",
+      "html": "<div data-api-keys=\"del\"></div>",
+      "dart": "ApiKeys(state: ApiKeysState.del)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-api-keys=\"empty\"></div>",
+      "dart": "ApiKeys(state: ApiKeysState.empty)"
+    }
+  ]
+}
