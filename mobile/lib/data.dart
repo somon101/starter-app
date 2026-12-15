@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'brand_data.dart';
 
 class Variant {
   Variant(Map j) : name = j['name'] ?? '', html = j['html'] ?? '', dart = j['dart'] ?? '';
@@ -69,8 +70,13 @@ class Catalog {
         mockups = [for (final m in j['mockups'] as List) Mockup(m)],
         rules = [for (final r in j['rules'] as List) RuleSection(r)],
         projects = List<Map>.from(j['projects'] ?? const []),
-        tokens = Map<String, dynamic>.from(j['tokens'] ?? const {});
+        tokens = Map<String, dynamic>.from(j['tokens'] ?? const {}),
+        brand = Brand([for (final i in (j['icons'] as List? ?? const [])) BIcon.from(i)], [for (final l in (j['logos'] as List? ?? const [])) BLogo.from(l)],
+            Map<String, dynamic>.from((j['tokens'] as Map?)?['color'] ?? const {}));
   final List<Comp> comps;
+
+  /// Иконки и логотипы Студии.
+  final Brand brand;
   final List<Mockup> mockups;
   final List<RuleSection> rules;
   final List<Map> projects;

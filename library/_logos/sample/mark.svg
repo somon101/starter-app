@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="16" style="fill:var(--teal)"/>
+  <path d="M7 17.5c3-5 6-5 9 0s6 5 9 0" style="fill:none;stroke:var(--onBrand);stroke-width:3;stroke-linecap:round"/>
+  <circle cx="16" cy="10" r="2" style="fill:var(--onBrand)"/>
+</svg>

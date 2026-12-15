@@ -33,6 +33,47 @@ library/<id>/
 - Необязательно: `"height": 360` (высота карточки), `"wide": true` (карточка на всю ширину), `"phone": true` (экран: карточка-телефон 332×626, HTML и Dart рисуются на весь экран телефона).
 - Dart-файл без сторонних пакетов (только Flutter).
 
+## Иконки: `library/_icons/`
+
+```
+library/_icons/
+  icons.json     порядок, русское название и группа каждой иконки
+  <name>.svg     сама иконка: 24×24, viewBox 0 0 24 24, stroke="currentColor", stroke-width 1.8, без своих цветов
+```
+
+```json
+[
+  { "name": "plus", "ru": "Плюс", "group": "Действия" }
+]
+```
+
+- `name` латиницей через дефис, совпадает с именем файла. Группы: Действия, Стрелки, Файлы и медиа, Люди и связь, Состояния, Деньги (можно новую).
+- Добавлять можно в программе: «Компоненты › Иконки › + Иконка». Она сама уберёт свои цвета и толщину.
+
+## Логотипы: `library/_logos/<id>/`
+
+```
+library/_logos/<id>/
+  info.json   название, описание, порядок, цвета
+  full.svg    полный: знак и название
+  mark.svg    знак
+  app.svg     иконка приложения (квадрат со скруглением)
+```
+
+```json
+{ "title": "Студия", "about": "Логотип самой Студии", "order": 10, "colors": ["brand", "onBrand"] }
+```
+
+- Цвета внутри SVG только токенами: `style="fill:var(--brand)"`. Тогда логотип сам меняется под тёмную и светлую тему.
+- Достаточно одного вида: остальные берутся из него.
+
+## Файлы рядом с токенами
+
+`node tools/build.js` собирает из `_icons` и `_logos` четыре файла в `library/_tokens/`: `icons.dart`, `logos.dart` (Flutter, без сторонних пакетов) и `icons.js`, `logos.js` (сайт). Руками их не правь. Шаблоны — `tools/icons/*.tpl`.
+
+- Flutter: `SIcon(SIcons.plus, size: 24, color: context.pal.ink)`, `SLogo(SLogos.studio, kind: LogoKind.full, height: 32)`
+- Сайт: `<i class="sicon" data-icon="plus"></i>`, `<i class="logo" data-logo="studio" data-kind="full"></i>`
+
 ## Макет: `mockups/<id>/`
 
 ```

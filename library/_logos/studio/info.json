@@ -1,0 +1,11 @@
+{
+  "title": "Студия",
+  "about": "Логотип самой Студии",
+  "order": 1,
+  "colors": [
+    "brand",
+    "indigo",
+    "ink",
+    "onBrand"
+  ]
+}

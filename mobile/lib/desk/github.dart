@@ -553,11 +553,17 @@ class Gh extends ChangeNotifier {
     }
 
     if (_wantsFlutter(plat)) {
-      for (final n in ['tokens.dart', 'colors.dart', 'sizes.dart']) {
+      for (final n in ['tokens.dart', 'colors.dart', 'sizes.dart', 'icons.dart', 'logos.dart']) {
         put('library/_tokens/$n', 'lib/ui/$n', 'tokens');
       }
     }
-    if (_wantsWeb(plat)) put('library/_tokens/tokens.css', 'studio/tokens.css', 'tokens');
+    if (_wantsWeb(plat)) {
+      put('library/_tokens/tokens.css', 'studio/tokens.css', 'tokens');
+      // иконки и логотипы Студии: sIcon('plus'), <i class="logo" data-logo="studio">
+      for (final n in ['icons.js', 'logos.js']) {
+        put('library/_tokens/$n', 'studio/$n', 'tokens');
+      }
+    }
     for (final id in _withUses(ids)) {
       final i = _info(id)!;
       if (_wantsFlutter(plat) && i['flutter'] != null) put('library/$id/${i['flutter']}', 'lib/ui/${pth.basename('${i['flutter']}')}', id);

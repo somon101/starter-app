@@ -7,6 +7,7 @@
 const fs = require('fs');
 const path = require('path');
 const { loadCatalog, writeTokens } = require('../studio/lib/catalog');
+const { writeBrand, iconUses } = require('./icons/gen');
 
 const root = path.resolve(__dirname, '..');
 const app = path.join(root, 'mobile');
@@ -14,6 +15,7 @@ const gen = path.join(app, 'lib', 'gen');
 const assets = path.join(app, 'assets');
 const cat = loadCatalog(root);
 writeTokens(root, cat);
+const brand = writeBrand(root);
 
 const safe = (id) => id.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
 const localImport = /^import\s+'(?!package:|dart:)[^']*';\s*$/;
@@ -24,6 +26,7 @@ const lib = (f, s) => fs.writeFileSync(path.join(gen, f), '// Сгенериро
 lib('tokens.dart', cat.tokens.dart);
 lib('colors.dart', cat.tokens.colorsDart);
 lib('sizes.dart', cat.tokens.sizesDart);
+for (const f of ['icons.dart', 'logos.dart']) lib(f, fs.readFileSync(path.join(root, 'library/_tokens', f), 'utf8'));
 lib('live.dart', `import 'package:flutter/widgets.dart';
 
 /// Для живых примеров: хранит одно значение.
@@ -112,6 +115,8 @@ fs.writeFileSync(path.join(assets, 'catalog.json'), JSON.stringify({
   rules: cat.rulesDoc ? cat.rulesDoc.sections : [],
   projects: cat.projects || [],
   tokens: { color: t.color || {}, radius: t.radius || {}, space: t.space || {}, font: t.font || {} },
+  icons: iconUses(brand.icons, cat.components.map((c) => [c.title, [c.web && c.web.css && c.web.css.code, c.web && c.web.js && c.web.js.code, c.flutter && c.flutter.code, ...c.variants.map((v) => (v.html || '') + '\n' + (v.dart || ''))].filter(Boolean).join('\n')])),
+  logos: brand.logos,
 }));
 
 fs.mkdirSync(path.join(app, 'fonts'), { recursive: true });
