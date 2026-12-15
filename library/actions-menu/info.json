@@ -1,0 +1,34 @@
+{
+  "title": "Меню действий",
+  "section": "Компоненты",
+  "order": 127,
+  "height": 360,
+  "about": "Круглая кнопка «…», под ней меню: изменить, заблокировать и красное «Удалить». «Удалить» сначала спрашивает подтверждение прямо в меню.",
+  "rules": [
+    "Меню открывается под кнопкой «…» и закрывается вторым нажатием",
+    "«Удалить» красное и сначала спрашивает подтверждение прямо в меню",
+    "Выбранное действие подписано снизу"
+  ],
+  "web": {
+    "css": "web/actions-menu.css",
+    "js": "web/actions-menu.js"
+  },
+  "flutter": "flutter/actions_menu.dart",
+  "variants": [
+    {
+      "name": "Открыто",
+      "html": "<div data-actions-menu=\"open\"></div>",
+      "dart": "ActionsMenu(state: ActionsMenuState.open)"
+    },
+    {
+      "name": "Закрыто",
+      "html": "<div data-actions-menu=\"shut\"></div>",
+      "dart": "ActionsMenu(state: ActionsMenuState.shut)"
+    },
+    {
+      "name": "Удаление",
+      "html": "<div data-actions-menu=\"del\"></div>",
+      "dart": "ActionsMenu(state: ActionsMenuState.del)"
+    }
+  ]
+}

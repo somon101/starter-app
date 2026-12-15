@@ -1,0 +1,39 @@
+{
+  "title": "Настройки чтения",
+  "section": "Компоненты",
+  "order": 121,
+  "height": 660,
+  "about": "Панель снизу над текстом книги: яркость, размер букв, четыре темы страницы, шрифт, жирный текст, интервал и выравнивание. Текст за панелью меняется сразу. «Готово» прячет панель, кнопка «Аа» возвращает её.",
+  "rules": [
+    "Текст за панелью меняется сразу: яркость, размер, тема, шрифт, интервал, выравнивание",
+    "Крайний размер — кнопка «A» блёклая и не нажимается",
+    "«Готово» прячет панель, круглая «Аа» возвращает её"
+  ],
+  "web": {
+    "css": "web/reader-settings.css",
+    "js": "web/reader-settings.js"
+  },
+  "flutter": "flutter/reader_settings.dart",
+  "variants": [
+    {
+      "name": "Тёмная",
+      "html": "<div data-reader-settings=\"dark\"></div>",
+      "dart": "ReaderSettings(state: ReaderState.dark)"
+    },
+    {
+      "name": "Сепия",
+      "html": "<div data-reader-settings=\"sepia\"></div>",
+      "dart": "ReaderSettings(state: ReaderState.sepia)"
+    },
+    {
+      "name": "Крупно",
+      "html": "<div data-reader-settings=\"big\"></div>",
+      "dart": "ReaderSettings(state: ReaderState.big)"
+    },
+    {
+      "name": "Свёрнуто",
+      "html": "<div data-reader-settings=\"shut\"></div>",
+      "dart": "ReaderSettings(state: ReaderState.shut)"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+/* Экранное время. Сам находит <div data-screen-time="состояние">. Нужен tokens.css. */
+[data-screen-time]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-screen-time] *{box-sizing:border-box;min-width:0}
+[data-screen-time] button{font-family:inherit}
+.aa{position:relative;width:100%;max-width:340px;padding:8px 8px 16px;border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 50px color-mix(in srgb,black 28%,transparent);overflow:hidden;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.aa:before{content:"";position:absolute;left:-70px;top:10px;width:190px;height:170px;border-radius:50%;background:color-mix(in srgb,var(--bad) 20%,transparent);filter:blur(42px);pointer-events:none}
+.aa__tp{position:relative;padding:16px 16px 24px;border-radius:24px;background:color-mix(in srgb,var(--card2) 80%,transparent);box-shadow:inset 0 1px 0 color-mix(in srgb,white 7%,transparent),0 10px 24px color-mix(in srgb,black 22%,transparent);text-align:center;overflow:hidden}
+.aa__tt{display:block;font-size:15px;font-weight:500;line-height:20px;min-height:20px}
+.aa.over .aa__tt,.aa.over .aa__tm em{color:var(--bad)}
+.aa__tm{display:flex;justify-content:center;align-items:flex-start;gap:14px;margin-top:8px}
+.aa__tm span{display:grid;justify-items:center}
+.aa__tm em{font-style:normal;font-size:42px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.aa__tm small{font-size:13px;color:var(--mut);margin-top:5px}
+.aa__tm>i{font-style:normal;font-size:32px;font-weight:600;line-height:1.15;color:var(--mut)}
+.aa__bar{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;gap:3px;background:color-mix(in srgb,var(--mut) 18%,transparent)}
+.aa__bar i{flex:0 1 0;background:var(--c);box-shadow:0 -2px 10px color-mix(in srgb,var(--c) 60%,transparent);transition:flex-grow .8s cubic-bezier(.3,.7,.3,1),opacity .2s}
+.aa__bar.pick i:not(.on){opacity:.2}
+.aa__lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px 8px;padding:14px 10px 0}
+.aa__lg button{display:flex;align-items:center;gap:10px;height:30px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;white-space:nowrap}
+.aa__lg button i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.aa__lg button:hover,.aa__lg button.on{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.aa__em{padding:24px 20px 6px;text-align:center;color:var(--mut);font-size:13.5px;min-height:116px}

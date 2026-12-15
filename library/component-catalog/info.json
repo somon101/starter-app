@@ -1,0 +1,40 @@
+{
+  "title": "Каталог компонентов",
+  "section": "Компоненты",
+  "order": 122,
+  "height": 620,
+  "about": "Плитки компонентов: маленькая схема, название и число вариантов. Сверху поиск по названию и счётчик. Пока грузится — бегущие заглушки. Ничего не нашлось — «0 компонентов» и кнопка «Очистить поиск».",
+  "rules": [
+    "Поиск по названию, счётчик сверху меняется сразу",
+    "Пока грузится — бегущие заглушки плиток",
+    "Ничего не нашлось — «0 компонентов» и «Очистить поиск»",
+    "Нажатие на плитку выделяет её синей рамкой, второе снимает"
+  ],
+  "web": {
+    "css": "web/component-catalog.css",
+    "js": "web/component-catalog.js"
+  },
+  "flutter": "flutter/component_catalog.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-component-catalog=\"ok\"></div>",
+      "dart": "ComponentCatalog(state: CatalogState.ok)"
+    },
+    {
+      "name": "Поиск",
+      "html": "<div data-component-catalog=\"search\"></div>",
+      "dart": "ComponentCatalog(state: CatalogState.search)"
+    },
+    {
+      "name": "Загрузка",
+      "html": "<div data-component-catalog=\"load\"></div>",
+      "dart": "ComponentCatalog(state: CatalogState.load)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-component-catalog=\"empty\"></div>",
+      "dart": "ComponentCatalog(state: CatalogState.empty)"
+    }
+  ]
+}

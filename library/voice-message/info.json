@@ -1,0 +1,39 @@
+{
+  "title": "Голосовое сообщение",
+  "section": "Компоненты",
+  "order": 116,
+  "height": 220,
+  "about": "Кто прислал и о чём, ниже звуковая волна: прослушанная часть светлая. Нажатие или протяжка по волне перематывает. Справа оставшееся время, закладка и «Слушать / Пауза». Не загрузилось — волна бледная, вместо «Слушать» кнопка «Загрузить снова».",
+  "rules": [
+    "Волна перематывается пальцем и стрелками, прослушанное — цветом текста",
+    "Не загрузилось — волна блёклая, вместо времени красное «Не загрузилось», кнопка «Загрузить снова»",
+    "Закладка — заливка значка"
+  ],
+  "web": {
+    "css": "web/voice-message.css",
+    "js": "web/voice-message.js"
+  },
+  "flutter": "flutter/voice_message.dart",
+  "variants": [
+    {
+      "name": "Пауза",
+      "html": "<div data-voice-message=\"pause\"></div>",
+      "dart": "VoiceMessage(state: VoiceState.pause)"
+    },
+    {
+      "name": "Играет",
+      "html": "<div data-voice-message=\"play\"></div>",
+      "dart": "VoiceMessage(state: VoiceState.play)"
+    },
+    {
+      "name": "Закладка",
+      "html": "<div data-voice-message=\"mark\"></div>",
+      "dart": "VoiceMessage(state: VoiceState.mark)"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div data-voice-message=\"err\"></div>",
+      "dart": "VoiceMessage(state: VoiceState.err)"
+    }
+  ]
+}

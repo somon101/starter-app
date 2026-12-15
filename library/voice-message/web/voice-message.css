@@ -1,0 +1,22 @@
+/* Голосовое сообщение. Сам находит <div data-voice-message="состояние">. Нужен tokens.css. */
+[data-voice-message]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-voice-message] *{box-sizing:border-box;min-width:0}
+[data-voice-message] button{font-family:inherit}
+.vm svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vm{width:100%;max-width:420px;padding:14px 14px 12px 20px;border-radius:24px;background:var(--card2);border:1px solid var(--line);color:var(--ink);display:grid;gap:6px;font-family:Inter,system-ui,sans-serif}
+.vm__hd{display:flex;flex-wrap:wrap;column-gap:8px;font-size:14.5px;line-height:1.35;padding-right:6px}
+.vm__hd span{color:var(--mut)}
+.vm__hd b{font-weight:500}
+.vm__rw{display:flex;align-items:center;gap:6px;height:40px}
+.vm__wv{flex:1;min-width:0;height:30px;display:flex;align-items:center;gap:2px;cursor:pointer;touch-action:none;outline:0;border-radius:4px}
+.vm__wv:focus-visible{box-shadow:0 0 0 2px var(--blue)}
+.vm__wv i{flex:none;width:2px;border-radius:2px;background:color-mix(in srgb,var(--mut) 65%,transparent);transition:background .12s}
+.vm__wv i.on{background:var(--ink)}
+.vm.err .vm__wv i{background:color-mix(in srgb,var(--mut) 30%,transparent)}
+.vm__tm{flex:none;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;padding:0 4px 0 6px;white-space:nowrap}
+.vm.err .vm__tm{color:var(--bad)}
+.vm__bm,.vm__pl{flex:none;width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.vm__bm:hover,.vm__pl:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.vm__bm svg,.vm__pl svg{width:22px;height:22px}
+.vm__bm.on svg{fill:currentColor}
+.vm__pl .fi{fill:currentColor}

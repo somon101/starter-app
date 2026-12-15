@@ -1,0 +1,39 @@
+{
+  "title": "Приглашение",
+  "section": "Компоненты",
+  "order": 120,
+  "height": 700,
+  "about": "Окно с приглашением попробовать новую функцию: заголовок, две строки с цветными значками, мелкий текст со ссылкой «Подробнее», главная кнопка и «Позже». После нажатия — загрузка и «Голосовой режим включён». «Позже» прячет окно, его можно вернуть.",
+  "rules": [
+    "Одна главная кнопка, «Позже» — без фона",
+    "После нажатия кнопка показывает загрузку, затем «Голосовой режим включён»",
+    "«Позже» прячет окно в плашку «Приглашение скрыто» с кнопкой «Вернуть»"
+  ],
+  "web": {
+    "css": "web/invite-card.css",
+    "js": "web/invite-card.js"
+  },
+  "flutter": "flutter/invite_card.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-invite-card=\"ok\"></div>",
+      "dart": "InviteCard(state: InviteState.ok)"
+    },
+    {
+      "name": "Загрузка",
+      "html": "<div data-invite-card=\"load\"></div>",
+      "dart": "InviteCard(state: InviteState.load)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div data-invite-card=\"done\"></div>",
+      "dart": "InviteCard(state: InviteState.done)"
+    },
+    {
+      "name": "Скрыто",
+      "html": "<div data-invite-card=\"hide\"></div>",
+      "dart": "InviteCard(state: InviteState.hide)"
+    }
+  ]
+}

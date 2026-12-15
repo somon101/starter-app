@@ -1,0 +1,36 @@
+/* Первые шаги. Сам находит <div data-first-steps="состояние">. Нужен tokens.css. */
+[data-first-steps]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-first-steps] *{box-sizing:border-box;min-width:0}
+[data-first-steps] button{font-family:inherit}
+.gs svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gs{color:var(--ink);font-family:Inter,system-ui,sans-serif;container-type:inline-size}
+.gs{width:100%;max-width:380px;display:grid;justify-items:center;gap:18px}
+.gs__c{width:100%;border-radius:22px;background:var(--card2);border:1px solid var(--line);box-shadow:0 18px 40px color-mix(in srgb,black 20%,transparent);overflow:hidden}
+.gs__hd{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:16px 18px;border:0;background:none;color:var(--ink);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.gs__hd svg{width:18px;height:18px;color:var(--mut);transition:transform .2s}
+.gs__c.shut .gs__hd svg{transform:rotate(-90deg)}
+.gs__ls{background:var(--card);border-radius:20px 20px 0 0;border-top:1px solid var(--line)}
+.gs__c.shut .gs__ls{display:none}
+.gs__r{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 16px 8px 18px;border:0;background:none;color:var(--ink);font:500 14.5px Inter,system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .15s}
+.gs__r+.gs__r{border-top:1px solid var(--line)}
+.gs__r:hover:not(.dn){background:color-mix(in srgb,var(--ink) 4%,var(--card))}
+.gs__r:last-child{border-radius:0 0 0 0}
+.gs__r.dn{color:var(--mut);cursor:default}
+.gs__r>span{flex:1;min-width:0;line-height:1.3}
+.gs__r>svg{width:16px;height:16px;color:var(--mut);flex:none}
+.gs__r.dn>svg{visibility:hidden}
+.gs__s{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+.gs__s.td{border:1.6px dashed color-mix(in srgb,var(--mut) 70%,transparent)}
+.gs__s.wk{border:1.6px dashed var(--orange);animation:spin 6s linear infinite}
+.gs__s.ok{background:color-mix(in srgb,var(--ok) 22%,var(--card));color:var(--ok);animation:gs-pop .3s ease-out}
+.gs__s.ok svg{width:13px;height:13px;stroke-width:2.6}
+.gs__rg{position:relative;width:52px;height:52px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:0 8px 20px color-mix(in srgb,black 18%,transparent);display:grid;place-items:center}
+.gs__rg>svg{position:absolute;inset:6px;width:38px;height:38px;transform:rotate(-90deg)}
+.gs__rg circle{fill:none;stroke-width:5}
+.gs__rg .rb{stroke:color-mix(in srgb,var(--mut) 22%,transparent)}
+.gs__rg .ar{stroke:var(--blue);stroke-linecap:round;transition:stroke-dasharray .5s cubic-bezier(.3,.7,.3,1)}
+.gs__rg.all .ar{stroke:var(--ok)}
+.gs__rg b svg{display:block}
+.gs__rg b{position:relative;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes gs-pop{from{transform:scale(.6)}}

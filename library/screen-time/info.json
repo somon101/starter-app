@@ -1,0 +1,39 @@
+{
+  "title": "Экранное время",
+  "section": "Компоненты",
+  "order": 119,
+  "height": 450,
+  "about": "Сколько времени ушло на приложения: большие часы и минуты, под ними светящаяся полоска по видам приложений. Нажатие на вид в списке показывает его время и выделяет его часть полоски. Больше лимита — красным.",
+  "rules": [
+    "Нажатие на вид приложений показывает его время и выделяет его часть полоски, второе нажатие снимает выбор",
+    "Больше лимита — заголовок и часы красным",
+    "Пусто — «Сегодня пока 0 минут» и подсказка"
+  ],
+  "web": {
+    "css": "web/screen-time.css",
+    "js": "web/screen-time.js"
+  },
+  "flutter": "flutter/screen_time.dart",
+  "variants": [
+    {
+      "name": "Сегодня",
+      "html": "<div data-screen-time=\"day\"></div>",
+      "dart": "ScreenTime(state: ScreenTimeState.day)"
+    },
+    {
+      "name": "Неделя",
+      "html": "<div data-screen-time=\"week\"></div>",
+      "dart": "ScreenTime(state: ScreenTimeState.week)"
+    },
+    {
+      "name": "Лимит",
+      "html": "<div data-screen-time=\"lim\"></div>",
+      "dart": "ScreenTime(state: ScreenTimeState.lim)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-screen-time=\"empty\"></div>",
+      "dart": "ScreenTime(state: ScreenTimeState.empty)"
+    }
+  ]
+}

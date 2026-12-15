@@ -1,0 +1,40 @@
+{
+  "title": "Пригласить в команду",
+  "section": "Компоненты",
+  "order": 125,
+  "height": 830,
+  "about": "Поле с метками людей (Enter добавляет, крестик убирает) и кнопка «Пригласить». Ниже плашка «Ссылка для доступа готова» и список участников с почтой и состоянием: в сети, отошёл, неактивен. Меню «⋮» у каждого. На узком экране состояние — цветная точка с подсказкой.",
+  "rules": [
+    "Enter или запятая добавляют метку, крестик и Backspace убирают",
+    "Неверная почта — красная метка, подсказка «Проверьте адрес» и неактивная «Пригласить»",
+    "Меню «⋮» у каждого участника; «Убрать из команды» красным",
+    "На узком экране (до 380 px) состояние участника — цветная точка с подсказкой"
+  ],
+  "web": {
+    "css": "web/team-invite.css",
+    "js": "web/team-invite.js"
+  },
+  "flutter": "flutter/team_invite.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-team-invite=\"ok\"></div>",
+      "dart": "TeamInvite(state: TeamInviteState.ok)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-team-invite=\"empty\"></div>",
+      "dart": "TeamInvite(state: TeamInviteState.empty)"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div data-team-invite=\"err\"></div>",
+      "dart": "TeamInvite(state: TeamInviteState.err)"
+    },
+    {
+      "name": "Отправлено",
+      "html": "<div data-team-invite=\"sent\"></div>",
+      "dart": "TeamInvite(state: TeamInviteState.sent)"
+    }
+  ]
+}

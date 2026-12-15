@@ -1,0 +1,40 @@
+{
+  "title": "Новый пользователь",
+  "section": "Компоненты",
+  "order": 123,
+  "height": 480,
+  "about": "Окно с фото слева и полями справа: имя и должность с подсказками «?», главная кнопка «Сохранить». Фото выбирается из файлов, больше 2 МБ — красная подсказка. Без фото — буквы имени. Пустое имя — красная рамка и «Введите имя». На узком экране фото встаёт над полями.",
+  "rules": [
+    "Одна главная кнопка «Сохранить»; пустое имя — красная рамка и «Введите имя»",
+    "Без фото — буквы имени на синем круге, фото больше 2 МБ — красная подсказка",
+    "На узком экране (до 380 px) фото встаёт над полями",
+    "Во Flutter файл выбирает приложение: параметр pickPhoto"
+  ],
+  "web": {
+    "css": "web/new-user.css",
+    "js": "web/new-user.js"
+  },
+  "flutter": "flutter/new_user.dart",
+  "variants": [
+    {
+      "name": "Пусто",
+      "html": "<div data-new-user=\"empty\"></div>",
+      "dart": "NewUser(state: NewUserState.empty)"
+    },
+    {
+      "name": "Заполнено",
+      "html": "<div data-new-user=\"fill\"></div>",
+      "dart": "NewUser(state: NewUserState.fill)"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div data-new-user=\"err\"></div>",
+      "dart": "NewUser(state: NewUserState.err)"
+    },
+    {
+      "name": "Сохранено",
+      "html": "<div data-new-user=\"saved\"></div>",
+      "dart": "NewUser(state: NewUserState.saved)"
+    }
+  ]
+}
