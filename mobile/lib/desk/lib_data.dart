@@ -3,6 +3,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:path/path.dart' as pth;
+import '../brand_data.dart';
 
 class DFile {
   const DFile(this.file, this.code);
@@ -62,9 +63,12 @@ class DTokens {
 const sectionOrder = ['Основа', 'Компоненты', 'Анимации', 'Стилизация', 'Шаблоны', 'Ошибки'];
 
 class DLib {
-  DLib(this.tokens, this.comps);
+  DLib(this.tokens, this.comps, [Brand? brand]) : brand = brand ?? Brand.empty;
   final DTokens tokens;
   final List<DComp> comps;
+
+  /// Иконки и логотипы: library/_icons, library/_logos.
+  final Brand brand;
 
   static final empty = DLib(DTokens({}), []);
 
@@ -136,7 +140,11 @@ class DLib {
         comps.add(DComp(id: id, title: id, section: 'Ошибки', about: 'info.json не читается: $e'));
       }
     }
-    return DLib(tokens, comps);
+    final brand = readBrand(root, tokens.color);
+    brandUses(brand, [
+      for (final c in comps) (c.title, [c.css?.code, c.js?.code, c.flutter?.code, ...c.variants.map((v) => '${v.html}\n${v.dart}')].whereType<String>().join('\n')),
+    ]);
+    return DLib(tokens, comps, brand);
   }
 
   /// CSS и JS компонента вместе с теми, что он использует (uses).

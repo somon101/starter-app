@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/widgets.dart';
 import 'lib_data.dart';
+import '../brand_data.dart';
 import 'package:path/path.dart' as pth;
 import '../data.dart';
 
@@ -705,6 +706,76 @@ class Desk extends ChangeNotifier {
     } catch (e) {
       return (null, 'Сохранено, но не отправлено: ${'$e'.replaceFirst('Exception: ', '')}');
     }
+  }
+
+  /// Пересобрать library/_tokens/icons.*, logos.* из library/_icons и _logos (шаблоны — tools/icons/*.tpl).
+  void _brandFiles() {
+    final tplDir = Directory(pth.join(root, 'tools', 'icons'));
+    final tpl = <String, String>{
+      for (final n in ['icons.dart.tpl', 'logos.dart.tpl', 'icons.js.tpl', 'logos.js.tpl']) n: File(pth.join(tplDir.path, n)).readAsStringSync(),
+    };
+    final t = Map<String, dynamic>.from(jsonDecode(File(pth.join(root, 'tokens', 'tokens.json')).readAsStringSync()) as Map);
+    final b = readBrand(root, Map<String, dynamic>.from(t['color'] as Map? ?? {}));
+    final out = Directory(pth.join(root, 'library', '_tokens'))..createSync(recursive: true);
+    brandFiles(b, tpl).forEach((n, code) => File(pth.join(out.path, n)).writeAsStringSync(code));
+  }
+
+  Future<String> _sendBrand(List<String> paths, String msg, String done) async {
+    if (!git) return done;
+    try {
+      await _git(['add', '--', ...paths]);
+      await _git(['commit', '-m', msg, '--', ...paths]);
+      await _git(['push']);
+      return '$done и отправлена: придёт во все проекты сама';
+    } catch (e) {
+      return '$done, но не отправлена: ${'$e'.replaceFirst('Exception: ', '')}';
+    }
+  }
+
+  /// Новая иконка: library/_icons/имя.svg и запись в icons.json, файлы для приложений, отправка. (ошибка или null, текст)
+  Future<(String?, String)> saveIcon(String name, String ru, String group, String inner) async {
+    if (!repo) return ('Подключите папку репозитория в настройках.', '');
+    if (!RegExp(r'^[a-z][a-z0-9-]*$').hasMatch(name)) return ('Имя: латиница, цифры и дефис.', '');
+    final dir = Directory(pth.join(root, 'library', '_icons'))..createSync(recursive: true);
+    final svg = File(pth.join(dir.path, '$name.svg'));
+    final idx = File(pth.join(dir.path, 'icons.json'));
+    try {
+      final list = idx.existsSync() ? List<dynamic>.from(jsonDecode(idx.readAsStringSync()) as List) : <dynamic>[];
+      if (svg.existsSync() || list.any((i) => i is Map && i['name'] == name)) return ('Иконка $name уже есть.', '');
+      // новая встаёт в конец своей группы
+      final at = list.lastIndexWhere((i) => i is Map && i['group'] == group);
+      list.insert(at < 0 ? list.length : at + 1, {'name': name, 'ru': ru, 'group': group});
+      svg.writeAsStringSync(iconFile(inner));
+      idx.writeAsStringSync('[\n${list.map((i) => ' ${jsonEncode(i).replaceAll('","', '", "').replaceAll('{"', '{ "')}').join(',\n')}\n]\n');
+      _brandFiles();
+    } catch (e) {
+      return ('Не удалось записать: $e', '');
+    }
+    _load();
+    notifyListeners();
+    return (null, await _sendBrand(['library/_icons', 'library/_tokens'], 'Студия: иконка $name — $ru', 'Иконка $name сохранена'));
+  }
+
+  /// Новый логотип: library/_logos/id/ (info.json, full/mark/app.svg), файлы для приложений, отправка.
+  Future<(String?, String)> saveLogo(String id, String title, Map<String, String> files) async {
+    if (!repo) return ('Подключите папку репозитория в настройках.', '');
+    if (!RegExp(r'^[a-z][a-z0-9-]*$').hasMatch(id)) return ('Название латиницей не получилось: напишите другое.', '');
+    final dir = Directory(pth.join(root, 'library', '_logos', id));
+    if (dir.existsSync()) return ('Логотип $id уже есть.', '');
+    try {
+      dir.createSync(recursive: true);
+      final all = files.values.join();
+      final colors = <String>{for (final m in RegExp(r'var\(\s*--([\w-]+)').allMatches(all)) m.group(1)!}.toList();
+      final n = Directory(pth.join(root, 'library', '_logos')).listSync().whereType<Directory>().length;
+      File(pth.join(dir.path, 'info.json')).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert({'title': title, 'about': '', 'order': n, 'colors': colors})}\n');
+      files.forEach((k, svg) => File(pth.join(dir.path, '$k.svg')).writeAsStringSync('${svg.trim()}\n'));
+      _brandFiles();
+    } catch (e) {
+      return ('Не удалось записать: $e', '');
+    }
+    _load();
+    notifyListeners();
+    return (null, await _sendBrand(['library/_logos/$id', 'library/_tokens'], 'Студия: логотип «$title» ($id)', 'Логотип «$title» сохранён'));
   }
 
   String mockFile(String id, String file) => pth.join(root, 'mockups', id, file);

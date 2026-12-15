@@ -1,6 +1,13 @@
 // Студия для ПК: раздел «Компоненты», как в старой версии (studio/ui/app.js: libPage, compPage, colorsPage, sizesPage).
+import 'dart:convert';
+import 'dart:io';
+import 'dart:ui' as ui;
+import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../brand.dart';
+import '../brand_data.dart';
+import '../gen/icons.dart';
 import '../ui.dart';
 import 'kit.dart';
 import 'lib_card.dart';
@@ -9,7 +16,7 @@ import 'mockups_page.dart' show DSeg;
 import 'repo.dart';
 import 'editor_page.dart';
 
-/// Какая страница раздела открыта: lib, colors, sizes, new, id компонента.
+/// Какая страница раздела открыта: lib, colors, sizes, new, logo:id, id компонента.
 class LibNav {
   static final page = ValueNotifier<String>('lib');
   static final filter = ValueNotifier<String>('all');
@@ -19,7 +26,7 @@ class LibNav {
   }
 }
 
-const _secIc = {'Основа': Icons.palette_outlined, 'Компоненты': Icons.smart_button_outlined, 'Анимации': Icons.show_chart_rounded, 'Стилизация': Icons.show_chart_rounded, 'Шаблоны': Icons.smartphone_rounded};
+const _secIc = {'icons': Icons.interests_outlined, 'logos': Icons.token_outlined, 'Основа': Icons.palette_outlined, 'Компоненты': Icons.smart_button_outlined, 'Анимации': Icons.show_chart_rounded, 'Стилизация': Icons.show_chart_rounded, 'Шаблоны': Icons.smartphone_rounded};
 
 class DeskLibraryPage extends StatefulWidget {
   const DeskLibraryPage({super.key});
@@ -60,7 +67,8 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
         final d = Desk.i, lib = d.lib, pg = LibNav.page.value;
         final c = lib.byId(pg);
         if (pg == 'new') return const DeskEditor();
-        if (c == null && pg != 'colors' && pg != 'sizes' && pg != 'lib') WidgetsBinding.instance.addPostFrameCallback((_) => LibNav.page.value = 'lib');
+        final lg = pg.startsWith('logo:') ? lib.brand.logo(pg.substring(5)) : null;
+        if (c == null && lg == null && pg != 'colors' && pg != 'sizes' && pg != 'lib') WidgetsBinding.instance.addPostFrameCallback((_) => LibNav.page.value = 'lib');
         final lv = LibView.i;
         final plat = DSeg<String>(value: lv.plat, items: const [('html', 'HTML', null, null), ('dart', 'Dart', null, null)], onChanged: lv.setPlat);
         final pv = DSeg<String>(value: lv.pv, items: const [('dark', 'Тёмная', null, null), ('light', 'Светлая', null, null)], onChanged: lv.setPv);
@@ -91,11 +99,28 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
           acts = [DPill('Код', icon: Icons.code_rounded, onTap: () => tokCode(context, pg))];
           help = pg;
           body = pg == 'colors' ? _colors() : _sizes();
+        } else if (lg != null) {
+          title = lg.title;
+          crumbs = [('Компоненты', () => _toLib('all')), ('Логотипы', () => _toLib('logos'))];
+          acts = [DPill('Скачать', icon: Icons.download_rounded, acc: true, onTap: () => _downloadLogo(lg))];
+          after = [plat];
+          help = 'logo';
+          body = LogoPageBody(brand: lib.brand, logo: lg, plat: lv.plat, onPlat: lv.setPlat, onDownloadKind: (k) => _saveLogoKind(lg, k));
         } else {
           title = 'Компоненты';
           after = [plat, pv];
           help = 'lib';
-          body = _libBody();
+          body = LibNav.filter.value == 'icons'
+              ? IconsView(
+                  brand: lib.brand,
+                  light: lv.pv == 'light',
+                  plat: lv.plat,
+                  onPlat: lv.setPlat,
+                  header: Padding(padding: const EdgeInsets.only(bottom: 16), child: _chips()),
+                  onAdd: d.repo ? _addIcon : null,
+                  onDownload: _saveIcon,
+                )
+              : _libBody();
         }
         return Column(children: [
           DTop(title, crumbs: crumbs, actions: acts, help: help, after: after),
@@ -140,21 +165,31 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
     final lib = Desk.i.lib, f = LibNav.filter.value;
     final secs = lib.sections;
     return _scroll((w) {
-      final out = <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: Wrap(spacing: 6, runSpacing: 6, children: [
-            _chip('all', 'Все', lib.comps.length + 2),
-            _chip('Основа', 'Основа', 2),
-            for (final k in secs) _chip(k, k, lib.comps.where((c) => c.section == k).length),
-          ]),
-        ),
-      ];
+      final b = lib.brand, light = LibView.i.pv == 'light';
+      final out = <Widget>[Padding(padding: const EdgeInsets.only(bottom: 16), child: _chips())];
       if (f == 'all' || f == 'Основа') {
         out.add(_gh('Основа'));
         out.addAll(_grid(w, [(_baseTile('colors'), ''), (_baseTile('sizes'), '')]));
         out.add(const SizedBox(height: 2));
       }
+      if (f == 'all') {
+        out.add(IconsPeek(
+            brand: b,
+            light: light,
+            w: w,
+            onPick: (n) {
+              BrandSel.i.set(() => BrandSel.i.sel = n);
+              LibNav.filter.value = 'icons';
+            },
+            onAll: () => LibNav.filter.value = 'icons'));
+        out.add(brandGh(context, 'Логотипы', n: '${b.logos.length}'));
+      }
+      if (f == 'logos') out.add(logoTool(context, w, Desk.i.repo ? _addLogo : null));
+      if (f == 'all' || f == 'logos') {
+        out.add(logoGrid(context, b, w, light, (id) => LibNav.page.value = 'logo:$id'));
+        out.add(const SizedBox(height: 26));
+      }
+      if (f == 'logos') return out;
       for (final k in secs) {
         if (f != 'all' && f != k) continue;
         final list = lib.inSection(k).where((c) => c.variants.isNotEmpty).toList();
@@ -166,6 +201,101 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
       }
       return out;
     });
+  }
+
+  Widget _chips() {
+    final lib = Desk.i.lib, b = lib.brand;
+    return Wrap(spacing: 6, runSpacing: 6, children: [
+      _chip('all', 'Все', lib.comps.length + 2 + b.icons.length + b.logos.length),
+      _chip('Основа', 'Основа', 2),
+      _chip('icons', 'Иконки', b.icons.length),
+      _chip('logos', 'Логотипы', b.logos.length),
+      for (final k in lib.sections) _chip(k, k, lib.comps.where((c) => c.section == k).length),
+    ]);
+  }
+
+  // ---------- иконки и логотипы: добавить, скачать ----------
+  Future<(String, String)?> _pickSvg() async {
+    final f = await openFile(acceptedTypeGroups: const [XTypeGroup(label: 'SVG', extensions: ['svg'])]);
+    if (f == null) return null;
+    return (f.name, await f.readAsString());
+  }
+
+  void _addIcon() => addIconDialog(context, Desk.i.lib.brand, pickFile: _pickSvg, onSave: (n, ru, g, inner) async {
+        final (e, msg) = await Desk.i.saveIcon(n, ru, g, inner);
+        if (e != null) return e;
+        BrandSel.i.set(() {
+          BrandSel.i.fresh.add(n);
+          BrandSel.i.sel = n;
+          BrandSel.i.q = '';
+        });
+        if (mounted) toast(context, msg);
+        return null;
+      });
+
+  void _addLogo() => addLogoDialog(context, Desk.i.lib.brand, pick: _pickSvg, onSave: (id, title, files) async {
+        if (!files.containsKey('app') && files['mark'] != null) files['app'] = appFromMark(files['mark']!);
+        final (e, msg) = await Desk.i.saveLogo(id, title, files);
+        if (e != null) return e;
+        if (mounted) toast(context, msg);
+        return null;
+      });
+
+  /// var(--имя) → #код темы: файл для чужих программ, где нет tokens.css.
+  String _resolved(String svg, bool light) {
+    final b = Desk.i.lib.brand;
+    return svg.replaceAllMapped(RegExp(r'var\(\s*--([\w-]+)\s*(?:,\s*([^)]+))?\)'), (m) {
+      final h = b.hex(m.group(1)!, light);
+      return h.isNotEmpty ? h : (m.group(2) ?? '#888888');
+    });
+  }
+
+  Future<void> _write(String name, List<int> bytes) async {
+    final loc = await getSaveLocation(suggestedName: name, acceptedTypeGroups: [XTypeGroup(label: name.split('.').last.toUpperCase(), extensions: [name.split('.').last])]);
+    if (loc == null) return;
+    try {
+      File(loc.path).writeAsBytesSync(bytes);
+      if (mounted) toast(context, 'Сохранено: ${loc.path}');
+    } catch (e) {
+      if (mounted) toast(context, 'Не удалось сохранить: $e');
+    }
+  }
+
+  void _saveIcon(BIcon i) => _write('${i.name}.svg', const Utf8Codec().encode(iconFile(i.svg)));
+
+  void _saveLogoKind(BLogo l, String k) => _write('${l.id}-$k.svg', const Utf8Codec().encode('${_resolved(l.of(k), false)}\n'));
+
+  Future<List<int>> _png(String svg, int px) async {
+    final d = SvgLite.parse(svg);
+    final rec = ui.PictureRecorder();
+    final c = Canvas(rec);
+    final b = Desk.i.lib.brand;
+    d?.paint(c, Size(px.toDouble(), px.toDouble()), color: b.tok('ink', false) ?? Colors.white, tok: (n) => b.tok(n, false));
+    final img = await rec.endRecording().toImage(px, px);
+    final bd = await img.toByteData(format: ui.ImageByteFormat.png);
+    return bd!.buffer.asUint8List();
+  }
+
+  /// «Скачать»: все виды для тёмной и светлой темы и PNG иконки приложения в выбранную папку.
+  Future<void> _downloadLogo(BLogo l) async {
+    final dir = await getDirectoryPath(confirmButtonText: 'Сохранить сюда');
+    if (dir == null) return;
+    var n = 0;
+    try {
+      for (final (k, _) in logoKinds) {
+        if (!l.has(k)) continue;
+        File('$dir${Platform.pathSeparator}${l.id}-$k.svg').writeAsStringSync('${_resolved(l.of(k), false)}\n');
+        File('$dir${Platform.pathSeparator}${l.id}-$k-light.svg').writeAsStringSync('${_resolved(l.of(k), true)}\n');
+        n += 2;
+      }
+      for (final px in const [1024, 512, 192, 48, 32, 16]) {
+        File('$dir${Platform.pathSeparator}${l.id}-app-$px.png').writeAsBytesSync(await _png(l.of('app'), px));
+        n++;
+      }
+      if (mounted) toast(context, 'Скачано файлов: $n · $dir');
+    } catch (e) {
+      if (mounted) toast(context, 'Не удалось сохранить: $e');
+    }
   }
 
   Widget _chip(String k, String t, int n) {

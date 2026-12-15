@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -19,6 +19,7 @@ class Pal extends ThemeExtension<Pal> {
   final Color off; // выключенный тумблер
   final Color brand; // фиолетовый GuYo: выбранное, прогресс
   final Color brandSoft; // мягкий фиолетовый: фон выбранного
+  final Color onBrand; // знак и текст на brand (логотипы)
   final Color track; // дорожка прогресса, заготовки загрузки
   final Color blue; // синий: радар, выделение текста, маркер
   final Color pink; // розовый: значки, маркер, аватары
@@ -45,6 +46,7 @@ class Pal extends ThemeExtension<Pal> {
     off: Color(0xFF3A3A40),
     brand: Color(0xFF7C84F0),
     brandSoft: Color(0xFF262A46),
+    onBrand: Color(0xFFFFFFFF),
     track: Color(0xFF2C3150),
     blue: Color(0xFF5B86F5),
     pink: Color(0xFFFF7AB6),
@@ -71,6 +73,7 @@ class Pal extends ThemeExtension<Pal> {
     off: Color(0xFFC9CBD3),
     brand: Color(0xFF5862DD),
     brandSoft: Color(0xFFEEF0FF),
+    onBrand: Color(0xFFFFFFFF),
     track: Color(0xFFE4E7F5),
     blue: Color(0xFF2F5DE0),
     pink: Color(0xFFD6337A),
