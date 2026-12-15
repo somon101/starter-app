@@ -1,0 +1,39 @@
+{
+  "title": "Настройка с переключателем",
+  "section": "Компоненты",
+  "order": 113,
+  "height": 340,
+  "about": "Строка настройки: значок, название, пояснение и переключатель справа. Пока идёт проверка, в кружке переключателя крутится загрузка. Недоступная настройка бледнее, в пояснении — что сделать.",
+  "rules": [
+    "Включение сначала проверяется: кружок крутится, потом тумблер включён",
+    "Недоступно — значок и название блёклые, тумблер не нажимается, пояснение говорит, что сделать",
+    "Включённый тумблер синий, ручка белая"
+  ],
+  "web": {
+    "css": "web/setting-switch.css",
+    "js": "web/setting-switch.js"
+  },
+  "flutter": "flutter/setting_switch.dart",
+  "variants": [
+    {
+      "name": "Выкл",
+      "html": "<div data-setting-switch=\"off\"></div>",
+      "dart": "SettingSwitch(state: SettingSwitchState.off)"
+    },
+    {
+      "name": "Вкл",
+      "html": "<div data-setting-switch=\"on\"></div>",
+      "dart": "SettingSwitch(state: SettingSwitchState.on)"
+    },
+    {
+      "name": "Проверка",
+      "html": "<div data-setting-switch=\"busy\"></div>",
+      "dart": "SettingSwitch(state: SettingSwitchState.busy)"
+    },
+    {
+      "name": "Недоступно",
+      "html": "<div data-setting-switch=\"dis\"></div>",
+      "dart": "SettingSwitch(state: SettingSwitchState.dis)"
+    }
+  ]
+}

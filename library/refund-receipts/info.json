@@ -1,0 +1,39 @@
+{
+  "title": "Чеки на возврат",
+  "section": "Компоненты",
+  "order": 114,
+  "height": 480,
+  "about": "Список чеков в светящейся рамке: название, номер чека, до какого дня можно вернуть и метка срока. Зелёная — время есть, оранжевая — осталось 1–2 дня, красная — срок вышел. Пока список грузится, вместо строк бегут полоски. «+ Чек» добавляет чек сверху.",
+  "rules": [
+    "Срок больше 2 дней — зелёный, 1–2 дня — оранжевый, вышел — красный, строка блёклая",
+    "Список длиннее окна: низ затемняется, пока не долистали",
+    "Пусто: «0 чеков» и подсказка; «+ Чек» вверху справа"
+  ],
+  "web": {
+    "css": "web/refund-receipts.css",
+    "js": "web/refund-receipts.js"
+  },
+  "flutter": "flutter/refund_receipts.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-refund-receipts=\"ok\"></div>",
+      "dart": "RefundReceipts(state: RefundState.ok)"
+    },
+    {
+      "name": "Скоро конец",
+      "html": "<div data-refund-receipts=\"soon\"></div>",
+      "dart": "RefundReceipts(state: RefundState.soon)"
+    },
+    {
+      "name": "Загрузка",
+      "html": "<div data-refund-receipts=\"load\"></div>",
+      "dart": "RefundReceipts(state: RefundState.load)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-refund-receipts=\"empty\"></div>",
+      "dart": "RefundReceipts(state: RefundState.empty)"
+    }
+  ]
+}

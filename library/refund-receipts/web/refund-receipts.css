@@ -1,0 +1,38 @@
+/* Чеки на возврат. Сам находит <div data-refund-receipts="состояние">. Нужен tokens.css. */
+[data-refund-receipts]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-refund-receipts] *{box-sizing:border-box;min-width:0}
+[data-refund-receipts] button{font-family:inherit}
+.dc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dc{width:100%;max-width:420px;padding:14px;border-radius:22px;border:1.5px solid var(--ok);background:color-mix(in srgb,var(--ok) 3%,var(--card));box-shadow:0 0 28px color-mix(in srgb,var(--ok) 30%,transparent),inset 0 0 22px color-mix(in srgb,var(--ok) 8%,transparent);container-type:inline-size;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.dc__hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 4px 12px}
+.dc__hd b{font-size:16px;font-weight:600}
+.dc__add{flex:none;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px 0 9px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.dc__add svg{width:14px;height:14px;stroke-width:2.2}
+.dc__ls{display:grid;gap:8px;height:332px;overflow-y:auto;scrollbar-width:none;align-content:start}
+.dc__ls::-webkit-scrollbar{display:none}
+.dc__ls.ft{-webkit-mask:linear-gradient(black calc(100% - 36px),transparent);mask:linear-gradient(black calc(100% - 36px),transparent)}
+.dc__ls.ft.end{-webkit-mask:none;mask:none}
+.dc__r{display:flex;align-items:center;gap:12px;min-height:60px;width:100%;padding:9px 14px;border-radius:14px;background:var(--card2);border:1px solid transparent;color:var(--ink);text-align:left;font:inherit;cursor:pointer;transition:background .15s,border-color .15s}
+button.dc__r:hover{background:color-mix(in srgb,var(--card2) 88%,var(--ink))}
+.dc__r.sel{border-color:var(--c)}
+.dc__r.new{animation:dc-in .35s ease-out}
+.dc__r.ex .dc__tx,.dc__r.ex .dc__ic{opacity:.55}
+.dc__ic{flex:none;color:var(--mut)}
+.dc__ic svg{width:24px;height:24px;display:block;stroke-width:1.6}
+.dc__tx{flex:1;min-width:0;display:grid;gap:2px}
+.dc__tx b{font-size:14.5px;font-weight:600;line-height:1.25}
+.dc__tx span{font-size:12.5px;color:var(--mut);line-height:1.3}
+.dc__d{flex:none;font-size:12.5px;font-weight:600;color:var(--c);white-space:nowrap}
+.dc__tg{flex:none;color:var(--c)}
+.dc__tg svg{width:22px;height:22px;display:block}
+.dc__r.sk{cursor:default}
+.dc__r.sk .dc__tx i{display:block;height:8px;width:72%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--mut) 30%,transparent) 0 40%,color-mix(in srgb,var(--mut) 65%,transparent) 50%,color-mix(in srgb,var(--mut) 30%,transparent) 60% 100%);background-size:250% 100%;animation:dc-sh 1.4s linear infinite}
+.dc__r.sk .dc__tx i+i{width:34%;margin-top:6px}
+.dc__r.sk .dc__tg{color:color-mix(in srgb,var(--ok) 65%,var(--mut))}
+.dc__em{display:grid;place-items:center;align-content:center;text-align:center;gap:4px;height:100%;color:var(--mut);font-size:13.5px;padding:0 24px}
+.dc__em b{font-size:18px;color:var(--ink)}
+@container (max-width:300px){.dc__d{display:none}}
+.dc__ls:has(.dc__em){align-content:center}
+@media (prefers-reduced-motion:reduce){.dc *{animation:none!important}}
+@keyframes dc-in{from{opacity:0;transform:translateY(-6px)}}
+@keyframes dc-sh{from{background-position:100% 0}to{background-position:-150% 0}}

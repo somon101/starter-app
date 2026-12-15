@@ -1,0 +1,39 @@
+{
+  "title": "Уведомления",
+  "section": "Компоненты",
+  "order": 118,
+  "height": 400,
+  "about": "Четыре вида: сведения, готово, внимание, ошибка. Значок своего цвета, заголовок, пояснение и крестик. «Появление»: новые выезжают сверху и сами закрываются, внизу тает полоска времени. Длинный текст переносится, может быть кнопка действия.",
+  "rules": [
+    "Новое появляется сверху и само закрывается через 5 секунд: полоска внизу тает",
+    "Видно не больше трёх, старое уходит",
+    "Закрыли все — «0 уведомлений», подсказка и «Показать снова»"
+  ],
+  "web": {
+    "css": "web/alerts-list.css",
+    "js": "web/alerts-list.js"
+  },
+  "flutter": "flutter/alerts_list.dart",
+  "variants": [
+    {
+      "name": "Все",
+      "html": "<div data-alerts-list=\"all\"></div>",
+      "dart": "AlertsList(state: AlertsState.all)"
+    },
+    {
+      "name": "Появление",
+      "html": "<div data-alerts-list=\"live\"></div>",
+      "dart": "AlertsList(state: AlertsState.live)"
+    },
+    {
+      "name": "Длинный",
+      "html": "<div data-alerts-list=\"long\"></div>",
+      "dart": "AlertsList(state: AlertsState.long)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-alerts-list=\"empty\"></div>",
+      "dart": "AlertsList(state: AlertsState.empty)"
+    }
+  ]
+}

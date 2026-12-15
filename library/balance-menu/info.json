@@ -1,0 +1,33 @@
+{
+  "title": "Баланс",
+  "section": "Компоненты",
+  "order": 129,
+  "height": 360,
+  "about": "Кнопка с балансом и стрелкой, под ней пополнить, вывести и реквизиты. При нуле — «0 сум» и подсказка пополнить, вывести нельзя.",
+  "rules": [
+    "Стрелка поворачивается, когда меню открыто",
+    "При нуле — «0 сум», «Вывести» блёклое и не нажимается, подсказка пополнить"
+  ],
+  "web": {
+    "css": "web/balance-menu.css",
+    "js": "web/balance-menu.js"
+  },
+  "flutter": "flutter/balance_menu.dart",
+  "variants": [
+    {
+      "name": "Открыто",
+      "html": "<div data-balance-menu=\"open\"></div>",
+      "dart": "BalanceMenu(state: BalanceMenuState.open)"
+    },
+    {
+      "name": "Закрыто",
+      "html": "<div data-balance-menu=\"shut\"></div>",
+      "dart": "BalanceMenu(state: BalanceMenuState.shut)"
+    },
+    {
+      "name": "Ноль",
+      "html": "<div data-balance-menu=\"zero\"></div>",
+      "dart": "BalanceMenu(state: BalanceMenuState.zero)"
+    }
+  ]
+}

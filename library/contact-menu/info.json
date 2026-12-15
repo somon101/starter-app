@@ -1,0 +1,39 @@
+{
+  "title": "Меню контакта",
+  "section": "Компоненты",
+  "order": 126,
+  "height": 510,
+  "about": "Карточка человека, под ней меню: три быстрые кнопки (написать, позвонить, открыть профиль), статус, переместить, изменить, поделиться и красное «Удалить» с подтверждением. Статус выбирается во вложенном списке, точка на аватаре меняет цвет.",
+  "rules": [
+    "Нажатие на карточку открывает и закрывает меню",
+    "Статус выбирается во вложенном списке, точка на аватаре меняет цвет",
+    "«Удалить» красное и сначала спрашивает подтверждение прямо в меню"
+  ],
+  "web": {
+    "css": "web/contact-menu.css",
+    "js": "web/contact-menu.js"
+  },
+  "flutter": "flutter/contact_menu.dart",
+  "variants": [
+    {
+      "name": "Открыто",
+      "html": "<div data-contact-menu=\"open\"></div>",
+      "dart": "ContactMenu(state: ContactMenuState.open)"
+    },
+    {
+      "name": "Статус",
+      "html": "<div data-contact-menu=\"sub\"></div>",
+      "dart": "ContactMenu(state: ContactMenuState.sub)"
+    },
+    {
+      "name": "Удаление",
+      "html": "<div data-contact-menu=\"del\"></div>",
+      "dart": "ContactMenu(state: ContactMenuState.del)"
+    },
+    {
+      "name": "Закрыто",
+      "html": "<div data-contact-menu=\"shut\"></div>",
+      "dart": "ContactMenu(state: ContactMenuState.shut)"
+    }
+  ]
+}

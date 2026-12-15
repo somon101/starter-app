@@ -1,0 +1,40 @@
+{
+  "title": "Первые шаги",
+  "section": "Компоненты",
+  "order": 124,
+  "height": 450,
+  "about": "Список первых дел: выполненные с зелёной галочкой и бледным текстом, начатое — оранжевый пунктирный кружок, остальные — серый пунктир и стрелка. Нажатие отмечает дело. Под списком кольцо, сколько сделано. Шапка сворачивает список.",
+  "rules": [
+    "Сделанное — зелёная галочка и бледный текст, без стрелки",
+    "Начатое — оранжевый пунктирный кружок, остальное — серый пунктир",
+    "Нажатие отмечает дело, кольцо снизу показывает, сколько сделано; всё сделано — зелёная галочка",
+    "Шапка сворачивает список"
+  ],
+  "web": {
+    "css": "web/first-steps.css",
+    "js": "web/first-steps.js"
+  },
+  "flutter": "flutter/first_steps.dart",
+  "variants": [
+    {
+      "name": "Начало",
+      "html": "<div data-first-steps=\"start\"></div>",
+      "dart": "FirstSteps(state: FirstStepsState.start)"
+    },
+    {
+      "name": "В работе",
+      "html": "<div data-first-steps=\"prog\"></div>",
+      "dart": "FirstSteps(state: FirstStepsState.prog)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div data-first-steps=\"all\"></div>",
+      "dart": "FirstSteps(state: FirstStepsState.all)"
+    },
+    {
+      "name": "Свёрнуто",
+      "html": "<div data-first-steps=\"shut\"></div>",
+      "dart": "FirstSteps(state: FirstStepsState.shut)"
+    }
+  ]
+}

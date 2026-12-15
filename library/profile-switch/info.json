@@ -1,0 +1,33 @@
+{
+  "title": "Переключатель профиля",
+  "section": "Компоненты",
+  "order": 128,
+  "height": 360,
+  "about": "Строка профиля с логотипом, названием и ролью. Меню открывается над ней: профиль и красное «Выйти» с подтверждением.",
+  "rules": [
+    "Меню открывается над строкой профиля",
+    "«Выйти» красное и сначала спрашивает подтверждение прямо в меню"
+  ],
+  "web": {
+    "css": "web/profile-switch.css",
+    "js": "web/profile-switch.js"
+  },
+  "flutter": "flutter/profile_switch.dart",
+  "variants": [
+    {
+      "name": "Открыто",
+      "html": "<div data-profile-switch=\"open\"></div>",
+      "dart": "ProfileSwitch(state: ProfileSwitchState.open)"
+    },
+    {
+      "name": "Закрыто",
+      "html": "<div data-profile-switch=\"shut\"></div>",
+      "dart": "ProfileSwitch(state: ProfileSwitchState.shut)"
+    },
+    {
+      "name": "Выход",
+      "html": "<div data-profile-switch=\"out\"></div>",
+      "dart": "ProfileSwitch(state: ProfileSwitchState.out)"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+/* Уведомления. Сам находит <div data-alerts-list="состояние">. Нужен tokens.css. */
+[data-alerts-list]{display:flex;justify-content:center;width:100%;font:15px/1.5 Inter,system-ui,sans-serif;color:var(--ink)}
+[data-alerts-list] *{box-sizing:border-box;min-width:0}
+[data-alerts-list] button{font-family:inherit}
+.al svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.al{width:100%;max-width:400px;height:344px;display:flex;flex-direction:column;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.al__t{position:relative;flex:none;display:flex;align-items:flex-start;gap:12px;padding:12px 10px 12px 14px;margin-bottom:10px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px color-mix(in srgb,black 10%,transparent);overflow:hidden;transition:height .25s,margin .25s,padding .25s,opacity .2s}
+.al__t.in{animation:al-in .35s cubic-bezier(.2,.9,.3,1.1)}
+.al__t.out{height:0!important;margin-bottom:0;padding-top:0;padding-bottom:0;opacity:0;border-width:0}
+.al__ic{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--card))}
+.al__ic svg{width:18px;height:18px}
+.al__x{flex:1;min-width:0;padding-top:3px}
+.al__x b{display:block;font-size:14.5px;font-weight:600;line-height:1.3}
+.al__x span{display:block;font-size:13px;color:var(--mut);line-height:1.4;margin-top:2px}
+.al__cl{flex:none;width:30px;height:30px;border:0;border-radius:8px;background:none;color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.al__cl:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.al__cl svg{width:18px;height:18px}
+.al__ac{margin-top:10px;height:30px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.al__t.tm:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--c);transform-origin:left;animation:al-tm 5s linear forwards}
+.al__em{flex:1;display:grid;place-items:center;align-content:center;text-align:center;gap:6px;color:var(--mut);font-size:13.5px;padding:0 24px}
+.al__em b{font-size:18px;color:var(--ink)}
+.al__em button{margin-top:8px;height:34px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+@keyframes al-in{from{opacity:0;transform:translateY(-10px) scale(.97)}}
+@keyframes al-tm{to{transform:scaleX(0)}}

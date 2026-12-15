@@ -1,0 +1,39 @@
+{
+  "title": "Обмен",
+  "section": "Компоненты",
+  "order": 115,
+  "height": 600,
+  "about": "Обмен одной монеты на другую: сверху вкладки «Обмен / Перевод / Купить», ниже два поля с суммой и монетой, круглая кнопка между ними меняет их местами. «Макс» ставит весь баланс. Сумма больше баланса — красным, главная кнопка говорит, чего не хватает. Внизу курс и комиссия.",
+  "rules": [
+    "Длинная сумма уменьшает шрифт, пока не влезет, а не обрезается",
+    "Не хватает средств — сумма красная, кнопка недоступна и говорит, чего не хватает",
+    "Пока считается курс, вместо результата бегущая заготовка"
+  ],
+  "web": {
+    "css": "web/currency-swap.css",
+    "js": "web/currency-swap.js"
+  },
+  "flutter": "flutter/currency_swap.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-currency-swap=\"ok\"></div>",
+      "dart": "CurrencySwap(state: SwapState.ok)"
+    },
+    {
+      "name": "Мало средств",
+      "html": "<div data-currency-swap=\"low\"></div>",
+      "dart": "CurrencySwap(state: SwapState.low)"
+    },
+    {
+      "name": "Расчёт",
+      "html": "<div data-currency-swap=\"calc\"></div>",
+      "dart": "CurrencySwap(state: SwapState.calc)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-currency-swap=\"empty\"></div>",
+      "dart": "CurrencySwap(state: SwapState.empty)"
+    }
+  ]
+}

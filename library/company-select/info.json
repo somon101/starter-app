@@ -1,0 +1,39 @@
+{
+  "title": "Выбор компании",
+  "section": "Компоненты",
+  "order": 130,
+  "height": 360,
+  "about": "Поле «Выберите компанию», в меню поиск по списку. Длинные названия переносятся. Ничего не нашлось — «0 компаний» и подсказка.",
+  "rules": [
+    "Поиск по списку прямо в меню, длинные названия переносятся",
+    "Выбранная компания — синим",
+    "Ничего не нашлось — «0 компаний» и подсказка"
+  ],
+  "web": {
+    "css": "web/company-select.css",
+    "js": "web/company-select.js"
+  },
+  "flutter": "flutter/company_select.dart",
+  "variants": [
+    {
+      "name": "Открыто",
+      "html": "<div data-company-select=\"open\"></div>",
+      "dart": "CompanySelect(state: CompanySelectState.open)"
+    },
+    {
+      "name": "Поиск",
+      "html": "<div data-company-select=\"find\"></div>",
+      "dart": "CompanySelect(state: CompanySelectState.find)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-company-select=\"empty\"></div>",
+      "dart": "CompanySelect(state: CompanySelectState.empty)"
+    },
+    {
+      "name": "Выбрано",
+      "html": "<div data-company-select=\"pick\"></div>",
+      "dart": "CompanySelect(state: CompanySelectState.pick)"
+    }
+  ]
+}
