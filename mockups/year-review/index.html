@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Итоги года</title>
+<meta name="claude:search" content="Макет приложения для телефона «Итоги года»: 26 вопросов в пяти темах, по одному на экране. Человек пишет ответ, листает вперёд и назад, видит прогресс по темам и в конце читает все свои ответы на экране итогов. Тёмный экран в рамке телефона.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root,[data-theme=dark]{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--brand:#7C84F0;--brandSoft:#262A46;--track:#2C3150;--stage:#050506}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--brand:#5862DD;--brandSoft:#EEF0FF;--track:#E4E7F5;--stage:#D8D8DD}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:48px;-webkit-tap-highlight-color:transparent}
+button,textarea{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side{max-width:320px;color:var(--mut)}
+.side h1{color:var(--ink);font-size:24px;line-height:1.15;margin-bottom:12px}
+.side li{margin:7px 0 0 18px}
+.side .th{display:flex;gap:6px;margin-top:18px}
+.side .th button{height:34px;padding:0 14px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:13px}
+.side .th button.on{background:var(--accent);color:var(--onAccent)}
+.dev{width:390px;height:min(844px,calc(100vh - 40px));border-radius:46px;border:10px solid #1c1c20;overflow:hidden;position:relative;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:820px){.side{display:none}}
+@media(max-width:440px){body{display:block;background:var(--bg)}.dev{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;background:var(--bg)}
+.scr.on{display:flex}
+.hd{height:56px;flex:none;display:flex;align-items:center;gap:6px;padding:0 10px 0 6px}
+.hd .t{flex:1;font-weight:600;font-size:15px;line-height:1.25}
+.hd .n{color:var(--mut);font-size:13px;white-space:nowrap;padding-right:6px}
+.ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--mut)}
+.ib:active{background:var(--card2)}
+.bd{flex:1;min-height:0;overflow-y:auto;padding:0 18px 18px}
+.bd::-webkit-scrollbar{display:none}
+.ft{flex:none;display:flex;gap:10px;padding:10px 18px 18px}
+.btn{height:52px;padding:0 22px;border-radius:999px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.pri{background:var(--accent);color:var(--onAccent);flex:1}
+.sec{background:var(--card2);border:1px solid var(--line)}
+.sec:disabled{opacity:.4}
+/* главная */
+.hero{padding:22px 4px 20px}
+.hero small{color:var(--mut);font-size:13px}
+.hero h2{font-size:32px;line-height:1.08;letter-spacing:-.02em;margin:4px 0 16px}
+.big{display:flex;align-items:baseline;gap:8px;margin-bottom:10px}
+.big b{font-size:44px;line-height:1;letter-spacing:-.03em}
+.big span{color:var(--mut)}
+.bar{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:4px;transition:width .3s}
+.bar.done i{background:var(--ok)}
+.hint{color:var(--mut);font-size:13px;margin-top:10px}
+.tp{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;text-align:left}
+.tp:active{background:var(--card2)}
+.tp .nm{flex:1;overflow:hidden}
+.tp .nm b{display:block;font-weight:600;line-height:1.3}
+.tp .nm .bar{height:4px;margin-top:8px}
+.tp .c{color:var(--mut);font-size:13px;white-space:nowrap}
+.tp .c.ok{color:var(--ok)}
+.tp svg{color:var(--mut);width:18px;height:18px}
+.lbl{color:var(--mut);font-size:13px;margin:18px 4px 8px}
+/* вопрос */
+.dots{display:flex;gap:4px;padding:0 18px 6px}
+.dots i{flex:1;height:4px;border-radius:2px;background:var(--track)}
+.dots i.a{background:var(--brand)}
+.dots i.cur{background:var(--ink)}
+.q{padding:26px 2px 18px}
+.q small{color:var(--brand);font-weight:600;font-size:13px}
+.q h3{font-size:25px;line-height:1.2;letter-spacing:-.015em;margin-top:8px}
+textarea{width:100%;min-height:200px;resize:none;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;font-size:16px;line-height:1.5;outline:none}
+textarea:focus{border-color:var(--brand)}
+textarea::placeholder{color:var(--mut)}
+.saved{color:var(--mut);font-size:12.5px;margin:8px 4px 0;display:flex;align-items:center;gap:4px;min-height:18px}
+.saved svg{width:15px;height:15px;color:var(--ok)}
+.skip{display:block;margin:14px auto 0;color:var(--mut);font-size:14px;padding:10px 16px}
+/* итоги */
+.sum h4{font-size:13px;color:var(--brand);font-weight:600;margin:20px 4px 8px}
+.an{padding:14px;border-radius:15px;background:var(--card);border:1px solid var(--line);margin-bottom:8px;width:100%;text-align:left;display:block}
+.an b{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.an p{white-space:pre-wrap;overflow-wrap:anywhere}
+.an p.no{color:var(--mut);font-size:14px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:.2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="side">
+  <h1>Итоги года</h1>
+  <p>Приложение для телефона (APK). 26 вопросов в пяти темах и письмо себе в конце.</p>
+  <ul>
+    <li>Один вопрос на экране, ответ сохраняется сам</li>
+    <li>Сверху тема и «7 из 26», полоска по вопросам темы</li>
+    <li>Можно пропустить и вернуться позже</li>
+    <li>На главной прогресс по каждой теме</li>
+    <li>«Мои итоги»: все ответы, кнопка «Копировать»</li>
+  </ul>
+  <div class="th"><button id="thD" class="on">Тёмная</button><button id="thL">Светлая</button></div>
+</div>
+
+<div class="dev">
+  <!-- главная -->
+  <section class="scr on" id="home">
+    <div class="bd">
+      <div class="hero">
+        <small>26 вопросов о прожитом годе</small>
+        <h2>Итоги года <span id="yr"></span></h2>
+        <div class="big"><b id="hCount">0</b><span>из 26 ответов</span></div>
+        <div class="bar" id="hBar"><i style="width:0"></i></div>
+        <p class="hint" id="hHint"></p>
+      </div>
+      <p class="lbl">Темы</p>
+      <div id="topics"></div>
+      <button class="tp" id="openSum"><span class="nm"><b>Мои итоги</b></span><span class="c">все ответы</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="ft"><button class="btn pri" id="go">Начать</button></div>
+  </section>
+
+  <!-- вопрос -->
+  <section class="scr" id="ask">
+    <div class="hd">
+      <button class="ib" id="toHome" aria-label="На главную"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="t" id="qTopic"></span>
+      <span class="n" id="qNum"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="bd">
+      <div class="q"><small id="qSmall"></small><h3 id="qText"></h3></div>
+      <textarea id="ans" placeholder="Напишите, что приходит в голову. Можно коротко."></textarea>
+      <p class="saved" id="saved"></p>
+      <button class="skip" id="skip">Пропустить</button>
+    </div>
+    <div class="ft">
+      <button class="btn sec" id="prev" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="btn pri" id="next">Дальше</button>
+    </div>
+  </section>
+
+  <!-- итоги -->
+  <section class="scr" id="sum">
+    <div class="hd">
+      <button class="ib" id="sumBack" aria-label="На главную"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="t">Мои итоги</span>
+      <button class="ib" id="copy" aria-label="Копировать" title="Копировать все ответы"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+    </div>
+    <div class="bd sum" id="sumList"></div>
+    <div class="toast" id="toast">Скопировано</div>
+  </section>
+</div>
+
+<script>
+{
+const T=[
+ ["О себе и своих изменениях",["Какой я вошла в этот год и какой выхожу из него?","Что нового я узнала о себе?","В чём я стала увереннее?","Какие свои качества я научилась ценить?","В каких ситуациях я смогла отстоять свои границы?"]],
+ ["О событиях и достижениях",["Какое событие этого года стало для меня самым значимым?","Каким своим достижением я особенно горжусь?","Что получилось лучше, чем я ожидала?","Какой момент я хотела бы пережить ещё раз?","Что я сделала впервые?"]],
+ ["Об эмоциях и внутреннем состоянии",["Какие эмоции я испытывала чаще всего?","Что приносило мне радость и чувство спокойствия?","Что забирало больше всего моей энергии?","В какие моменты я чувствовала себя по-настоящему счастливой?","Как я справлялась с трудностями?"]],
+ ["Об отношениях",["Кто был моей главной поддержкой в этом году?","Какие отношения стали для меня особенно ценными?","Научилась ли я говорить «нет», когда мне этого хотелось?","С кем мне хочется проводить больше времени?","Какие отношения или ситуации я готова отпустить?"]],
+ ["О будущем и желаниях",["Что я больше не хочу повторять в следующем году?","Какие привычки я хочу сохранить или сформировать?","Чему я хочу уделять больше внимания?","Что я давно откладываю, но действительно хочу попробовать?","Каким я хочу видеть своё внутреннее состояние в следующем году?","Какое обещание я хочу дать самой себе?"]],
+ ["Письмо себе",["Если бы я могла обратиться к себе в начале этого года, что бы я сказала?"]]
+];
+const Q=[];T.forEach((t,ti)=>t[1].forEach((q,qi)=>Q.push({ti,qi,q})));
+const MAIN=26,$=i=>document.getElementById(i);
+const KEY='year-review-2026';
+let A={},cur=0;
+try{A=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(A))}catch(e){}};
+const has=i=>(A[i]||'').trim()!=='';
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const show=id=>document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));
+$('yr').textContent=new Date().getFullYear();
+
+function home(){
+  let n=0;for(let i=0;i<MAIN;i++)if(has(i))n++;
+  $('hCount').textContent=n;
+  $('hBar').firstElementChild.style.width=n/MAIN*100+'%';
+  $('hBar').classList.toggle('done',n===MAIN);
+  $('hHint').textContent=n===0?'Начните с первого вопроса или выберите тему ниже. Отвечать можно в любом порядке.':n===MAIN?'Все вопросы пройдены. Осталось письмо себе.':'Ответы сохраняются сами. Можно продолжить с того места, где остановились.';
+  $('go').textContent=n===0?'Начать':'Продолжить';
+  $('topics').innerHTML=T.slice(0,5).map((t,ti)=>{
+    const ids=Q.map((x,i)=>x.ti===ti?i:-1).filter(i=>i>=0),d=ids.filter(has).length,all=ids.length;
+    return `<button class="tp" data-t="${ti}"><span class="nm"><b>${t[0]}</b><span class="bar${d===all?' done':''}"><i style="width:${d/all*100}%"></i></span></span><span class="c${d===all?' ok':''}">${d} из ${all}</span><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>`}).join('');
+  show('home');
+}
+function ask(i){
+  cur=i;const x=Q[i],t=T[x.ti];
+  $('qTopic').textContent=t[0];
+  $('qNum').textContent=i<MAIN?`${i+1} из ${MAIN}`:'в конце';
+  $('qSmall').textContent=i<MAIN?`Вопрос ${x.qi+1} из ${t[1].length}`:'Последний вопрос';
+  $('qText').textContent=x.q;
+  $('ans').value=A[i]||'';
+  $('saved').innerHTML=has(i)?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Сохранено':'';
+  $('dots').innerHTML=t[1].map((_,k)=>{const j=i-x.qi+k;return `<i class="${j===i?'cur':has(j)?'a':''}"></i>`}).join('');
+  $('prev').disabled=i===0;
+  $('next').textContent=i===Q.length-1?'Готово':'Дальше';
+  $('skip').style.visibility=i===Q.length-1?'hidden':'visible';
+  show('ask');
+}
+function sum(){
+  $('sumList').innerHTML=T.map((t,ti)=>`<h4>${t[0]}</h4>`+Q.map((x,i)=>x.ti!==ti?'':`<button class="an" data-q="${i}"><b>${esc(x.q)}</b>${has(i)?`<p>${esc(A[i])}</p>`:'<p class="no">Пока без ответа. Нажмите, чтобы ответить.</p>'}</button>`).join('')).join('');
+  show('sum');
+}
+const first=()=>{for(let i=0;i<Q.length;i++)if(!has(i))return i;return 0};
+$('go').onclick=()=>ask(first());
+$('topics').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const ti=+b.dataset.t;const ids=Q.map((x,i)=>x.ti===ti?i:-1).filter(i=>i>=0);ask(ids.find(i=>!has(i))??ids[0])};
+$('openSum').onclick=sum;
+$('toHome').onclick=home;$('sumBack').onclick=home;
+$('ans').oninput=e=>{A[cur]=e.target.value;save();$('saved').innerHTML=has(cur)?'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Сохранено':''};
+$('next').onclick=()=>cur<Q.length-1?ask(cur+1):sum();
+$('skip').onclick=()=>ask(cur+1);
+$('prev').onclick=()=>cur>0&&ask(cur-1);
+$('sumList').onclick=e=>{const b=e.target.closest('[data-q]');if(b)ask(+b.dataset.q)};
+$('copy').onclick=async()=>{
+  const txt=`Итоги года ${new Date().getFullYear()}\n`+T.map((t,ti)=>`\n${t[0]}\n`+Q.filter(x=>x.ti===ti).map(x=>{const i=Q.indexOf(x);return `— ${x.q}\n${has(i)?A[i].trim():'нет ответа'}`}).join('\n')).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('toast').textContent='Скопировано'}catch(e){$('toast').textContent='Не удалось скопировать'}
+  $('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1600);
+};
+const th=v=>{document.documentElement.dataset.theme=v;$('thD').classList.toggle('on',v==='dark');$('thL').classList.toggle('on',v==='light')};
+$('thD').onclick=()=>th('dark');$('thL').onclick=()=>th('light');
+home();
+}
+</script>
+</body>
+</html>
