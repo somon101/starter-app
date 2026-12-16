@@ -1,0 +1,14 @@
+/* Код-клавиатура: точки и цифры. Нужен tokens.css */
+.pinpad { width: min(300px, 100%); display: grid; justify-items: center; gap: 28px; font-family: var(--font-family); color: var(--ink); }
+.pinpad__dots { display: flex; gap: 16px; }
+.pinpad__dots i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--off); transition: background var(--motion-fast), border-color var(--motion-fast); }
+.pinpad__dots i.f { background: var(--accent); border-color: var(--accent); }
+.pinpad__dots.err i { border-color: var(--bad); background: var(--bad); }
+.pinpad__dots.err { animation: pinpad-shake .35s; }
+.pinpad__keys { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px 24px; }
+.pinpad__keys button { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 26px var(--font-family); cursor: pointer; display: grid; place-items: center; }
+.pinpad__keys button:active { background: var(--card2); }
+.pinpad__keys .nb { border: 0; background: none; color: var(--mut); }
+.pinpad__keys svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes pinpad-shake { 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+@media (prefers-reduced-motion: reduce) { .pinpad__dots.err { animation: none; } }

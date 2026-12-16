@@ -1,0 +1,6 @@
+/* Колесо года. Рисуется SVG, цвета только токенами. Нужен tokens.css */
+.ywheel { display: block; width: min(300px, 100%); height: auto; aspect-ratio: 300 / 270; overflow: visible; font-family: var(--font-family); }
+.ywheel .g { fill: none; stroke: var(--line); stroke-width: 1; }
+.ywheel .v { fill: color-mix(in srgb, var(--brand) 16%, transparent); stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.ywheel .p { fill: var(--brand); stroke: var(--card); stroke-width: 2; }
+.ywheel text { font: 600 12px var(--font-family); fill: var(--mut); stroke: none; }
