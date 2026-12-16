@@ -1,0 +1,35 @@
+{
+  "title": "Поле ответа с микрофоном",
+  "section": "Компоненты",
+  "order": 136,
+  "about": "Большое поле для ответа на вопрос: карточка с текстом и круглой кнопкой микрофона справа внизу. Пока идёт запись голоса, кнопка тёмная и пульсирует, слева надпись «Слушаю…». Для «Итогов года» и других анкет.",
+  "rules": [
+    "Микрофон в правом нижнем углу, не в шапке",
+    "Идёт запись: кнопка accent, пульс, надпись «Слушаю…»",
+    "Шрифт ввода 16, иначе телефон увеличивает экран",
+    "Сам голос в компонент не входит: приложение подключает распознавание и включает listening"
+  ],
+  "web": {
+    "css": "web/answer-field.css",
+    "js": "web/answer-field.js"
+  },
+  "flutter": "flutter/answer_field.dart",
+  "height": 300,
+  "variants": [
+    {
+      "name": "Пусто",
+      "html": "<div class=\"afield\"><textarea placeholder=\"Напишите или скажите, что приходит в голову\"></textarea><button class=\"afield__mic\" aria-label=\"Ответить голосом\"><svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></button><span class=\"afield__hear\">Слушаю…</span></div>",
+      "dart": "SizedBox(width: 300, child: AnswerField(onMic: () {}))"
+    },
+    {
+      "name": "С текстом",
+      "html": "<div class=\"afield\"><textarea placeholder=\"Напишите или скажите, что приходит в голову\">Спокойнее и увереннее, чем в январе.</textarea><button class=\"afield__mic\" aria-label=\"Ответить голосом\"><svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></button><span class=\"afield__hear\">Слушаю…</span></div>",
+      "dart": "SizedBox(width: 300, child: AnswerField(controller: TextEditingController(text: 'Спокойнее и увереннее, чем в январе.'), onMic: () {}))"
+    },
+    {
+      "name": "Слушаю",
+      "html": "<div class=\"afield\"><textarea placeholder=\"Напишите или скажите, что приходит в голову\">Стала спокойнее относиться</textarea><button class=\"afield__mic on\" aria-label=\"Ответить голосом\"><svg viewBox=\"0 0 24 24\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/></svg></button><span class=\"afield__hear\">Слушаю…</span></div>",
+      "dart": "Live<bool>(true, (on, set) => SizedBox(width: 300, child: AnswerField(controller: TextEditingController(text: 'Стала спокойнее относиться'), listening: on, onMic: () => set(!on))))"
+    }
+  ]
+}
