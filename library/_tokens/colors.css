@@ -25,11 +25,6 @@
   --cyan: #5CE1E6;
   --indigo: #8B93FF;
   --edit: #FF9A5F;
-  --paper: #171310;
-  --paper2: #221C17;
-  --warm: #F29A76;
-  --warmSoft: #3A2A22;
-  --onWarm: #1B120D;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -57,9 +52,4 @@
   --cyan: #0E9AA7;
   --indigo: #4F46E5;
   --edit: #E0702A;
-  --paper: #FBF6F0;
-  --paper2: #F4EBE0;
-  --warm: #CF5428;
-  --warmSoft: #FCE6DA;
-  --onWarm: #FFFFFF;
 }

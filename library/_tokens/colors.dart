@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.paper, required this.paper2, required this.warm, required this.warmSoft, required this.onWarm});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -28,11 +28,6 @@ class Pal extends ThemeExtension<Pal> {
   final Color cyan; // голубой: аватары
   final Color indigo; // индиго: значок Word, аватары
   final Color edit; // правили в проекте (метка файла)
-  final Color paper; // тёплый фон экрана (приложение «Итоги года»)
-  final Color paper2; // тёплые вложенные поверхности, дорожки
-  final Color warm; // тёплый акцент: главная кнопка, выбранное, прогресс (приложение «Итоги года»)
-  final Color warmSoft; // мягкий тёплый фон: карточка дня, подсветка выбранного
-  final Color onWarm; // текст и значок на warm
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -60,11 +55,6 @@ class Pal extends ThemeExtension<Pal> {
     cyan: Color(0xFF5CE1E6),
     indigo: Color(0xFF8B93FF),
     edit: Color(0xFFFF9A5F),
-    paper: Color(0xFF171310),
-    paper2: Color(0xFF221C17),
-    warm: Color(0xFFF29A76),
-    warmSoft: Color(0xFF3A2A22),
-    onWarm: Color(0xFF1B120D),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -92,11 +82,6 @@ class Pal extends ThemeExtension<Pal> {
     cyan: Color(0xFF0E9AA7),
     indigo: Color(0xFF4F46E5),
     edit: Color(0xFFE0702A),
-    paper: Color(0xFFFBF6F0),
-    paper2: Color(0xFFF4EBE0),
-    warm: Color(0xFFCF5428),
-    warmSoft: Color(0xFFFCE6DA),
-    onWarm: Color(0xFFFFFFFF),
   );
 
   @override
