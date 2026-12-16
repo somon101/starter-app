@@ -1,9 +1,10 @@
 {
-  "built": "2026-12-16T20:07:16.560Z",
+  "built": "2026-12-16T20:16:15.441Z",
   "flutter": "Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git",
   "components": {
     "actions-menu": "17c34d067fb7b7a2",
     "alerts-list": "d9a0e0b235d1cacb",
+    "answer-field": "cf54cf783e461cdd",
     "answer-tile": "e0c195f299516160",
     "api-keys": "468be18c6f798fa6",
     "app-shell": "4a0e42acdc78bdbc",
@@ -44,6 +45,7 @@
     "order-sheet": "0538655cf0a5b888",
     "pay-calendar": "c88834e041f2f0f1",
     "pick-group": "1b36a4175e9c1225",
+    "pin-pad": "a91c490575792155",
     "pricing-card": "744ab6acd61b0471",
     "profile-switch": "38a784d7b27fab97",
     "progress-bar": "8a485a3ca3661c7a",
@@ -67,6 +69,8 @@
     "toast": "8f0bdacde1d88bd6",
     "toggle": "806cd870f343611a",
     "voice-message": "a6b5f4020dba566e",
-    "word-card": "6e7adc2d53136c9e"
+    "word-card": "6e7adc2d53136c9e",
+    "year-card": "80fe26ae0e27032f",
+    "year-wheel": "1786416787e19a57"
   }
 }
