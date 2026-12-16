@@ -42,6 +42,11 @@ Color? palColor(Pal p, String name) => switch (name) {
       'cyan' => p.cyan,
       'indigo' => p.indigo,
       'edit' => p.edit,
+      'paper' => p.paper,
+      'paper2' => p.paper2,
+      'warm' => p.warm,
+      'warmSoft' => p.warmSoft,
+      'onWarm' => p.onWarm,
       _ => null,
     };
 
