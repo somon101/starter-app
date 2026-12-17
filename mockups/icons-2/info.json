@@ -4,7 +4,7 @@
   "status": "run",
   "devices": ["pc", "tablet", "phone"],
   "date": "2026-12-17",
-  "chat": "",
+  "chat": "https://claude.ai/artifact/WXV81txVQzJGfvXsnHG61K",
   "note": "",
   "versions": [
     { "name": "Первая версия", "file": "index.html" }
