@@ -191,6 +191,17 @@ body:has(.scr) .toast { bottom: 96px; }
 .who { text-align: center; display: grid; gap: 2px; }
 .who span { color: var(--mut); font-size: 14px; }
 
+/* library/field/web/field.css */
+/* Поле ввода. Нужен tokens.css */
+.field { display: grid; gap: 6px; width: min(300px, 100%); font-family: var(--font-family); }
+.field span { font-size: var(--font-small); color: var(--mut); }
+.field input { height: 48px; padding: 0 14px; border-radius: var(--radius-item); border: 1px solid var(--line);
+  background: var(--card2); color: var(--ink); font: 16px var(--font-family); outline: 0; }
+.field input::placeholder { color: var(--mut); }
+.field input:focus { border-color: var(--accent); }
+.field--err input { border-color: var(--bad); }
+.field em { font-style: normal; font-size: var(--font-small); color: var(--bad); }
+
 /* ---------- страница макета ---------- */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);overflow-x:clip}
@@ -289,6 +300,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .pln__e{margin:26px 0 0;display:grid;justify-items:center;gap:8px;text-align:center;color:var(--planMut)}
 .pln__e b{font-size:56px;font-weight:800;color:var(--planInk);line-height:1}
 .pln__e strong{font-size:17px;color:var(--planInk)}
+
+.pln__bd{position:absolute;inset:0;background:color-mix(in srgb,black 38%,transparent);animation:plnfade .2s both;z-index:5}
+.pln__sh{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);border-radius:26px 26px 0 0;padding:10px 20px 22px;display:grid;gap:14px;animation:plnup .26s ease-out both;box-shadow:0 -8px 24px color-mix(in srgb,black 12%,transparent)}
+.pln__sh i{justify-self:center;width:38px;height:4px;border-radius:2px;background:var(--line)}
+.pln__sh h3{margin:2px 0 0;font:800 20px/1.2 var(--font-family);color:var(--planInk)}
+.pln__sh .field{width:100%}.pln__sh .btn{width:100%}
+.pln__sh input{min-width:0}
+@keyframes plnfade{from{opacity:0}}@keyframes plnup{from{transform:translateY(100%)}}
 @keyframes pln-in{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){.pln *{animation:none!important}}
 @media (max-width:420px){.pg{padding:20px 12px 40px}.cards{grid-template-columns:1fr}.card{padding:12px 6px}}
@@ -418,10 +437,20 @@ function plan(ph){
    <div class="pln__sp"></div>
    <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`};
  ph.onclick=e=>{const d=e.target.closest('[data-d]');if(d){s.day=+d.dataset.d;snd('tick');draw(true);return}
-  const r=e.target.closest('[data-i]');if(r){const x=s.list[s.day][+r.dataset.i];if(x[0]==='box'||x[0]==='habit'||x[4]!==undefined){if(x[4]===2){x[4]=0;x[0]='box'}else{x[4]=2}snd('tick');draw(false)}return}
+  const r=e.target.closest('[data-i]');if(r){const x=s.list[s.day][+r.dataset.i];if(e.target.closest('.t'))sheet(+r.dataset.i);else{x[4]=x[4]===2?0:2;snd('tick');draw(false)}return}
   const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='add'){s.list[s.day].push(['box','','Новая задача '+(++s.n),'']);snd('tick');draw(false)}
+  if(b.dataset.a==='add')sheet(-1)
   else toast_(b.dataset.a==='cal'?'Календарь':'Настройки')};
+
+ const put=(L,x)=>{const T=x[3];if(!T){let k=-1;L.forEach((y,j)=>{if(!y[3])k=j});L.splice(k+1,0,x)}else{let k=L.findIndex(y=>y[3]&&y[3]>T);if(k<0)k=L.length;L.splice(k,0,x)}};
+ const sheet=(i)=>{const L=s.list[s.day],x=i>=0?L[i]:null,host=ph.parentElement;snd('tick');
+  const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><h3>${x?'Дело':'Новое дело'}</h3><label class="field"><span>Название</span><input name="t" maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><label class="field"><span>Время (можно пустым)</span><input name="m" type="time" value="${x?x[3]:''}"></label><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
+  const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);const close=()=>{bd.remove();fm.remove()};bd.onclick=close;
+  fm.onsubmit=e=>{e.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.focus();return}const m=fm.m.value;
+   if(x){L.splice(i,1);const y=[x[0],x[1],v,m,x[4]];put(L,y)}else put(L,['box','',v,m]);
+   close();snd('done');draw(false)};
+  const d=fm.querySelector('[data-del]');if(d)d.onclick=()=>{L.splice(i,1);close();snd('tick');draw(false)};
+  setTimeout(()=>fm.t.focus({preventScroll:true}),50)};
  const toast_=t=>{ph.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;ph.append(d);setTimeout(()=>d.remove(),1600)};
  draw(true);}
 const box=document.getElementById('cards');
@@ -430,7 +459,7 @@ const box=document.getElementById('cards');
  box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
  c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
 {const c=document.createElement('div');c.className='card';
- c.innerHTML=`<div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на день меняет список, на дело — отмечает его, «+» добавляет.</p></div>`;
+ c.innerHTML=`<div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на день меняет список, на значок или время — отмечает дело зелёным кружком, на название — открывает шторку «Дело» (изменить или удалить), «+» открывает шторку «Новое дело».</p></div>`;
  box.append(c);plan(c.querySelector('.ph__in'));}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
 </script>
