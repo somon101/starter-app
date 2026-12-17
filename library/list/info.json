@@ -2,13 +2,37 @@
   "title": "Строки и группы",
   "section": "Компоненты",
   "order": 35,
-  "about": "Заголовок экрана, подпись группы, группа строк (настройки) и отдельные строки-карточки (списки).",
-  "rules": ["Настройки: строки внутри одной группы", "Списки: отдельные карточки с промежутком, не сплошной блок", "Нажатие на строку списка не открывает редактирование: действия в ⋮"],
-  "web": { "css": "web/list.css" },
+  "about": "Заголовок экрана, подпись группы, группа строк (настройки) и отдельные строки-карточки (списки). В строке может быть второй серый текст, значок слева и пометка справа (тумблер, число, чип).",
+  "rules": [
+    "Настройки: строки внутри одной группы",
+    "Списки: отдельные карточки с промежутком, не сплошной блок",
+    "Нажатие на строку списка не открывает редактирование: действия в ⋮",
+    "Второй текст под названием серый, 13 px, не обрезается: строка растёт"
+  ],
+  "web": {
+    "css": "web/list.css"
+  },
   "flutter": "flutter/list.dart",
   "variants": [
-    { "name": "Группа настроек", "html": "<div style=\"width:300px\">\n  <div class=\"label\">Аккаунт</div>\n  <div class=\"grp\">\n    <div class=\"row\">Профиль <span>›</span></div>\n    <div class=\"row\">Безопасность <span>›</span></div>\n  </div>\n</div>", "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [\n  const Label('Аккаунт'),\n  Group([\n    Row2('Профиль', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n    Row2('Безопасность', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n  ]),\n]))" },
-    { "name": "Строки-карточки", "html": "<div class=\"lst\" style=\"width:300px\">\n  <div class=\"row row--card\">Оплатить хостинг</div>\n  <div class=\"row row--card\">Ответить клиенту</div>\n</div>", "dart": "const SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  Row2('Оплатить хостинг', card: true),\n  SizedBox(height: Space.sm),\n  Row2('Ответить клиенту', card: true),\n]))" },
-    { "name": "Заголовок экрана", "html": "<div class=\"top\" style=\"width:320px\"><b>Задачи</b></div>", "dart": "const SizedBox(width: 320, child: Top('Задачи', big: true))" }
+    {
+      "name": "Группа настроек",
+      "html": "<div style=\"width:300px\">\n  <div class=\"label\">Аккаунт</div>\n  <div class=\"grp\">\n    <div class=\"row\">Профиль <span>›</span></div>\n    <div class=\"row\">Безопасность <span>›</span></div>\n  </div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [\n  const Label('Аккаунт'),\n  Group([\n    Row2('Профиль', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n    Row2('Безопасность', right: Icon(Icons.chevron_right, color: context.pal.mut)),\n  ]),\n]))"
+    },
+    {
+      "name": "Строки-карточки",
+      "html": "<div class=\"lst\" style=\"width:300px\">\n  <div class=\"row row--card\">Оплатить хостинг</div>\n  <div class=\"row row--card\">Ответить клиенту</div>\n</div>",
+      "dart": "const SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  Row2('Оплатить хостинг', card: true),\n  SizedBox(height: Space.sm),\n  Row2('Ответить клиенту', card: true),\n]))"
+    },
+    {
+      "name": "Заголовок экрана",
+      "html": "<div class=\"top\" style=\"width:320px\"><b>Задачи</b></div>",
+      "dart": "const SizedBox(width: 320, child: Top('Задачи', big: true))"
+    },
+    {
+      "name": "Со вторым текстом",
+      "html": "<div class=\"lst\" style=\"width:300px\">\n  <div class=\"row row--card\"><div class=\"row__main\">Об отношениях<small>Оценка 8 из 10</small></div><span>3 из 5</span></div>\n  <div class=\"row row--card\"><span class=\"row__lead\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/></svg></span><div class=\"row__main\">Проверить цели<small>16 июня 2027, выполнено 0 из 4</small></div></div>\n</div>",
+      "dart": "SizedBox(width: 300, child: Column(mainAxisSize: MainAxisSize.min, children: [\n  Row2('Об отношениях', card: true, subtitle: 'Оценка 8 из 10', right: Text('3 из 5', style: TextStyle(color: context.pal.mut))),\n  const SizedBox(height: Space.sm),\n  Row2('Проверить цели', card: true, subtitle: '16 июня 2027, выполнено 0 из 4', leading: Icon(Icons.notifications_none_rounded, color: context.pal.ink)),\n]))"
+    }
   ]
 }

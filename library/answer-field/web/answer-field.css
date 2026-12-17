@@ -1,0 +1,12 @@
+/* Поле ответа с микрофоном. Нужен tokens.css */
+.afield { position: relative; width: min(340px, 100%); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); font-family: var(--font-family); }
+.afield:focus-within { border-color: var(--accent); }
+.afield textarea { display: block; width: 100%; min-height: 200px; resize: none; border: 0; background: none; outline: 0; padding: 14px 14px 64px; color: var(--ink); font: 16px/1.5 var(--font-family); }
+.afield textarea::placeholder { color: var(--mut); }
+.afield__mic { position: absolute; right: 10px; bottom: 10px; width: 46px; height: 46px; border: 0; border-radius: 50%; background: var(--card2); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.afield__mic svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.afield__mic.on { background: var(--accent); color: var(--onAccent); animation: afield-pulse 1.2s infinite; }
+.afield__hear { position: absolute; left: 14px; bottom: 22px; display: none; font: 700 14px var(--font-family); color: var(--ink); }
+.afield__mic.on + .afield__hear { display: block; }
+@keyframes afield-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 40%, transparent); } 70% { box-shadow: 0 0 0 14px transparent; } }
+@media (prefers-reduced-motion: reduce) { .afield__mic.on { animation: none; } }

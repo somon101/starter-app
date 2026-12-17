@@ -9,3 +9,7 @@
 .row > span { color: var(--mut); }
 .lst { display: grid; gap: var(--space-sm); }
 .row--card, .lst .row + .row { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.row__main { flex: 1; min-width: 0; padding: 10px 0; line-height: 1.3; }
+.row__main small { display: block; font-size: var(--font-small); color: var(--mut); }
+.row > .row__lead { flex: none; display: grid; place-items: center; margin-right: 4px; color: var(--ink); }
+.row--bad .row__main { color: var(--bad); }

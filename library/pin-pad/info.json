@@ -1,0 +1,35 @@
+{
+  "title": "Код-клавиатура",
+  "section": "Компоненты",
+  "order": 139,
+  "about": "Ввод кода из четырёх цифр: сверху четыре точки, ниже круглые цифры 0–9 и стрелка «стереть». Цифра закрашивает точку, неверный код: точки красные и встряхиваются.",
+  "rules": [
+    "Точки пустые, закрашенные accent, ошибка bad",
+    "Цифры круглые 72, стереть без рамки",
+    "Код не показывается на экране, в списках и сообщениях",
+    "Хранится не сам код, а его хэш"
+  ],
+  "web": {
+    "css": "web/pin-pad.css",
+    "js": "web/pin-pad.js"
+  },
+  "flutter": "flutter/pin_pad.dart",
+  "height": 460,
+  "variants": [
+    {
+      "name": "Пусто",
+      "html": "<div class=\"pinpad\"><div class=\"pinpad__dots\"><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i><i class=\"\"></i></div><div class=\"pinpad__keys\"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><span></span><button>0</button><button class=\"nb\" aria-label=\"Стереть\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 6h10v12H9l-5-6z\"/><path d=\"M12 10l4 4M16 10l-4 4\"/></svg></button></div></div>",
+      "dart": "PinPad(filled: 0, onDigit: (_) {}, onDelete: () {})"
+    },
+    {
+      "name": "Две цифры",
+      "html": "<div class=\"pinpad\"><div class=\"pinpad__dots\"><i class=\"f\"></i><i class=\"f\"></i><i class=\"\"></i><i class=\"\"></i></div><div class=\"pinpad__keys\"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><span></span><button>0</button><button class=\"nb\" aria-label=\"Стереть\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 6h10v12H9l-5-6z\"/><path d=\"M12 10l4 4M16 10l-4 4\"/></svg></button></div></div>",
+      "dart": "Live<int>(2, (n, set) => PinPad(filled: n, onDigit: (_) => set(n >= 4 ? 0 : n + 1), onDelete: () => set(n > 0 ? n - 1 : 0)))"
+    },
+    {
+      "name": "Ошибка",
+      "html": "<div class=\"pinpad\"><div class=\"pinpad__dots err\"><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i><i class=\"f\"></i></div><div class=\"pinpad__keys\"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><span></span><button>0</button><button class=\"nb\" aria-label=\"Стереть\"><svg viewBox=\"0 0 24 24\"><path d=\"M9 6h10v12H9l-5-6z\"/><path d=\"M12 10l4 4M16 10l-4 4\"/></svg></button></div></div>",
+      "dart": "PinPad(filled: 4, error: true, onDigit: (_) {}, onDelete: () {})"
+    }
+  ]
+}
