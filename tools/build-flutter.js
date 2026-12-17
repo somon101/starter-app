@@ -15,7 +15,8 @@ const cat = loadCatalog(root);
 writeTokens(root, cat);
 
 const safe = (id) => id.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-const localImport = /^import\s+'(?!package:|dart:)[^']*';\s*$/;
+// свои import убираются (их заменяет uses), кроме иконок и логотипов Студии: icons.dart и logos.dart лежат рядом с токенами
+const localImport = /^import\s+'(?!package:|dart:|icons\.dart'|logos\.dart')[^']*';\s*$/;
 
 fs.rmSync(path.join(work, 'lib'), { recursive: true, force: true });
 fs.mkdirSync(path.join(work, 'lib'), { recursive: true });
@@ -47,6 +48,7 @@ const lib = (f, s) => fs.writeFileSync(path.join(work, 'lib', f), s);
 lib('tokens.dart', cat.tokens.dart);
 lib('colors.dart', cat.tokens.colorsDart);
 lib('sizes.dart', cat.tokens.sizesDart);
+for (const f of ['icons.dart', 'logos.dart']) lib(f, fs.readFileSync(path.join(root, 'library/_tokens', f), 'utf8'));
 lib('live.dart', `import 'package:flutter/widgets.dart';
 
 /// Для живых примеров: хранит одно значение.
@@ -80,6 +82,7 @@ cat.components.forEach((c, i) => {
     "import 'package:flutter/material.dart';",
     "import 'tokens.dart';",
     "import 'live.dart';",
+    "import 'icons.dart';",
     ...all.map((id) => `import 'c_${safe(id)}.dart';`),
     '',
     'final List<Widget Function(BuildContext context)> variants = [',

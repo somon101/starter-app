@@ -1,0 +1,9 @@
+/* Шапка экрана с поиском: название, кружок «Поиск» и «+ Слово»; поиск открывает поле под шапкой. Нужны tokens.css, css list, button, field и icons.js. */
+.hs { display: grid; gap: 12px; }
+.hs .top__end { display: flex; gap: 8px; align-items: center; flex: none; }
+.hs .top > b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.hs__b { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+  display: grid; place-items: center; padding: 0; cursor: pointer; transition: transform var(--motion-fast) var(--motion-curve); }
+.hs__b:active { transform: scale(.92); }
+.hs .field { width: 100%; }
+.hs .field[hidden] { display: none; }

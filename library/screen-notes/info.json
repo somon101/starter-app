@@ -1,0 +1,50 @@
+{
+  "title": "Экран: задачи и заметки",
+  "section": "Шаблоны",
+  "order": 11,
+  "phone": true,
+  "about": "Приложение задач и заметок из макета «Шаблон: задачи и заметки» (одобрен). Задачи отмечаются, «+ Задача» и «+ Заметка» добавляют, поиск в шапке ищет по заметкам, «Списки» в нижнем меню открывают шторку и фильтруют заметки.",
+  "rules": [
+    "Экран собирается только из компонентов Студии",
+    "Добавление — «+ Слово» вверху справа, не «+» внизу",
+    "Списки отмечаются цветными иконками набора, не цветными точками",
+    "Пусто: ноль и подсказка"
+  ],
+  "uses": [
+    "button",
+    "field",
+    "list",
+    "bottom-nav",
+    "screen-tasks",
+    "note-row",
+    "header-search",
+    "lists-sheet"
+  ],
+  "web": {
+    "css": "web/screen-notes.css",
+    "js": "web/screen-notes.js"
+  },
+  "flutter": "flutter/screen_notes.dart",
+  "variants": [
+    {
+      "name": "Задачи",
+      "html": "<div class=\"scr\" data-notes=\"tasks\"></div>",
+      "dart": "const NotesScreen(start: NotesStart.tasks)"
+    },
+    {
+      "name": "Заметки",
+      "html": "<div class=\"scr\" data-notes=\"notes\"></div>",
+      "dart": "const NotesScreen(start: NotesStart.notes)"
+    },
+    {
+      "name": "Списки",
+      "html": "<div class=\"scr\" data-notes=\"lists\"></div>",
+      "dart": "const NotesScreen(start: NotesStart.lists)"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div class=\"scr\" data-notes=\"empty\"></div>",
+      "dart": "const NotesScreen(start: NotesStart.empty)"
+    }
+  ]
+}

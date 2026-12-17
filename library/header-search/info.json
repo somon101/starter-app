@@ -1,0 +1,33 @@
+{
+  "title": "Поиск в шапке",
+  "section": "Компоненты",
+  "order": 37,
+  "about": "Шапка экрана: название, кружок «Поиск» и «+ Слово». Кружок открывает поле поиска под шапкой и становится крестиком, крестик закрывает поиск и очищает поле. Из макета «Шаблон: задачи и заметки».",
+  "rules": [
+    "Поиск — кружок со значком, не кнопка со словом",
+    "«+ Слово» остаётся справа, главное — название, оно забирает остаток ширины",
+    "Закрыли поиск — поле очищается и список снова полный"
+  ],
+  "uses": [
+    "list",
+    "button",
+    "field"
+  ],
+  "web": {
+    "css": "web/header-search.css",
+    "js": "web/header-search.js"
+  },
+  "flutter": "flutter/header_search.dart",
+  "variants": [
+    {
+      "name": "Закрыт",
+      "html": "<div class=\"hs\" style=\"width:332px\"><div class=\"top\"><b>Заметки</b><span class=\"top__end\"><button class=\"hs__b\" title=\"Поиск\" aria-label=\"Поиск\"><i class=\"sicon\" data-icon=\"search\" data-size=\"20\"></i></button><button class=\"btn btn--add\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Заметка</button></span></div><label class=\"field\" hidden><input placeholder=\"Найти в заметках\"></label></div>",
+      "dart": "SizedBox(width: 332, child: HeaderSearch('Заметки', add: 'Заметка', hint: 'Найти в заметках'))"
+    },
+    {
+      "name": "Открыт",
+      "html": "<div class=\"hs\" style=\"width:332px\"><div class=\"top\"><b>Заметки</b><span class=\"top__end\"><button class=\"hs__b\" title=\"Закрыть поиск\" aria-label=\"Поиск\"><i class=\"sicon\" data-icon=\"close\" data-size=\"20\"></i></button><button class=\"btn btn--add\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M12 5v14M5 12h14\"/></svg>Заметка</button></span></div><label class=\"field\"><input placeholder=\"Найти в заметках\"></label></div>",
+      "dart": "SizedBox(width: 332, child: HeaderSearch('Заметки', add: 'Заметка', open: true, hint: 'Найти в заметках'))"
+    }
+  ]
+}

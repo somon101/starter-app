@@ -76,7 +76,7 @@ class Row2 extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       child: Container(
         constraints: const BoxConstraints(minHeight: 52),
-        padding: EdgeInsets.symmetric(horizontal: 14, vertical: subtitle == null ? 0 : 10),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10), // длинное название переносится и не касается краёв
         decoration: card
             ? BoxDecoration(color: p.card, borderRadius: BorderRadius.circular(Radii.card), border: Border.all(color: p.line))
             : null,
