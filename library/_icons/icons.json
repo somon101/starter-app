@@ -149,5 +149,13 @@
   {"name":"folder","ru":"Папка","group":"Файлы и папки","color":"info"},
   {"name":"folder-open","ru":"Открытая папка","group":"Файлы и папки","color":"run"},
   {"name":"folders","ru":"Папки","group":"Файлы и папки","color":"info"},
-  {"name":"archive","ru":"Архив","group":"Файлы и папки","color":"orange"}
+  {"name":"archive","ru":"Архив","group":"Файлы и папки","color":"orange"},
+  {"name":"plan-asterisk","ru":"Звёздочка","group":"План дня","color":"planRed"},
+  {"name":"plan-sun","ru":"Солнце (план)","group":"План дня","color":"planSun"},
+  {"name":"plan-moon","ru":"Луна (план)","group":"План дня","color":"planMoon"},
+  {"name":"plan-event","ru":"Событие","group":"План дня","color":"ink"},
+  {"name":"plan-box","ru":"Квадрат","group":"План дня","color":"ink"},
+  {"name":"plan-habit","ru":"Пунктирный круг","group":"План дня","color":"ink"},
+  {"name":"plan-gear","ru":"Шестерня","group":"План дня","color":"ink"},
+  {"name":"plan-plus","ru":"Плюс (толстый)","group":"План дня","color":"ink"}
 ]

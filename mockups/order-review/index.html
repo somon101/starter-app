@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Проверка заказа</title>
+<title>Экраны: заказ и план дня</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 /* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
@@ -35,6 +35,13 @@
   --edit: #FF9A5F;
   --coinA: #E595FF;
   --coinB: #529C3B;
+  --planInk: #F4F5F7;
+  --planMut: #8D929C;
+  --planSoft: #5C616B;
+  --planPill: #1D1D21;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -64,6 +71,13 @@
   --edit: #E0702A;
   --coinA: #E595FF;
   --coinB: #529C3B;
+  --planInk: #000000;
+  --planMut: #767676;
+  --planSoft: #B4B4B4;
+  --planPill: #F5F5F5;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
 }
 :root {
   --radius-item: 15px;
@@ -246,20 +260,51 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 @keyframes ord-spin{from{transform:rotate(90deg)}to{transform:rotate(270deg)}}
 @media (prefers-reduced-motion:reduce){.ord *{animation:none!important;transition:none!important}.ord__ok .ord__hero path,.ord__ok .ord__hero circle{stroke-dashoffset:0}}
 .ord .btn:disabled{opacity:.7;cursor:default}
+/* ---------- новое: план дня (размеры и цвета сняты с картинки владельца) ---------- */
+.pln{position:relative;min-height:100%;padding:40px 28px 16px;display:flex;flex-direction:column;background:var(--card);color:var(--planInk);font-family:var(--font-family)}
+.pln__hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pln__d{display:flex;align-items:flex-start;gap:7px;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.pln__d i{width:9px;height:9px;border-radius:50%;background:var(--planRed);margin-top:15px;flex:none}
+.pln__dt{text-align:right;font-size:17px;line-height:1.08;font-weight:700;color:var(--planMut);padding-top:2px;overflow-wrap:anywhere}
+.pln__wk{display:grid;grid-template-columns:repeat(7,1fr);margin:14px -4px 0}
+.pln__w{display:grid;justify-items:center;align-content:center;gap:1px;height:56px;border:1px solid transparent;border-radius:13px;background:none;color:var(--planSoft);font-family:var(--font-family);cursor:pointer;padding:0;transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.pln__w b{font-size:17px;line-height:1.15;font-weight:600}
+.pln__w small{font-size:9.5px;font-weight:700;letter-spacing:.02em}
+.pln__w.on{border-color:var(--line);box-shadow:0 2px 8px color-mix(in srgb,black 7%,transparent)}
+.pln__w.on b{color:var(--planInk);font-weight:800}
+.pln__w.on small{color:var(--planRed)}
+.pln__hr{border-top:1px dashed var(--line);margin:12px 0 0}
+.pln__ls{display:grid}
+.pln__r{display:flex;align-items:center;gap:12px;min-height:51px;padding:8px 0;border:0;border-bottom:1px dashed var(--line);background:none;width:100%;text-align:left;cursor:pointer;color:var(--planInk);font-family:var(--font-family);animation:pln-in .3s ease-out both}
+.pln__r .ic{flex:none;display:grid;place-items:center;width:22px;height:22px;color:var(--planMut)}
+.pln__r .ic--red{color:var(--planRed)}.pln__r .ic--sun{color:var(--planSun)}.pln__r .ic--moon{color:var(--planMoon)}.pln__r .ic--soft{color:var(--planSoft)}
+.pln__r .t{flex:1;min-width:0;font-size:15px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.pln__r .tm{flex:none;font-size:13px;font-weight:500;color:var(--planSoft);font-variant-numeric:tabular-nums}
+.pln__r.dn .t{color:var(--planSoft)}
+.pln__sp{flex:1;min-height:8px}
+.pln__bar{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.pln__bt{height:44px;border:0;border-radius:999px;background:var(--planPill);color:var(--planMut);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--motion-fast)}
+.pln__bt:active{transform:scale(.94)}
+.pln__bt--c{width:44px}.pln__bt--p{width:100px}
+.pln__e{margin:26px 0 0;display:grid;justify-items:center;gap:8px;text-align:center;color:var(--planMut)}
+.pln__e b{font-size:56px;font-weight:800;color:var(--planInk);line-height:1}
+.pln__e strong{font-size:17px;color:var(--planInk)}
+@keyframes pln-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.pln *{animation:none!important}}
 @media (max-width:420px){.pg{padding:20px 12px 40px}.cards{grid-template-columns:1fr}.card{padding:12px 6px}}
 </style>
 </head>
 <body>
 <div class="pg">
   <div class="head">
-    <div><h1>Проверка заказа</h1><p>Экран по вашей картинке, в телефоне. Сверху переключатель состояний; стрелка между монетами меняет их местами, «Подтвердить» отправляет заказ. Если одобряете, пришлите следующую картинку: добавлю её в этот же набор.</p></div>
+    <div><h1>Экраны: заказ и план дня</h1><p>Экран по вашей картинке, в телефоне. Сверху переключатель состояний; стрелка между монетами меняет их местами, «Подтвердить» отправляет заказ. Если одобряете, пришлите следующую картинку: добавлю её в этот же набор.</p></div>
     <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
   </div>
   <div class="cards" id="cards"></div>
   <div class="lists">
     <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Круглая кнопка «Назад», главная кнопка с крутилкой, чип</li><li>Карточки и строки на цветах Студии, иконки набора</li><li>Звуки из компонента «Звуки»: щелчок при смене монет, «успех» при отправке</li></ul></div>
-    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Экран «Проверка заказа»: две карточки монет со стрелкой, строки «название — значение», «Подтвердить»</li></ul></div>
-    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски; строки и цифры те же, что на картинке, в том числе повторы подписей</li><li>Цвета монет те же, что на картинке: добавлены в токены Студии (сиреневый и зелёный)</li><li>Кнопка «Подтвердить» — готовая кнопка Студии, чуть ниже, чем на картинке</li><li>Добавлены состояния «Отправка» и «Готово»; стрелка между монетами меняет их местами</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Экран «Проверка заказа»: две карточки монет со стрелкой, строки «название — значение», «Подтвердить»</li><li>Экран «План дня»: день недели с точкой, неделя полосой, дела с цветными значками, нижняя панель</li><li>Иконки набора (8 новых): звёздочка, солнце, луна, событие, квадрат, пунктирный круг, шестерня, толстый плюс</li><li>Цвета (7 новых токенов): красный, солнечный, лунный, три серых и кнопка</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски; строки и цифры те же, что на картинке, в том числе повторы подписей</li><li>Цвета монет те же, что на картинке: добавлены в токены Студии (сиреневый и зелёный)</li><li>Кнопка «Подтвердить» — готовая кнопка Студии, чуть ниже, чем на картинке</li><li>«План дня»: тексты по-русски, шрифт Inter вместо шрифта картинки, высота экрана ниже на ~12 %, строки чуть плотнее; нижняя пилюля и кнопки — серая подложка с цветом картинки</li><li>Добавлены состояния «Отправка» и «Готово»; стрелка между монетами меняет их местами</li></ul></div>
   </div>
 </div>
 <script>
@@ -340,7 +385,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 })();
 
 const snd=k=>{if(window.sSound)sSound(k)};
-const IC={"l":{"chevron-left":"<path d=\"M15 6l-6 6 6 6\"/>","arrow-right":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","hash":"<path d=\"M5 9h14M5 15h14M10 4L8 20M16 4l-2 16\"/>","check-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path d=\"M8 12.3l2.7 2.7 5.3-5.5\"/>"}};
+const IC={"l":{"chevron-left":"<path d=\"M15 6l-6 6 6 6\"/>","arrow-right":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","hash":"<path d=\"M5 9h14M5 15h14M10 4L8 20M16 4l-2 16\"/>","check-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path d=\"M8 12.3l2.7 2.7 5.3-5.5\"/>","plan-asterisk":"<path d=\"M12 3.2v17.6 M4.4 7.6l15.2 8.8 M19.6 7.6l-15.2 8.8\" stroke-width=\"3.4\"/>","plan-sun":"<circle cx=\"12\" cy=\"12\" r=\"5.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"21.30\" cy=\"12.00\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.58\" cy=\"18.58\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"21.30\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5.42\" cy=\"18.58\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"2.70\" cy=\"12.00\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5.42\" cy=\"5.42\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"2.70\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.58\" cy=\"5.42\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>","plan-moon":"<path d=\"M20.6 14.6A9 9 0 1 1 9.4 3.4a7.3 7.3 0 0 0 11.2 11.2Z\" fill=\"currentColor\" stroke=\"none\"/>","plan-event":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><path d=\"M3.9 8.4h16.2\"/><circle cx=\"8.6\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"11.8\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.2\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.8\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>","plan-box":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"6\"/>","plan-habit":"<circle cx=\"20.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"20.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"3.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/>","plan-gear":"<path d=\"M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z\" stroke-width=\"4.2\"/>","plan-plus":"<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\"/>"}};
 const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.l[n]}</svg>`;
 function order(ph,state){
  const s={flip:false,anim:false,enter:true,st:state===1?'busy':state===2?'done':'in'};let tm;
@@ -359,11 +404,34 @@ function order(ph,state){
  ph.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
   s.anim=false;s.enter=false;if(a==='flip'){s.flip=!s.flip;s.anim=true;snd('tick')}else if(a==='ok')s.st='busy';else if(a==='again'){s.st='in';s.enter=true}draw()};
  draw();}
+// ---------- план дня ----------
+const DAYS=[['Пн','5','ПН'],['Вт','6','ВТ'],['Ср','7','СР'],['Чт','8','ЧТ'],['Пт','9','ПТ'],['Сб','10','СБ'],['Вс','11','ВС']];
+const FRI=[['asterisk','red','20-летие Дарьи',''],['sun','sun','Подъём','09:00'],['event','','Дизайн-ревью','10:00'],['event','','Стрижка с Винсентом','13:00'],['box','','Сварить пасту',''],['habit','soft','Отжимания ×100','',1],['moon','moon','Отбой','21:00']];
+const LST={4:FRI,0:[['sun','sun','Подъём','08:30'],['event','','Планёрка','11:00'],['box','','Написать отчёт','']],1:[['box','','Сходить в магазин','']],2:[],3:[['event','','Звонок с мамой','19:00'],['moon','moon','Отбой','22:00']],5:[['asterisk','red','Поездка за город',''],['box','','Собрать рюкзак','']],6:[['box','','Уборка','']]};
+function plan(ph){
+ const s={day:4,list:JSON.parse(JSON.stringify(LST)),n:0};
+ const draw=(anim)=>{const L=s.list[s.day],D=DAYS[s.day],mark={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};
+  ph.innerHTML=`<div class="pln"><div class="pln__hd"><div class="pln__d">${D[0]}<i></i></div><div class="pln__dt">${D[1]} декабря<br>2024</div></div>
+   <div class="pln__wk">${DAYS.map((d,i)=>`<button class="pln__w${i===s.day?' on':''}" data-d="${i}" aria-label="${d[1]} декабря"><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
+   <div class="pln__hr"></div>
+   <div class="pln__ls">${L.length?L.map((x,i)=>`<button class="pln__r${x[4]?' dn':''}" data-i="${i}" style="animation-delay:${anim?i*40:0}ms${anim?'':';animation:none'}"><span class="ic ${x[4]?'ic--soft':mark[x[0]]||''}">${ic('plan-'+(x[4]?'habit':x[0]),x[0]==='asterisk'||x[0]==='sun'||x[0]==='moon'?20:22)}</span><span class="t">${x[2]}</span>${x[3]?`<span class="tm">${x[3]}</span>`:''}</button>`).join(''):`<div class="pln__e"><b>0</b><strong>Дел нет</strong><span>Нажмите «+», чтобы добавить</span></div>`}</div>
+   <div class="pln__sp"></div>
+   <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`};
+ ph.onclick=e=>{const d=e.target.closest('[data-d]');if(d){s.day=+d.dataset.d;snd('tick');draw(true);return}
+  const r=e.target.closest('[data-i]');if(r){const x=s.list[s.day][+r.dataset.i];if(x[0]==='box'||x[0]==='habit'||x[4]!==undefined){x[4]=x[4]?0:1;x[0]=x[4]?'habit':'box';snd('tick');draw(false)}return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='add'){s.list[s.day].push(['box','','Новая задача '+(++s.n),'']);snd('tick');draw(false)}
+  else toast_(b.dataset.a==='cal'?'Календарь':'Настройки')};
+ const toast_=t=>{ph.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;ph.append(d);setTimeout(()=>d.remove(),1600)};
+ draw(true);}
 const box=document.getElementById('cards');
 {const c=document.createElement('div');c.className='card';const st=['Обычно','Отправка','Готово'];
  c.innerHTML=`<div class="seg">${st.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x}</button>`).join('')}</div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>Проверка заказа<span class="tag">Новый</span></b><p>Две карточки монет со стрелкой (нажмите — поменяются местами), строки с условиями обмена и «Подтвердить». Вид и размеры сняты с вашей картинки. После нажатия — отправка и экран «Заказ отправлен»: галочка рисуется, звучит «успех». Смена монет — со щелчком, карточки меняются местами.</p></div>`;
  box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
  c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
+{const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на день меняет список, на дело — отмечает его, «+» добавляет.</p></div>`;
+ box.append(c);plan(c.querySelector('.ph__in'));}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
 </script>
 </body>

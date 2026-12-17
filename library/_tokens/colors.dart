@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -30,6 +30,13 @@ class Pal extends ThemeExtension<Pal> {
   final Color edit; // правили в проекте (метка файла)
   final Color coinA; // монета в обмене: сиреневая (цвет с картинки владельца)
   final Color coinB; // монета в обмене: зелёная (цвет с картинки владельца)
+  final Color planInk; // план дня: основной текст и «Fri»
+  final Color planMut; // план дня: дата справа и серые значки
+  final Color planSoft; // план дня: время, дни недели и выполненное
+  final Color planPill; // план дня: кнопка «+» и круглые кнопки внизу
+  final Color planRed; // план дня: красная точка и звёздочка
+  final Color planSun; // план дня: солнце
+  final Color planMoon; // план дня: луна
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -59,6 +66,13 @@ class Pal extends ThemeExtension<Pal> {
     edit: Color(0xFFFF9A5F),
     coinA: Color(0xFFE595FF),
     coinB: Color(0xFF529C3B),
+    planInk: Color(0xFFF4F5F7),
+    planMut: Color(0xFF8D929C),
+    planSoft: Color(0xFF5C616B),
+    planPill: Color(0xFF1D1D21),
+    planRed: Color(0xFFE45942),
+    planSun: Color(0xFFFEB92E),
+    planMoon: Color(0xFF5325E0),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -88,6 +102,13 @@ class Pal extends ThemeExtension<Pal> {
     edit: Color(0xFFE0702A),
     coinA: Color(0xFFE595FF),
     coinB: Color(0xFF529C3B),
+    planInk: Color(0xFF000000),
+    planMut: Color(0xFF767676),
+    planSoft: Color(0xFFB4B4B4),
+    planPill: Color(0xFFF5F5F5),
+    planRed: Color(0xFFE45942),
+    planSun: Color(0xFFFEB92E),
+    planMoon: Color(0xFF5325E0),
   );
 
   @override

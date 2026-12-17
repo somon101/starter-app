@@ -36,6 +36,13 @@ Color? palColor(Pal p, String name) => switch (name) {
       'edit' => p.edit,
       'coinA' => p.coinA,
       'coinB' => p.coinB,
+      'planInk' => p.planInk,
+      'planMut' => p.planMut,
+      'planSoft' => p.planSoft,
+      'planPill' => p.planPill,
+      'planRed' => p.planRed,
+      'planSun' => p.planSun,
+      'planMoon' => p.planMoon,
       _ => null,
     };
 
@@ -676,6 +683,14 @@ class SIcons {
   static const folderOpen = '<path class="a" d="M3 17V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2H7.5a2 2 0 0 0-1.9 1.4Z"/><path class="b" d="M5.6 11.4A2 2 0 0 1 7.5 10H20a1.5 1.5 0 0 1 1.4 2l-2 6.6a2 2 0 0 1-1.9 1.4H4.5a1.5 1.5 0 0 1-1.4-2Z"/>';
   static const folders = '<path d="M7 6V5a1.5 1.5 0 0 1 1.5-1.5h3l1.5 1.5h6.5A1.5 1.5 0 0 1 21 6.5V14a1.5 1.5 0 0 1-1.5 1.5H19"/><path class="b" d="M3 10a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>';
   static const archive = '<path class="b" d="M4.5 4h15a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1 -1.5 1.5h-15a1.5 1.5 0 0 1 -1.5 -1.5v-2a1.5 1.5 0 0 1 1.5 -1.5Z"/><path class="b" d="M4.5 10h15v8a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Z"/><path d="M10 13.5h4 M3.5 9.5h17"/>';
+  static const planAsterisk = '<path d="M12 3.2v17.6 M4.4 7.6l15.2 8.8 M19.6 7.6l-15.2 8.8" stroke-width="3.4"/>';
+  static const planSun = '<circle cx="12" cy="12" r="5.4" fill="currentColor" stroke="none"/><circle cx="21.30" cy="12.00" r="1.05" fill="currentColor" stroke="none"/><circle cx="18.58" cy="18.58" r="1.05" fill="currentColor" stroke="none"/><circle cx="12.00" cy="21.30" r="1.05" fill="currentColor" stroke="none"/><circle cx="5.42" cy="18.58" r="1.05" fill="currentColor" stroke="none"/><circle cx="2.70" cy="12.00" r="1.05" fill="currentColor" stroke="none"/><circle cx="5.42" cy="5.42" r="1.05" fill="currentColor" stroke="none"/><circle cx="12.00" cy="2.70" r="1.05" fill="currentColor" stroke="none"/><circle cx="18.58" cy="5.42" r="1.05" fill="currentColor" stroke="none"/>';
+  static const planMoon = '<path d="M20.6 14.6A9 9 0 1 1 9.4 3.4a7.3 7.3 0 0 0 11.2 11.2Z" fill="currentColor" stroke="none"/>';
+  static const planEvent = '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="M3.9 8.4h16.2"/><circle cx="8.6" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="11.8" cy="16" r="1" fill="currentColor" stroke="none"/><circle cx="12.2" cy="12.4" r="1" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12.4" r="1" fill="currentColor" stroke="none"/>';
+  static const planBox = '<rect x="3.5" y="3.5" width="17" height="17" rx="6"/>';
+  static const planHabit = '<circle cx="20.50" cy="12.00" r="0.9" fill="currentColor" stroke="none"/><circle cx="19.36" cy="16.25" r="0.9" fill="currentColor" stroke="none"/><circle cx="16.25" cy="19.36" r="0.9" fill="currentColor" stroke="none"/><circle cx="12.00" cy="20.50" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.75" cy="19.36" r="0.9" fill="currentColor" stroke="none"/><circle cx="4.64" cy="16.25" r="0.9" fill="currentColor" stroke="none"/><circle cx="3.50" cy="12.00" r="0.9" fill="currentColor" stroke="none"/><circle cx="4.64" cy="7.75" r="0.9" fill="currentColor" stroke="none"/><circle cx="7.75" cy="4.64" r="0.9" fill="currentColor" stroke="none"/><circle cx="12.00" cy="3.50" r="0.9" fill="currentColor" stroke="none"/><circle cx="16.25" cy="4.64" r="0.9" fill="currentColor" stroke="none"/><circle cx="19.36" cy="7.75" r="0.9" fill="currentColor" stroke="none"/>';
+  static const planGear = '<path d="M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z" stroke-width="4.2"/>';
+  static const planPlus = '<path d="M12 4.5v15 M4.5 12h15" stroke-width="3.2"/>';
 
   static const all = <String, String>{
     'plus': plus,
@@ -829,6 +844,14 @@ class SIcons {
     'folder-open': folderOpen,
     'folders': folders,
     'archive': archive,
+    'plan-asterisk': planAsterisk,
+    'plan-sun': planSun,
+    'plan-moon': planMoon,
+    'plan-event': planEvent,
+    'plan-box': planBox,
+    'plan-habit': planHabit,
+    'plan-gear': planGear,
+    'plan-plus': planPlus,
   };
 }
 
@@ -985,6 +1008,14 @@ class SIconsColor {
   static const folderOpen = '<path d="M3 17V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2H7.5a2 2 0 0 0-1.9 1.4Z" style="fill:var(--run);stroke:var(--run)" fill-opacity=".1" stroke-opacity=".5"/><path d="M5.6 11.4A2 2 0 0 1 7.5 10H20a1.5 1.5 0 0 1 1.4 2l-2 6.6a2 2 0 0 1-1.9 1.4H4.5a1.5 1.5 0 0 1-1.4-2Z" style="fill:var(--run);stroke:var(--run)" fill-opacity=".2"/>';
   static const folders = '<path d="M7 6V5a1.5 1.5 0 0 1 1.5-1.5h3l1.5 1.5h6.5A1.5 1.5 0 0 1 21 6.5V14a1.5 1.5 0 0 1-1.5 1.5H19" style="stroke:var(--info)"/><path d="M3 10a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" style="fill:var(--info);stroke:var(--info)" fill-opacity=".2"/>';
   static const archive = '<path d="M4.5 4h15a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1 -1.5 1.5h-15a1.5 1.5 0 0 1 -1.5 -1.5v-2a1.5 1.5 0 0 1 1.5 -1.5Z" style="fill:var(--orange);stroke:var(--orange)" fill-opacity=".2"/><path d="M4.5 10h15v8a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Z" style="fill:var(--orange);stroke:var(--orange)" fill-opacity=".2"/><path d="M10 13.5h4 M3.5 9.5h17" style="stroke:var(--orange)"/>';
+  static const planAsterisk = '<path d="M12 3.2v17.6 M4.4 7.6l15.2 8.8 M19.6 7.6l-15.2 8.8" stroke-width="3.4" style="stroke:var(--planRed)"/>';
+  static const planSun = '<circle cx="12" cy="12" r="5.4" stroke="none" style="fill:var(--planSun)"/><circle cx="21.30" cy="12.00" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="18.58" cy="18.58" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="12.00" cy="21.30" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="5.42" cy="18.58" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="2.70" cy="12.00" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="5.42" cy="5.42" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="12.00" cy="2.70" r="1.05" stroke="none" style="fill:var(--planSun)"/><circle cx="18.58" cy="5.42" r="1.05" stroke="none" style="fill:var(--planSun)"/>';
+  static const planMoon = '<path d="M20.6 14.6A9 9 0 1 1 9.4 3.4a7.3 7.3 0 0 0 11.2 11.2Z" stroke="none" style="fill:var(--planMoon)"/>';
+  static const planEvent = '<rect x="3.5" y="3.5" width="17" height="17" rx="5" style="stroke:var(--ink)"/><path d="M3.9 8.4h16.2" style="stroke:var(--ink)"/><circle cx="8.6" cy="16" r="1" stroke="none" style="fill:var(--ink)"/><circle cx="11.8" cy="16" r="1" stroke="none" style="fill:var(--ink)"/><circle cx="12.2" cy="12.4" r="1" stroke="none" style="fill:var(--ink)"/><circle cx="15.8" cy="12.4" r="1" stroke="none" style="fill:var(--ink)"/>';
+  static const planBox = '<rect x="3.5" y="3.5" width="17" height="17" rx="6" style="stroke:var(--ink)"/>';
+  static const planHabit = '<circle cx="20.50" cy="12.00" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="19.36" cy="16.25" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="16.25" cy="19.36" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="12.00" cy="20.50" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="7.75" cy="19.36" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="4.64" cy="16.25" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="3.50" cy="12.00" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="4.64" cy="7.75" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="7.75" cy="4.64" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="12.00" cy="3.50" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="16.25" cy="4.64" r="0.9" stroke="none" style="fill:var(--ink)"/><circle cx="19.36" cy="7.75" r="0.9" stroke="none" style="fill:var(--ink)"/>';
+  static const planGear = '<path d="M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z" stroke-width="4.2" style="stroke:var(--ink)"/>';
+  static const planPlus = '<path d="M12 4.5v15 M4.5 12h15" stroke-width="3.2" style="stroke:var(--ink)"/>';
 
   static const all = <String, String>{
     'plus': plus,
@@ -1138,5 +1169,13 @@ class SIconsColor {
     'folder-open': folderOpen,
     'folders': folders,
     'archive': archive,
+    'plan-asterisk': planAsterisk,
+    'plan-sun': planSun,
+    'plan-moon': planMoon,
+    'plan-event': planEvent,
+    'plan-box': planBox,
+    'plan-habit': planHabit,
+    'plan-gear': planGear,
+    'plan-plus': planPlus,
   };
 }
