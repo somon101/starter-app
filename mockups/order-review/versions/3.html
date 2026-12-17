@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Проверка заказа</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --onBrand: #FFFFFF;
+  --track: #2C3150;
+  --blue: #5B86F5;
+  --pink: #FF7AB6;
+  --orange: #FF9F45;
+  --teal: #2DD4BF;
+  --cyan: #5CE1E6;
+  --indigo: #8B93FF;
+  --edit: #FF9A5F;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --onBrand: #FFFFFF;
+  --track: #E4E7F5;
+  --blue: #2F5DE0;
+  --pink: #D6337A;
+  --orange: #D9730D;
+  --teal: #0F9488;
+  --cyan: #0E9AA7;
+  --indigo: #4F46E5;
+  --edit: #E0702A;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+}
+:root {
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* library/button/web/button.css */
+/* Кнопки. Нужен tokens.css */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px;
+  border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; user-select: none;
+  font: 700 var(--font-button)/1 var(--font-family);
+  transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast); }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--primary   { background: var(--accent); color: var(--onAccent); }
+.btn--secondary { background: var(--card2); color: var(--ink); border-color: var(--line); }
+.btn--danger    { background: var(--card2); color: var(--bad); border-color: var(--line); }
+.btn--add       { height: 38px; padding: 0 14px 0 10px; gap: 4px; font-size: 14px; background: var(--accent); color: var(--onAccent); }
+.btn--wide      { width: 100%; }
+.btn__spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* library/screen-tasks/web/screen-tasks.css */
+/* Экраны «Задачи». Нужны tokens.css и css компонентов (button, list, chip, toggle, menu, bottom-nav, toast, field). */
+.scr [hidden] { display: none !important; }
+.scr { position: relative; min-height: 100vh; padding: 8px 16px 120px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--bg); color: var(--ink); font-family: var(--font-family); }
+.scr--btn { padding-bottom: 96px; }
+.scr .top small { display: block; font-size: var(--font-small); color: var(--mut); font-weight: 500; }
+.scr .label { padding: 4px 6px 0; display: flex; justify-content: space-between; }
+.scr__nav { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 5; }
+.scr__bottom { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; width: auto; }
+body:has(.scr) .toast { bottom: 96px; }
+.scr .row { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; }
+.scr .row + .row { border-top: 1px solid var(--line); }
+.scr .row--card { background: var(--card); border: 1px solid var(--line); }
+.scr .row > .t { color: var(--ink); }
+.scr .row.done > .t { color: var(--mut); }
+/* длинное название переносится, а не обрезается (правило 9) */
+.scr .row .t { flex: 1; padding: 12px 0; line-height: 1.3; overflow-wrap: anywhere; transition: color var(--motion-normal); }
+.scr .row > em { font-style: normal; color: var(--mut); font-size: 14px; }
+
+/* пусто: ноль и подсказка */
+.empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 90px 20px; color: var(--mut); }
+.empty b { font-size: 56px; font-weight: 800; color: var(--ink); line-height: 1; }
+.empty strong { color: var(--ink); font-size: 17px; }
+
+/* отметки и прогресс */
+.ck { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--mut); display: grid; place-items: center; color: var(--onAccent);
+  transition: background var(--motion-normal), border-color var(--motion-normal); }
+.ck svg { opacity: 0; transform: scale(.5); transition: var(--motion-normal) var(--motion-curve); }
+.done .ck { background: var(--accent); border-color: var(--accent); }
+.done .ck svg { opacity: 1; transform: none; }
+.done .t { color: var(--mut); text-decoration: line-through; }
+.prog { height: 10px; border-radius: 9px; background: var(--off); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--ok); border-radius: 9px; transition: width var(--motion-normal) var(--motion-curve); }
+
+/* экран задачи */
+.circ { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; cursor: pointer; color: var(--ink); padding: 0; }
+.hd { display: flex; align-items: center; justify-content: space-between; }
+.ttl { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 4px 4px 0; line-height: 1.2; }
+.sub { display: flex; gap: 8px; align-items: center; padding: 0 4px; color: var(--mut); font-size: 14px; }
+.scr .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.scr .opt { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: none; color: var(--mut);
+  font: 600 14px var(--font-family); cursor: pointer; transition: background var(--motion-normal), color var(--motion-normal); }
+.scr .opt--on { background: var(--accent); color: var(--onAccent); border-color: transparent; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px; color: var(--mut); font-size: 14px; line-height: 1.5; }
+
+/* статистика */
+.stat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px; display: grid; gap: 2px; cursor: pointer;
+  text-align: left; color: var(--ink); font-family: var(--font-family); transition: transform var(--motion-fast) var(--motion-curve); }
+.st:active { transform: scale(.97); }
+.st b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.st span { font-size: var(--font-small); color: var(--mut); }
+.bars { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 14px 12px;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 170px; }
+.bar { display: grid; gap: 6px; justify-items: center; align-content: end; height: 100%; cursor: pointer; border: 0; background: none; padding: 0; font-family: var(--font-family); }
+.bar i { display: block; width: 100%; max-width: 26px; border-radius: 9px; background: var(--off); transition: background var(--motion-normal); }
+.bar--on i { background: var(--accent); }
+.bar span { font-size: 12px; color: var(--mut); }
+
+/* форма снизу */
+.sheet-bg { position: fixed; inset: 0; background: #0008; z-index: 20; animation: sheet-fade var(--motion-normal); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--card); border-radius: 28px 28px 0 0; padding: 10px 16px 24px;
+  display: grid; gap: 12px; animation: sheet-up .24s var(--motion-curve); }
+.sheet::before { content: ""; width: 40px; height: 5px; border-radius: 9px; background: var(--off); margin: 0 auto; }
+.sheet h3 { margin: 0; font-size: 20px; }
+.sheet .field { width: 100%; }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+/* профиль */
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); display: grid; place-items: center;
+  font-size: 26px; font-weight: 800; margin: 8px auto 0; }
+.who { text-align: center; display: grid; gap: 2px; }
+.who span { color: var(--mut); font-size: 14px; }
+
+/* ---------- страница макета ---------- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);overflow-x:clip}
+.pg{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.head h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.head p{margin:0;color:var(--mut);max-width:66ch}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none;max-width:100%}
+.seg button{border:0;background:none;color:var(--mut);font:600 14px/1 var(--font-family);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:14px;justify-items:center;align-content:start}
+.card .seg{justify-self:center}
+.card__f{justify-self:stretch;display:grid;gap:4px}
+.card__f b{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card__f p{margin:0;color:var(--mut);font-size:14px}
+.tag{font:600 12px/1 var(--font-family);padding:5px 9px;border-radius:999px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.ph{width:332px;max-width:100%;height:626px;border-radius:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;transform:translateZ(0);position:relative;box-shadow:0 0 0 6px var(--card2)}
+.ph__in{height:100%;overflow-y:auto;scrollbar-width:none}
+.ph__in::-webkit-scrollbar{display:none}
+.ph__clock{position:absolute;top:12px;left:30px;font:600 13px var(--font-family);color:var(--ink);z-index:9}
+.lists{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.lists div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 18px}
+.lists b{display:block;margin-bottom:4px}
+.lists ul{margin:0;padding-left:20px;color:var(--mut);font-size:14px}
+/* ---------- новое: экран разрешений ---------- */
+.cards{grid-template-columns:repeat(auto-fit,minmax(340px,420px));justify-content:center;align-items:start}
+
+/* ---------- новое: проверка заказа (размеры сняты с картинки владельца) ---------- */
+.ord{position:relative;min-height:100%;padding:44px 16px 14px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+.ord__hd{display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
+.ord__hd b{text-align:center;font-size:12px;font-weight:400;color:var(--mut)}
+.ord__bk{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:-6px}
+.ord__sw{position:relative;display:grid;gap:2px;margin-top:30px}
+.ord__c{display:flex;align-items:center;gap:12px;padding:0 16px;height:62px;background:var(--card2);border-radius:22px}
+.ord__co{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:black}
+.ord__co--a{--c:var(--coinA)}
+.ord__co--b{--c:var(--coinB)}
+.ord__m{flex:1;min-width:0;display:grid;gap:1px;line-height:1.3}
+.ord__m b{font-size:11.5px;font-weight:500;overflow-wrap:anywhere}
+.ord__m span{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ord__ar{position:absolute;left:33px;top:50%;translate:-50% -50%;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;border:0;transition:transform var(--motion-fast)}
+.ord__ar svg{transform:rotate(90deg)}
+.ord__ar:active{transform:scale(.92)}
+.ord__ls{display:grid;gap:16px}
+.ord__r{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:11px;line-height:1.35}
+.ord__r span{color:var(--mut);min-width:0}
+.ord__r b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ord__hr{height:1px;background:var(--line);margin:22px 0 20px}
+.ord__sp{flex:1;min-height:8px}
+.ord__ok{display:grid;justify-items:center;text-align:center;gap:8px;padding:56px 8px 0}
+.ord__ok .ord__hero{width:88px;height:88px;border-radius:50%;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);display:grid;place-items:center;margin-bottom:6px}
+.ord__ok h2{margin:0;font-size:22px}
+.ord__ok p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}
+.ord .btn:disabled{opacity:.7;cursor:default}
+@media (max-width:420px){.pg{padding:20px 12px 40px}.cards{grid-template-columns:1fr}.card{padding:12px 6px}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="head">
+    <div><h1>Проверка заказа</h1><p>Экран по вашей картинке, в телефоне. Сверху переключатель состояний; стрелка между монетами меняет их местами, «Подтвердить» отправляет заказ. Если одобряете, пришлите следующую картинку: добавлю её в этот же набор.</p></div>
+    <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="lists">
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Круглая кнопка «Назад», главная кнопка с крутилкой, чип</li><li>Карточки и строки на цветах Студии, иконки набора</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Экран «Проверка заказа»: две карточки монет со стрелкой, строки «название — значение», «Подтвердить»</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски; строки и цифры те же, что на картинке, в том числе повторы подписей</li><li>Цвета монет те же, что на картинке: добавлены в токены Студии (сиреневый и зелёный)</li><li>Кнопка «Подтвердить» — готовая кнопка Студии, чуть ниже, чем на картинке</li><li>Добавлены состояния «Отправка» и «Готово»; стрелка между монетами меняет их местами</li></ul></div>
+  </div>
+</div>
+<script>
+const IC={"l":{"chevron-left":"<path d=\"M15 6l-6 6 6 6\"/>","arrow-right":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","hash":"<path d=\"M5 9h14M5 15h14M10 4L8 20M16 4l-2 16\"/>","check-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path d=\"M8 12.3l2.7 2.7 5.3-5.5\"/>"}};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.l[n]}</svg>`;
+function order(ph,state){
+ const s={flip:false,st:state===1?'busy':state===2?'done':'in'};let tm;
+ const draw=()=>{clearTimeout(tm);
+  if(s.st==='done'){ph.innerHTML=`<div class="ord"><div class="ord__hd"><span></span><b>Проверка заказа</b><span></span></div><div class="ord__ok"><span class="ord__hero">${ic('check-circle',44)}</span><h2>Заказ отправлен</h2><p>Обмен займёт пару минут. Мы сообщим, когда он завершится.</p></div><div class="ord__sp"></div><button class="btn btn--primary btn--wide" data-a="again">Готово</button></div>`;return}
+  const A=['Atmos','0,00025 ETH','a'],B=['Ethereum','0,00025 ETH','b'];const [f,t]=s.flip?[B,A]:[A,B];
+  const card=x=>`<div class="ord__c"><span class="ord__co ord__co--${x[2]}">${ic('hash',18)}</span><span class="ord__m"><b>${x[0]}</b><span>${x[1]}</span></span></div>`;
+  ph.innerHTML=`<div class="ord"><div class="ord__hd"><button class="ord__bk" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Проверка заказа</b><span></span></div>
+   <div class="ord__sw">${card(f)}${card(t)}<button class="ord__ar" data-a="flip" aria-label="Поменять местами" title="Поменять местами">${ic('arrow-right',16)}</button></div>
+   <div class="ord__ls" style="margin-top:34px"><div class="ord__r"><span>Получите минимум</span><b>0,0017 USDC</b></div><div class="ord__r"><span>Обмен через</span><b>Defiswap</b></div><div class="ord__r"><span>Комиссия включена</span><b>0,0017 USDC</b></div></div>
+   <div class="ord__hr"></div>
+   <div class="ord__ls"><div class="ord__r"><span>Получите минимум</span><b>0 BTC</b></div><div class="ord__r"><span>Обмен через</span><b>5,42 USDT</b></div></div>
+   <div class="ord__sp"></div>
+   <button class="btn btn--primary btn--wide" data-a="ok"${s.st==='busy'?' disabled':''}>${s.st==='busy'?'<span class="btn__spin"></span>':''}Подтвердить</button></div>`;
+  if(s.st==='busy')tm=setTimeout(()=>{s.st='done';draw()},1300)};
+ ph.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  if(a==='flip')s.flip=!s.flip;else if(a==='ok')s.st='busy';else if(a==='again'){s.st='in'}draw()};
+ draw();}
+const box=document.getElementById('cards');
+{const c=document.createElement('div');c.className='card';const st=['Обычно','Отправка','Готово'];
+ c.innerHTML=`<div class="seg">${st.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x}</button>`).join('')}</div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>Проверка заказа<span class="tag">Новый</span></b><p>Две карточки монет со стрелкой (нажмите — поменяются местами), строки с условиями обмена и «Подтвердить». Вид и размеры сняты с вашей картинки. После нажатия — отправка и экран «Заказ отправлен».</p></div>`;
+ box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
+ c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
+</script>
+</body>
+</html>
