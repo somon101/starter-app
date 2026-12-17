@@ -25,6 +25,14 @@ main{max-width:1240px;margin:0 auto;padding:10px 20px 40px}
 .tile .ic{height:48px;display:flex;align-items:center;justify-content:center}
 .tile b{font-size:12.5px;font-weight:600;line-height:1.25;max-width:100%;min-height:2.5em;display:flex;align-items:center;overflow-wrap:anywhere}
 .tile small{font:11px/1.3 ui-monospace,Consolas,monospace;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-4px}
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin-top:6px}
+.var{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;cursor:pointer;color:var(--ink);font:inherit;text-align:left;display:flex;flex-direction:column;gap:10px}
+.var.on{border-color:var(--ink)}
+.var .vh{display:flex;align-items:center;gap:8px}.var .vh b{flex:1;font-size:15px}
+.var .vh i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--line)}
+.var.on .vh i{border:6px solid var(--ink)}
+.var p{margin:0;color:var(--mut);font-size:13px;line-height:1.4}
+.var .row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:var(--bg);border-radius:12px;padding:12px 6px;justify-items:center}
 .note{margin-top:28px;color:var(--mut);font-size:13.5px;max-width:84ch}
 .note b{color:var(--ink)}
 dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
@@ -41,17 +49,18 @@ pre{margin:4px 14px 14px;padding:14px;background:var(--bg);border-radius:14px;fo
 </head>
 <body>
 <div class="top">
-  <div><h1>Иконки: новый набор</h1><p><span id="cnt"></span> новых иконок по вашим картинкам. Каждая в двух стилях: <b>линейная</b> (одна толщина, цвет текста) и <b>цветная</b> (залитая форма цветом Студии и белые детали). Нажмите на иконку, чтобы увидеть оба стиля крупно и код.</p></div>
+  <div><h1>Иконки: новый набор</h1><p><span id="cnt"></span> новых иконок по вашим картинкам. Каждая в двух стилях: <b>линейная</b> и <b>цветная</b>. Для цветных четыре варианта цвета, все из токенов Студии: выберите карточку, и весь набор ниже покажется в этом варианте. Нажмите на иконку, чтобы увидеть оба стиля крупно и код.</p></div>
   <div class="tools">
-    <div class="seg" id="style"><button class="on" data-v="line">Линейные</button><button data-v="color">Цветные</button></div>
+    <div class="seg" id="style"><button data-v="line">Линейные</button><button class="on" data-v="color">Цветные</button></div>
     <div class="seg" id="size"><button data-v="24">24</button><button class="on" data-v="32">32</button><button data-v="48">48</button></div>
     <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
   </div>
 </div>
+<main style="padding-bottom:0"><div class="gh">Варианты цвета для цветных иконок · выберите один</div><div class="vars" id="vars"></div></main>
 <main id="main"></main>
 <main style="padding-top:0"><p class="note"><b>Повторы не рисовал.</b> Плюс, галочка, поиск, карандаш, корзина, файл, картинка, видео, код, график, чат, смайл, замок, звезда, колокольчик, настройки, часы, кошелёк и другие уже есть в наборе (их 50). <b>По мотивам, не копии:</b> объём и тени с картинок не переносились. Цвета только из токенов Студии (blue, info, ok, bad, run, plan, pink, orange, teal, cyan, indigo, mut), поэтому цветные иконки сами меняются в светлой теме. Значки Airbnb и App Store не брал: это чужие фирменные знаки</p></main>
 <dialog id="dlg"><div class="dh"><div><b id="dt"></b><small id="dn"></small></div><button class="icb" title="Закрыть" onclick="dlg.close()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-<div class="pair"><div class="pv"><div class="row" id="pl"></div><span>Линейная</span></div><div class="pv"><div class="row" id="pc"></div><span>Цветная</span></div></div>
+<div class="pair"><div class="pv"><div class="row" id="pl"></div><span>Линейная</span></div><div class="pv"><div class="row" id="pc"></div><span id="pcn">Цветная</span></div></div>
 <pre id="dc"></pre></dialog>
 <script>
 // Части: роль[@цвет]|путь[#transform]. b — форма (в цветном залита), a — второй план (полупрозрачно),
@@ -175,17 +184,33 @@ const el=(p,a)=>`<path d="${p.d}"${p.tf?` transform="${p.tf}"`:''}${a?' '+a:''}/
 function line(ic){const ps=ic[4].map(P);
  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">\n`+
  ps.filter(p=>p.role!=='c').map(p=>'  '+(p.role==='d'?el(p,'fill="currentColor" stroke="none"'):el(p))).join('\n')+'\n</svg>'}
-function color(ic){const ps=ic[4].map(P);const body=ps.some(p=>p.role==='b'||p.role==='a');const W='var(--onBrand)';
+const VARS=[
+ ['rain','Как сейчас','Каждая иконка своим цветом, детали белые.'],
+ ['grey','Серые','Светло-серая форма и тёмные детали, как на вашей картинке с камерами.'],
+ ['mono','Чёрно-белые','Форма цветом текста, детали цветом фона. Как кнопки Студии.'],
+ ['soft','Мягкие','Цвета те же, но бледная заливка и цветной контур.']];
+function color(ic,v){v=v||st.v;const ps=ic[4].map(P);const body=ps.some(p=>p.role==='b'||p.role==='a');
+ let F,D,A;
+ if(v==='grey'){F='var(--off)';D='var(--ink)'}else if(v==='mono'){F='var(--accent)';D='var(--onAccent)'}
  return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">\n`+
- ps.filter(p=>p.role!=='o').map(p=>{const c=`var(--${p.col||ic[3]})`;let a;
-  switch(p.role){case 'b':case 'c':a=`style="fill:${c};stroke:${c}"`;break;
-   case 'a':a=`style="fill:${c};stroke:${c}" opacity=".45"`;break;
-   case 'h':a=`style="fill:${W}" opacity=".35"`;break;
-   case 'l':a=`style="stroke:${body?W:c}"`;break;
-   case 'd':a=`style="fill:${body?W:c}"`;break;
+ ps.filter(p=>p.role!=='o').map(p=>{let c=`var(--${p.col||ic[3]})`;let a;
+  if(v==='soft'){switch(p.role){
+   case 'b':case 'c':a=`style="fill:${c};stroke:${c}" fill-opacity=".2"`;break;
+   case 'a':a=`style="fill:${c};stroke:${c}" fill-opacity=".1" stroke-opacity=".5"`;break;
+   case 'h':return '';
+   case 'd':a=`style="fill:${c}"`;break;
    default:a=`style="stroke:${c}"`}
-  return '  '+el(p,a)}).join('\n')+'\n</svg>'}
-const st={style:'line',size:32};
+   return '  '+el(p,a)}
+  const W=F?D:'var(--onBrand)';if(F)c=F;const L=F?D:c;
+  switch(p.role){case 'b':case 'c':a=`style="fill:${c};stroke:${c}"`;break;
+   case 'a':a=`style="fill:${c};stroke:${c}" opacity="${F?'.55':'.45'}"`;break;
+   case 'h':if(F)return '';a=`style="fill:${W}" opacity=".35"`;break;
+   case 'l':a=`style="stroke:${body?W:L}"`;break;
+   case 'd':a=`style="fill:${body?W:L}"`;break;
+   default:a=`style="stroke:${L}"`}
+  return '  '+el(p,a)}).filter(Boolean).join('\n')+'\n</svg>'}
+const st={style:'color',size:32,v:'rain'};
+const SAMPLE=['camera','photo-round','folder','cloud-sun','rocket','gift','mail-open','database'];
 const groups=[...new Set(ICONS2.map(i=>i[2]))];
 document.getElementById('cnt').textContent=ICONS2.length;
 function render(){const m=document.getElementById('main');m.innerHTML='';
@@ -196,11 +221,15 @@ function render(){const m=document.getElementById('main');m.innerHTML='';
    b.onclick=()=>open(ic);grid.append(b)}}}
 function open(ic){dt.textContent=ic[1];dn.textContent=' '+ic[0]+' · '+ic[2];
  const sz=(s,n)=>s.replace('width="24" height="24"',`width="${n}" height="${n}"`);
- pl.innerHTML=sz(line(ic),48)+sz(line(ic),24);pc.innerHTML=sz(color(ic),48)+sz(color(ic),24);
+ pl.innerHTML=sz(line(ic),48)+sz(line(ic),24);pcn.textContent='Цветная · '+VARS.find(x=>x[0]===st.v)[1];pc.innerHTML=sz(color(ic),48)+sz(color(ic),24);
  dc.textContent=(st.style==='line'?line:color)(ic);dlg.showModal()}
 for(const k of ['style','size','theme'])document.querySelectorAll(`#${k} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${k} button`).forEach(x=>x.classList.toggle('on',x===b));
  if(k==='theme')document.documentElement.dataset.theme=b.dataset.v;else{st[k]=k==='size'?+b.dataset.v:b.dataset.v;render()}});
-render();
+function vars(){const box=document.getElementById('vars');box.innerHTML='';
+ for(const [id,name,txt] of VARS){const b=document.createElement('button');b.className='var'+(st.v===id?' on':'');
+  b.innerHTML=`<div class="vh"><b>${name}</b><i></i></div><div class="row">${SAMPLE.map(n=>color(ICONS2.find(i=>i[0]===n),id).replace('width="24" height="24"','width="32" height="32"')).join('')}</div><p>${txt}</p>`;
+  b.onclick=()=>{st.v=id;st.style='color';document.querySelectorAll('#style button').forEach(x=>x.classList.toggle('on',x.dataset.v==='color'));vars();render()};box.append(b)}}
+vars();render();
 </script>
 </body>
 </html>
