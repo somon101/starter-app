@@ -285,14 +285,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .pln__w.on b{color:var(--planInk);font-weight:800}
 .pln__w.on small{color:var(--planRed)}
 .pln__hr{border-top:1px dashed var(--line);margin:12px 0 0}
-.pln__ls{display:grid;align-content:start;min-height:0;overflow-y:auto;scrollbar-width:none;flex:0 1 auto}.pln__ls::-webkit-scrollbar{display:none}
+.pln__sc{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;margin:0 -28px;padding:0 28px}.pln__sc::-webkit-scrollbar{display:none}.pln__top{position:sticky;top:0;z-index:2;background:var(--card);transition:transform .32s ease,opacity .32s ease}.pln__top.hide{transform:translateY(-100%);opacity:0;pointer-events:none}.pln__ls{display:grid;align-content:start}
 .pln__r{display:flex;align-items:center;gap:12px;min-height:51px;padding:8px 0;border:0;border-bottom:1px dashed var(--line);background:none;width:100%;text-align:left;cursor:pointer;color:var(--planInk);font-family:var(--font-family);animation:pln-in .3s ease-out both}
 .pln__r .ic{flex:none;display:grid;place-items:center;width:22px;height:22px;color:var(--planMut)}
 .pln__r .ic--red{color:var(--planRed)}.pln__r .ic--sun{color:var(--planSun)}.pln__r .ic--moon{color:var(--planMoon)}.pln__r .ic--soft{color:var(--planSoft)}.pln__r .ic--ok{color:var(--card);background:var(--ok);border-radius:50%;transition:transform .2s}.pln__r.dn .ic--ok{animation:plnpop .25s}@keyframes plnpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
 .pln__r .t{flex:1;min-width:0;font-size:15px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
 .pln__r .tm{flex:none;font-size:13px;font-weight:500;color:var(--planSoft);font-variant-numeric:tabular-nums}
 .pln__r.dn .t{color:var(--planSoft)}
-.pln__sp{flex:1;min-height:8px}
+.pln__sp{display:none}
 .pln__bar{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
 .pln__bt{height:44px;border:0;border-radius:999px;background:var(--planPill);color:var(--planMut);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--motion-fast)}
 .pln__bt:active{transform:scale(.94)}
@@ -436,13 +436,13 @@ const FRI=[['asterisk','red','20-летие Дарьи',''],['sun','sun','Под
 const LST={4:FRI,0:[['sun','sun','Подъём','08:30'],['event','','Планёрка','11:00'],['box','','Написать отчёт','']],1:[['box','','Сходить в магазин','']],2:[],3:[['event','','Звонок с мамой','19:00'],['moon','moon','Отбой','22:00']],5:[['asterisk','red','Поездка за город',''],['box','','Собрать рюкзак','']],6:[['box','','Уборка','']]};
 function plan(ph){
  const s={mode:'hold',day:4,list:JSON.parse(JSON.stringify(LST)),n:0};
- const draw=(anim)=>{const L=s.list[s.day],D=DAYS[s.day],mark={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};
-  ph.innerHTML=`<div class="pln"><div class="pln__hd"><div class="pln__d">${D[0]}<i></i></div><div class="pln__dt">${D[1]} декабря<br>2024</div></div>
+ const draw=(anim)=>{const o=ph.querySelector('.pln__sc'),st=o?o.scrollTop:0,hid=o&&o.querySelector('.pln__top.hide');const L=s.list[s.day],D=DAYS[s.day],mark={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};
+  ph.innerHTML=`<div class="pln"><div class="pln__sc"><div class="pln__top"><div class="pln__hd"><div class="pln__d">${D[0]}<i></i></div><div class="pln__dt">${D[1]} декабря<br>2024</div></div>
    <div class="pln__wk">${DAYS.map((d,i)=>`<button class="pln__w${i===s.day?' on':''}" data-d="${i}" aria-label="${d[1]} декабря"><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
-   <div class="pln__hr"></div>
-   <div class="pln__ls">${L.length?L.map((x,i)=>`<div role="button" tabindex="0" class="pln__r${x[4]?' dn':''}" data-i="${i}" style="animation-delay:${anim?i*40:0}ms${anim?'':';animation:none'}"><span class="ic ${x[4]===2?'ic--ok':x[4]?'ic--soft':mark[x[0]]||''}">${x[4]===2?ic('check',14):ic('plan-'+(x[4]?'habit':x[0]),x[0]==='asterisk'||x[0]==='sun'||x[0]==='moon'?20:22)}</span><span class="t">${x[2]}</span>${x[3]?`<span class="tm">${x[3]}</span>`:''}${s.mode==='dots'?`<button class="pln__mo" data-mo aria-label="Изменить">${ic('more',18)}</button>`:''}</div>`).join(''):`<div class="pln__e"><b>0</b><strong>Дел нет</strong><span>Нажмите «+», чтобы добавить</span></div>`}</div>
+   <div class="pln__hr"></div></div>
+   <div class="pln__ls">${L.length?L.map((x,i)=>`<div role="button" tabindex="0" class="pln__r${x[4]?' dn':''}" data-i="${i}" style="animation-delay:${anim?i*40:0}ms${anim?'':';animation:none'}"><span class="ic ${x[4]===2?'ic--ok':x[4]?'ic--soft':mark[x[0]]||''}">${x[4]===2?ic('check',14):ic('plan-'+(x[4]?'habit':x[0]),x[0]==='asterisk'||x[0]==='sun'||x[0]==='moon'?20:22)}</span><span class="t">${x[2]}</span>${x[3]?`<span class="tm">${x[3]}</span>`:''}<button class="pln__mo" data-mo aria-label="Изменить">${ic('more',18)}</button></div>`).join(''):`<div class="pln__e"><b>0</b><strong>Дел нет</strong><span>Нажмите «+», чтобы добавить</span></div>`}</div></div>
    <div class="pln__sp"></div>
-   <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`};
+   <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`;const n=ph.querySelector('.pln__sc');n.scrollTop=st;if(hid)n.querySelector('.pln__top').classList.add('hide');let last=st;n.onscroll=()=>{const y=n.scrollTop,tp=n.querySelector('.pln__top');if(y<=4)tp.classList.remove('hide');else if(y>last+3&&y>24)tp.classList.add('hide');else if(y<last-3)tp.classList.remove('hide');last=y}};
  ph.onclick=e=>{const d=e.target.closest('[data-d]');if(d){s.day=+d.dataset.d;snd('tick');draw(true);return}
   const r=e.target.closest('[data-i]');if(r){if(s.skip){s.skip=false;return}const x=s.list[s.day][+r.dataset.i];if(e.target.closest('[data-mo]'))sheet(+r.dataset.i);else{x[4]=x[4]===2?0:2;snd('tick');draw(false)}return}
   const b=e.target.closest('[data-a]');if(!b)return;
@@ -451,18 +451,17 @@ function plan(ph){
 
  let px=0,py=0,pt=0;
  ph.onpointerdown=e=>{const r=e.target.closest('[data-i]');if(!r||e.target.closest('[data-mo]'))return;px=e.clientX;py=e.clientY;clearTimeout(pt);
-  if(s.mode==='hold')pt=setTimeout(()=>{s.skip=true;sheet(+r.dataset.i)},450)};
+  pt=setTimeout(()=>{s.skip=true;sheet(+r.dataset.i)},450)};
  ph.onpointermove=e=>{if(Math.abs(e.clientX-px)>8||Math.abs(e.clientY-py)>8)clearTimeout(pt)};
- ph.onpointerup=e=>{clearTimeout(pt);const r=e.target.closest('[data-i]');if(r&&s.mode==='swipe'&&px&&e.clientX-px<-50&&Math.abs(e.clientY-py)<30){s.skip=true;sheet(+r.dataset.i)}px=0};
+ ph.onpointerup=()=>{clearTimeout(pt)};
  ph.onpointercancel=()=>clearTimeout(pt);
- ph.setMode=m=>{s.mode=m;draw(false)};
  const put=(L,x)=>{const T=x[3];if(!T){let k=-1;L.forEach((y,j)=>{if(!y[3])k=j});L.splice(k+1,0,x)}else{let k=L.findIndex(y=>y[3]&&y[3]>T);if(k<0)k=L.length;L.splice(k,0,x)}};
  const sheet=(i)=>{const L=s.list[s.day],x=i>=0?L[i]:null,host=ph.parentElement,ICS=['box','asterisk','sun','moon','event','habit'],mk={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};let cur=x?x[0]:'box';snd('tick');
   const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><h3>${x?'Дело':'Новое дело'}</h3><div class="pln__lb">Значок</div><div class="pln__ip">${ICS.map(n=>`<button type="button" data-ic="${n}" class="${n===cur?'on':''}" aria-label="${n}"><span class="ic ${mk[n]||''}">${ic('plan-'+n,n==='box'||n==='event'||n==='habit'?22:20)}</span></button>`).join('')}</div><label class="field"><span>Название</span><input name="t" maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><label class="field"><span>Время (можно пустым)</span><input name="m" type="time" value="${x?x[3]:''}"></label><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
   const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);const close=()=>{bd.remove();fm.remove()};bd.onclick=close;fm.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{cur=b.dataset.ic;fm.querySelectorAll('[data-ic]').forEach(y=>y.classList.toggle('on',y===b));snd('tick')});
   fm.onsubmit=e=>{e.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.focus();return}const m=fm.m.value;
    if(x){const y=[cur,'',v,m,x[4]];if(m===x[3])L[i]=y;else{L.splice(i,1);put(L,y)}}else put(L,[cur,'',v,m]);
-   close();snd('done');draw(false)};
+   close();snd('tick');draw(false)};
   const d=fm.querySelector('[data-del]');if(d)d.onclick=()=>{L.splice(i,1);close();snd('tick');draw(false)};
   setTimeout(()=>fm.t.focus({preventScroll:true}),50)};
  const toast_=t=>{ph.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;ph.append(d);setTimeout(()=>d.remove(),1600)};
@@ -473,8 +472,8 @@ const box=document.getElementById('cards');
  box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
  c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
 {const c=document.createElement('div');c.className='card';
- c.innerHTML=`<div class="seg" id="how"><button class="on" data-m="hold">Удержать</button><button data-m="swipe">Свайп</button><button data-m="dots">Точки</button></div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на дело сразу отмечает его зелёным кружком. Как открыть «Дело» (изменить или удалить) — выберите сверху: удержать строку, свайп влево или кнопка «…» в строке. «+» открывает шторку «Новое дело» с выбором значка.</p></div>`;
- box.append(c);const pi=c.querySelector('.ph__in');plan(pi);c.querySelectorAll('#how button').forEach(b=>b.onclick=()=>{c.querySelectorAll('#how button').forEach(x=>x.classList.toggle('on',x===b));pi.setMode(b.dataset.m)});}
+ c.innerHTML=`<div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на дело сразу отмечает его зелёным кружком. Открыть «Дело» (изменить или удалить): удержать строку или нажать «…» справа. Шапка с днём и неделей уходит при прокрутке вниз и возвращается при прокрутке вверх. «+» открывает шторку «Новое дело» с выбором значка.</p></div>`;
+ box.append(c);const pi=c.querySelector('.ph__in');plan(pi);}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
 </script>
 </body>
