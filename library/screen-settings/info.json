@@ -1,0 +1,40 @@
+{
+  "title": "Экран: настройки",
+  "section": "Шаблоны",
+  "order": 13,
+  "phone": true,
+  "about": "Экран настроек: профиль, три группы строк со значками, тумблеры «Пауза уведомлений» и «Тёмная тема» (меняет тему экрана), красная «Выйти» с подтверждением в шторке. После выхода — ноль, подсказка и «Войти». Из макета «Разрешения и настройки».",
+  "rules": [
+    "Красная только «Выйти», выход с подтверждением",
+    "Значки строк серые из набора Студии",
+    "После выхода не пусто: ноль, подсказка и «Войти»"
+  ],
+  "uses": [
+    "button",
+    "list",
+    "toggle",
+    "screen-tasks"
+  ],
+  "web": {
+    "css": "web/screen-settings.css",
+    "js": "web/screen-settings.js"
+  },
+  "flutter": "flutter/screen_settings.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div class=\"st\" data-sett=\"0\"></div>",
+      "dart": "const SettingsScreen(start: SettingsStart.normal)"
+    },
+    {
+      "name": "Выход",
+      "html": "<div class=\"st\" data-sett=\"1\"></div>",
+      "dart": "const SettingsScreen(start: SettingsStart.logout)"
+    },
+    {
+      "name": "Вышли",
+      "html": "<div class=\"st\" data-sett=\"2\"></div>",
+      "dart": "const SettingsScreen(start: SettingsStart.out)"
+    }
+  ]
+}

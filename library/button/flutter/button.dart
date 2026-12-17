@@ -1,12 +1,14 @@
 // Кнопки. Нужен tokens.dart.
 import 'package:flutter/material.dart';
 import 'tokens.dart';
+import 'icons.dart';
 
 enum BtnKind { primary, secondary, danger }
 
 class Btn extends StatefulWidget {
-  const Btn(this.label, {super.key, this.onTap, this.kind = BtnKind.primary, this.loading = false, this.wide = false});
+  const Btn(this.label, {super.key, this.onTap, this.kind = BtnKind.primary, this.loading = false, this.wide = false, this.icon});
   final String label;
+  final String? icon; // иконка набора слева: SIcons.logout
   final VoidCallback? onTap; // null = недоступна
   final BtnKind kind;
   final bool loading;
@@ -54,6 +56,7 @@ class _BtnState extends State<Btn> {
                 SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: fg)),
                 const SizedBox(width: 8),
               ],
+              if (widget.icon != null && !widget.loading) ...[SIcon(widget.icon!, size: 20, color: fg), const SizedBox(width: 8)],
               Text(widget.label, style: TextStyle(color: fg, fontSize: FontSize.button, fontWeight: FontWeight.w700)),
             ]),
           ),

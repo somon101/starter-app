@@ -1,0 +1,17 @@
+/* Экран настроек. Нужны tokens.css, icons.js, css button, list, toggle и screen-tasks (шторка, ноль, аватар, круглая кнопка). */
+.st { position: relative; min-height: 100vh; padding: 40px 16px 16px; display: flex; flex-direction: column; gap: 12px; background: var(--bg); color: var(--ink); font-family: var(--font-family); }
+.st__hd { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 8px; margin-bottom: 4px; }
+.st__hd b { text-align: center; font-size: 17px; }
+.st .row { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; gap: 12px; }
+.st .row + .row { border-top: 1px solid var(--line); }
+.st .row > .ic { flex: none; display: inline-flex; color: var(--mut); }
+.st .row > .t { flex: 1; min-width: 0; padding: 12px 0; line-height: 1.3; color: var(--ink); overflow-wrap: anywhere; }
+.st .row > .ch { flex: none; display: inline-flex; color: var(--mut); }
+.st__me { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); color: var(--ink); font-family: var(--font-family); text-align: left; cursor: pointer; }
+.st__me .avatar { width: 48px; height: 48px; margin: 0; font-size: 18px; flex: none; }
+.st__me .row__main { flex: 1; min-width: 0; padding: 0; }
+.st__me b { font-size: 16px; }
+.st__me .ch { flex: none; display: inline-flex; color: var(--mut); }
+.st__sp { flex: 1; min-height: 12px; }
+.st .btn--danger svg { flex: none; }
+.st .sheet p { margin: 0; color: var(--mut); font-size: 14px; }

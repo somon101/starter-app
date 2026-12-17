@@ -1,0 +1,38 @@
+{
+  "title": "Экран: разрешения",
+  "section": "Шаблоны",
+  "order": 12,
+  "phone": true,
+  "about": "Экран первого запуска: значок в круге, разрешения галереи и уведомлений, строка «Фото остаются на телефоне» и «Продолжить». Нажатие на строку даёт разрешение (галочка), «Продолжить» спрашивает разрешения по очереди, строка внизу открывает пояснение. Из макета «Разрешения и настройки».",
+  "rules": [
+    "Одна главная кнопка внизу, видна без прокрутки",
+    "Разрешённое — зелёная галочка, неразрешённое — стрелка",
+    "Объяснить, зачем нужен доступ, одной короткой строкой"
+  ],
+  "uses": [
+    "button",
+    "screen-tasks"
+  ],
+  "web": {
+    "css": "web/screen-permissions.css",
+    "js": "web/screen-permissions.js"
+  },
+  "flutter": "flutter/screen_permissions.dart",
+  "variants": [
+    {
+      "name": "Начало",
+      "html": "<div class=\"pm\" data-perm=\"0\"></div>",
+      "dart": "const PermissionsScreen(granted: 0)"
+    },
+    {
+      "name": "Галерея",
+      "html": "<div class=\"pm\" data-perm=\"1\"></div>",
+      "dart": "const PermissionsScreen(granted: 1)"
+    },
+    {
+      "name": "Всё разрешено",
+      "html": "<div class=\"pm\" data-perm=\"2\"></div>",
+      "dart": "const PermissionsScreen(granted: 2)"
+    }
+  ]
+}
