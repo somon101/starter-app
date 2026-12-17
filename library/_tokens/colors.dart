@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -37,6 +37,14 @@ class Pal extends ThemeExtension<Pal> {
   final Color planRed; // план дня: красная точка и звёздочка
   final Color planSun; // план дня: солнце
   final Color planMoon; // план дня: луна
+  final Color calBg; // календарь подписок: фон
+  final Color calCell; // календарь подписок: день
+  final Color calVoid; // календарь подписок: пустой день
+  final Color calPill; // календарь подписок: день недели
+  final Color calInk; // календарь подписок: месяц и сумма
+  final Color calYear; // календарь подписок: год
+  final Color calDay; // календарь подписок: число
+  final Color calMut; // календарь подписок: подпись
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -73,6 +81,14 @@ class Pal extends ThemeExtension<Pal> {
     planRed: Color(0xFFE45942),
     planSun: Color(0xFFFEB92E),
     planMoon: Color(0xFF5325E0),
+    calBg: Color(0xFF000000),
+    calCell: Color(0xFF1C1A1D),
+    calVoid: Color(0xFF0B090A),
+    calPill: Color(0xFF2E2C2D),
+    calInk: Color(0xFFEFEDEE),
+    calYear: Color(0xFF7A7A7A),
+    calDay: Color(0xFF9B999A),
+    calMut: Color(0xFF676767),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -109,6 +125,14 @@ class Pal extends ThemeExtension<Pal> {
     planRed: Color(0xFFE45942),
     planSun: Color(0xFFFEB92E),
     planMoon: Color(0xFF5325E0),
+    calBg: Color(0xFFFFFFFF),
+    calCell: Color(0xFFF1F1F3),
+    calVoid: Color(0xFFF8F8F9),
+    calPill: Color(0xFFE6E6E9),
+    calInk: Color(0xFF111114),
+    calYear: Color(0xFF9C9CA2),
+    calDay: Color(0xFF6B6B72),
+    calMut: Color(0xFF8C8C93),
   );
 
   @override
