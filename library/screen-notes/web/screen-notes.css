@@ -1,0 +1,3 @@
+/* Экран «Задачи и заметки». Нужны tokens.css, icons.js и css компонентов: button, field, list, bottom-nav, screen-tasks, note-row, header-search, lists-sheet. */
+.scr .row .ic { flex: none; display: inline-flex; color: var(--mut); }
+.scr .bnav button { display: grid; place-items: center; }

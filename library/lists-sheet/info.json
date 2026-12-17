@@ -1,0 +1,27 @@
+{
+  "title": "Шторка «Списки»",
+  "section": "Компоненты",
+  "order": 38,
+  "about": "Шторка снизу со списками: цветная иконка, название и число, у выбранного списка галочка. Нажатие выбирает список и закрывает шторку. Из макета «Шаблон: задачи и заметки».",
+  "rules": [
+    "Список отмечается цветной иконкой набора, не цветной точкой",
+    "Пустой список показывает 0, а не прячется",
+    "Выбранный — галочка справа, без подсветки строки"
+  ],
+  "uses": [
+    "list"
+  ],
+  "web": {
+    "css": "web/lists-sheet.css",
+    "js": "web/lists-sheet.js"
+  },
+  "flutter": "flutter/lists_sheet.dart",
+  "height": 560,
+  "variants": [
+    {
+      "name": "Открыта",
+      "html": "<div class=\"ls ls--inline\" style=\"width:332px\"><h3>Списки</h3><div class=\"grp\"><button class=\"row\" data-id=\"all\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"folders\" data-color data-size=\"22\"></i></span><span class=\"t\">Все заметки</span><span class=\"n\">6</span><span class=\"on\"><i class=\"sicon\" data-icon=\"check\" data-size=\"18\"></i></span></button><button class=\"row\" data-id=\"me\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"user\" data-color data-size=\"22\"></i></span><span class=\"t\">Личное</span><span class=\"n\">1</span><span class=\"on\"></span></button><button class=\"row\" data-id=\"work\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"briefcase\" data-color data-size=\"22\"></i></span><span class=\"t\">Работа</span><span class=\"n\">2</span><span class=\"on\"></span></button><button class=\"row\" data-id=\"des\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"palette\" data-color data-size=\"22\"></i></span><span class=\"t\">Дизайн</span><span class=\"n\">2</span><span class=\"on\"></span></button><button class=\"row\" data-id=\"uni\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"graduation\" data-color data-size=\"22\"></i></span><span class=\"t\">Учёба</span><span class=\"n\">1</span><span class=\"on\"></span></button><button class=\"row\" data-id=\"tags\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"hash\" data-color data-size=\"22\"></i></span><span class=\"t\">Теги</span><span class=\"n\">0</span><span class=\"on\"></span></button><button class=\"row\" data-id=\"del\"><span class=\"ic\"><i class=\"sicon\" data-icon=\"trash\" data-color data-size=\"22\"></i></span><span class=\"t\">Удалённые</span><span class=\"n\">0</span><span class=\"on\"></span></button></div></div>",
+      "dart": "SizedBox(width: 332, child: Live<String>('all', (v, set) => ListsSheet(selected: v, onPick: set, items: const [\n  ListItem('all', 'Все заметки', SIconsColor.folders, 6),\n  ListItem('me', 'Личное', SIconsColor.user, 1),\n  ListItem('work', 'Работа', SIconsColor.briefcase, 2),\n  ListItem('des', 'Дизайн', SIconsColor.palette, 2),\n  ListItem('uni', 'Учёба', SIconsColor.graduation, 1),\n  ListItem('tags', 'Теги', SIconsColor.hash, 0),\n  ListItem('del', 'Удалённые', SIconsColor.trash, 0),\n])))"
+    }
+  ]
+}

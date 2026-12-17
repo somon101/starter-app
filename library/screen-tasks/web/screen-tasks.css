@@ -13,7 +13,8 @@ body:has(.scr) .toast { bottom: 96px; }
 .scr .row--card { background: var(--card); border: 1px solid var(--line); }
 .scr .row > .t { color: var(--ink); }
 .scr .row.done > .t { color: var(--mut); }
-.scr .row .t { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color var(--motion-normal); }
+/* длинное название переносится, а не обрезается (правило 9) */
+.scr .row .t { flex: 1; padding: 12px 0; line-height: 1.3; overflow-wrap: anywhere; transition: color var(--motion-normal); }
 .scr .row > em { font-style: normal; color: var(--mut); font-size: 14px; }
 
 /* пусто: ноль и подсказка */

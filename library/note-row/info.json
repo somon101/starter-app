@@ -1,0 +1,32 @@
+{
+  "title": "Строка заметки",
+  "section": "Компоненты",
+  "order": 36,
+  "about": "Заметка в списке: название, начало текста серым и дата. Закрытая показывает «Заметка закрыта» и замок, текст спрятан. Справа может стоять картинка 48×48. Из макета «Шаблон: задачи и заметки».",
+  "rules": [
+    "Название и текст не обрезаются: строка растёт",
+    "Закрытая заметка не показывает ни названия, ни текста",
+    "Дата коротко: «Сегодня 9:41», «Вчера», «12 декабря»"
+  ],
+  "web": {
+    "css": "web/note-row.css"
+  },
+  "flutter": "flutter/note_row.dart",
+  "variants": [
+    {
+      "name": "Обычная",
+      "html": "<div style=\"width:300px\"><button class=\"nt\"><span class=\"nt__m\"><b>Концепт приложения</b><span>Спасибо, что посмотрели</span><small>Сегодня 9:41</small></span></button></div>",
+      "dart": "SizedBox(width: 300, child: NoteRow('Концепт приложения', text: 'Спасибо, что посмотрели', date: 'Сегодня 9:41', onTap: () {}))"
+    },
+    {
+      "name": "Закрытая",
+      "html": "<div style=\"width:300px\"><button class=\"nt nt--lock\"><span class=\"nt__m\"><b>Заметка закрыта</b><small>Вторник 13:26</small></span><span class=\"nt__lock\" title=\"Закрыта\"><i class=\"sicon\" data-icon=\"lock\" data-size=\"18\"></i></span></button></div>",
+      "dart": "SizedBox(width: 300, child: NoteRow('Пароли', date: 'Вторник 13:26', locked: true, onTap: () {}))"
+    },
+    {
+      "name": "С картинкой",
+      "html": "<div style=\"width:300px\"><button class=\"nt\"><span class=\"nt__m\"><b>Мы</b><span>Проекты: сайт, приложение</span><small>Понедельник 18:45</small></span><span class=\"nt__img\">us.</span></button></div>",
+      "dart": "SizedBox(width: 300, child: NoteRow('Мы', text: 'Проекты: сайт, приложение', date: 'Понедельник 18:45', image: const Text('us.'), onTap: () {}))"
+    }
+  ]
+}

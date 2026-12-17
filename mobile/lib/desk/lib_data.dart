@@ -52,9 +52,12 @@ class DComp {
 }
 
 class DTokens {
-  DTokens(this.json, {this.css = '', this.colorsCss = '', this.sizesCss = '', this.colorsDart = '', this.sizesDart = ''});
+  DTokens(this.json, {this.css = '', this.colorsCss = '', this.sizesCss = '', this.colorsDart = '', this.sizesDart = '', this.iconsJs = ''});
   final Map<String, dynamic> json;
   final String css, colorsCss, sizesCss, colorsDart, sizesDart;
+
+  /// library/_tokens/icons.js: иконки набора в HTML-превью (<i class="sicon" data-icon="…">, sIcon()).
+  final String iconsJs;
   Map<String, dynamic> get color => Map<String, dynamic>.from(json['color'] as Map? ?? {});
   Map<String, dynamic> get free => Map<String, dynamic>.from(json['free'] as Map? ?? {});
   Map<String, dynamic> sect(String k) => Map<String, dynamic>.from(json[k] as Map? ?? {});
@@ -108,7 +111,8 @@ class DLib {
         colorsCss: rd('library/_tokens/colors.css') ?? '',
         sizesCss: rd('library/_tokens/sizes.css') ?? '',
         colorsDart: rd('library/_tokens/colors.dart') ?? '',
-        sizesDart: rd('library/_tokens/sizes.dart') ?? '');
+        sizesDart: rd('library/_tokens/sizes.dart') ?? '',
+        iconsJs: rd('library/_tokens/icons.js') ?? '');
     final comps = <DComp>[];
     final lib = Directory(pth.join(root, 'library'));
     final ids = lib.existsSync() ? (lib.listSync().whereType<Directory>().map((d) => pth.basename(d.path)).toList()..sort()) : <String>[];
@@ -165,6 +169,11 @@ class DLib {
     return (css, js);
   }
 
+  /// Иконки набора подключаются, только если превью их берёт.
+  String _icons(String code) => tokens.iconsJs.isEmpty || !(code.contains('sicon') || code.contains('sIcon('))
+      ? ''
+      : '<script>${tokens.iconsJs.replaceAll(RegExp(r'</script', caseSensitive: false), r'<\/script')}</script>';
+
   /// HTML-превью карточки, как previewDoc в старой версии. Шрифт грузится в фоне.
   String previewDoc(DComp c, String html, String theme, {String? css, String? js}) {
     final parts = css == null ? webParts(c) : (css, js ?? '');
@@ -173,7 +182,7 @@ class DLib {
         '<style>${tokens.css}\n*{box-sizing:border-box}html,body{margin:0;min-height:100%}\n'
         'body{min-height:100vh;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;padding:20px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}\n'
         '${c.phone ? 'body{display:block;padding:0;scrollbar-width:none}body::-webkit-scrollbar{display:none}' : ''}\n'
-        '${parts.$1}</style></head><body>$html<script>${parts.$2.replaceAll(RegExp(r'</script', caseSensitive: false), r'<\/script')}</script></body></html>';
+        '${parts.$1}</style></head><body>$html${_icons(html + parts.$2)}<script>${parts.$2.replaceAll(RegExp(r'</script', caseSensitive: false), r'<\/script')}</script></body></html>';
   }
 }
 

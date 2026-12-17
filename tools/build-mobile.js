@@ -18,7 +18,8 @@ writeTokens(root, cat);
 const brand = writeBrand(root);
 
 const safe = (id) => id.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
-const localImport = /^import\s+'(?!package:|dart:)[^']*';\s*$/;
+// свои import убираются (их заменяет uses), кроме иконок и логотипов Студии: icons.dart и logos.dart лежат рядом с токенами
+const localImport = /^import\s+'(?!package:|dart:|icons\.dart'|logos\.dart')[^']*';\s*$/;
 
 fs.rmSync(gen, { recursive: true, force: true });
 fs.mkdirSync(gen, { recursive: true });
@@ -58,6 +59,7 @@ cat.components.forEach((c, i) => {
     "import 'package:flutter/material.dart';",
     "import 'tokens.dart';",
     "import 'live.dart';",
+    "import 'icons.dart';",
     ...[c.id, ...deps(c.id)].map((id) => `import 'c_${safe(id)}.dart';`),
     '',
     'final List<Widget Function(BuildContext context)> variants = [',
