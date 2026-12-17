@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экраны: заказ и план дня</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --onBrand: #FFFFFF;
+  --track: #2C3150;
+  --blue: #5B86F5;
+  --pink: #FF7AB6;
+  --orange: #FF9F45;
+  --teal: #2DD4BF;
+  --cyan: #5CE1E6;
+  --indigo: #8B93FF;
+  --edit: #FF9A5F;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #F4F5F7;
+  --planMut: #8D929C;
+  --planSoft: #5C616B;
+  --planPill: #1D1D21;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --onBrand: #FFFFFF;
+  --track: #E4E7F5;
+  --blue: #2F5DE0;
+  --pink: #D6337A;
+  --orange: #D9730D;
+  --teal: #0F9488;
+  --cyan: #0E9AA7;
+  --indigo: #4F46E5;
+  --edit: #E0702A;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #000000;
+  --planMut: #767676;
+  --planSoft: #B4B4B4;
+  --planPill: #F5F5F5;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+}
+:root {
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* library/button/web/button.css */
+/* Кнопки. Нужен tokens.css */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px;
+  border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; user-select: none;
+  font: 700 var(--font-button)/1 var(--font-family);
+  transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast); }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--primary   { background: var(--accent); color: var(--onAccent); }
+.btn--secondary { background: var(--card2); color: var(--ink); border-color: var(--line); }
+.btn--danger    { background: var(--card2); color: var(--bad); border-color: var(--line); }
+.btn--add       { height: 38px; padding: 0 14px 0 10px; gap: 4px; font-size: 14px; background: var(--accent); color: var(--onAccent); }
+.btn--wide      { width: 100%; }
+.btn__spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* library/screen-tasks/web/screen-tasks.css */
+/* Экраны «Задачи». Нужны tokens.css и css компонентов (button, list, chip, toggle, menu, bottom-nav, toast, field). */
+.scr [hidden] { display: none !important; }
+.scr { position: relative; min-height: 100vh; padding: 8px 16px 120px; display: flex; flex-direction: column; gap: 12px;
+  background: var(--bg); color: var(--ink); font-family: var(--font-family); }
+.scr--btn { padding-bottom: 96px; }
+.scr .top small { display: block; font-size: var(--font-small); color: var(--mut); font-weight: 500; }
+.scr .label { padding: 4px 6px 0; display: flex; justify-content: space-between; }
+.scr__nav { position: fixed; left: 50%; bottom: 22px; translate: -50% 0; z-index: 5; }
+.scr__bottom { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 5; width: auto; }
+body:has(.scr) .toast { bottom: 96px; }
+.scr .row { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; }
+.scr .row + .row { border-top: 1px solid var(--line); }
+.scr .row--card { background: var(--card); border: 1px solid var(--line); }
+.scr .row > .t { color: var(--ink); }
+.scr .row.done > .t { color: var(--mut); }
+/* длинное название переносится, а не обрезается (правило 9) */
+.scr .row .t { flex: 1; padding: 12px 0; line-height: 1.3; overflow-wrap: anywhere; transition: color var(--motion-normal); }
+.scr .row > em { font-style: normal; color: var(--mut); font-size: 14px; }
+
+/* пусто: ноль и подсказка */
+.empty { display: grid; justify-items: center; text-align: center; gap: 8px; padding: 90px 20px; color: var(--mut); }
+.empty b { font-size: 56px; font-weight: 800; color: var(--ink); line-height: 1; }
+.empty strong { color: var(--ink); font-size: 17px; }
+
+/* отметки и прогресс */
+.ck { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--mut); display: grid; place-items: center; color: var(--onAccent);
+  transition: background var(--motion-normal), border-color var(--motion-normal); }
+.ck svg { opacity: 0; transform: scale(.5); transition: var(--motion-normal) var(--motion-curve); }
+.done .ck { background: var(--accent); border-color: var(--accent); }
+.done .ck svg { opacity: 1; transform: none; }
+.done .t { color: var(--mut); text-decoration: line-through; }
+.prog { height: 10px; border-radius: 9px; background: var(--off); overflow: hidden; }
+.prog i { display: block; height: 100%; background: var(--ok); border-radius: 9px; transition: width var(--motion-normal) var(--motion-curve); }
+
+/* экран задачи */
+.circ { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); display: grid; place-items: center; cursor: pointer; color: var(--ink); padding: 0; }
+.hd { display: flex; align-items: center; justify-content: space-between; }
+.ttl { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 4px 4px 0; line-height: 1.2; }
+.sub { display: flex; gap: 8px; align-items: center; padding: 0 4px; color: var(--mut); font-size: 14px; }
+.scr .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.scr .opt { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: none; color: var(--mut);
+  font: 600 14px var(--font-family); cursor: pointer; transition: background var(--motion-normal), color var(--motion-normal); }
+.scr .opt--on { background: var(--accent); color: var(--onAccent); border-color: transparent; }
+.note { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px; color: var(--mut); font-size: 14px; line-height: 1.5; }
+
+/* статистика */
+.stat { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.st { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px; display: grid; gap: 2px; cursor: pointer;
+  text-align: left; color: var(--ink); font-family: var(--font-family); transition: transform var(--motion-fast) var(--motion-curve); }
+.st:active { transform: scale(.97); }
+.st b { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.st span { font-size: var(--font-small); color: var(--mut); }
+.bars { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 16px 14px 12px;
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 170px; }
+.bar { display: grid; gap: 6px; justify-items: center; align-content: end; height: 100%; cursor: pointer; border: 0; background: none; padding: 0; font-family: var(--font-family); }
+.bar i { display: block; width: 100%; max-width: 26px; border-radius: 9px; background: var(--off); transition: background var(--motion-normal); }
+.bar--on i { background: var(--accent); }
+.bar span { font-size: 12px; color: var(--mut); }
+
+/* форма снизу */
+.sheet-bg { position: fixed; inset: 0; background: #0008; z-index: 20; animation: sheet-fade var(--motion-normal); }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--card); border-radius: 28px 28px 0 0; padding: 10px 16px 24px;
+  display: grid; gap: 12px; animation: sheet-up .24s var(--motion-curve); }
+.sheet::before { content: ""; width: 40px; height: 5px; border-radius: 9px; background: var(--off); margin: 0 auto; }
+.sheet h3 { margin: 0; font-size: 20px; }
+.sheet .field { width: 100%; }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+/* профиль */
+.avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--card2); border: 1px solid var(--line); display: grid; place-items: center;
+  font-size: 26px; font-weight: 800; margin: 8px auto 0; }
+.who { text-align: center; display: grid; gap: 2px; }
+.who span { color: var(--mut); font-size: 14px; }
+
+/* ---------- страница макета ---------- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);overflow-x:clip}
+.pg{max-width:1100px;margin:0 auto;padding:28px 20px 48px}
+.head{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.head h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.head p{margin:0;color:var(--mut);max-width:66ch}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none;max-width:100%}
+.seg button{border:0;background:none;color:var(--mut);font:600 14px/1 var(--font-family);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:grid;gap:14px;justify-items:center;align-content:start}
+.card .seg{justify-self:center}
+.card__f{justify-self:stretch;display:grid;gap:4px}
+.card__f b{font-size:17px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card__f p{margin:0;color:var(--mut);font-size:14px}
+.tag{font:600 12px/1 var(--font-family);padding:5px 9px;border-radius:999px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
+.ph{width:332px;max-width:100%;height:626px;border-radius:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;transform:translateZ(0);position:relative;box-shadow:0 0 0 6px var(--card2)}
+.ph__in{height:100%;overflow-y:auto;scrollbar-width:none}
+.ph__in::-webkit-scrollbar{display:none}
+.ph__clock{position:absolute;top:12px;left:30px;font:600 13px var(--font-family);color:var(--ink);z-index:9}
+.lists{display:grid;gap:12px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.lists div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:16px 18px}
+.lists b{display:block;margin-bottom:4px}
+.lists ul{margin:0;padding-left:20px;color:var(--mut);font-size:14px}
+/* ---------- новое: экран разрешений ---------- */
+.cards{grid-template-columns:repeat(auto-fit,minmax(340px,420px));justify-content:center;align-items:start}
+
+/* ---------- новое: проверка заказа (размеры сняты с картинки владельца) ---------- */
+.ord{position:relative;min-height:100%;padding:44px 16px 14px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+.ord__hd{display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
+.ord__hd b{text-align:center;font-size:12px;font-weight:400;color:var(--mut)}
+.ord__bk{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:-6px}
+.ord__sw{position:relative;display:grid;gap:2px;margin-top:30px}
+.ord__c{display:flex;align-items:center;gap:12px;padding:0 16px;height:62px;background:var(--card2);border-radius:22px}
+.ord__co{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:black}
+.ord__co--a{--c:var(--coinA)}
+.ord__co--b{--c:var(--coinB)}
+.ord__m{flex:1;min-width:0;display:grid;gap:1px;line-height:1.3}
+.ord__m b{font-size:11.5px;font-weight:500;overflow-wrap:anywhere}
+.ord__m span{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ord__ar{position:absolute;left:33px;top:50%;translate:-50% -50%;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;border:0;transition:transform var(--motion-fast)}
+.ord__ar svg{transform:rotate(90deg)}
+.ord__ar:active{transform:scale(.92)}
+.ord__ls{display:grid;gap:16px}
+.ord__r{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:11px;line-height:1.35}
+.ord__r span{color:var(--mut);min-width:0}
+.ord__r b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ord__hr{height:1px;background:var(--line);margin:22px 0 20px}
+.ord__sp{flex:1;min-height:8px}
+.ord__ok{display:grid;justify-items:center;text-align:center;gap:8px;padding:84px 8px 0}
+.ord__ok .ord__hero{color:var(--ok);display:grid;place-items:center;margin-bottom:10px;animation:ord-pop .55s var(--motion-curve) both}
+.ord__ok .ord__hero path,.ord__ok .ord__hero circle{stroke-dasharray:1;stroke-dashoffset:1;animation:ord-draw .6s .15s ease-out forwards}
+.ord__ok h2{margin:0;font-size:22px;animation:ord-up .4s .25s ease-out both}
+.ord__ok p{margin:0;color:var(--mut);font-size:14px;line-height:1.5;animation:ord-up .4s .35s ease-out both}
+.ord__bt{animation:ord-up .4s .45s ease-out both}
+.ord.go .ord__sw,.ord.go .ord__ls,.ord.go .ord__hr{animation:ord-up .4s ease-out both}
+.ord.go .ord__sw{animation-delay:.04s}.ord.go .ord__ls{animation-delay:.12s}.ord.go .ord__hr{animation-delay:.16s}
+.ord__c.t{animation:ord-top .3s var(--motion-curve) both}
+.ord__c.b{animation:ord-bot .3s var(--motion-curve) both}
+.ord__ar.sp svg{animation:ord-spin .3s var(--motion-curve)}
+@keyframes ord-up{from{opacity:0;transform:translateY(10px)}}
+@keyframes ord-pop{from{opacity:0;transform:scale(.4)}60%{transform:scale(1.08)}}
+@keyframes ord-draw{to{stroke-dashoffset:0}}
+@keyframes ord-top{from{transform:translateY(calc(100% + 2px))}}
+@keyframes ord-bot{from{transform:translateY(calc(-100% - 2px))}}
+@keyframes ord-spin{from{transform:rotate(90deg)}to{transform:rotate(270deg)}}
+@media (prefers-reduced-motion:reduce){.ord *{animation:none!important;transition:none!important}.ord__ok .ord__hero path,.ord__ok .ord__hero circle{stroke-dashoffset:0}}
+.ord .btn:disabled{opacity:.7;cursor:default}
+/* ---------- новое: план дня (размеры и цвета сняты с картинки владельца) ---------- */
+.pln{position:relative;min-height:100%;padding:40px 28px 16px;display:flex;flex-direction:column;background:var(--card);color:var(--planInk);font-family:var(--font-family)}
+.pln__hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pln__d{display:flex;align-items:flex-start;gap:7px;font-size:40px;line-height:1;font-weight:800;letter-spacing:-.02em}
+.pln__d i{width:9px;height:9px;border-radius:50%;background:var(--planRed);margin-top:15px;flex:none}
+.pln__dt{text-align:right;font-size:17px;line-height:1.08;font-weight:700;color:var(--planMut);padding-top:2px;overflow-wrap:anywhere}
+.pln__wk{display:grid;grid-template-columns:repeat(7,1fr);margin:14px -4px 0}
+.pln__w{display:grid;justify-items:center;align-content:center;gap:1px;height:56px;border:1px solid transparent;border-radius:13px;background:none;color:var(--planSoft);font-family:var(--font-family);cursor:pointer;padding:0;transition:border-color var(--motion-fast),box-shadow var(--motion-fast)}
+.pln__w b{font-size:17px;line-height:1.15;font-weight:600}
+.pln__w small{font-size:9.5px;font-weight:700;letter-spacing:.02em}
+.pln__w.on{border-color:var(--line);box-shadow:0 2px 8px color-mix(in srgb,black 7%,transparent)}
+.pln__w.on b{color:var(--planInk);font-weight:800}
+.pln__w.on small{color:var(--planRed)}
+.pln__hr{border-top:1px dashed var(--line);margin:12px 0 0}
+.pln__ls{display:grid}
+.pln__r{display:flex;align-items:center;gap:12px;min-height:51px;padding:8px 0;border:0;border-bottom:1px dashed var(--line);background:none;width:100%;text-align:left;cursor:pointer;color:var(--planInk);font-family:var(--font-family);animation:pln-in .3s ease-out both}
+.pln__r .ic{flex:none;display:grid;place-items:center;width:22px;height:22px;color:var(--planMut)}
+.pln__r .ic--red{color:var(--planRed)}.pln__r .ic--sun{color:var(--planSun)}.pln__r .ic--moon{color:var(--planMoon)}.pln__r .ic--soft{color:var(--planSoft)}.pln__r .ic--ok{color:var(--card);background:var(--ok);border-radius:50%;transition:transform .2s}.pln__r.dn .ic--ok{animation:plnpop .25s}@keyframes plnpop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+.pln__r .t{flex:1;min-width:0;font-size:15px;line-height:1.25;font-weight:600;overflow-wrap:anywhere}
+.pln__r .tm{flex:none;font-size:13px;font-weight:500;color:var(--planSoft);font-variant-numeric:tabular-nums}
+.pln__r.dn .t{color:var(--planSoft)}
+.pln__sp{flex:1;min-height:8px}
+.pln__bar{display:flex;align-items:center;justify-content:space-between;padding-top:10px}
+.pln__bt{height:44px;border:0;border-radius:999px;background:var(--planPill);color:var(--planMut);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--motion-fast)}
+.pln__bt:active{transform:scale(.94)}
+.pln__bt--c{width:44px}.pln__bt--p{width:100px}
+.pln__e{margin:26px 0 0;display:grid;justify-items:center;gap:8px;text-align:center;color:var(--planMut)}
+.pln__e b{font-size:56px;font-weight:800;color:var(--planInk);line-height:1}
+.pln__e strong{font-size:17px;color:var(--planInk)}
+@keyframes pln-in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.pln *{animation:none!important}}
+@media (max-width:420px){.pg{padding:20px 12px 40px}.cards{grid-template-columns:1fr}.card{padding:12px 6px}}
+</style>
+</head>
+<body>
+<div class="pg">
+  <div class="head">
+    <div><h1>Экраны: заказ и план дня</h1><p>Экран по вашей картинке, в телефоне. Сверху переключатель состояний; стрелка между монетами меняет их местами, «Подтвердить» отправляет заказ. Если одобряете, пришлите следующую картинку: добавлю её в этот же набор.</p></div>
+    <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="lists">
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Круглая кнопка «Назад», главная кнопка с крутилкой, чип</li><li>Карточки и строки на цветах Студии, иконки набора</li><li>Звуки из компонента «Звуки»: щелчок при смене монет, «успех» при отправке</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Экран «Проверка заказа»: две карточки монет со стрелкой, строки «название — значение», «Подтвердить»</li><li>Экран «План дня»: день недели с точкой, неделя полосой, дела с цветными значками, нижняя панель</li><li>Иконки набора (8 новых): звёздочка, солнце, луна, событие, квадрат, пунктирный круг, шестерня, толстый плюс</li><li>Цвета (7 новых токенов): красный, солнечный, лунный, три серых и кнопка</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски; строки и цифры те же, что на картинке, в том числе повторы подписей</li><li>Цвета монет те же, что на картинке: добавлены в токены Студии (сиреневый и зелёный)</li><li>Кнопка «Подтвердить» — готовая кнопка Студии, чуть ниже, чем на картинке</li><li>«План дня»: тексты по-русски, шрифт Inter вместо шрифта картинки, высота экрана ниже на ~12 %, строки чуть плотнее; нижняя пилюля и кнопки — серая подложка с цветом картинки</li><li>Добавлены состояния «Отправка» и «Готово»; стрелка между монетами меняет их местами</li></ul></div>
+  </div>
+</div>
+<script>
+// Звуки Студии: sSound('tick') — щелчок выбора, sSound('done') — успех, sSound('count') — счёт суммы.
+// Звуки рисуются в коде по одному рецепту с Dart (sounds.dart), без файлов и интернета. sSoundOn(false) — выключить все.
+(() => {
+  const SR = 44100;
+  // рецепт: [вид, начало с, ...] tone: f, f2 (0 — без скольжения), волна, атака, пик, спад; noise: длина, пик, частота, Q
+  const SOUNDS = {
+    tick: { name: 'Щелчок выбора', when: 'Смена счёта, выбор из списка', parts: [['tone', 0, 2900, 0, 'square', 0.001, 0.12, 0.018], ['noise', 0, 0.012, 0.1, 4000, 2]] },
+    done: { name: 'Успех', when: 'Платёж прошёл: глухой удар и колокольчик', parts: [
+      ['tone', 0, 115, 60, 'sine', 0.003, 0.6, 0.35], ['noise', 0, 0.05, 0.15, 900, 0.7],
+      ...[[293.7, 0.16, 1.6], [440, 0.1, 1.4], [587.3, 0.12, 1.8], [740, 0.12, 2]].flatMap(([f, v, d]) => [['tone', 0.01, f, 0, 'sine', 0.004, v, d], ['tone', 0.01, f * 2.76, 0, 'sine', 0.002, v * 0.25, d * 0.35]]),
+    ] },
+    count: { name: 'Счёт суммы', when: 'Тихие щелчки, пока сумма докручивается', parts: (() => { const p = []; let t = 0; for (let i = 0; i < 14; i++) { p.push(['tone', t, 1400 + i * 30, 0, 'sine', 0.001, 0.05, 0.02]); t += (70 + i * 6) / 1000; } return p; })() },
+  };
+  const envAt = (x, a, peak, d) => (x < 0 ? 0 : x < a ? 0.0001 + (peak - 0.0001) * (x / a) : x < a + d ? peak * Math.pow(0.0001 / peak, (x - a) / d) : 0);
+  function render(name) {
+    const parts = SOUNDS[name].parts;
+    let len = 0;
+    for (const p of parts) len = Math.max(len, p[0] === 'tone' ? p[1] + p[5] + p[7] : p[1] + 0.004 + p[2]);
+    const n = Math.ceil((len + 0.02) * SR), out = new Float64Array(n);
+    let seed = 1;
+    for (const p of parts) {
+      const s0 = Math.floor(p[1] * SR);
+      if (p[0] === 'tone') {
+        const [, , f, f2, wave, a, peak, d] = p;
+        let ph = 0;
+        for (let i = s0; i < n; i++) {
+          const x = (i - s0) / SR; if (x > a + d) break;
+          const fr = f2 ? f * Math.pow(f2 / f, x / (a + d)) : f;
+          ph += fr / SR; ph -= Math.floor(ph);
+          const w = wave === 'square' ? (ph < 0.5 ? 1 : -1) : wave === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : Math.sin(2 * Math.PI * ph);
+          out[i] += w * envAt(x, a, peak, d);
+        }
+      } else {
+        const [, , dur, peak, f, q] = p;
+        const w0 = 2 * Math.PI * f / SR, al = Math.sin(w0) / (2 * q), a0 = 1 + al;
+        const b0 = al / a0, b2 = -al / a0, a1 = -2 * Math.cos(w0) / a0, a2 = (1 - al) / a0;
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+        for (let i = s0; i < n; i++) {
+          const x = (i - s0) / SR; if (x > 0.004 + dur) break;
+          seed = (seed * 16807) % 2147483647;
+          const v = seed / 1073741823.5 - 1, y = b0 * v + b2 * x2 - a1 * y1 - a2 * y2;
+          x2 = x1; x1 = v; y2 = y1; y1 = y;
+          out[i] += y * envAt(x, 0.004, peak, dur);
+        }
+      }
+    }
+    for (let i = 0; i < n; i++) out[i] = Math.max(-1, Math.min(1, out[i]));
+    return out;
+  }
+  let ac, on = true;
+  const cache = {};
+  function sSound(name) {
+    if (!on || !SOUNDS[name]) return;
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (!cache[name]) { const d = render(name), b = ac.createBuffer(1, d.length, SR); b.getChannelData(0).set(d); cache[name] = b; }
+    const s = ac.createBufferSource(); s.buffer = cache[name]; s.connect(ac.destination); s.start();
+  }
+  window.SSounds = SOUNDS;
+  window.sSound = sSound;
+  window.sSoundRender = render;
+  window.sSoundOn = (v) => { on = !!v; };
+
+  // карточка «Звуки»: <div class="sndl" data-sounds></div> — список звуков с кнопкой «послушать»
+  const ic = (n, s) => (window.sIcon ? sIcon(n, s) : '');
+  function mount(el) {
+    el.innerHTML = Object.entries(SOUNDS).map(([k, s]) => `<div class="sndl__r"><button class="sndl__p" data-snd="${k}" aria-label="Послушать: ${s.name}" title="Послушать">${ic('play', 18)}</button><span class="sndl__m"><b>${s.name}</b><span>${s.when}</span></span><code>${k}</code></div>`).join('');
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-snd]'); if (!b) return;
+      sSound(b.dataset.snd); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), b.dataset.snd === 'tick' ? 300 : 1400);
+    });
+  }
+  const go = () => document.querySelectorAll('[data-sounds]').forEach((x) => { if (!x.dataset.on) { x.dataset.on = 1; mount(x); } });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+
+const snd=k=>{if(window.sSound)sSound(k)};
+const IC={"l":{"chevron-left":"<path d=\"M15 6l-6 6 6 6\"/>","arrow-right":"<path d=\"M5 12h14M13 6l6 6-6 6\"/>","hash":"<path d=\"M5 9h14M5 15h14M10 4L8 20M16 4l-2 16\"/>","check-circle":"<path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0Z\"/><path d=\"M8 12.3l2.7 2.7 5.3-5.5\"/>","check":"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>","plan-asterisk":"<path d=\"M12 3.2v17.6 M4.4 7.6l15.2 8.8 M19.6 7.6l-15.2 8.8\" stroke-width=\"3.4\"/>","plan-sun":"<circle cx=\"12\" cy=\"12\" r=\"5.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"21.30\" cy=\"12.00\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.58\" cy=\"18.58\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"21.30\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5.42\" cy=\"18.58\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"2.70\" cy=\"12.00\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"5.42\" cy=\"5.42\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"2.70\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18.58\" cy=\"5.42\" r=\"1.05\" fill=\"currentColor\" stroke=\"none\"/>","plan-moon":"<path d=\"M20.6 14.6A9 9 0 1 1 9.4 3.4a7.3 7.3 0 0 0 11.2 11.2Z\" fill=\"currentColor\" stroke=\"none\"/>","plan-event":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\"/><path d=\"M3.9 8.4h16.2\"/><circle cx=\"8.6\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"11.8\" cy=\"16\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.2\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"15.8\" cy=\"12.4\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/>","plan-box":"<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"6\"/>","plan-habit":"<circle cx=\"20.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"20.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"3.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/>","plan-gear":"<path d=\"M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z\" stroke-width=\"4.2\"/>","plan-plus":"<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\"/>"}};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC.l[n]}</svg>`;
+function order(ph,state){
+ const s={flip:false,anim:false,enter:true,st:state===1?'busy':state===2?'done':'in'};let tm;
+ const draw=()=>{clearTimeout(tm);
+  if(s.st==='done'){ph.innerHTML=`<div class="ord"><div class="ord__ok"><span class="ord__hero">${ic('check-circle',80).replace(/<(path|circle)/g,'<$1 pathLength="1"')}</span><h2>Заказ отправлен</h2><p>Обмен займёт пару минут. Мы сообщим, когда он завершится.</p></div><div class="ord__sp"></div><button class="btn btn--primary btn--wide ord__bt" data-a="again">Готово</button></div>`;return}
+  const A=['Atmos','0,00025 ETH','a'],B=['Ethereum','0,00025 ETH','b'];const [f,t]=s.flip?[B,A]:[A,B];
+  const card=(x,k)=>`<div class="ord__c${s.anim?' '+k:''}"><span class="ord__co ord__co--${x[2]}">${ic('hash',18)}</span><span class="ord__m"><b>${x[0]}</b><span>${x[1]}</span></span></div>`;
+  ph.innerHTML=`<div class="ord${s.enter?' go':''}"><div class="ord__hd"><button class="ord__bk" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Проверка заказа</b><span></span></div>
+   <div class="ord__sw">${card(f,'t')}${card(t,'b')}<button class="ord__ar${s.anim?' sp':''}" data-a="flip" aria-label="Поменять местами" title="Поменять местами">${ic('arrow-right',16)}</button></div>
+   <div class="ord__ls" style="margin-top:34px"><div class="ord__r"><span>Получите минимум</span><b>0,0017 USDC</b></div><div class="ord__r"><span>Обмен через</span><b>Defiswap</b></div><div class="ord__r"><span>Комиссия включена</span><b>0,0017 USDC</b></div></div>
+   <div class="ord__hr"></div>
+   <div class="ord__ls"><div class="ord__r"><span>Получите минимум</span><b>0 BTC</b></div><div class="ord__r"><span>Обмен через</span><b>5,42 USDT</b></div></div>
+   <div class="ord__sp"></div>
+   <button class="btn btn--primary btn--wide" data-a="ok"${s.st==='busy'?' disabled':''}>${s.st==='busy'?'<span class="btn__spin"></span>':''}Подтвердить</button></div>`;
+  if(s.st==='busy')tm=setTimeout(()=>{s.st='done';s.enter=false;snd('done');draw()},1300)};
+ ph.onclick=e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a;
+  s.anim=false;s.enter=false;if(a==='flip'){s.flip=!s.flip;s.anim=true;snd('tick')}else if(a==='ok')s.st='busy';else if(a==='again'){s.st='in';s.enter=true}draw()};
+ draw();}
+// ---------- план дня ----------
+const DAYS=[['Пн','5','ПН'],['Вт','6','ВТ'],['Ср','7','СР'],['Чт','8','ЧТ'],['Пт','9','ПТ'],['Сб','10','СБ'],['Вс','11','ВС']];
+const FRI=[['asterisk','red','20-летие Дарьи',''],['sun','sun','Подъём','09:00'],['event','','Дизайн-ревью','10:00'],['event','','Стрижка с Винсентом','13:00'],['box','','Сварить пасту',''],['habit','soft','Отжимания ×100','',1],['moon','moon','Отбой','21:00']];
+const LST={4:FRI,0:[['sun','sun','Подъём','08:30'],['event','','Планёрка','11:00'],['box','','Написать отчёт','']],1:[['box','','Сходить в магазин','']],2:[],3:[['event','','Звонок с мамой','19:00'],['moon','moon','Отбой','22:00']],5:[['asterisk','red','Поездка за город',''],['box','','Собрать рюкзак','']],6:[['box','','Уборка','']]};
+function plan(ph){
+ const s={day:4,list:JSON.parse(JSON.stringify(LST)),n:0};
+ const draw=(anim)=>{const L=s.list[s.day],D=DAYS[s.day],mark={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};
+  ph.innerHTML=`<div class="pln"><div class="pln__hd"><div class="pln__d">${D[0]}<i></i></div><div class="pln__dt">${D[1]} декабря<br>2024</div></div>
+   <div class="pln__wk">${DAYS.map((d,i)=>`<button class="pln__w${i===s.day?' on':''}" data-d="${i}" aria-label="${d[1]} декабря"><b>${d[1]}</b><small>${d[2]}</small></button>`).join('')}</div>
+   <div class="pln__hr"></div>
+   <div class="pln__ls">${L.length?L.map((x,i)=>`<button class="pln__r${x[4]?' dn':''}" data-i="${i}" style="animation-delay:${anim?i*40:0}ms${anim?'':';animation:none'}"><span class="ic ${x[4]===2?'ic--ok':x[4]?'ic--soft':mark[x[0]]||''}">${x[4]===2?ic('check',14):ic('plan-'+(x[4]?'habit':x[0]),x[0]==='asterisk'||x[0]==='sun'||x[0]==='moon'?20:22)}</span><span class="t">${x[2]}</span>${x[3]?`<span class="tm">${x[3]}</span>`:''}</button>`).join(''):`<div class="pln__e"><b>0</b><strong>Дел нет</strong><span>Нажмите «+», чтобы добавить</span></div>`}</div>
+   <div class="pln__sp"></div>
+   <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`};
+ ph.onclick=e=>{const d=e.target.closest('[data-d]');if(d){s.day=+d.dataset.d;snd('tick');draw(true);return}
+  const r=e.target.closest('[data-i]');if(r){const x=s.list[s.day][+r.dataset.i];if(x[0]==='box'||x[0]==='habit'||x[4]!==undefined){if(x[4]===2){x[4]=0;x[0]='box'}else{x[4]=2}snd('tick');draw(false)}return}
+  const b=e.target.closest('[data-a]');if(!b)return;
+  if(b.dataset.a==='add'){s.list[s.day].push(['box','','Новая задача '+(++s.n),'']);snd('tick');draw(false)}
+  else toast_(b.dataset.a==='cal'?'Календарь':'Настройки')};
+ const toast_=t=>{ph.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;ph.append(d);setTimeout(()=>d.remove(),1600)};
+ draw(true);}
+const box=document.getElementById('cards');
+{const c=document.createElement('div');c.className='card';const st=['Обычно','Отправка','Готово'];
+ c.innerHTML=`<div class="seg">${st.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x}</button>`).join('')}</div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>Проверка заказа<span class="tag">Новый</span></b><p>Две карточки монет со стрелкой (нажмите — поменяются местами), строки с условиями обмена и «Подтвердить». Вид и размеры сняты с вашей картинки. После нажатия — отправка и экран «Заказ отправлен»: галочка рисуется, звучит «успех». Смена монет — со щелчком, карточки меняются местами.</p></div>`;
+ box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
+ c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
+{const c=document.createElement('div');c.className='card';
+ c.innerHTML=`<div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>План дня<span class="tag">Новый</span></b><p>Большой день недели с красной точкой и дата справа, неделя полосой (выбранный день в рамке), дела с цветными значками и временем, внизу «Календарь», «+» и «Настройки». Нажатие на день меняет список, на дело — отмечает его, «+» добавляет.</p></div>`;
+ box.append(c);plan(c.querySelector('.ph__in'));}
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
+</script>
+</body>
+</html>
