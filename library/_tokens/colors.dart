@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -28,6 +28,8 @@ class Pal extends ThemeExtension<Pal> {
   final Color cyan; // голубой: аватары
   final Color indigo; // индиго: значок Word, аватары
   final Color edit; // правили в проекте (метка файла)
+  final Color coinA; // монета в обмене: сиреневая (цвет с картинки владельца)
+  final Color coinB; // монета в обмене: зелёная (цвет с картинки владельца)
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -55,6 +57,8 @@ class Pal extends ThemeExtension<Pal> {
     cyan: Color(0xFF5CE1E6),
     indigo: Color(0xFF8B93FF),
     edit: Color(0xFFFF9A5F),
+    coinA: Color(0xFFE595FF),
+    coinB: Color(0xFF529C3B),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -82,6 +86,8 @@ class Pal extends ThemeExtension<Pal> {
     cyan: Color(0xFF0E9AA7),
     indigo: Color(0xFF4F46E5),
     edit: Color(0xFFE0702A),
+    coinA: Color(0xFFE595FF),
+    coinB: Color(0xFF529C3B),
   );
 
   @override
