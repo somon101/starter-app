@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Иконки: новый набор</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E;--ok:#3DDC7A;--bad:#FF6B7D;--run:#FFD25F;--info:#6FB0FF;--plan:#B99DFF;--off:#3A3A40;--brand:#7C84F0;--brandSoft:#262A46;--onBrand:#FFFFFF;--track:#2C3150;--blue:#5B86F5;--pink:#FF7AB6;--orange:#FF9F45;--teal:#2DD4BF;--cyan:#5CE1E6;--indigo:#8B93FF;--edit:#FF9A5F}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF;--ok:#16A34A;--bad:#D7334A;--run:#C88A00;--info:#2F6BFF;--plan:#7C5CFF;--off:#C9CBD3;--brand:#5862DD;--brandSoft:#EEF0FF;--onBrand:#FFFFFF;--track:#E4E7F5;--blue:#2F5DE0;--pink:#D6337A;--orange:#D9730D;--teal:#0F9488;--cyan:#0E9AA7;--indigo:#4F46E5;--edit:#E0702A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:var(--mut);max-width:64ch}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;background:none;color:var(--mut);font:600 14px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+main{max-width:1240px;margin:0 auto;padding:10px 20px 40px}
+.gh{font-size:12.5px;font-weight:600;color:var(--mut);margin:22px 2px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.tile:hover{border-color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.tile .ic{height:48px;display:flex;align-items:center;justify-content:center}
+.tile b{font-size:12.5px;font-weight:600;line-height:1.25;max-width:100%;min-height:2.5em;display:flex;align-items:center;overflow-wrap:anywhere}
+.tile small{font:11px/1.3 ui-monospace,Consolas,monospace;color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:-4px}
+.note{margin-top:28px;color:var(--mut);font-size:13.5px;max-width:84ch}
+.note b{color:var(--ink)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:#0008}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 14px 4px 18px}.dh div{flex:1}.dh b{display:block;font-size:17px}.dh small{color:var(--mut);font-size:13px}
+.icb{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 14px}
+.pv{background:var(--bg);border-radius:16px;padding:18px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.pv .row{display:flex;align-items:flex-end;gap:14px}
+.pv span{font-size:12.5px;color:var(--mut)}
+pre{margin:4px 14px 14px;padding:14px;background:var(--bg);border-radius:14px;font:12px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:34vh;overflow:auto;color:var(--mut)}
+@media (max-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.top{padding-top:20px}.seg button{padding:9px 12px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>Иконки: новый набор</h1><p><span id="cnt"></span> новых иконок по вашим картинкам. Каждая в двух стилях: <b>линейная</b> (одна толщина, цвет текста) и <b>цветная</b> (залитая форма цветом Студии и белые детали). Нажмите на иконку, чтобы увидеть оба стиля крупно и код.</p></div>
+  <div class="tools">
+    <div class="seg" id="style"><button class="on" data-v="line">Линейные</button><button data-v="color">Цветные</button></div>
+    <div class="seg" id="size"><button data-v="24">24</button><button class="on" data-v="32">32</button><button data-v="48">48</button></div>
+    <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
+  </div>
+</div>
+<main id="main"></main>
+<main style="padding-top:0"><p class="note"><b>Повторы не рисовал.</b> Плюс, галочка, поиск, карандаш, корзина, файл, картинка, видео, код, график, чат, смайл, замок, звезда, колокольчик, настройки, часы, кошелёк и другие уже есть в наборе (их 50). <b>По мотивам, не копии:</b> объём и тени с картинок не переносились. Цвета только из токенов Студии (blue, info, ok, bad, run, plan, pink, orange, teal, cyan, indigo, mut), поэтому цветные иконки сами меняются в светлой теме. Значки Airbnb и App Store не брал: это чужие фирменные знаки</p></main>
+<dialog id="dlg"><div class="dh"><div><b id="dt"></b><small id="dn"></small></div><button class="icb" title="Закрыть" onclick="dlg.close()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="pair"><div class="pv"><div class="row" id="pl"></div><span>Линейная</span></div><div class="pv"><div class="row" id="pc"></div><span>Цветная</span></div></div>
+<pre id="dc"></pre></dialog>
+<script>
+// Части: роль[@цвет]|путь[#transform]. b — форма (в цветном залита), a — второй план (полупрозрачно),
+// l — линия поверх формы (в цветном белая), L — линия снаружи (в цветном цветная), d — точка,
+// h — блик (в цветном белый 35%), o — только в линейном, c — только в цветном.
+const C=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
+const R=(x,y,w,h,r)=>`M${x+r} ${y}h${w-2*r}a${r} ${r} 0 0 1 ${r} ${r}v${h-2*r}a${r} ${r} 0 0 1 -${r} ${r}h-${w-2*r}a${r} ${r} 0 0 1 -${r} -${r}v-${h-2*r}a${r} ${r} 0 0 1 ${r} -${r}Z`;
+const CL=(y)=>`M7 ${y}a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.5A3.8 3.8 0 0 1 17.5 ${y}Z`;
+const MOON='M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z';
+const ICONS2=[
+// Фото и камера
+['photo-round','Фото в круге','Фото и камера','blue',['b|'+C(12,12,9),'l|M5.5 16.5l3.5-3.5 3 3 2-2 4 4','d|'+C(9,8.5,1.3)]],
+['flower','Цветок','Фото и камера','pink',['b|M12 3.5c-2.3 1.4-4.3 3-4.3 6a4.3 4.3 0 0 0 8.6 0c0-3-2-4.6-4.3-6Z','L|M12 14v7 M12 18.5c-1.4-1.6-3.3-2.2-5-2 M12 18.5c1.4-1.6 3.3-2.2 5-2']],
+['photo-ai','Фото ИИ','Фото и камера','plan',['b|'+R(3,6,14,14,3),'l|M4.5 18l3.5-3.5 2.5 2.5 2-2 3.5 3.5','b|M19 2.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z']],
+['panorama','Панорама','Фото и камера','teal',['b|M3 6c6 2 12 2 18 0v12c-6-2-12-2-18 0Z','l|M3.5 16c2-1.8 4-2.6 6-1.4s4 1.1 6-.4','d|'+C(16,9.8,1.2)]],
+['camera','Камера','Фото и камера','blue',['b|M4.5 8H7l1.5-2.5h7L17 8h2.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-8A1.5 1.5 0 0 1 4.5 8Z','l|'+C(12,13.3,3.2),'d|'+C(6.5,10.8,.9)]],
+['photo-scan','Скан фото','Фото и камера','info',['L|M3 8V5a2 2 0 0 1 2-2h3 M16 3h3a2 2 0 0 1 2 2v3 M21 16v3a2 2 0 0 1-2 2h-3 M8 21H5a2 2 0 0 1-2-2v-3','b|'+R(7,7,10,10,2),'l|M8 15.5l2.5-2.5 2 2 1.5-1.5 2 2']],
+['instant','Моментальная камера','Фото и камера','orange',['b|'+R(5,3,14,18,3),'l|'+C(12,13.2,3.3),'d|'+C(8.3,6.6,1)]],
+['photo-add','Добавить фото','Фото и камера','ok',['b|'+R(3,6,14,14,3),'l|M4.5 18l3.5-3.5 2.5 2.5 2-2 3.5 3.5','L|M19.5 2.5v6 M16.5 5.5h6']],
+['camera-flip','Повернуть камеру','Фото и камера','blue',['b|M7 6.5h1.5l1.2-2h4.6l1.2 2H17a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 13V8A1.5 1.5 0 0 1 7 6.5Z','l|'+C(12,10.4,2.2),'L|M3.5 15c.4 2.4 4 4.3 8.5 4.3s8.1-1.9 8.5-4.3 M10.4 17.6l1.8 1.7-1.8 1.7']],
+['flash-auto','Вспышка авто','Фото и камера','run',['b|M10.5 2L4 11.5h4.5L6.5 18 13 8.5H8.5Z','L|M14 21.5l3.5-9 3.5 9 M15.3 18.3h4.4']],
+['aperture','Диафрагма','Фото и камера','indigo',['b|'+C(12,12,9),'l|M14.3 8l5.7 9.9 M9.7 8h11.4 M7.4 12l5.7-9.9 M9.7 16L4 6.1 M14.3 16H2.9 M16.6 12l-5.7 9.9']],
+['photos','Альбом','Фото и камера','teal',['a|'+R(8,3,13,13,3),'b|'+R(3,8,13,13,3),'l|M4.5 19.3l3.2-3.2 2.3 2.3 1.6-1.6 2.9 2.9']],
+['iso','ISO','Фото и камера','orange',['b|'+C(12,12,9.5),'l|M6.4 9.6v4.8 M11.6 10.2c-.3-.4-.8-.6-1.3-.6-.8 0-1.3.4-1.3 1 0 1.3 2.8.9 2.8 2.4 0 .6-.6 1.1-1.4 1.1-.6 0-1.1-.3-1.4-.7','l|'+C(16,12,2.4)]],
+// Интерфейс
+['sidebar','Боковая панель','Интерфейс','blue',['b|'+R(3,3,18,18,4),'l|M10 3.5v17']],
+['sidebar-menu','Панель с меню','Интерфейс','blue',['b|'+R(3,3,18,18,4),'l|M11 3.5v17','d|'+C(7,8,1.1),'d|'+C(7,12,1.1),'d|'+C(7,16,1.1)]],
+['sidebar-wide','Широкая панель','Интерфейс','blue',['b|'+R(3,3,18,18,4),'l|'+R(9.5,6.5,8,11,1.5),'d|'+C(6.3,9,1),'d|'+C(6.3,12,1),'d|'+C(6.3,15,1)]],
+['apps','Приложения','Интерфейс','indigo',['b|'+C(7,7,3.3),'b|'+C(17,7,3.3),'b|'+C(7,17,3.3),'b|'+C(17,17,3.3)]],
+['cursor-click','Нажатие','Интерфейс','info',['b|M10 10l10 3.8-4.3 1.6-1.6 4.3Z','L|M7.2 3.6l1 2 M3.6 7.2l2 1 M3 11.5h2.2 M11.5 3v2.2']],
+['move','Переместить','Интерфейс','blue',['L|M12 3v18 M3 12h18 M9 5.5L12 3l3 2.5 M9 18.5l3 2.5 3-2.5 M5.5 9L3 12l2.5 3 M18.5 9l2.5 3-2.5 3']],
+['fast-forward','Вперёд','Интерфейс','blue',['L|M2.5 12h6.5 M6.5 9l3 3-3 3 M12 6l6 6-6 6 M16 6l6 6-6 6']],
+['help','Вопрос','Интерфейс','ok',['b|'+C(12,12,9),'l|M9.5 9.4a2.5 2.5 0 1 1 3.6 2.3c-.7.3-1.1.8-1.1 1.6v.4','d|'+C(12,16.9,1.1)]],
+['warning','Внимание','Интерфейс','run',['b|M10.3 4.4a2 2 0 0 1 3.4 0l7.3 12.5a2 2 0 0 1-1.7 3H4.7a2 2 0 0 1-1.7-3Z','l|M12 9.5v4','d|'+C(12,16.7,1.1)]],
+['check-circle','Готово в круге','Интерфейс','ok',['b|'+C(12,12,9),'l|M8 12.3l2.7 2.7 5.3-5.5']],
+['calendar','Календарь','Интерфейс','bad',['b|'+R(3,5,18,16,3),'l|M3.5 10h17','L|M8 3v4 M16 3v4','d|'+C(8,14,1.1),'d|'+C(12,14,1.1),'d|'+C(16,14,1.1),'d|'+C(8,17.5,1.1),'d|'+C(12,17.5,1.1)]],
+['location','Место','Интерфейс','blue',['b|M12 21.5s7-6 7-11.5a7 7 0 0 0-14 0c0 5.5 7 11.5 7 11.5Z','l|'+C(12,10,2.6)]],
+['upload','Загрузить','Интерфейс','info',['b|'+R(4,10,16,11,3),'L|M12 8.5V3 M8.5 6.3L12 2.8l3.5 3.5','l|M12 10.5V15']],
+['mail-open','Открытое письмо','Интерфейс','plan',['b|M3 10l9-6.5 9 6.5v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z','l|M3.5 10.3l8.5 5.7 8.5-5.7']],
+['home','Дом','Интерфейс','blue',['b|M4 10.5L12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z','l|'+C(12,14,2.3)]],
+['inbox','Входящие','Интерфейс','blue',['b|'+R(3,4,18,16,3),'l|M3.5 13H8l1.5 2.5h5L16 13h4.5 M8 8.5h8']],
+['sleep','Сон','Интерфейс','plan',['b|M18 15A7.5 7.5 0 1 1 9 5.5a6 6 0 0 0 9 9.5Z','L|M15 2.5h4.5L15 7.5h4.5']],
+['no-smoking','Не курить','Интерфейс','bad',['b|'+C(12,12,9),'l|M5.8 5.8l12.4 12.4 M7 12.5h5 M15 12.5h2']],
+// Технологии
+['key-box','Ключ доступа','Технологии','teal',['b|'+R(3,3,14,12,3),'L|M14 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0Z M14 17h7 M19 17v2.5 M21 17v2']],
+['cloud','Облако','Технологии','info',['b|'+CL(19)]],
+['cloud-moon','Ночь','Технологии','indigo',['a|M15 3.2a4.3 4.3 0 0 0 5.8 5.8A4.5 4.5 0 1 1 15 3.2Z','b|M7 20.5a3.8 3.8 0 0 1-.5-7.6 5 5 0 0 1 9.6 1.3 3.2 3.2 0 0 1-.6 6.3Z']],
+['hexagons','Соты','Технологии','plan',['b|M8 2.8l3.5 2v4l-3.5 2-3.5-2v-4Z','b|M8 13.2l3.5 2v4l-3.5 2-3.5-2v-4Z','a|M16 8l3.5 2v4l-3.5 2-3.5-2v-4Z']],
+['candles','Свечи','Технологии','ok',['b|'+R(4.5,8,3,7,1),'b@bad|'+R(10.5,6,3,8,1),'b|'+R(16.5,9,3,6,1),'L|M6 5v3 M6 15v4 M18 6v3 M18 15v3','L@bad|M12 3v3 M12 14v5']],
+['lock-coin','Замок с монетой','Технологии','run',['b|'+R(5,10,14,11,3),'L|M8 10V7a4 4 0 0 1 8 0v3','l|'+C(12,15.5,2.3)]],
+['sparkles','Искры','Технологии','plan',['b|M14 3l1.6 4.4L20 9l-4.4 1.6L14 15l-1.6-4.4L8 9l4.4-1.6Z','a|M6.5 14l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z']],
+['network','Сеть','Технологии','teal',['L|M12 3l7.5 4.5v9L12 21l-7.5-4.5v-9Z M12 3v18 M4.5 7.5l15 9 M19.5 7.5l-15 9','b|'+C(12,3.2,1.7),'b|'+C(19.5,7.5,1.7),'b|'+C(19.5,16.5,1.7),'b|'+C(12,20.8,1.7),'b|'+C(4.5,16.5,1.7),'b|'+C(4.5,7.5,1.7),'b|'+C(12,12,2)]],
+['laptop','Ноутбук','Технологии','blue',['b|M5 4.5h14a1 1 0 0 1 1 1V16H4V5.5a1 1 0 0 1 1-1Z','L|M2.5 19.5h19','l|'+R(9.5,7.5,5,5,1)]],
+['presenter','Презентация','Технологии','orange',['b|'+R(10,3.5,11,9,2),'l|M13 7h5 M13 9.5h3','L|'+C(5.5,6.5,2.2)+' M2.5 21v-5.5a3 3 0 0 1 6 0V21 M8.5 13.5h3']],
+['binary','Двоичный код','Технологии','cyan',['L|'+R(2.5,3.5,3.4,6,1.7)+' M9.5 3.5v6 '+R(13,3.5,3.4,6,1.7)+' M20 3.5v6 M4.2 14.5v6 '+R(7.8,14.5,3.4,6,1.7)+' '+R(13,14.5,3.4,6,1.7)+' M20 14.5v6']],
+['battery-charge','Заряд','Технологии','ok',['b|'+R(3,7,18,13,3),'L|M7.5 7V4.5 M16.5 7V4.5','l|M12.8 9.5l-2.5 4.5h3.4l-2.5 4.5']],
+['banknote','Купюра','Технологии','ok',['b|'+R(2.5,5.5,19,13,3),'l|'+C(12,12,3),'d|'+C(6,12,1),'d|'+C(18,12,1)]],
+['cube','Куб','Технологии','indigo',['b|M12 3l8 4.5v9L12 21l-8-4.5v-9Z','l|M4.5 7.8L12 12l7.5-4.2 M12 12v8.5']],
+['database','База данных','Технологии','blue',['b|M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3v12c0 1.7-3.6 3-8 3s-8-1.3-8-3Z','l|M4.5 6.5c.8 1.5 4 2.5 7.5 2.5s6.7-1 7.5-2.5 M4.5 12.5c.8 1.5 4 2.5 7.5 2.5s6.7-1 7.5-2.5']],
+['search-code','Поиск в коде','Технологии','info',['b|'+C(10.5,10.5,7),'L|M15.8 15.8L21 21','l|M9 8.3l-2.2 2.2L9 12.7 M12 8.3l2.2 2.2-2.2 2.2']],
+['bug','Ошибка в коде','Технологии','bad',['b|M8 10a4 4 0 0 1 8 0v4.5a4 4 0 0 1-8 0Z','L|M9.6 6.6L8 4.5 M14.4 6.6L16 4.5 M7.5 11H4 M16.5 11H20 M7.5 15H4.5 M16.5 15h3 M8.7 18L6.5 20.2 M15.3 18l2.2 2.2','l|M12 10v8']],
+// Повседневное
+['ball','Мяч','Повседневное','ok',['b|'+C(12,12,9),'l|M12 8l3 2.2-1.2 3.6h-3.6L9 10.2Z M12 8V3.5 M15 10.2l4.3-1.4 M13.8 13.8l2.7 3.7 M10.2 13.8l-2.7 3.7 M9 10.2L4.7 8.8']],
+['trend-up','Рост','Повседневное','info',['b|'+R(3,3,18,18,4),'l|M7 15.5l3.5-3.5 2.5 2.5 4-4.5 M14 10h3v3']],
+['globe','Глобус','Повседневное','teal',['b|'+C(12,12,9),'l|M3.5 12h17 M12 3.2c2.4 2.6 3.7 5.6 3.7 8.8s-1.3 6.2-3.7 8.8 M12 3.2C9.6 5.8 8.3 8.8 8.3 12s1.3 6.2 3.7 8.8']],
+['gift','Подарок','Повседневное','bad',['b|'+R(3.5,10.5,17,10,2),'b|'+R(2.5,7,19,3.5,1.5),'l|M12 7.5v13 M3.5 10.5h17','L|M12 7C10.4 4 7 3.6 7 5.5S10 7 12 7Zm0 0c1.6-3 5-3.4 5-1.5S14 7 12 7Z']],
+['atom','Атом','Повседневное','blue',['L|M3 12a9 3.6 0 1 0 18 0a9 3.6 0 1 0-18 0Z','L|M3 12a9 3.6 0 1 0 18 0a9 3.6 0 1 0-18 0Z#rotate(60 12 12)','L|M3 12a9 3.6 0 1 0 18 0a9 3.6 0 1 0-18 0Z#rotate(120 12 12)','b|'+C(12,12,2)]],
+['graduation','Учёба','Повседневное','plan',['a|M6 11.3V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.7L12 14Z','b|M12 4l10 5-10 5L2 9Z','L|M21.5 9.5v5']],
+['car','Машина','Повседневное','blue',['b|M5.2 11l1.4-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L18.8 11A2 2 0 0 1 21 13v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 2.2-2Z','L|M6.5 18.5v2 M17.5 18.5v2','l|M5.5 11h13','d|'+C(7,14.3,1.1),'d|'+C(17,14.3,1.1)]],
+['alarm','Будильник','Повседневное','plan',['b|'+C(12,13,7.5),'L|M4.5 4L2.5 6 M19.5 4l2 2 M7 19.8l-1.5 1.7 M17 19.8l1.5 1.7','l|M12 9.5V13l2.5 1.6']],
+['cup','Чашка','Повседневное','ok',['b|M4 7.5h12V14a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z','L|M16 9.5h1.5a2.5 2.5 0 0 1 0 5H15.7 M3 21.5h14','L|M8 2.5v2 M12 2.5v2']],
+['key','Ключ','Повседневное','run',['b|'+C(8,9.5,5),'L|M11.6 13L20 21.5 M17 18.5l2-2 M14.8 16.3l2-2','d|'+C(8,9.5,1.6)]],
+['lock-heart','Замок с сердцем','Повседневное','pink',['b|'+R(4,10,16,11,3),'L|M8 10V7a4 4 0 0 1 8 0v3','d|M12 18.4s-3-1.7-3-3.7a1.5 1.5 0 0 1 3-.4 1.5 1.5 0 0 1 3 .4c0 2-3 3.7-3 3.7Z']],
+['gauge','Таймер','Повседневное','orange',['b|'+C(12,13.5,7.8),'L|M10 2.5h4 M12 2.5v3','l|M12 13.5l3-3.5']],
+['briefcase','Портфель','Повседневное','orange',['b|'+R(3,7,18,13,3),'L|M8.5 7V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2V7','l|M9 12v2.5 M15 12v2.5']],
+['rocket','Ракета','Повседневное','indigo',['b|M14.5 3.5c3 0 6 3 6 6 0 4-5 7.5-7.5 9L9.5 15 6 11.5C7.5 9 11 3.5 14.5 3.5Z','l|'+C(15,9,1.8),'L|M6.5 13.5L3 14l2.5-3.5 M10.5 17.5L10 21l3.5-2.5 M6 17c-1.2.6-2 2.3-2.2 3.8 1.5-.2 3.2-1 3.8-2.2']],
+['sticker','Наклейка','Повседневное','pink',['b|M5 3h14a2 2 0 0 1 2 2v9l-7 7H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z','l|M14 20.5V16a2 2 0 0 1 2-2h4.5']],
+['hand','Рука','Повседневное','orange',['b|M8 12.5V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V14c0 4.2-2.6 7.5-6.5 7.5-2.4 0-4-1.1-5.2-3L3.6 14a1.5 1.5 0 0 1 2.5-1.7L8 15Z','l|M11 11V7 M14 11V7']],
+['calc','Плюс и минус','Повседневное','teal',['b|'+R(3,3,18,18,4),'l|M12 6.5v6 M9 9.5h6 M9 16.5h6']],
+['brain','Мозг','Повседневное','pink',['b|M12 5.2a3 3 0 0 0-5.6-1.3A3.4 3.4 0 0 0 4.2 9a3.4 3.4 0 0 0 .2 6 3.4 3.4 0 0 0 3.3 4.8A3 3 0 0 0 12 20.5Zm0 0a3 3 0 0 1 5.6-1.3A3.4 3.4 0 0 1 19.8 9a3.4 3.4 0 0 1-.2 6 3.4 3.4 0 0 1-3.3 4.8A3 3 0 0 1 12 20.5Z','l|M12 5.5v14.5 M8 9.5c1.2 0 2 .8 2 2 M16 14.5c-1.2 0-2-.8-2-2']],
+['terminal','Терминал','Повседневное','cyan',['b|'+R(3,4,18,16,3),'l|M7 9.5l3 2.5-3 2.5 M12.5 15h4.5']],
+// Погода и природа
+['flame','Огонь','Погода и природа','bad',['b|M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z','h|M12 21a3 3 0 0 1-3-3c0-2 1.5-3 3-5 1.5 2 3 3 3 5a3 3 0 0 1-3 3Z']],
+['drop','Капля','Погода и природа','blue',['b|M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z','l|M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9']],
+['leaf','Лист','Погода и природа','ok',['b|M20 4c0 9-4.5 14-11 14-1.5 0-2.6-.3-3.6-1C5 10 10 4 20 4Z','L|M4 21l1.9-3.4','l|M6.4 16.8C8.4 13.6 11 11.6 14 10 M9.4 13.9h3.4 M11.5 12.1l-.2-2.8']],
+['wind','Ветер','Погода и природа','cyan',['L|M3 9h11a3 3 0 1 0-3-3 M3 13h15a3 3 0 1 1-3 3 M3 17h7']],
+['sun','Солнце','Погода и природа','run',['b|'+C(12,12,4.5),'L|M12 2v2 M12 20v2 M4.9 4.9l1.4 1.4 M17.7 17.7l1.4 1.4 M2 12h2 M20 12h2 M4.9 19.1l1.4-1.4 M17.7 6.3l1.4-1.4']],
+['moon','Луна','Погода и природа','indigo',['b|'+MOON]],
+['cloud-sun','Облачно','Погода и природа','info',['o|M5.4 10.2A3.7 3.7 0 0 1 12.4 7.6','c@run|'+C(9,9,3.7),'L@run|M9 2.5v1 M3 9H2 M4.6 4.6l.7.7 M13.4 4.6l-.7.7','b|M9.5 20.5a4 4 0 0 1-.5-8 5.2 5.2 0 0 1 9.9 1.4 3.3 3.3 0 0 1-.6 6.6Z']],
+['storm','Гроза','Погода и природа','info',['b|'+CL(16),'L@run|M12.8 17.5l-1.8 2.3h2.6l-1.8 2.5']],
+['rain','Дождь','Погода и природа','blue',['b|'+CL(15),'L|M8 18l-1 2.5 M12 18l-1 2.5 M16 18l-1 2.5']],
+['snow','Снег','Погода и природа','cyan',['b|'+CL(15),'b|'+C(8,19,1.1),'b|'+C(12,20.7,1.1),'b|'+C(16,19,1.1)]],
+['snowflake','Снежинка','Погода и природа','cyan',['L|M12 2.5v19 M3.8 7.2l16.4 9.6 M3.8 16.8l16.4-9.6 M9.6 3.8L12 5.3l2.4-1.5 M9.6 20.2l2.4-1.5 2.4 1.5 M4.2 10.3l2.4-.1 1.2-2.5 M19.8 13.7l-2.4.1-1.2 2.5']],
+['fog','Туман','Погода и природа','mut',['L|M3 6h14 M3 10h18 M5 14h16 M3 18h13']],
+// Дизайн
+['brush','Кисть','Дизайн','orange',['L|M12 2.5v5','b|M7 9.5h10v3.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z','L|M8.5 15v6 M11 15v4.5 M13.5 15v6 M16 15v4.5']],
+['bucket','Заливка','Дизайн','blue',['b|M6 8h11l-1.5 11a2 2 0 0 1-2 1.7h-4a2 2 0 0 1-2-1.7Z','L|M6 8c0-2.2 2.5-4 5.5-4S17 5.8 17 8','b@info|M20 12.5c1 1.5 1.6 2.5 1.6 3.3a1.6 1.6 0 0 1-3.2 0c0-.8.6-1.8 1.6-3.3Z']],
+['swatches','Образцы цвета','Дизайн','pink',['b|'+R(3,3,7,18,3.5),'b@orange|M10 9l4.2-4a2 2 0 0 1 2.8.1l1.9 1.9a2 2 0 0 1 0 2.8L10 18.5Z','b@ok|M12 21h7a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-1.2Z','d|'+C(6.5,17,1.1)]],
+['contrast','Контраст','Дизайн','indigo',['L|'+C(12,12,9),'b|M12 3a9 9 0 0 1 0 18Z']],
+['feather','Перо','Дизайн','teal',['b|M20 4c-6 0-11.5 4-12.6 10.5L6.5 17l2.4-.9C15 15 19 10 20 4Z','L|M3.5 20.5L6.8 17.2','l|M7 17l7-7']],
+['union','Объединить','Дизайн','plan',['b|'+R(3,3,12,12,3),'L|'+R(9,9,12,12,3)]],
+['select-box','Выделение','Дизайн','blue',['L|M7.5 5h9 M7.5 19h9 M5 7.5v9 M19 7.5v9','b|'+R(3,3,4,4,1),'b|'+R(17,3,4,4,1),'b|'+R(3,17,4,4,1),'b|'+R(17,17,4,4,1)]],
+['marker','Маркер','Дизайн','run',['b|M14 3.5l6.5 6.5-7.5 7.5H9.5L6.5 14.5V11Z','L|M3 21h9 M6.5 14.5l-2 4h3.5l1.5-1']],
+['ruler','Линейка','Дизайн','orange',['b|M3.6 16.4L16.4 3.6a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2L7.6 20.4a1.4 1.4 0 0 1-2 0l-2-2a1.4 1.4 0 0 1 0-2Z','l|M7 13l2 2 M10 10l2 2 M13 7l2 2']],
+['layers','Слои','Дизайн','blue',['b|M12 3l9 5-9 5-9-5Z','L|M3 12.5l9 5 9-5 M3 16.8l9 5 9-5']],
+['split','Сравнить','Дизайн','indigo',['b|'+R(3,3,18,18,4),'l|M12 3.5v17 M7.8 10l-2 2 2 2 M16.2 10l2 2-2 2']],
+['pen-nib','Ручка','Дизайн','plan',['b|M12 3l6 6.5-2.2 7.5H8.2L6 9.5Z','l|M12 3.5V11','d|'+C(12,12.4,1.3),'L|M7.5 20.5h9']],
+['roller','Валик','Дизайн','orange',['b|'+R(4,3,14,6,2),'L|M18 6h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-8v3','b|'+R(10,14,4,7.5,1.5)]],
+['crop','Обрезать','Дизайн','ok',['L|M6 2v14a2 2 0 0 0 2 2h14 M18 22V8a2 2 0 0 0-2-2H2']],
+['palette','Палитра','Дизайн','run',['b|M12 3a9 9 0 0 0 0 18c1.3 0 2-.8 2-1.8 0-1.4-1.5-1.8-1.5-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3Z','d|'+C(7.5,11,1.2),'d|'+C(10,7,1.2),'d|'+C(14.5,7,1.2),'d|'+C(17.5,10.5,1.2)]],
+['bezier','Кривая','Дизайн','blue',['L|M5 15.5C6.5 9.5 17.5 9.5 19 15.5 M3 6h7 M14 6h7','b|'+R(3,15,4,4,1),'b|'+R(17,15,4,4,1),'b|'+R(10,4,4,4,1)]],
+// Файлы и папки
+['folder','Папка','Файлы и папки','info',['b|M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z','l|M3.5 10h17']],
+['folder-open','Открытая папка','Файлы и папки','run',['a|M3 17V6a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v2H7.5a2 2 0 0 0-1.9 1.4Z','b|M5.6 11.4A2 2 0 0 1 7.5 10H20a1.5 1.5 0 0 1 1.4 2l-2 6.6a2 2 0 0 1-1.9 1.4H4.5a1.5 1.5 0 0 1-1.4-2Z']],
+['folders','Папки','Файлы и папки','info',['L|M7 6V5a1.5 1.5 0 0 1 1.5-1.5h3l1.5 1.5h6.5A1.5 1.5 0 0 1 21 6.5V14a1.5 1.5 0 0 1-1.5 1.5H19','b|M3 10a2 2 0 0 1 2-2h3l2 2h5a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z']],
+['archive','Архив','Файлы и папки','orange',['b|'+R(3,4,18,5,1.5),'b|M4.5 10h15v8a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Z','l|M10 13.5h4 M3.5 9.5h17']],
+];
+
+const P=s=>{const i=s.indexOf('|');const head=s.slice(0,i),body=s.slice(i+1);const [role,col]=head.split('@');const [d,tf]=body.split('#');return {role,col,d,tf}};
+const el=(p,a)=>`<path d="${p.d}"${p.tf?` transform="${p.tf}"`:''}${a?' '+a:''}/>`;
+function line(ic){const ps=ic[4].map(P);
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">\n`+
+ ps.filter(p=>p.role!=='c').map(p=>'  '+(p.role==='d'?el(p,'fill="currentColor" stroke="none"'):el(p))).join('\n')+'\n</svg>'}
+function color(ic){const ps=ic[4].map(P);const body=ps.some(p=>p.role==='b'||p.role==='a');const W='var(--onBrand)';
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">\n`+
+ ps.filter(p=>p.role!=='o').map(p=>{const c=`var(--${p.col||ic[3]})`;let a;
+  switch(p.role){case 'b':case 'c':a=`style="fill:${c};stroke:${c}"`;break;
+   case 'a':a=`style="fill:${c};stroke:${c}" opacity=".45"`;break;
+   case 'h':a=`style="fill:${W}" opacity=".35"`;break;
+   case 'l':a=`style="stroke:${body?W:c}"`;break;
+   case 'd':a=`style="fill:${body?W:c}"`;break;
+   default:a=`style="stroke:${c}"`}
+  return '  '+el(p,a)}).join('\n')+'\n</svg>'}
+const st={style:'line',size:32};
+const groups=[...new Set(ICONS2.map(i=>i[2]))];
+document.getElementById('cnt').textContent=ICONS2.length;
+function render(){const m=document.getElementById('main');m.innerHTML='';
+ for(const g of groups){const list=ICONS2.filter(i=>i[2]===g);
+  m.insertAdjacentHTML('beforeend',`<div class="gh">${g} · ${list.length}</div>`);const grid=document.createElement('div');grid.className='grid';m.append(grid);
+  for(const ic of list){const b=document.createElement('button');b.className='tile';
+   b.innerHTML=`<span class="ic">${(st.style==='line'?line:color)(ic).replace('width="24" height="24"',`width="${st.size}" height="${st.size}"`)}</span><b>${ic[1]}</b><small>${ic[0]}</small>`;
+   b.onclick=()=>open(ic);grid.append(b)}}}
+function open(ic){dt.textContent=ic[1];dn.textContent=' '+ic[0]+' · '+ic[2];
+ const sz=(s,n)=>s.replace('width="24" height="24"',`width="${n}" height="${n}"`);
+ pl.innerHTML=sz(line(ic),48)+sz(line(ic),24);pc.innerHTML=sz(color(ic),48)+sz(color(ic),24);
+ dc.textContent=(st.style==='line'?line:color)(ic);dlg.showModal()}
+for(const k of ['style','size','theme'])document.querySelectorAll(`#${k} button`).forEach(b=>b.onclick=()=>{document.querySelectorAll(`#${k} button`).forEach(x=>x.classList.toggle('on',x===b));
+ if(k==='theme')document.documentElement.dataset.theme=b.dataset.v;else{st[k]=k==='size'?+b.dataset.v:b.dataset.v;render()}});
+render();
+</script>
+</body>
+</html>
