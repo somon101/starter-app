@@ -329,16 +329,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .pln__sh .field{width:100%}.pln__sh .btn{width:100%}
 .pln__sh input{min-width:0}
 @keyframes plnfade{from{opacity:0}}@keyframes plnup{from{transform:translateY(100%)}}
-.pln__w.mon{scroll-snap-align:start}
+.pln__w.mon{scroll-snap-align:start;scroll-snap-stop:always}
 .pln__ip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-snap-type:x proximity;scroll-padding:0 20px;overscroll-behavior-x:contain}.pln__ip::-webkit-scrollbar{display:none}
 .pln__ip button{flex:none;scroll-snap-align:start;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;cursor:pointer;padding:0;color:var(--planMut)}
 .pln__ip button.on{border-color:var(--planInk);box-shadow:0 0 0 1px var(--planInk)}
 .pln__ip .ic--red{color:var(--planRed)}.pln__ip .ic--sun{color:var(--planSun)}.pln__ip .ic--moon{color:var(--planMoon)}
-.pln__tw{position:relative;height:48px}
-.pln__tm{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--line);border-radius:var(--radius-item);background:var(--card2);padding:0 calc(50% - 32px);box-sizing:border-box;overscroll-behavior-x:contain}.pln__tm::-webkit-scrollbar{display:none}
-.pln__tm button{flex:none;width:64px;scroll-snap-align:center;border:0;background:none;font:500 16px var(--font-family);color:var(--mut);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.pln__tw{display:flex;gap:8px;height:48px}.pln__tp{position:relative;flex:1;min-width:0}
+.pln__tm{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--line);border-radius:var(--radius-item);background:var(--card2);padding:0 calc(50% - 26px);box-sizing:border-box;overscroll-behavior-x:contain;transition:opacity .2s}.pln__tm::-webkit-scrollbar{display:none}
+.pln__tm.off{opacity:.4}
+.pln__tm button{flex:none;width:52px;scroll-snap-align:center;scroll-snap-stop:always;border:0;background:none;font:500 16px var(--font-family);color:var(--mut);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
 .pln__tm button.on{color:var(--planInk);font-weight:800}
-.pln__tw i{position:absolute;left:calc(50% - 32px);top:6px;bottom:6px;width:64px;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px color-mix(in srgb,black 7%,transparent);pointer-events:none;background:none;height:auto;margin:0}
+.pln__sh .pln__tp i{height:auto;background:none;justify-self:auto;position:absolute;left:calc(50% - 26px);top:6px;bottom:6px;width:52px;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px color-mix(in srgb,black 7%,transparent);pointer-events:none}
 .pln__lb{font-size:var(--font-small);color:var(--mut)}
 .pln__mo{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--planPill);color:var(--planMut);display:grid;place-items:center;cursor:pointer;padding:0}
 .pln__r{touch-action:pan-y;user-select:none}
@@ -358,7 +359,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .sub__sh{display:flex;gap:14px;align-items:center}.sub__sh>svg{flex:none}.sub__sh h3{margin:0}.sub__sh p{margin:3px 0 0;color:var(--planMut);font-size:14px}
 .pcal{position:absolute;inset:0;z-index:4;background:var(--calBg);animation:plnfade .2s both}
 .pcal__s{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.pcal__s::-webkit-scrollbar{display:none}
-.pcal__p{flex:0 0 100%;scroll-snap-align:start;box-sizing:border-box;padding:40px 14px 70px;display:grid;align-content:center}
+.pcal__p{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;padding:40px 14px 70px;display:grid;align-content:center}
 .sub__d.on{box-shadow:inset 0 0 0 1.5px var(--calDay)}
 .pln__bar{position:relative;z-index:6}
 @keyframes pln-in{from{opacity:0;transform:translateY(8px)}}
@@ -827,7 +828,7 @@ function order(ph,state){
   s.anim=false;s.enter=false;if(a==='flip'){s.flip=!s.flip;s.anim=true;snd('tick')}else if(a==='ok')s.st='busy';else if(a==='again'){s.st='in';s.enter=true}draw()};
  draw();}
 // ---------- план дня ----------
-const TMS=[''].concat([...Array(288)].map((_,i)=>String(Math.floor(i/12)).padStart(2,'0')+':'+String(i%12*5).padStart(2,'0')));
+const HS=['—'].concat([...Array(24)].map((_,i)=>String(i).padStart(2,'0'))),MN=[...Array(12)].map((_,i)=>String(i*5).padStart(2,'0'));
 const PLN=['box','asterisk','sun','moon','event','habit'],nm=n=>PLN.includes(n)?'plan-'+n:n;
 const WDU=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'],WDS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const UT=(y,m,d)=>new Date(Date.UTC(y,m,d)),iso=d=>d.toISOString().slice(0,10),wdOf=d=>(d.getUTCDay()+10)%7;
@@ -866,17 +867,19 @@ function plan(ph){
  ph.onpointercancel=()=>clearTimeout(pt);
  const put=(L,x)=>{const T=x[3];if(!T){let k=-1;L.forEach((y,j)=>{if(!y[3])k=j});L.splice(k+1,0,x)}else{let k=L.findIndex(y=>y[3]&&y[3]>T);if(k<0)k=L.length;L.splice(k,0,x)}};
  const sheet=(i)=>{const LL=L(),x=i>=0?LL[i]:null,host=ph.parentElement,ICS=['box','asterisk','sun','moon','event','habit','cart','cup','home','gift','car','call','briefcase','graduation','wallet','bell','star','laptop','flame','leaf','target','video','ball'],mk={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};let cur=x?x[0]:'box',tv=x?x[3]:'';snd('tick');
-  const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><h3>${x?'Дело':'Новое дело'}</h3><div class="pln__lb">Значок</div><div class="pln__ip">${ICS.map(n=>`<button type="button" data-ic="${n}" class="${n===cur?'on':''}" aria-label="${n}"><span class="ic ${mk[n]||''}">${ic(nm(n),n==='box'||n==='event'||n==='habit'||!PLN.includes(n)?22:20)}</span></button>`).join('')}</div><label class="field"><span>Название</span><input name="t" maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><div class="field"><span>Время (можно пустым)</span><div class="pln__tw"><div class="pln__tm">${TMS.map(v=>`<button type="button" data-v="${v}">${v||'Нет'}</button>`).join('')}</div><i></i></div></div><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
-  const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);const close=()=>{bd.remove();fm.remove()};bd.onclick=close;fm.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{cur=b.dataset.ic;fm.querySelectorAll('[data-ic]').forEach(y=>y.classList.toggle('on',y===b));snd('tick')});
+  const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><h3>${x?'Дело':'Новое дело'}</h3><div class="pln__lb">Значок</div><div class="pln__ip">${ICS.map(n=>`<button type="button" data-ic="${n}" class="${n===cur?'on':''}" aria-label="${n}"><span class="ic ${mk[n]||''}">${ic(nm(n),n==='box'||n==='event'||n==='habit'||!PLN.includes(n)?22:20)}</span></button>`).join('')}</div><label class="field"><span>Название</span><input name="t" readonly maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><div class="field"><span>Время (можно пустым)</span><div class="pln__tw"><div class="pln__tp"><div class="pln__tm" data-h>${HS.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div><div class="pln__tp"><div class="pln__tm" data-m>${MN.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div></div></div><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
+  const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);const close=()=>{bd.remove();fm.remove()};bd.onclick=close;fm.t.onpointerdown=()=>{fm.t.readOnly=false};fm.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{cur=b.dataset.ic;fm.querySelectorAll('[data-ic]').forEach(y=>y.classList.toggle('on',y===b));snd('tick')});
   fm.onsubmit=e=>{e.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.focus();return}const m=tv;
    if(x){const y=[cur,'',v,m,x[4]];if(m===x[3])LL[i]=y;else{LL.splice(i,1);put(LL,y)}}else put(LL,[cur,'',v,m]);
    close();snd('tick');draw(false)};
   const d=fm.querySelector('[data-del]');if(d)d.onclick=()=>{LL.splice(i,1);close();snd('tick');draw(false)};
-  {const sc=fm.querySelector('.pln__tm'),bs=[...sc.children],W=64;let li=-1,q=performance.now()+400;
-   const sel=i=>{i=Math.max(0,Math.min(bs.length-1,i));if(i===li)return;li=i;tv=bs[i].dataset.v;bs.forEach((b,j)=>b.classList.toggle('on',j===i));if(performance.now()>q)tk()};
-   const from=bs.findIndex(b=>b.dataset.v===(x?x[3]:''));const start=from<0?Math.max(0,Math.round(((+x[3].slice(0,2))*60+(+x[3].slice(3)))/5)+1):from;
-   requestAnimationFrame(()=>{sc.scrollLeft=start*W;sel(start)});
-   sc.onscroll=()=>sel(Math.round(sc.scrollLeft/W));bs.forEach((b,j)=>b.onclick=()=>sc.scrollTo({left:j*W,behavior:'smooth'}))}
+  {const W=52,hs=fm.querySelector('[data-h]'),ms=fm.querySelector('[data-m]'),hb=[...hs.children],mb=[...ms.children];let hi=-1,mi=-1,q=performance.now()+400;
+   const upd=()=>{tv=hi<=0?'':HS[hi]+':'+MN[mi<0?0:mi];ms.classList.toggle('off',hi<=0)};
+   const pick=(sc,bs,get,set)=>{const sel=i=>{i=Math.max(0,Math.min(bs.length-1,i));if(i===get())return;set(i);bs.forEach((b,j)=>b.classList.toggle('on',j===i));upd();if(performance.now()>q)tk()};
+    sc.onscroll=()=>sel(Math.round(sc.scrollLeft/W));bs.forEach((b,j)=>b.onclick=()=>sc.scrollTo({left:j*W,behavior:'smooth'}));return sel};
+   const sh=pick(hs,hb,()=>hi,v=>hi=v),sm=pick(ms,mb,()=>mi,v=>mi=v);
+   const T=x?x[3]:'',h0=T?+T.slice(0,2)+1:0,m0=T?Math.round(+T.slice(3)/5)%12:0;
+   requestAnimationFrame(()=>{hs.scrollLeft=h0*W;ms.scrollLeft=m0*W;sh(h0);sm(m0)})}
   {const on=fm.querySelector('.pln__ip .on');if(on&&on.offsetLeft>240)fm.querySelector('.pln__ip').scrollLeft=on.offsetLeft-120}};
  const MS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
  const cal=()=>{const host=ph.parentElement,old=host.querySelector('.pcal');if(old){old.remove();snd('tick');return}snd('tick');
