@@ -1,0 +1,41 @@
+{
+  "title": "Экран: пополнение",
+  "section": "Шаблоны",
+  "order": 15,
+  "phone": true,
+  "about": "Экран пополнения со звуком: сумма с клавиатуры, счёт меняется нажатием (щелчок выбора), кнопку внизу провести вправо. Затем ожидание со свечением и карта: сумма докручивается до введённой (счёт суммы), звук успеха, карта наклоняется за пальцем, «Готово» возвращает к вводу. Из макета «Пополнение со звуком», звуки выбрал владелец.",
+  "rules": [
+    "Пополнить можно только свайпом до конца: случайное нажатие не платит",
+    "При нуле кнопка-свайп неактивна и подсказывает «Введите сумму»",
+    "Звуки только из «Звуков»: щелчок выбора, успех, счёт суммы"
+  ],
+  "uses": [
+    "sounds",
+    "button",
+    "chip",
+    "pin-pad",
+    "screen-tasks"
+  ],
+  "web": {
+    "css": "web/screen-top-up.css",
+    "js": "web/screen-top-up.js"
+  },
+  "flutter": "flutter/screen_top_up.dart",
+  "variants": [
+    {
+      "name": "Ввод",
+      "html": "<div data-topup=\"0\"></div>",
+      "dart": "const TopUpScreen(start: TopUpStart.input)"
+    },
+    {
+      "name": "Обработка",
+      "html": "<div data-topup=\"1\"></div>",
+      "dart": "const TopUpScreen(start: TopUpStart.wait)"
+    },
+    {
+      "name": "Пополнено",
+      "html": "<div data-topup=\"2\"></div>",
+      "dart": "const TopUpScreen(start: TopUpStart.done)"
+    }
+  ]
+}
