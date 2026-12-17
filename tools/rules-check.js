@@ -19,6 +19,14 @@ function changedFiles() {
   return [...new Set(list)].filter((f) => fs.existsSync(path.join(root, f)));
 }
 
+// классы, которые компонент задаёт сам по себе: «.x {», а не внутри другого (.scr .x)
+function rootClasses(t) {
+  const out = new Set();
+  for (const r of t.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/(^|\})\s*([^{}@]+)\{/g))
+    for (const sel of r[2].split(',')) { const x = sel.trim().match(/^\.([a-zA-Z][\w-]*)$/); if (x) out.add(x[1]); }
+  return out;
+}
+
 const EMOJI = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
 const checks = [
   {
@@ -61,8 +69,24 @@ const checks = [
       return false;
     },
   },
+  {
+    // «Как сохранить новый компонент», пункт 1: классы компонента не совпадают с классами других компонентов,
+    // иначе на одной странице один ломает другой (было: .st в screen-tasks и screen-settings, .opt в screen-tasks и choice-cards)
+    test: (f) => /^library\/(?!_)[^/]+\/web\/.*\.css$/.test(f),
+    run: (t, f) => {
+      const own = f.split('/')[1], mine = rootClasses(t), hit = [];
+      for (const id of fs.readdirSync(path.join(root, 'library'))) {
+        const d = path.join(root, 'library', id, 'web');
+        if (id === own || id.startsWith('_') || !fs.existsSync(d)) continue;
+        for (const c of fs.readdirSync(d).filter((x) => x.endsWith('.css'))) {
+          const other = rootClasses(fs.readFileSync(path.join(d, c), 'utf8'));
+          for (const k of mine) if (other.has(k)) hit.push(`.${k} (${id})`);
+        }
+      }
+      return hit.length > 0 && `класс уже есть в другом компоненте: ${hit.slice(0, 3).join(', ')}. Дай свой префикс или пиши внутри своего корня (.scr .opt)`;
+    },
+  },
 ];
-
 function rulesCheck() {
   const files = changedFiles();
   if (!files) return { skipped: true, errors: [] };

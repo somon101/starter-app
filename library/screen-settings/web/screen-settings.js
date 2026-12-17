@@ -1,4 +1,4 @@
-// Экран настроек: <div class="st" data-sett="0|1|2"></div> — 0 обычно, 1 открыто «Выйти?», 2 вышли. Нужен icons.js.
+// Экран настроек: <div class="sett" data-sett="0|1|2"></div> — 0 обычно, 1 открыто «Выйти?», 2 вышли. Нужен icons.js.
 // Тумблер «Тёмная тема» меняет data-theme у <html>.
 (() => {
   const ic = (n, s, c) => (window.sIcon ? sIcon(n, s, c) : '');
@@ -9,15 +9,15 @@
     const row = (i, t, end) => `<button class="row"${end ? '' : ` data-a="go" data-t="${t}"`}><span class="ic">${ic(i, 20)}</span><span class="t">${t}</span>${end || `<span class="ch">${ic('chevron-right', 18)}</span>`}</button>`;
     const draw = () => {
       if (s.out) {
-        el.innerHTML = '<div class="empty"><b>0</b><strong>Вы вышли из аккаунта</strong><span>Войдите снова, чтобы увидеть настройки.</span></div><div class="st__sp"></div><button class="btn btn--primary btn--wide" data-a="in">Войти</button>';
+        el.innerHTML = '<div class="empty"><b>0</b><strong>Вы вышли из аккаунта</strong><span>Войдите снова, чтобы увидеть настройки.</span></div><div class="sett__sp"></div><button class="btn btn--primary btn--wide" data-a="in">Войти</button>';
         return;
       }
-      el.innerHTML = `<div class="st__hd"><button class="circ" aria-label="Назад" title="Назад" data-a="back">${ic('chevron-left', 20)}</button><b>Настройки</b><span></span></div>
-        <button class="st__me" data-a="go" data-t="Профиль"><span class="avatar">БР</span><span class="row__main"><b>Будиарти Рамлан</b><small>@budiarti12</small></span><span class="ch">${ic('chevron-right', 18)}</span></button>
+      el.innerHTML = `<div class="sett__hd"><button class="circ" aria-label="Назад" title="Назад" data-a="back">${ic('chevron-left', 20)}</button><b>Настройки</b><span></span></div>
+        <button class="sett__me" data-a="go" data-t="Профиль"><span class="avatar">БР</span><span class="row__main"><b>Будиарти Рамлан</b><small>@budiarti12</small></span><span class="ch">${ic('chevron-right', 18)}</span></button>
         <div class="grp">${row('bell', 'Пауза уведомлений', tg('pause', s.pause, 'Пауза уведомлений'))}${row('settings', 'Общие настройки')}</div>
         <div class="grp">${row('moon', 'Тёмная тема', tg('dark', s.dark, 'Тёмная тема'))}${row('globe', 'Язык')}${row('user', 'Контакты')}</div>
         <div class="grp">${row('help', 'Вопросы и ответы')}${row('file', 'Условия использования')}${row('shield', 'Конфиденциальность')}</div>
-        <div class="st__sp"></div>
+        <div class="sett__sp"></div>
         <button class="btn btn--danger btn--wide" data-a="out">${ic('logout', 20)}Выйти</button>` +
         (s.sheet ? '<div class="sheet-bg" data-a="close"></div><div class="sheet"><h3>Выйти из аккаунта?</h3><p>Данные на телефоне останутся, войти можно в любой момент.</p><button class="btn btn--danger btn--wide" data-a="bye">Выйти</button><button class="btn btn--secondary btn--wide" data-a="close">Отмена</button></div>' : '');
     };
@@ -37,6 +37,6 @@
     });
     draw();
   }
-  const go = () => document.querySelectorAll('.st[data-sett]').forEach((x) => { if (!x.dataset.on) { x.dataset.on = 1; mount(x); } });
+  const go = () => document.querySelectorAll('.sett[data-sett]').forEach((x) => { if (!x.dataset.on) { x.dataset.on = 1; mount(x); } });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

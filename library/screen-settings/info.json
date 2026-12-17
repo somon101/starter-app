@@ -23,17 +23,17 @@
   "variants": [
     {
       "name": "Обычно",
-      "html": "<div class=\"st\" data-sett=\"0\"></div>",
+      "html": "<div class=\"sett\" data-sett=\"0\"></div>",
       "dart": "const SettingsScreen(start: SettingsStart.normal)"
     },
     {
       "name": "Выход",
-      "html": "<div class=\"st\" data-sett=\"1\"></div>",
+      "html": "<div class=\"sett\" data-sett=\"1\"></div>",
       "dart": "const SettingsScreen(start: SettingsStart.logout)"
     },
     {
       "name": "Вышли",
-      "html": "<div class=\"st\" data-sett=\"2\"></div>",
+      "html": "<div class=\"sett\" data-sett=\"2\"></div>",
       "dart": "const SettingsScreen(start: SettingsStart.out)"
     }
   ]

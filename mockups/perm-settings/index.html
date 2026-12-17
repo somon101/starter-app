@@ -243,20 +243,20 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .pm__note .pm__ic{width:40px;height:40px;border-radius:12px}
 .pm__note .pm__m span{font-size:13px}
 /* ---------- новое: экран настроек ---------- */
-.st{min-height:100%;padding:40px 16px 16px;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
-.st__hd{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin-bottom:4px}
-.st__hd b{text-align:center;font-size:17px}
-.st .row{width:100%;text-align:left;background:none;border:0;cursor:pointer;gap:12px}
-.st .row + .row{border-top:1px solid var(--line)}
-.st .row > .ic{flex:none;display:inline-flex;color:var(--mut)}
-.st .row > .t{flex:1;padding:12px 0;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
-.st .row > .ch{flex:none;display:inline-flex;color:var(--mut)}
-.st__me{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);color:var(--ink);font-family:var(--font-family);text-align:left;cursor:pointer}
-.st__me .avatar{width:48px;height:48px;margin:0;font-size:18px;flex:none}
-.st__me .row__main{flex:1;padding:0}
-.st__me b{font-size:16px}
-.st__sp{flex:1;min-height:12px}
-.st .btn--danger svg{flex:none}
+.sett{min-height:100%;padding:40px 16px 16px;display:flex;flex-direction:column;gap:12px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+.sett__hd{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px;margin-bottom:4px}
+.sett__hd b{text-align:center;font-size:17px}
+.sett .row{width:100%;text-align:left;background:none;border:0;cursor:pointer;gap:12px}
+.sett .row + .row{border-top:1px solid var(--line)}
+.sett .row > .ic{flex:none;display:inline-flex;color:var(--mut)}
+.sett .row > .t{flex:1;padding:12px 0;line-height:1.3;color:var(--ink);overflow-wrap:anywhere}
+.sett .row > .ch{flex:none;display:inline-flex;color:var(--mut)}
+.sett__me{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);color:var(--ink);font-family:var(--font-family);text-align:left;cursor:pointer}
+.sett__me .avatar{width:48px;height:48px;margin:0;font-size:18px;flex:none}
+.sett__me .row__main{flex:1;padding:0}
+.sett__me b{font-size:16px}
+.sett__sp{flex:1;min-height:12px}
+.sett .btn--danger svg{flex:none}
 @media (max-width:420px){.pg{padding:20px 12px 40px}.cards{grid-template-columns:1fr}.card{padding:12px 6px}}
 </style>
 </head>
@@ -299,14 +299,14 @@ function sett(ph,state){
  const row=(i,t,end)=>`<button class="row"${end==='tg'?'':` data-a="go" data-t="${t}"`}><span class="ic">${ic(i,20)}</span><span class="t">${t}</span>${end||`<span class="ch">${ic('chevron-right',18)}</span>`}</button>`;
  const tg=(k,on,l)=>`<span class="tg${on?' tg--on':''}" role="switch" aria-checked="${on}" aria-label="${l}" data-a="${k}"></span>`;
  const draw=()=>{
-  if(s.out){ph.innerHTML=`<div class="st"><div class="empty"><b>0</b><strong>Вы вышли из аккаунта</strong><span>Войдите снова, чтобы увидеть настройки.</span></div><div class="st__sp"></div><button class="btn btn--primary btn--wide" data-a="in">Войти</button></div>`;return}
-  ph.innerHTML=`<div class="st">
-   <div class="st__hd"><button class="circ" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Настройки</b><span></span></div>
-   <button class="st__me" data-a="go" data-t="Профиль"><span class="avatar">БР</span><span class="row__main"><b>Будиарти Рамлан</b><small>@budiarti12</small></span><span style="color:var(--mut);display:inline-flex">${ic('chevron-right',18)}</span></button>
+  if(s.out){ph.innerHTML=`<div class="sett"><div class="empty"><b>0</b><strong>Вы вышли из аккаунта</strong><span>Войдите снова, чтобы увидеть настройки.</span></div><div class="sett__sp"></div><button class="btn btn--primary btn--wide" data-a="in">Войти</button></div>`;return}
+  ph.innerHTML=`<div class="sett">
+   <div class="sett__hd"><button class="circ" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Настройки</b><span></span></div>
+   <button class="sett__me" data-a="go" data-t="Профиль"><span class="avatar">БР</span><span class="row__main"><b>Будиарти Рамлан</b><small>@budiarti12</small></span><span style="color:var(--mut);display:inline-flex">${ic('chevron-right',18)}</span></button>
    <div class="grp">${row('bell','Пауза уведомлений',tg('pause',s.pause,'Пауза уведомлений'))}${row('settings','Общие настройки')}</div>
    <div class="grp">${row('moon','Тёмная тема',tg('dark',s.dark,'Тёмная тема'))}${row('globe','Язык')}${row('user','Контакты')}</div>
    <div class="grp">${row('help','Вопросы и ответы')}${row('file','Условия использования')}${row('shield','Конфиденциальность')}</div>
-   <div class="st__sp"></div>
+   <div class="sett__sp"></div>
    <button class="btn btn--danger btn--wide" data-a="out">${ic('logout',20)}Выйти</button>
   </div>`+(s.sheet?`<div class="sheet-bg" data-a="close"></div><div class="sheet"><h3>Выйти из аккаунта?</h3><p style="margin:0;color:var(--mut);font-size:14px">Данные на телефоне останутся, войти можно в любой момент.</p><button class="btn btn--danger btn--wide" data-a="bye">Выйти</button><button class="btn btn--secondary btn--wide" data-a="close">Отмена</button></div>`:'');};
  ph.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
