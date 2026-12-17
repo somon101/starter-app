@@ -25,6 +25,8 @@
   --cyan: #5CE1E6;
   --indigo: #8B93FF;
   --edit: #FF9A5F;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -52,4 +54,6 @@
   --cyan: #0E9AA7;
   --indigo: #4F46E5;
   --edit: #E0702A;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
 }

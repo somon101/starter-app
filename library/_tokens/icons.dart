@@ -34,6 +34,8 @@ Color? palColor(Pal p, String name) => switch (name) {
       'cyan' => p.cyan,
       'indigo' => p.indigo,
       'edit' => p.edit,
+      'coinA' => p.coinA,
+      'coinB' => p.coinB,
       _ => null,
     };
 
