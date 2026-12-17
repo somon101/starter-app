@@ -41,6 +41,8 @@ if (process.argv.includes('--check')) {
     try { cur = fs.readFileSync(path.join(root, 'library/_tokens', n), 'utf8'); } catch {}
     if (cur !== code) errors.push(`library/_tokens/${n} устарел: запусти node tools/build.js`);
   }
+  // правила AGENTS.md на файлах ветки (tools/rules-check.js)
+  errors.push(...require('./rules-check').rulesCheck().errors);
 }
 if (errors.length) { console.error('Ошибки:\n- ' + errors.join('\n- ')); process.exit(1); }
 if (process.argv.includes('--check')) { console.log(`OK: ${cat.components.length} компонентов, ${readIcons(root).length} иконок, ${readLogos(root).length} логотипов`); process.exit(0); }
