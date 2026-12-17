@@ -340,6 +340,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .pln__tm button{flex:none;width:52px;scroll-snap-align:center;scroll-snap-stop:always;border:0;background:none;font:500 16px var(--font-family);color:var(--mut);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
 .pln__tm button.on{color:var(--planInk);font-weight:800}
 .pln__sh .pln__tp i{height:auto;background:none;justify-self:auto;position:absolute;left:calc(50% - 26px);top:6px;bottom:6px;width:52px;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 8px color-mix(in srgb,black 7%,transparent);pointer-events:none}
+.pln__sht{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.pln__chip{font:600 13px/1 var(--font-family);padding:7px 11px;border-radius:999px;background:var(--planPill);color:var(--planMut);white-space:nowrap}
+.pln__td{border:0;border-radius:999px;background:var(--planPill);color:var(--planRed);font:700 12px/1 var(--font-family);padding:8px 11px;cursor:pointer;align-self:flex-start;margin-top:6px;white-space:nowrap}
+.pln__w.td b{color:var(--planRed)}.sub__d.td b{color:var(--planRed);font-weight:800}
 .pln__lb{font-size:var(--font-small);color:var(--mut)}
 .pln__mo{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:var(--planPill);color:var(--planMut);display:grid;place-items:center;cursor:pointer;padding:0}
 .pln__r{touch-action:pan-y;user-select:none}
@@ -828,7 +831,7 @@ function order(ph,state){
   s.anim=false;s.enter=false;if(a==='flip'){s.flip=!s.flip;s.anim=true;snd('tick')}else if(a==='ok')s.st='busy';else if(a==='again'){s.st='in';s.enter=true}draw()};
  draw();}
 // ---------- план дня ----------
-const HS=['—'].concat([...Array(24)].map((_,i)=>String(i).padStart(2,'0'))),MN=[...Array(12)].map((_,i)=>String(i*5).padStart(2,'0'));
+const HS=['—'].concat([...Array(24)].map((_,i)=>String(i).padStart(2,'0'))),MN=[...Array(60)].map((_,i)=>String(i).padStart(2,'0')),TODAY='2024-12-09',MSS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 const PLN=['box','asterisk','sun','moon','event','habit'],nm=n=>PLN.includes(n)?'plan-'+n:n;
 const WDU=['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'],WDS=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const UT=(y,m,d)=>new Date(Date.UTC(y,m,d)),iso=d=>d.toISOString().slice(0,10),wdOf=d=>(d.getUTCDay()+10)%7;
@@ -842,8 +845,8 @@ function plan(ph){
  const cl=()=>s.list[iso(s.date)]||(s.list[iso(s.date)]=[]),L=cl;
  const draw=(anim)=>{const o=ph.querySelector('.pln__sc'),st=o?o.scrollTop:0;const LL=cl(),D=s.date,wd=wdOf(D),mark={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};
   const W0=s.w0,week=[...Array(399)].map((_,i)=>new Date(W0.getTime()+i*864e5)),ow=ph.querySelector('.pln__wk'),owx=ow?ow.scrollLeft:null;
-  ph.innerHTML=`<div class="pln"><div class="pln__sc"><div class="pln__top"><div class="pln__hd"><div class="pln__d">${WDS[wd]}<i></i></div><div class="pln__dt">${fmtD(D)}<br>${D.getUTCFullYear()}</div></div>
-   <div class="pln__wk">${week.map((d,i)=>`<button class="pln__w${i%7===0?' mon':''}${iso(d)===iso(D)?' on':''}" data-d="${iso(d)}" aria-label="${fmtD(d)}"><b>${d.getUTCDate()}</b><small>${WDU[i%7]}</small></button>`).join('')}</div>
+  ph.innerHTML=`<div class="pln"><div class="pln__sc"><div class="pln__top"><div class="pln__hd"><div class="pln__d">${WDS[wd]}<i></i></div>${iso(D)!==TODAY?'<button class="pln__td" data-a="today">Сегодня</button>':''}<div class="pln__dt">${fmtD(D)}<br>${D.getUTCFullYear()}</div></div>
+   <div class="pln__wk">${week.map((d,i)=>`<button class="pln__w${iso(d)===TODAY?' td':''}${i%7===0?' mon':''}${iso(d)===iso(D)?' on':''}" data-d="${iso(d)}" aria-label="${fmtD(d)}"><b>${d.getUTCDate()}</b><small>${WDU[i%7]}</small></button>`).join('')}</div>
    <div class="pln__hr"></div></div>
    <div class="pln__ls">${LL.length?LL.map((x,i)=>`<div role="button" tabindex="0" class="pln__r${x[4]?' dn':''}" data-i="${i}" style="animation-delay:${anim?i*40:0}ms${anim?'':';animation:none'}"><span class="ic ${x[4]===2?'ic--ok':x[4]?'ic--soft':mark[x[0]]||''}">${x[4]===2?ic('check',14):ic(nm(x[4]?'habit':x[0]),x[0]==='asterisk'||x[0]==='sun'||x[0]==='moon'?20:22)}</span><span class="t">${x[2]}</span>${x[3]?`<span class="tm">${x[3]}</span>`:''}<button class="pln__mo" data-mo aria-label="Изменить">${ic('more',18)}</button></div>`).join(''):`<div class="pln__e"><b>0</b><strong>Дел нет</strong><span>Нажмите «+», чтобы добавить</span></div>`}</div></div>
    <div class="pln__bar"><button class="pln__bt pln__bt--c" aria-label="Календарь" title="Календарь" data-a="cal">${ic('plan-event',22)}</button><button class="pln__bt pln__bt--p" aria-label="Добавить" title="Добавить" data-a="add">${ic('plan-plus',24)}</button><button class="pln__bt pln__bt--c" aria-label="Настройки" title="Настройки" data-a="set">${ic('plan-gear',22)}</button></div></div>`;
@@ -858,7 +861,7 @@ function plan(ph){
  ph.onclick=e=>{const d=e.target.closest('[data-d]');if(d){s.date=new Date(d.dataset.d);snd('tick');draw(true);return}
   const r=e.target.closest('[data-i]');if(r){if(s.skip){s.skip=false;return}const x=cl()[+r.dataset.i];if(e.target.closest('[data-mo]'))sheet(+r.dataset.i);else{x[4]=x[4]===2?0:2;snd('tick');draw(false)}return}
   const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='add')sheet(-1);else if(b.dataset.a==='cal')cal();else toast_('Настройки')};
+  if(b.dataset.a==='today'){s.date=UT(2024,11,9);s.align=true;s.off=0;snd('tick');draw(true)}else if(b.dataset.a==='add')sheet(-1);else if(b.dataset.a==='cal')cal();else toast_('Настройки')};
  let px=0,py=0,pt=0;
  ph.onpointerdown=e=>{const r=e.target.closest('[data-i]');if(!r||e.target.closest('[data-mo]'))return;px=e.clientX;py=e.clientY;clearTimeout(pt);
   pt=setTimeout(()=>{s.skip=true;sheet(+r.dataset.i)},450)};
@@ -867,7 +870,7 @@ function plan(ph){
  ph.onpointercancel=()=>clearTimeout(pt);
  const put=(L,x)=>{const T=x[3];if(!T){let k=-1;L.forEach((y,j)=>{if(!y[3])k=j});L.splice(k+1,0,x)}else{let k=L.findIndex(y=>y[3]&&y[3]>T);if(k<0)k=L.length;L.splice(k,0,x)}};
  const sheet=(i)=>{const LL=L(),x=i>=0?LL[i]:null,host=ph.parentElement,ICS=['box','asterisk','sun','moon','event','habit','cart','cup','home','gift','car','call','briefcase','graduation','wallet','bell','star','laptop','flame','leaf','target','video','ball'],mk={asterisk:'ic--red',sun:'ic--sun',moon:'ic--moon'};let cur=x?x[0]:'box',tv=x?x[3]:'';snd('tick');
-  const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><h3>${x?'Дело':'Новое дело'}</h3><div class="pln__lb">Значок</div><div class="pln__ip">${ICS.map(n=>`<button type="button" data-ic="${n}" class="${n===cur?'on':''}" aria-label="${n}"><span class="ic ${mk[n]||''}">${ic(nm(n),n==='box'||n==='event'||n==='habit'||!PLN.includes(n)?22:20)}</span></button>`).join('')}</div><label class="field"><span>Название</span><input name="t" readonly maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><div class="field"><span>Время (можно пустым)</span><div class="pln__tw"><div class="pln__tp"><div class="pln__tm" data-h>${HS.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div><div class="pln__tp"><div class="pln__tm" data-m>${MN.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div></div></div><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
+  const w=document.createElement('div');w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh"><i></i><div class="pln__sht"><h3>${x?'Дело':'Новое дело'}</h3><span class="pln__chip">${iso(s.date)===TODAY?'Сегодня · ':WDS[wdOf(s.date)]+', '}${s.date.getUTCDate()} ${MSS[s.date.getUTCMonth()]}</span></div><div class="pln__lb">Значок</div><div class="pln__ip">${ICS.map(n=>`<button type="button" data-ic="${n}" class="${n===cur?'on':''}" aria-label="${n}"><span class="ic ${mk[n]||''}">${ic(nm(n),n==='box'||n==='event'||n==='habit'||!PLN.includes(n)?22:20)}</span></button>`).join('')}</div><label class="field"><span>Название</span><input name="t" readonly maxlength="60" autocomplete="off" placeholder="Например, купить хлеб" value="${x?x[2]:''}"></label><div class="field"><span>Время (можно пустым)</span><div class="pln__tw"><div class="pln__tp"><div class="pln__tm" data-h>${HS.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div><div class="pln__tp"><div class="pln__tm" data-m>${MN.map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('')}</div><i></i></div></div></div><button class="btn btn--primary" type="submit">${x?'Сохранить':'Добавить'}</button>${x?'<button class="btn btn--danger" type="button" data-del>Удалить</button>':''}</form>`;
   const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);const close=()=>{bd.remove();fm.remove()};bd.onclick=close;fm.t.onpointerdown=()=>{fm.t.readOnly=false};fm.querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{cur=b.dataset.ic;fm.querySelectorAll('[data-ic]').forEach(y=>y.classList.toggle('on',y===b));snd('tick')});
   fm.onsubmit=e=>{e.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.focus();return}const m=tv;
    if(x){const y=[cur,'',v,m,x[4]];if(m===x[3])LL[i]=y;else{LL.splice(i,1);put(LL,y)}}else put(LL,[cur,'',v,m]);
@@ -878,7 +881,7 @@ function plan(ph){
    const pick=(sc,bs,get,set)=>{const sel=i=>{i=Math.max(0,Math.min(bs.length-1,i));if(i===get())return;set(i);bs.forEach((b,j)=>b.classList.toggle('on',j===i));upd();if(performance.now()>q)tk()};
     sc.onscroll=()=>sel(Math.round(sc.scrollLeft/W));bs.forEach((b,j)=>b.onclick=()=>sc.scrollTo({left:j*W,behavior:'smooth'}));return sel};
    const sh=pick(hs,hb,()=>hi,v=>hi=v),sm=pick(ms,mb,()=>mi,v=>mi=v);
-   const T=x?x[3]:'',h0=T?+T.slice(0,2)+1:0,m0=T?Math.round(+T.slice(3)/5)%12:0;
+   const T=x?x[3]:'',h0=T?+T.slice(0,2)+1:0,m0=T?+T.slice(3):0;
    requestAnimationFrame(()=>{hs.scrollLeft=h0*W;ms.scrollLeft=m0*W;sh(h0);sm(m0)})}
   {const on=fm.querySelector('.pln__ip .on');if(on&&on.offsetLeft>240)fm.querySelector('.pln__ip').scrollLeft=on.offsetLeft-120}};
  const MS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
@@ -887,13 +890,13 @@ function plan(ph){
   const pad=n=>String(n).padStart(2,'0'),cur=s.date.getUTCFullYear()*12+s.date.getUTCMonth();
   const page=([y,m])=>{const n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),o=(wdOf(UT(y,m,1))+1)%7;let cnt=0;
    const cells=[...Array(o)].map(()=>'<div class="sub__d v"></div>').concat([...Array(n)].map((_,i)=>{const k=iso(UT(y,m,i+1)),l=s.list[k]||[];cnt+=l.length;const f=l[0],on=k===iso(s.date);
-    return `<button class="sub__d${l.length?' has':''}${on?' on':''}" data-k="${k}" aria-label="${i+1}">${f?`${sIcon(nm(f[0]),20,true)}<u style="background:var(--${ICOL[nm(f[0])]||'ok'})"></u>`:''}<b>${pad(i+1)}</b></button>`}));
+    return `<button class="sub__d${l.length?' has':''}${on?' on':''}${k===TODAY?' td':''}" data-k="${k}" aria-label="${i+1}">${f?`${sIcon(nm(f[0]),20,true)}<u style="background:var(--${ICOL[nm(f[0])]||'ok'})"></u>`:''}<b>${pad(i+1)}</b></button>`}));
    while(cells.length%7)cells.push('<div class="sub__d v"></div>');
-   return `<section class="pcal__p"><div class="sub__hd"><div class="sub__m">${MS[m]}<span>${y}</span></div><div class="sub__s"><small>Дел за месяц</small><b>${cnt}</b></div></div><div class="sub__g">${['ВС','ПН','ВТ','СР','ЧТ','ПТ','СБ'].map(x=>`<small>${x}</small>`).join('')}${cells.join('')}</div></section>`};
+   return `<section class="pcal__p"><div class="sub__hd"><div class="sub__m">${MS[m]}<span>${y}</span></div><button class="pln__td" data-today>Сегодня</button><div class="sub__s"><small>Дел за месяц</small><b>${cnt}</b></div></div><div class="sub__g">${['ВС','ПН','ВТ','СР','ЧТ','ПТ','СБ'].map(x=>`<small>${x}</small>`).join('')}${cells.join('')}</div></section>`};
   const w=document.createElement('div');w.className='pcal';w.innerHTML=`<div class="pcal__s">${ms.map(page).join('')}</div>`;host.append(w);
   const sc=w.firstChild,pw=sc.clientWidth;sc.scrollLeft=pw*ms.findIndex(([y,m])=>y*12+m===cur);let li=Math.round(sc.scrollLeft/pw),q=performance.now()+200;
   sc.onscroll=()=>{const i=Math.round(sc.scrollLeft/pw);if(i!==li){li=i;if(performance.now()>q)tk()}};
-  sc.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;s.date=new Date(b.dataset.k);s.align=true;w.remove();snd('tick');s.off=0;draw(true)}};
+  sc.onclick=e=>{if(e.target.closest('[data-today]')){s.date=UT(2024,11,9);s.align=true;w.remove();snd('tick');s.off=0;draw(true);return}const b=e.target.closest('[data-k]');if(!b)return;s.date=new Date(b.dataset.k);s.align=true;w.remove();snd('tick');s.off=0;draw(true)}};
  const toast_=t=>{ph.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;ph.append(d);setTimeout(()=>d.remove(),1600)};
  draw(true);}
 
