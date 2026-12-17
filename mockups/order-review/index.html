@@ -201,27 +201,27 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 /* ---------- новое: экран разрешений ---------- */
 .cards{grid-template-columns:repeat(auto-fit,minmax(340px,420px));justify-content:center;align-items:start}
 
-/* ---------- новое: проверка заказа ---------- */
-.ord{position:relative;min-height:100%;padding:38px 16px 14px;display:flex;flex-direction:column;gap:16px;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
-.ord__hd{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:8px}
-.ord__hd b{text-align:center;font-size:16px}
-.ord__sw{position:relative;display:grid;gap:4px;margin-top:6px}
-.ord__c{display:flex;align-items:center;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card)}
-.ord__co{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 20%,transparent);color:var(--c);border:1.5px solid var(--c)}
+/* ---------- новое: проверка заказа (размеры сняты с картинки владельца) ---------- */
+.ord{position:relative;min-height:100%;padding:44px 16px 14px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--font-family)}
+.ord__hd{display:grid;grid-template-columns:32px 1fr 32px;align-items:center}
+.ord__hd b{text-align:center;font-size:13px;font-weight:400;color:var(--mut)}
+.ord__bk{width:32px;height:32px;padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer;margin-left:-6px}
+.ord__sw{position:relative;display:grid;gap:2px;margin-top:30px}
+.ord__c{display:flex;align-items:center;gap:12px;padding:0 16px;height:62px;background:var(--card);border-radius:22px}
+.ord__co{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--bg)}
 .ord__co--a{--c:var(--brand)}
 .ord__co--b{--c:var(--ok)}
-.ord__m{flex:1;min-width:0;display:grid;gap:2px;line-height:1.3}
-.ord__m small{font-size:12px;color:var(--mut)}
-.ord__m b{font-size:16px;overflow-wrap:anywhere}
-.ord__m span{font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
-.ord__ar{position:absolute;left:34px;top:50%;translate:-50% -50%;width:36px;height:36px;border-radius:50%;background:var(--bg);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:transform var(--motion-fast)}
+.ord__m{flex:1;min-width:0;display:grid;gap:1px;line-height:1.3}
+.ord__m b{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.ord__m span{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.ord__ar{position:absolute;left:33px;top:50%;translate:-50% -50%;width:26px;height:26px;border-radius:50%;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;border:0;transition:transform var(--motion-fast)}
 .ord__ar svg{transform:rotate(90deg)}
 .ord__ar:active{transform:scale(.92)}
-.ord__ls{display:grid;gap:12px}
-.ord__r{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:14px;line-height:1.35}
+.ord__ls{display:grid;gap:16px}
+.ord__r{display:flex;gap:12px;justify-content:space-between;align-items:baseline;font-size:12px;line-height:1.35}
 .ord__r span{color:var(--mut);min-width:0}
-.ord__r b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.ord__hr{height:1px;background:var(--line);margin:2px 0}
+.ord__r b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ord__hr{height:1px;background:var(--line);margin:22px 0 20px}
 .ord__sp{flex:1;min-height:8px}
 .ord__ok{display:grid;justify-items:center;text-align:center;gap:8px;padding:56px 8px 0}
 .ord__ok .ord__hero{width:88px;height:88px;border-radius:50%;background:var(--card);display:grid;place-items:center;margin-bottom:6px}
@@ -241,7 +241,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
   <div class="lists">
     <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Круглая кнопка «Назад», главная кнопка с крутилкой, чип</li><li>Карточки и строки на цветах Студии, иконки набора</li></ul></div>
     <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Экран «Проверка заказа»: две карточки монет со стрелкой, строки «название — значение», «Подтвердить»</li></ul></div>
-    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски, свои названия монет</li><li>На картинке одни и те же подписи стоят дважды («Minimum received», «Swapping via») и 0 BTC: я оставил осмысленные строки — «Получите минимум», «Обмен через», «Комиссия включена», «Курс», «Спишется»</li><li>Монеты в кружках цветами Студии (фиолетовый и зелёный токены), а не розовый и зелёный с картинки</li><li>Добавил состояния «Отправка» и «Готово», на картинке их нет</li><li>Стрелка меняет монеты местами — на картинке она только рисунок</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Тексты по-русски; строки и цифры те же, что на картинке, в том числе повторы подписей</li><li>Монеты в кружках токенами Студии (фиолетовый и зелёный), а не розовый и зелёный с картинки</li><li>Кнопка «Подтвердить» — готовая кнопка Студии, чуть ниже, чем на картинке</li><li>Добавлены состояния «Отправка» и «Готово»; стрелка между монетами меняет их местами</li></ul></div>
   </div>
 </div>
 <script>
@@ -252,12 +252,12 @@ function order(ph,state){
  const draw=()=>{clearTimeout(tm);
   if(s.st==='done'){ph.innerHTML=`<div class="ord"><div class="ord__hd"><span></span><b>Проверка заказа</b><span></span></div><div class="ord__ok"><span class="ord__hero">${ic('check-circle',44)}</span><h2>Заказ отправлен</h2><p>Обмен займёт пару минут. Мы сообщим, когда он завершится.</p></div><div class="ord__sp"></div><button class="btn btn--primary btn--wide" data-a="again">Готово</button></div>`;return}
   const A=['Atmos','0,00025 ETH','a'],B=['Ethereum','0,00025 ETH','b'];const [f,t]=s.flip?[B,A]:[A,B];
-  const card=(x,l)=>`<div class="ord__c"><span class="ord__co ord__co--${x[2]}">${ic('hash',24)}</span><span class="ord__m"><small>${l}</small><b>${x[0]}</b><span>${x[1]}</span></span></div>`;
-  ph.innerHTML=`<div class="ord"><div class="ord__hd"><button class="circ" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Проверка заказа</b><span></span></div>
-   <div class="ord__sw">${card(f,'Отдаёте')}${card(t,'Получаете')}<button class="ord__ar" data-a="flip" aria-label="Поменять местами" title="Поменять местами">${ic('arrow-right',18)}</button></div>
-   <div class="ord__ls"><div class="ord__r"><span>Получите минимум</span><b>0,0017 USDC</b></div><div class="ord__r"><span>Обмен через</span><b>Defiswap</b></div><div class="ord__r"><span>Комиссия включена</span><b>0,0017 USDC</b></div></div>
+  const card=x=>`<div class="ord__c"><span class="ord__co ord__co--${x[2]}">${ic('hash',18)}</span><span class="ord__m"><b>${x[0]}</b><span>${x[1]}</span></span></div>`;
+  ph.innerHTML=`<div class="ord"><div class="ord__hd"><button class="ord__bk" aria-label="Назад" title="Назад">${ic('chevron-left',20)}</button><b>Проверка заказа</b><span></span></div>
+   <div class="ord__sw">${card(f)}${card(t)}<button class="ord__ar" data-a="flip" aria-label="Поменять местами" title="Поменять местами">${ic('arrow-right',16)}</button></div>
+   <div class="ord__ls" style="margin-top:34px"><div class="ord__r"><span>Получите минимум</span><b>0,0017 USDC</b></div><div class="ord__r"><span>Обмен через</span><b>Defiswap</b></div><div class="ord__r"><span>Комиссия включена</span><b>0,0017 USDC</b></div></div>
    <div class="ord__hr"></div>
-   <div class="ord__ls"><div class="ord__r"><span>Курс</span><b>1 ETH = 3 420 USDT</b></div><div class="ord__r"><span>Спишется</span><b>5,42 USDT</b></div></div>
+   <div class="ord__ls"><div class="ord__r"><span>Получите минимум</span><b>0 BTC</b></div><div class="ord__r"><span>Обмен через</span><b>5,42 USDT</b></div></div>
    <div class="ord__sp"></div>
    <button class="btn btn--primary btn--wide" data-a="ok"${s.st==='busy'?' disabled':''}>${s.st==='busy'?'<span class="btn__spin"></span>':''}Подтвердить</button></div>`;
   if(s.st==='busy')tm=setTimeout(()=>{s.st='done';draw()},1300)};
@@ -266,7 +266,7 @@ function order(ph,state){
  draw();}
 const box=document.getElementById('cards');
 {const c=document.createElement('div');c.className='card';const st=['Обычно','Отправка','Готово'];
- c.innerHTML=`<div class="seg">${st.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x}</button>`).join('')}</div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>Проверка заказа<span class="tag">Новый</span></b><p>Две карточки монет со стрелкой (нажмите — поменяются местами), строки с условиями обмена, ниже итог и «Подтвердить». После нажатия — отправка и экран «Заказ отправлен».</p></div>`;
+ c.innerHTML=`<div class="seg">${st.map((x,i)=>`<button class="${i?'':'on'}" data-i="${i}">${x}</button>`).join('')}</div><div class="ph"><span class="ph__clock">9:41</span><div class="ph__in"></div></div><div class="card__f"><b>Проверка заказа<span class="tag">Новый</span></b><p>Две карточки монет со стрелкой (нажмите — поменяются местами), строки с условиями обмена и «Подтвердить». Вид и размеры сняты с вашей картинки. После нажатия — отправка и экран «Заказ отправлен».</p></div>`;
  box.append(c);const ph=c.querySelector('.ph__in');order(ph,0);
  c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));order(ph,+b.dataset.i)});}
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
