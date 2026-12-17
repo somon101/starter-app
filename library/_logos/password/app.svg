@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="passwordbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B3C40"/><stop offset="1" stop-color="#1F2023"/></linearGradient>
+<linearGradient id="passwordgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#passwordbg)"/>
+<rect x="9" y="22.5" width="46" height="19" rx="9.5" fill="#111214"/>
+<g stroke-width="3.2" stroke-linecap="round" fill="none">
+<g transform="translate(19 32)" stroke="#F2C335"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g>
+<g transform="translate(30 32)" stroke="#3BC94A"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g>
+<g transform="translate(41 32)" stroke="#2C9CF0"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g></g>
+<rect x="48" y="26.5" width="2.6" height="11" rx="1.3" fill="#7A7B80"/>
+<rect width="64" height="64" rx="15" fill="url(#passwordgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</svg>

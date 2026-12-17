@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 169 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="detectivebg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#ECECEF"/></linearGradient>
+<linearGradient id="detectivegl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#detectivebg)"/>
+<defs><linearGradient id="detectivec" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A50"/><stop offset="1" stop-color="#2A2A2E"/></linearGradient></defs>
+<path d="M21 53 C20 46 21.5 41 24.5 38 C21.5 35 20.5 30.5 21.5 26 L21 15 L28.5 20.5 C33 18.5 38 18.5 42 20.5 L49.5 15 L48.5 26.5 C50.5 30.5 50 35.5 47 38.5 C50.5 42 51 47 50 53 Z" fill="url(#detectivec)"/>
+<path d="M41 30 Q43.5 28 46 30" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M25 39 L19 47.5" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="31" cy="32" r="9" fill="#2A2A2E" stroke="#FFFFFF" stroke-width="3.2"/>
+<circle cx="31" cy="32" r="5.2" fill="#FFFFFF"/><ellipse cx="31.6" cy="32" rx="1.8" ry="3" fill="#2A2A2E"/>
+<path d="M13 21 L17.5 19.5 M15 15.5 L19 17.5 M19.5 12 L21 16" stroke="#2A2A2E" stroke-width="2" stroke-linecap="round"/>
+<rect width="64" height="64" rx="15" fill="url(#detectivegl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#0D0F1214"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Сыщик</text>
+</svg>

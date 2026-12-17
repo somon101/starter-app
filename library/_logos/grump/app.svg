@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="grumpbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB5EE"/><stop offset="1" stop-color="#F25CD3"/></linearGradient>
+<linearGradient id="grumpgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#grumpbg)"/>
+<defs><linearGradient id="grumpm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD3F4"/></linearGradient></defs>
+<path d="M17 27 C17 22.5 19.5 20 24 20 L26 15 L28.8 20 H34.5 L36.8 14 L39.4 20 H40 C44.5 20 47 22.5 47 27 V40 C47 44.5 44.5 47 40 47 L38.5 51.5 L36 47 H28 L25.5 51.5 L24 47 C19.5 47 17 44.5 17 40 Z" fill="url(#grumpm)"/>
+<path d="M23.5 33 H31 A3.75 3.75 0 0 1 23.5 33 Z M33 33 H40.5 A3.75 3.75 0 0 1 33 33 Z" fill="#E24FC4"/>
+<path d="M23 32.2 H31.5 M32.5 32.2 H41" stroke="#E24FC4" stroke-width="1.7" stroke-linecap="round"/>
+<rect width="64" height="64" rx="15" fill="url(#grumpgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</svg>

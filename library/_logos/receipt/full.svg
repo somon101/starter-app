@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 122 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="receiptbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F72FF"/><stop offset="1" stop-color="#5641EE"/></linearGradient>
+<linearGradient id="receiptgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#receiptbg)"/>
+<path d="M18 15 L21.5 12 L25 15 L28.5 12 L32 15 L35.5 12 L39 15 L42.5 12 L46 15 V52 H18 Z" fill="#F8F7FF"/>
+<path d="M36.5 20.5 C36 18.6 34.3 17.5 32 17.5 C29.3 17.5 27.4 19 27.4 21.2 C27.4 26 36.8 24.6 36.8 29.6 C36.8 31.8 34.8 33.3 32 33.3 C29.4 33.3 27.6 32.1 27.2 30" fill="none" stroke="#4A4A5C" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M32 15.5 V35.3" stroke="#4A4A5C" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="23" cy="39.5" r="2" fill="#FF8A1F"/><circle cx="23" cy="44" r="2" fill="#D53CF0"/><circle cx="23" cy="48.5" r="2" fill="#19C29A"/>
+<rect x="27" y="38.3" width="10" height="2.4" rx="1.2" fill="#BDBDCB"/><rect x="27" y="42.8" width="7" height="2.4" rx="1.2" fill="#BDBDCB"/><rect x="27" y="47.3" width="9" height="2.4" rx="1.2" fill="#BDBDCB"/>
+<rect x="39" y="38.3" width="4" height="2.4" rx="1.2" fill="#9A9AAA"/><rect x="38" y="42.8" width="5" height="2.4" rx="1.2" fill="#9A9AAA"/>
+<path d="M46 43 C44.5 48.5 39 52 31 52 H46 Z" fill="#B0A3FF"/>
+<rect width="64" height="64" rx="15" fill="url(#receiptgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Чек</text>
+</svg>

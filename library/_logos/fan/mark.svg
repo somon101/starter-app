@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<g transform="translate(19 51)">
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(66)" fill="#E5453E"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(44)" fill="#FF983A"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(22)" fill="#FFC867"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" fill="var(--ink)"/></g>
+</svg>

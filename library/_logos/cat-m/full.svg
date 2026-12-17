@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="cat-mbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E2E2E6"/></linearGradient>
+<linearGradient id="cat-mgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#cat-mbg)"/>
+<path d="M14 15 L24.5 25 L32 20 L39.5 25 L50 15 V48 C50 50.5 48 52.5 45.5 52.5 H18.5 C16 52.5 14 50.5 14 48 Z" fill="#0E0E10"/>
+<path d="M22 44 A4.2 4.2 0 0 1 30.4 44 Z" fill="#FFFFFF"/><path d="M33.6 44 A4.2 4.2 0 0 1 42 44 Z" fill="#FFFFFF"/>
+<rect width="64" height="64" rx="15" fill="url(#cat-mgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#0D0F1214"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Кошка</text>
+</svg>

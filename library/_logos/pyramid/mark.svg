@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="pyramidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DC9C"/><stop offset=".45" stop-color="#5B7BF0"/><stop offset="1" stop-color="#16A9E6"/></linearGradient></defs>
+<path d="M32 10 C34.2 10 35.7 11.6 37 14 L51.5 42 C53.6 46 51.7 49.3 47.4 50.8 L36.5 54.4 C33.6 55.3 30.4 55.3 27.5 54.4 L16.6 50.8 C12.3 49.3 10.4 46 12.5 42 L27 14 C28.3 11.6 29.8 10 32 10 Z" fill="var(--ink)"/>
+<path d="M29.6 18.6 C30.3 17.4 31.3 17.7 31.3 19.2 V48.2 C31.3 49.7 30.2 50.3 28.7 49.9 L19.9 47.3 C17.9 46.7 17.3 45.2 18.3 43.4 Z" fill="url(#pyramidg)"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="scrollbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2BDB5E"/><stop offset="1" stop-color="#12B23B"/></linearGradient>
+<linearGradient id="scrollgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#scrollbg)"/>
+<defs><linearGradient id="scrolls" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDF9EA"/></linearGradient>
+<linearGradient id="scrollf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B7EBD1"/></linearGradient></defs>
+<path d="M31 16 L49 19.5 L45.5 47 L27.5 44 Z" fill="#2EE6A0"/>
+<path d="M28.5 15.5 L46.5 17 L43.5 45 L26 43.5 Z" fill="#8AF4FF"/>
+<path d="M21 13 H42 V41 H21 Z" fill="url(#scrolls)"/>
+<path d="M14 39.5 H36 C39.3 39.5 41.5 42 41.5 45.5 V50 C39 50 37.4 48 37.4 45.8 C37.4 44.5 36.6 43.8 35.3 43.8 H14 Z" fill="url(#scrollf)"/>
+<path d="M14 43.8 H35.3 C36.6 43.8 37.4 44.5 37.4 45.8 C37.4 48 39 50 41.5 50 H16 C14.9 50 14 49.1 14 48 Z" fill="#0F9F3A" opacity=".25"/>
+<rect width="64" height="64" rx="15" fill="url(#scrollgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Свиток</text>
+</svg>

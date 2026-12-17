@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="lockbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131315"/><stop offset="1" stop-color="#050506"/></linearGradient>
+<linearGradient id="lockgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#lockbg)"/>
+<defs><linearGradient id="lockb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9E9EC"/><stop offset="1" stop-color="#B9B9BF"/></linearGradient></defs>
+<rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="#E9E9EC" stroke-width="3"/>
+<rect x="24" y="3" width="16" height="4.5" rx="2.2" fill="#E9E9EC"/>
+<path d="M25 30 V25 C25 21 28 18 32 18 C36 18 39 21 39 25 V30" fill="none" stroke="#E9E9EC" stroke-width="4"/>
+<rect x="20.5" y="29" width="23" height="18" rx="5" fill="url(#lockb)"/>
+<rect width="64" height="64" rx="15" fill="url(#lockgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</svg>
