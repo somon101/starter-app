@@ -25,6 +25,11 @@ fs.mkdirSync(path.join(work, 'fonts'), { recursive: true });
 for (const f of fs.readdirSync(path.join(tpl, 'fonts'))) if (f.endsWith('.ttf')) fs.copyFileSync(path.join(tpl, 'fonts', f), path.join(work, 'fonts', f));
 
 const weights = [400, 500, 600, 700, 800];
+// пакеты, которые просят компоненты: "pub" в info.json (например, audioplayers для «Звуков»)
+const pubDeps = {};
+for (const c of cat.components) {
+  try { Object.assign(pubDeps, JSON.parse(fs.readFileSync(path.join(root, 'library', c.id, 'info.json'), 'utf8')).pub || {}); } catch (e) {}
+}
 fs.writeFileSync(path.join(work, 'pubspec.yaml'), `name: studio_preview
 description: Flutter-превью компонентов Студии (сгенерировано)
 publish_to: none
@@ -34,7 +39,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-flutter:
+${Object.entries(pubDeps).map(([k, v]) => `  ${k}: ${v}\n`).join('')}flutter:
   uses-material-design: true
   fonts:
     - family: Inter
