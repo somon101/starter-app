@@ -1,0 +1,42 @@
+{
+  "title": "Экран: подписка",
+  "section": "Шаблоны",
+  "order": 14,
+  "phone": true,
+  "about": "Экран подписки: шапка с логотипом и «Закрыть», карусель возможностей с точками (листается сама и пальцем, точки нажимаются), три тарифа — выбранный с рамкой и галочкой, «Оформить за …» с ценой выбранного, внизу «Восстановить», «Промокод» (шторка с полем) и «Условия». После оформления — «PRO включён». Из макета «Экран подписки».",
+  "rules": [
+    "Одна главная кнопка «Оформить» с ценой выбранного тарифа",
+    "Выбранный тариф фиолетовый с рамкой и галочкой, как «Выбор карточкой»",
+    "Метка выгоды — чип в строке с названием тарифа"
+  ],
+  "uses": [
+    "button",
+    "chip",
+    "choice-cards",
+    "field",
+    "toast",
+    "screen-tasks"
+  ],
+  "web": {
+    "css": "web/screen-paywall.css",
+    "js": "web/screen-paywall.js"
+  },
+  "flutter": "flutter/screen_paywall.dart",
+  "variants": [
+    {
+      "name": "Год",
+      "html": "<div data-pay=\"0\"></div>",
+      "dart": "const PaywallScreen(start: PaywallStart.year)"
+    },
+    {
+      "name": "Навсегда",
+      "html": "<div data-pay=\"1\"></div>",
+      "dart": "const PaywallScreen(start: PaywallStart.lifetime)"
+    },
+    {
+      "name": "Оформлено",
+      "html": "<div data-pay=\"2\"></div>",
+      "dart": "const PaywallScreen(start: PaywallStart.done)"
+    }
+  ]
+}
