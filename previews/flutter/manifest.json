@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-17T20:31:01.849Z",
+  "built": "2026-12-17T20:41:11.881Z",
   "flutter": "Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git",
   "components": {
     "actions-menu": "17c34d067fb7b7a2",
@@ -58,6 +58,7 @@
     "reader-settings": "7a95f16ea827b7d3",
     "refund-receipts": "446433d697a3da8d",
     "screen-notes": "6264746814691b63",
+    "screen-paywall": "173d8d88b63446b2",
     "screen-permissions": "6d52773f2a8e554b",
     "screen-settings": "e25b10abe4aca8f0",
     "screen-tasks": "5c9498f1885c0397",
