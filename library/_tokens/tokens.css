@@ -34,6 +34,14 @@
   --planRed: #E45942;
   --planSun: #FEB92E;
   --planMoon: #5325E0;
+  --calBg: #000000;
+  --calCell: #1C1A1D;
+  --calVoid: #0B090A;
+  --calPill: #2E2C2D;
+  --calInk: #EFEDEE;
+  --calYear: #7A7A7A;
+  --calDay: #9B999A;
+  --calMut: #676767;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -70,6 +78,14 @@
   --planRed: #E45942;
   --planSun: #FEB92E;
   --planMoon: #5325E0;
+  --calBg: #FFFFFF;
+  --calCell: #F1F1F3;
+  --calVoid: #F8F8F9;
+  --calPill: #E6E6E9;
+  --calInk: #111114;
+  --calYear: #9C9CA2;
+  --calDay: #6B6B72;
+  --calMut: #8C8C93;
 }
 :root {
   --radius-item: 15px;

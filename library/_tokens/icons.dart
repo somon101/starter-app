@@ -43,6 +43,14 @@ Color? palColor(Pal p, String name) => switch (name) {
       'planRed' => p.planRed,
       'planSun' => p.planSun,
       'planMoon' => p.planMoon,
+      'calBg' => p.calBg,
+      'calCell' => p.calCell,
+      'calVoid' => p.calVoid,
+      'calPill' => p.calPill,
+      'calInk' => p.calInk,
+      'calYear' => p.calYear,
+      'calDay' => p.calDay,
+      'calMut' => p.calMut,
       _ => null,
     };
 
