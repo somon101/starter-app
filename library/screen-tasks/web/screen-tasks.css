@@ -37,10 +37,10 @@ body:has(.scr) .toast { bottom: 96px; }
 .hd { display: flex; align-items: center; justify-content: space-between; }
 .ttl { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 4px 4px 0; line-height: 1.2; }
 .sub { display: flex; gap: 8px; align-items: center; padding: 0 4px; color: var(--mut); font-size: 14px; }
-.opts { display: flex; gap: 8px; flex-wrap: wrap; }
-.opt { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: none; color: var(--mut);
+.scr .opts { display: flex; gap: 8px; flex-wrap: wrap; }
+.scr .opt { height: 36px; padding: 0 14px; border-radius: var(--radius-pill); border: 1px solid var(--line); background: none; color: var(--mut);
   font: 600 14px var(--font-family); cursor: pointer; transition: background var(--motion-normal), color var(--motion-normal); }
-.opt--on { background: var(--accent); color: var(--onAccent); border-color: transparent; }
+.scr .opt--on { background: var(--accent); color: var(--onAccent); border-color: transparent; }
 .note { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 14px; color: var(--mut); font-size: 14px; line-height: 1.5; }
 
 /* статистика */
