@@ -7,15 +7,25 @@ import 'package:flutter/painting.dart';
 import 'package:path/path.dart' as pth;
 
 class BIcon {
-  BIcon({required this.name, required this.ru, required this.group, required this.svg, this.uses = const []});
+  BIcon({required this.name, required this.ru, required this.group, required this.svg, this.color = 'ink', String? soft, this.uses = const []}) : soft = soft ?? iconSoft(svg, color);
   final String name, ru, group;
 
-  /// Внутренность SVG поля 24×24, как в SIcons.
+  /// Внутренность SVG поля 24×24, как в SIcons (линейная).
   final String svg;
+
+  /// Цвет цветной иконки (токен) и сама цветная, как в SIconsColor (вид «Мягкие»).
+  final String color, soft;
   List<String> uses;
   String get camel => brandCamel(name);
-  Map toJson() => {'name': name, 'ru': ru, 'group': group, 'svg': svg, 'uses': uses};
-  static BIcon from(Map j) => BIcon(name: '${j['name']}', ru: '${j['ru'] ?? j['name']}', group: '${j['group'] ?? 'Другое'}', svg: '${j['svg'] ?? ''}', uses: [for (final u in (j['uses'] as List? ?? const [])) '$u']);
+  Map toJson() => {'name': name, 'ru': ru, 'group': group, 'color': color, 'svg': svg, 'soft': soft, 'uses': uses};
+  static BIcon from(Map j) => BIcon(
+      name: '${j['name']}',
+      ru: '${j['ru'] ?? j['name']}',
+      group: '${j['group'] ?? 'Другое'}',
+      svg: '${j['svg'] ?? ''}',
+      color: '${j['color'] ?? 'ink'}',
+      soft: j['soft'] == null ? null : '${j['soft']}',
+      uses: [for (final u in (j['uses'] as List? ?? const [])) '$u']);
 }
 
 class BLogo {
@@ -84,6 +94,32 @@ String svgInner(String? svg) {
   return m == null ? '' : m.group(1)!.trim().replaceAll(RegExp(r'>\s+<'), '><');
 }
 
+// Два вида из одного файла, как iconLine / iconSoft в tools/icons/gen.js. Пометки у частей (class):
+// b — форма, a — второй план, o — только в линейной, c — только в цветной; второе слово — свой цвет части.
+const _roles = ['b', 'a', 'o', 'c'];
+final _el = RegExp(r'<(path|circle|rect|ellipse|line|polyline|polygon)\b([^>]*?)/>');
+List<String> _cls(String a) => (RegExp(r'\sclass="([^"]*)"').firstMatch(a)?.group(1) ?? '').split(RegExp(r'\s+')).where((s) => s.isNotEmpty).toList();
+
+String iconLine(String svg) => svg.replaceAllMapped(_el, (m) => _cls(m.group(2)!).contains('c') ? '' : m.group(0)!);
+
+String iconSoft(String svg, String color) => svg.replaceAllMapped(_el, (m) {
+      final tag = m.group(1)!, a = m.group(2)!, k = _cls(a);
+      final role = k.where(_roles.contains).firstOrNull;
+      final c = 'var(--${k.where((x) => !_roles.contains(x)).firstOrNull ?? (color.isEmpty ? 'ink' : color)})';
+      if (role == 'o') return '';
+      final rest = a.replaceFirst(RegExp(r'\sclass="[^"]*"'), '');
+      final dot = rest.contains('fill="currentColor"');
+      final r = rest.replaceFirst(' fill="currentColor"', '');
+      final st = role == 'b' || role == 'c'
+          ? ' style="fill:$c;stroke:$c" fill-opacity=".2"'
+          : role == 'a'
+              ? ' style="fill:$c;stroke:$c" fill-opacity=".1" stroke-opacity=".5"'
+              : dot
+                  ? ' style="fill:$c"'
+                  : ' style="stroke:$c"';
+      return '<$tag$r$st/>';
+    });
+
 String svgFlat(String? svg) => (svg ?? '')
     .trim()
     .replaceAll(RegExp(r'<\?xml[\s\S]*?\?>'), '')
@@ -111,8 +147,9 @@ Brand readBrand(String root, Map<String, dynamic> color) {
   try {
     for (final i in jsonDecode(rd('library/_icons/icons.json') ?? '[]') as List) {
       if (i is! Map || !RegExp(r'^[a-z][a-z0-9-]*$').hasMatch('${i['name']}')) continue;
-      final svg = svgInner(rd('library/_icons/${i['name']}.svg'));
-      if (svg.isNotEmpty) icons.add(BIcon(name: '${i['name']}', ru: '${i['ru'] ?? i['name']}', group: '${i['group'] ?? 'Другое'}', svg: svg));
+      final raw = svgInner(rd('library/_icons/${i['name']}.svg'));
+      final col = RegExp(r'^[a-zA-Z]+$').hasMatch('${i['color'] ?? ''}') ? '${i['color']}' : 'ink';
+      if (raw.isNotEmpty) icons.add(BIcon(name: '${i['name']}', ru: '${i['ru'] ?? i['name']}', group: '${i['group'] ?? 'Другое'}', svg: iconLine(raw), color: col, soft: iconSoft(raw, col)));
     }
   } catch (_) {}
   final logos = <BLogo>[];
@@ -148,11 +185,11 @@ Brand readBrand(String root, Map<String, dynamic> color) {
 /// или рисует ту же линию у себя (L('…') в JS, и эта переменная используется).
 void brandUses(Brand b, List<(String title, String code)> comps) {
   for (final i in b.icons) {
-    final esc = RegExp.escape(i.svg);
+    final esc = RegExp.escape(i.svg.replaceAll(RegExp(r'\sclass="[^"]*"'), ''));
     final def = RegExp('([A-Za-z_]+) *[:=] *L\\(\'$esc\'\\)');
     final out = <String>[];
     for (final (title, code) in comps) {
-      var hit = code.contains('SIcons.${i.camel}') || code.contains("sIcon('${i.name}'") || code.contains('data-icon="${i.name}"');
+      var hit = code.contains('SIcons.${i.camel}') || code.contains('SIconsColor.${i.camel}') || code.contains("sIcon('${i.name}'") || code.contains('data-icon="${i.name}"');
       if (!hit) {
         for (final m in def.allMatches(code)) {
           if (RegExp('\\b${m.group(1)}\\b').allMatches(code).length >= 2) {
@@ -178,16 +215,19 @@ Map<String, String> brandFiles(Brand b, Map<String, String> tpl) {
   final ic = b.icons, lg = b.logos;
   final dIcons = '${ic.map((i) => '  static const ${i.camel} = ${_dq(i.svg)};').join('\n')}'
       '\n\n  static const all = <String, String>{\n${ic.map((i) => "    '${i.name}': ${i.camel},").join('\n')}\n  };';
+  final dSoft = '${ic.map((i) => '  static const ${i.camel} = ${_dq(i.soft)};').join('\n')}'
+      '\n\n  static const all = <String, String>{\n${ic.map((i) => "    '${i.name}': ${i.camel},").join('\n')}\n  };';
   final dLogos = '${lg.map((l) => '  static const ${l.camel} = SLogoData(${_dq(l.title)}, full: ${_dq(l.full)}, mark: ${_dq(l.mark)}, app: ${_dq(l.app)});').join('\n')}'
       '\n\n  static const all = <String, SLogoData>{\n${lg.map((l) => "    '${l.id}': ${l.camel},").join('\n')}\n  };';
   final pal = b.color.keys.map((k) => "      '$k' => p.$k,").join('\n');
   final jIcons = '{\n${ic.map((i) => '    ${_jsq(i.name)}: ${_jsq(i.svg)}').join(',\n')}\n  }';
+  final jSoft = '{\n${ic.map((i) => '    ${_jsq(i.name)}: ${_jsq(i.soft)}').join(',\n')}\n  }';
   final jLogos = '{\n${lg.map((l) => '    ${_jsq(l.id)}: {"name":${_jsq(l.title)},"full":${_jsq(l.full)},"mark":${_jsq(l.mark)},"app":${_jsq(l.app)}}').join(',\n')}\n  }';
   String t(String n) => tpl[n] ?? '';
   return {
-    'icons.dart': t('icons.dart.tpl').replaceFirst('/*DATA*/', dIcons),
-    'logos.dart': t('logos.dart.tpl').replaceFirst('/*PAL*/', pal).replaceFirst('/*DATA*/', dLogos),
-    'icons.js': t('icons.js.tpl').replaceFirst('/*DATA*/', jIcons),
+    'icons.dart': t('icons.dart.tpl').replaceFirst('/*PAL*/', pal).replaceFirst('/*DATA*/', dIcons).replaceFirst('/*SOFT*/', dSoft),
+    'logos.dart': t('logos.dart.tpl').replaceFirst('/*DATA*/', dLogos),
+    'icons.js': t('icons.js.tpl').replaceFirst('/*DATA*/', jIcons).replaceFirst('/*SOFT*/', jSoft),
     'logos.js': t('logos.js.tpl').replaceFirst('/*DATA*/', jLogos),
   };
 }

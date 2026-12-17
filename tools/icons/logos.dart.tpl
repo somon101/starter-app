@@ -15,12 +15,6 @@ class SLogoData {
   }
 }
 
-/// Цвет токена по имени из var(--имя) в SVG логотипа.
-Color? palColor(Pal p, String name) => switch (name) {
-/*PAL*/
-      _ => null,
-    };
-
 class SLogo extends StatelessWidget {
   const SLogo(this.logo, {super.key, this.kind = LogoKind.full, this.height = 32});
   final SLogoData logo;

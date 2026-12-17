@@ -15,36 +15,6 @@ class SLogoData {
   }
 }
 
-/// Цвет токена по имени из var(--имя) в SVG логотипа.
-Color? palColor(Pal p, String name) => switch (name) {
-      'bg' => p.bg,
-      'card' => p.card,
-      'card2' => p.card2,
-      'ink' => p.ink,
-      'mut' => p.mut,
-      'line' => p.line,
-      'accent' => p.accent,
-      'onAccent' => p.onAccent,
-      'ok' => p.ok,
-      'bad' => p.bad,
-      'run' => p.run,
-      'info' => p.info,
-      'plan' => p.plan,
-      'off' => p.off,
-      'brand' => p.brand,
-      'brandSoft' => p.brandSoft,
-      'onBrand' => p.onBrand,
-      'track' => p.track,
-      'blue' => p.blue,
-      'pink' => p.pink,
-      'orange' => p.orange,
-      'teal' => p.teal,
-      'cyan' => p.cyan,
-      'indigo' => p.indigo,
-      'edit' => p.edit,
-      _ => null,
-    };
-
 class SLogo extends StatelessWidget {
   const SLogo(this.logo, {super.key, this.kind = LogoKind.full, this.height = 32});
   final SLogoData logo;

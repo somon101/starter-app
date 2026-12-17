@@ -18,6 +18,9 @@ class BrandSel extends ChangeNotifier {
   static final i = BrandSel._();
   String sel = 'plus', col = 'ink', q = '';
   double size = 24;
+
+  /// Стиль иконок: линейные или цветные (вид «Мягкие», mockups/icons-2).
+  bool colored = false;
   final kind = <String, String>{};
   final fresh = <String>{};
   void set(VoidCallback f) {
@@ -109,6 +112,11 @@ Widget brandWrap(double w, List<Widget> tiles, {double min = 104, double gap = 1
   return Wrap(spacing: gap, runSpacing: gap, children: [for (final t in tiles) SizedBox(width: tw.floorToDouble(), child: t)]);
 }
 
+/// Иконка в превью: линейная цветом c или цветная своими токенами (по теме превью v).
+Widget brandIcon(BIcon i, double size, Pal v, {Color? c, bool? colored}) => (colored ?? BrandSel.i.colored)
+    ? SvgLiteView(SIcon.svg(i.soft), width: size, height: size, color: v.ink, tok: (n) => palColor(v, n))
+    : SIcon(i.svg, size: size, color: c ?? v.ink);
+
 int brandCols2(double w, {double min = 104, double gap = 10}) => math.max(1, ((w + gap) / (min + gap)).floor());
 
 // ---------------- иконки ----------------
@@ -140,7 +148,7 @@ class _IconTileState extends State<IconTile> {
           scale: down ? .96 : 1,
           duration: const Duration(milliseconds: 120),
           child: Container(
-            height: 96,
+            height: 112,
             padding: const EdgeInsets.fromLTRB(6, 10, 6, 9),
             decoration: BoxDecoration(
               color: v.card,
@@ -150,8 +158,12 @@ class _IconTileState extends State<IconTile> {
             foregroundDecoration: widget.on ? BoxDecoration(borderRadius: BorderRadius.circular(16), border: Border.all(color: v.ink, width: 1.5)) : null,
             child: Stack(children: [
               Column(children: [
-                Expanded(child: Center(child: SIcon(i.svg, size: widget.size, color: v.ink))),
-                Text(i.ru, maxLines: 1, softWrap: false, overflow: TextOverflow.fade, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, height: 1.25, color: v.ink)),
+                Expanded(child: Center(child: brandIcon(i, widget.size, v))),
+                // длинное название переносится на вторую строку, а не обрезается (правило 9, как в макете icons-2)
+                SizedBox(
+                  height: 32,
+                  child: Center(child: Text(i.ru, maxLines: 2, textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, height: 1.25, color: v.ink))),
+                ),
                 Text(i.name, maxLines: 1, softWrap: false, overflow: TextOverflow.fade, style: monoFont.copyWith(fontSize: 11, height: 1.3, color: v.mut)),
               ]),
               if (widget.fresh)
@@ -304,9 +316,8 @@ class _IconsViewState extends State<IconsView> {
 
   Widget _toolbar(BuildContext context, bool phone) {
     final p = context.pal, s = BrandSel.i;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Row(children: [
+    final style = DSeg<bool>(value: s.colored, items: const [(false, 'Линейные', null, null), (true, 'Цветные', null, null)], onChanged: (v) => s.set(() => s.colored = v));
+    final row = Row(children: [
         Expanded(
           child: Container(
             height: 42,
@@ -336,10 +347,16 @@ class _IconsViewState extends State<IconsView> {
         ),
         if (!phone) ...[
           const SizedBox(width: 10),
+          style,
+          const SizedBox(width: 10),
           DSeg<double>(value: s.size, items: const [(20.0, '20', null, null), (24.0, '24', null, null), (32.0, '32', null, null)], onChanged: (v) => s.set(() => s.size = v)),
         ],
         if (widget.onAdd != null) ...[const SizedBox(width: 10), DPill('Иконка', icon: Icons.add_rounded, sm: true, onTap: widget.onAdd)],
-      ]),
+      ]);
+    // на телефоне стиль — отдельной строкой под поиском: в одну строку не помещается
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: phone ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [row, const SizedBox(height: 10), style]) : row,
     );
   }
 }
@@ -400,8 +417,12 @@ class IconPanel extends StatelessWidget {
   final ValueChanged<String> onPlat;
   final void Function(BIcon)? onDownload;
 
-  String code(String col, double size) {
+  String code(String col, double size, bool colored) {
     final sz = size == size.roundToDouble() ? '${size.toInt()}' : '$size';
+    if (colored) {
+      if (plat == 'dart') return 'SIcon(SIconsColor.${icon.camel}, size: $sz)';
+      return '<svg width="$sz" height="$sz"\n  viewBox="0 0 24 24" fill="none"\n  stroke-width="1.8"\n  stroke-linecap="round"\n  stroke-linejoin="round">\n  ${icon.soft.replaceAll('><', '>\n  <')}\n</svg>';
+    }
     if (plat == 'dart') return 'SIcon(SIcons.${icon.camel}, size: $sz, color: context.pal.$col)';
     return '<svg width="$sz" height="$sz"\n  viewBox="0 0 24 24" fill="none"\n  stroke="currentColor"\n  stroke-width="1.8"\n  stroke-linecap="round"\n  stroke-linejoin="round"\n  style="color:var(--$col)">\n  ${icon.svg.replaceAll('><', '>\n  <')}\n</svg>';
   }
@@ -410,14 +431,14 @@ class IconPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.pal, v = _pv(light), s = BrandSel.i;
     final c = brand.tok(s.col, light) ?? v.ink;
-    final txt = code(s.col, s.size);
+    final txt = code(s.col, s.size, s.colored);
     Widget lab(String t) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: p.mut)));
     final body = Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
         padding: const EdgeInsets.fromLTRB(10, 18, 10, 10),
         decoration: BoxDecoration(color: v.bg, borderRadius: BorderRadius.circular(16), border: Border.all(color: v.line)),
         child: Column(children: [
-          SizedBox(height: 84, child: Center(child: SIcon(icon.svg, size: 72, color: c))),
+          SizedBox(height: 84, child: Center(child: brandIcon(icon, 72, v, c: c))),
           const SizedBox(height: 14),
           Container(
             padding: const EdgeInsets.all(3),
@@ -436,7 +457,7 @@ class IconPanel extends StatelessWidget {
                         width: 58,
                         height: 58,
                         child: Column(children: [
-                          Expanded(child: Center(child: SIcon(icon.svg, size: z, color: c))),
+                          Expanded(child: Center(child: brandIcon(icon, z, v, c: c))),
                           Text('${z.toInt()}', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: v.mut)),
                           const SizedBox(height: 5),
                         ]),
@@ -459,11 +480,19 @@ class IconPanel extends StatelessWidget {
         if (onDownload != null) DIcb(Icons.download_rounded, tip: 'Скачать ${icon.name}.svg', onTap: () => onDownload!(icon)),
       ]),
       const SizedBox(height: 14),
-      lab('Цвет · ${s.col}'),
-      Wrap(spacing: 6, runSpacing: 6, children: [
-        for (final n in brandCols)
-          if (brand.tok(n, light) != null) _ColChip(n, brand.tok(n, light)!, on: s.col == n, onTap: () => s.set(() => s.col = n)),
-      ]),
+      if (s.colored) ...[
+        lab('Цвет · ${icon.color}'),
+        Text.rich(TextSpan(children: [
+          TextSpan(text: 'Свой у иконки. ', style: TextStyle(fontWeight: FontWeight.w600, color: p.ink)),
+          const TextSpan(text: 'Цветная берёт цвета из токенов и сама меняется в светлой теме. Цвет задаётся в icons.json.'),
+        ]), style: TextStyle(fontSize: 13, color: p.mut, height: 1.5)),
+      ] else ...[
+        lab('Цвет · ${s.col}'),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final n in brandCols)
+            if (brand.tok(n, light) != null) _ColChip(n, brand.tok(n, light)!, on: s.col == n, onTap: () => s.set(() => s.col = n)),
+        ]),
+      ],
       const SizedBox(height: 14),
       lab('Где стоит · ${icon.uses.length}'),
       icon.uses.isEmpty
@@ -569,7 +598,7 @@ class CodeBlock extends StatelessWidget {
 
   List<TextSpan> _spans(Pal p) {
     final out = <TextSpan>[];
-    final re = RegExp(r'(<!--[\s\S]*?-->)|(</?[\w-]+|/?>)|([\w-]+)(=)("[^"]*")|(\b(?:SIcon|SIcons|SLogo|SLogos|LogoKind)\b)|(\b\d+(?:\.\d+)?\b)');
+    final re = RegExp(r'(<!--[\s\S]*?-->)|(</?[\w-]+|/?>)|([\w-]+)(=)("[^"]*")|(\b(?:SIcon|SIcons|SIconsColor|SLogo|SLogos|LogoKind)\b)|(\b\d+(?:\.\d+)?\b)');
     var last = 0;
     for (final m in re.allMatches(code)) {
       if (m.start > last) out.add(TextSpan(text: code.substring(last, m.start)));
