@@ -261,7 +261,9 @@ class _DeskLibraryPageState extends State<DeskLibraryPage> {
     }
   }
 
-  void _saveIcon(BIcon i) => _write('${i.name}.svg', const Utf8Codec().encode(iconFile(i.svg)));
+  void _saveIcon(BIcon i) => BrandSel.i.colored
+      ? _write('${i.name}-color.svg', const Utf8Codec().encode(iconFile(i.soft)))
+      : _write('${i.name}.svg', const Utf8Codec().encode(iconFile(i.svg)));
 
   void _saveLogoKind(BLogo l, String k) => _write('${l.id}-$k.svg', const Utf8Codec().encode('${_resolved(l.of(k), false)}\n'));
 

@@ -1,11 +1,20 @@
 // Сгенерировано из library/_icons. Руками не менять: node tools/build.js
-// Иконки Студии: SIcon(SIcons.plus, size: 24, color: context.pal.ink).
+// Иконки Студии: SIcon(SIcons.plus, size: 24, color: context.pal.ink) — линейная;
+// SIcon(SIconsColor.plus, size: 24) — цветная (вид «Мягкие»), цвета из темы, color не нужен.
 // Внутри — SvgLite: маленький рисовальщик SVG без сторонних пакетов (им же рисуются логотипы).
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
+import 'colors.dart';
 
-/// Линейная иконка из общего набора: поле 24×24, линия 1.8, цвет — из темы (по умолчанию цвет текста).
+/// Цвет токена по имени из var(--имя) в SVG иконки или логотипа.
+Color? palColor(Pal p, String name) => switch (name) {
+/*PAL*/
+      _ => null,
+    };
+
+/// Иконка из общего набора: поле 24×24, линия 1.8.
+/// Линейная (SIcons) — цвет из темы, по умолчанию цвет текста. Цветная (SIconsColor) — свои цвета токенов.
 class SIcon extends StatelessWidget {
   const SIcon(this.icon, {super.key, this.size = 24, this.color});
   final String icon;
@@ -16,6 +25,10 @@ class SIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = color ?? DefaultTextStyle.of(context).style.color ?? const Color(0xFF808080);
+    if (icon.contains('var(--')) {
+      final p = context.pal;
+      return SvgLiteView(svg(icon), width: size, height: size, color: c, tok: (n) => palColor(p, n));
+    }
     return SvgLiteView(svg(icon), width: size, height: size, color: c);
   }
 }
@@ -487,4 +500,9 @@ Path svgPath(String d) {
 /// Общий набор иконок: SIcons.имя (внутренность SVG поля 24×24). SIcons.all — все по имени.
 class SIcons {
 /*DATA*/
+}
+
+/// Цветные иконки, вид «Мягкие»: те же имена, что в SIcons.
+class SIconsColor {
+/*SOFT*/
 }
