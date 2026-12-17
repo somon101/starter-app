@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="arrowbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9DF2"/><stop offset="1" stop-color="#1B76DD"/></linearGradient>
+<linearGradient id="arrowgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#arrowbg)"/>
+<defs><radialGradient id="arrowr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF3DF2" stop-opacity=".55"/><stop offset="1" stop-color="#FF3DF2" stop-opacity="0"/></radialGradient>
+<radialGradient id="arrowq" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2AF27A" stop-opacity=".6"/><stop offset="1" stop-color="#2AF27A" stop-opacity="0"/></radialGradient></defs>
+<rect x="7" y="7" width="50" height="50" rx="11" fill="#EEF6FF" fill-opacity=".9" transform="rotate(-6 32 32)"/>
+<circle cx="27" cy="34" r="11" fill="url(#arrowr)"/><circle cx="40" cy="32" r="10" fill="url(#arrowq)"/>
+<path d="M25 25 L45 30.5 L36 33.5 L33 42.5 Z" fill="#3A3D44" transform="translate(1.4 1.4)"/>
+<path d="M25 25 L45 30.5 L36 33.5 L33 42.5 Z" fill="#1B1D22"/>
+<path d="M8 44 C13 44 18 47 20 55 C14 55 9.5 51 8 44 Z" fill="#FFFFFF" fill-opacity=".95"/>
+<rect width="64" height="64" rx="15" fill="url(#arrowgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Стрелка</text>
+</svg>

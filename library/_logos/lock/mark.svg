@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="lockb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ink)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient></defs>
+<rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="var(--ink)" stroke-width="3"/>
+<rect x="24" y="3" width="16" height="4.5" rx="2.2" fill="var(--ink)"/>
+<path d="M25 30 V25 C25 21 28 18 32 18 C36 18 39 21 39 25 V30" fill="none" stroke="var(--ink)" stroke-width="4"/>
+<rect x="20.5" y="29" width="23" height="18" rx="5" fill="url(#lockb)"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="soundbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2A2D"/><stop offset="1" stop-color="#0E0E10"/></linearGradient>
+<linearGradient id="soundgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#soundbg)"/>
+<defs><linearGradient id="soundg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F4F6"/><stop offset="1" stop-color="#85858C"/></linearGradient></defs>
+<rect x="16" y="26" width="7" height="12" rx="2.4" fill="#5C5C61"/>
+<rect x="20.5" y="21.5" width="9" height="21" rx="3.2" fill="#8E8E94"/>
+<path d="M28 18 Q28 14.8 31 16.6 L47.4 29 Q50 31.9 47.4 34.8 L31 47.3 Q28 49.2 28 46 Z" fill="url(#soundg)"/>
+<path d="M44 37 L48 34" stroke="#E68A3A" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+<rect width="64" height="64" rx="15" fill="url(#soundgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Звук</text>
+</svg>

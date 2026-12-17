@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="ghostbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1ECE6"/><stop offset="1" stop-color="#DAD2C8"/></linearGradient>
+<linearGradient id="ghostgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#ghostbg)"/>
+<defs><linearGradient id="ghostg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EFE9E2"/></linearGradient></defs>
+<path d="M14 60.5 C19.5 56.5 23 51 24 45 C25.5 35 32 29 41 29 C50 29 55.5 35 55.5 44 V60.5 Z" fill="url(#ghostg)"/>
+<ellipse cx="37.5" cy="42.5" rx="3.2" ry="3.8" fill="#151313"/><ellipse cx="49" cy="41.5" rx="3.2" ry="3.8" fill="#151313"/>
+<circle cx="38.5" cy="41.3" r="1" fill="#FFFFFF"/><circle cx="50" cy="40.3" r="1" fill="#FFFFFF"/>
+<ellipse cx="43.5" cy="50" rx="1.9" ry="2.5" fill="#151313"/>
+<rect width="64" height="64" rx="15" fill="url(#ghostgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#0D0F1214"/>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 167 64">
+<g transform="translate(4 8) scale(.75)">
+<defs><linearGradient id="letter-tbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C2C30"/><stop offset="1" stop-color="#19191C"/></linearGradient>
+<linearGradient id="letter-tgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#letter-tbg)"/>
+<defs><linearGradient id="letter-ts" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8B7BFF"/><stop offset="1" stop-color="#E86BE6"/></linearGradient>
+<radialGradient id="letter-th" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9B4DFF" stop-opacity=".55"/><stop offset="1" stop-color="#9B4DFF" stop-opacity="0"/></radialGradient></defs>
+<circle cx="31" cy="25" r="16" fill="url(#letter-th)"/>
+<path d="M35 25 V40 C35 45 38 47.5 43 47.5" fill="none" stroke="#6E6E74" stroke-width="9" stroke-linecap="round"/>
+<path d="M30 31.5 H41" stroke="#6E6E74" stroke-width="9" stroke-linecap="round"/>
+<path d="M25 33 C25.5 27 29.5 22 35 20" fill="none" stroke="url(#letter-ts)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="37" cy="18.5" r="5.8" fill="#FFFFFF"/>
+<rect width="64" height="64" rx="15" fill="url(#letter-tgl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="#FFFFFF24"/>
+</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">Буква t</text>
+</svg>
