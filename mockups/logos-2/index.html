@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Логотипы: новый набор</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#0B0B0D;--card:#17171A;--card2:#1D1D21;--ink:#F4F5F7;--mut:#8D929C;--line:#FFFFFF14;--accent:#F4F5F7;--onAccent:#0B0C0E}
+[data-theme=light]{--bg:#ECECEF;--card:#FFFFFF;--card2:#F4F4F6;--ink:#0D0F12;--mut:#6B7280;--line:#0D0F1217;--accent:#0D0F12;--onAccent:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:28px 20px 8px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.top p{margin:0;color:var(--mut);max-width:64ch}
+.seg{display:flex;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
+.seg button{border:0;background:none;color:var(--mut);font:600 14px/1 inherit;padding:10px 14px;border-radius:999px;cursor:pointer;min-height:38px;white-space:nowrap}
+.seg button.on{background:var(--accent);color:var(--onAccent)}
+main{max-width:1240px;margin:0 auto;padding:18px 20px 40px}
+.gh{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:8px 2px 12px}
+.gh i{font-style:normal;font-weight:500;margin-left:6px;letter-spacing:0}
+.home{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:18px 8px;margin-bottom:30px}
+.home a{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:var(--ink);font-size:12px;cursor:pointer;border-radius:14px;padding:4px 2px}
+.home a:hover{background:var(--card2)}
+.home a span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home svg{width:60px;height:60px;filter:drop-shadow(0 6px 10px #0000004d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 8px;height:48px}
+.ch .seg{flex:0 1 auto;overflow-x:auto;scrollbar-width:none;background:var(--bg)}.ch .seg::-webkit-scrollbar{display:none}
+.ch .seg button{flex:1 0 auto;padding:7px 11px;font-size:13px;min-height:28px}
+.icb{margin-left:auto;flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icb:hover{color:var(--ink)}
+.stage{height:230px;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+.stage svg{max-width:100%;height:auto}
+.stage .app{width:104px;height:104px;filter:drop-shadow(0 12px 18px #00000059)}
+[data-theme=light] .stage .app,[data-theme=light] .home svg{filter:drop-shadow(0 10px 16px #0D0F1229)}
+.stage .mark{width:92px;height:92px}
+.stage .full{height:52px;width:auto}
+.cf{padding:12px 4px 0;display:flex;gap:8px;align-items:baseline}
+.cf b{font-size:14.5px;white-space:nowrap}.cf span{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{margin-top:26px;color:var(--mut);font-size:13.5px;max-width:80ch}
+.note b{color:var(--ink)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px)}
+dialog::backdrop{background:#0008}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 18px}.dh b{flex:1;font-size:16px}
+pre{margin:0 14px 14px;padding:14px;background:var(--bg);border-radius:14px;font:12.5px/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto;color:var(--mut)}
+@media (max-width:640px){.top{padding-top:20px}.home{grid-template-columns:repeat(4,1fr);padding:18px 10px;gap:16px 4px}.home svg{width:54px;height:54px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div><h1>Логотипы: новый набор</h1><p>27 логотипов по вашим картинкам, нарисованы заново в SVG. У каждого три вида: иконка приложения, знак и полный логотип с названием. Знак и название меняют цвет под тему.</p></div>
+  <div class="seg" id="theme"><button class="on" data-t="dark">Тёмная</button><button data-t="light">Светлая</button></div>
+</div>
+<main>
+  <div class="gh">Все на одном экране<i id="cnt"></i></div>
+  <div class="home" id="home"></div>
+  <div class="gh">Карточки</div>
+  <div class="grid" id="grid"></div>
+  <p class="note"><b>По мотивам, не копии.</b> Объёмное стекло, блики и мягкий мех нарисованы проще: градиентами и прозрачностью, без размытия, чтобы так же выглядело и во Flutter. Вместо логотипа tumblr — своя буква «t». Повторы (повар, кролик, пароль) нарисованы один раз.</p>
+</main>
+<dialog id="dlg"><div class="dh"><b id="dt"></b><button class="icb" title="Закрыть" onclick="dlg.close()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><pre id="dc"></pre></dialog>
+<script>
+// Данные логотипов: W — светлая часть, K — тёмная часть знака. В «Знаке» они становятся цветами темы.
+const LOGOS = [
+{id:'scroll',t:'Свиток',a:'зелёный свиток с листами',bg:['#2BDB5E','#12B23B'],w:'#FFFFFF',k:'#0E7A2B',art:u=>`
+<defs><linearGradient id="${u}s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#DDF9EA"/></linearGradient>
+<linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#B7EBD1"/></linearGradient></defs>
+<path d="M31 16 L49 19.5 L45.5 47 L27.5 44 Z" fill="#2EE6A0"/>
+<path d="M28.5 15.5 L46.5 17 L43.5 45 L26 43.5 Z" fill="#8AF4FF"/>
+<path d="M21 13 H42 V41 H21 Z" fill="url(#${u}s)"/>
+<path d="M14 39.5 H36 C39.3 39.5 41.5 42 41.5 45.5 V50 C39 50 37.4 48 37.4 45.8 C37.4 44.5 36.6 43.8 35.3 43.8 H14 Z" fill="url(#${u}f)"/>
+<path d="M14 43.8 H35.3 C36.6 43.8 37.4 44.5 37.4 45.8 C37.4 48 39 50 41.5 50 H16 C14.9 50 14 49.1 14 48 Z" fill="#0F9F3A" opacity=".25"/>`},
+{id:'pyramid',t:'Пирамида',a:'белая пирамида с цветной гранью',bg:['#1C1C1F','#0F0F11'],w:'#FFFFFF',k:'#111113',art:u=>`
+<defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7DC9C"/><stop offset=".45" stop-color="#5B7BF0"/><stop offset="1" stop-color="#16A9E6"/></linearGradient></defs>
+<path d="M32 10 C34.2 10 35.7 11.6 37 14 L51.5 42 C53.6 46 51.7 49.3 47.4 50.8 L36.5 54.4 C33.6 55.3 30.4 55.3 27.5 54.4 L16.6 50.8 C12.3 49.3 10.4 46 12.5 42 L27 14 C28.3 11.6 29.8 10 32 10 Z" fill="W"/>
+<path d="M29.6 18.6 C30.3 17.4 31.3 17.7 31.3 19.2 V48.2 C31.3 49.7 30.2 50.3 28.7 49.9 L19.9 47.3 C17.9 46.7 17.3 45.2 18.3 43.4 Z" fill="url(#${u}g)"/>`},
+{id:'tags',t:'Бирки',a:'две бирки на шнурке',bg:['#FFC56E','#FFE6C2'],w:'#FFFFFF',k:'#7B2F2B',art:u=>`
+<defs><linearGradient id="${u}o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A4A"/><stop offset="1" stop-color="#FF6A1F"/></linearGradient></defs>
+<g transform="translate(28 37) rotate(-24)"><path d="M0 -15 L12 -5 V14 Q12 16 10 16 H-10 Q-12 16 -12 14 V-5 Z" fill="#7B2F2B"/></g>
+<g transform="translate(37 37) rotate(20)"><path d="M0 -15 L12 -5 V14 Q12 16 10 16 H-10 Q-12 16 -12 14 V-5 Z" fill="url(#${u}o)"/><circle cy="-6" r="3.8" fill="#FFD9A8"/></g>
+<path d="M16 6 C17 20 25 31 34 31 C38 31 40.5 29 40.5 26.6 C40.5 24.4 38.6 23.4 36.8 24" fill="none" stroke="W" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M48 6 C47.5 13 45 19 41 23.5" fill="none" stroke="W" stroke-width="2.8" stroke-linecap="round"/>`},
+{id:'receipt',t:'Чек',a:'чек со знаком денег и строками',bg:['#8F72FF','#5641EE'],w:'#F8F7FF',k:'#4A4A5C',art:u=>`
+<path d="M18 15 L21.5 12 L25 15 L28.5 12 L32 15 L35.5 12 L39 15 L42.5 12 L46 15 V52 H18 Z" fill="W"/>
+<path d="M36.5 20.5 C36 18.6 34.3 17.5 32 17.5 C29.3 17.5 27.4 19 27.4 21.2 C27.4 26 36.8 24.6 36.8 29.6 C36.8 31.8 34.8 33.3 32 33.3 C29.4 33.3 27.6 32.1 27.2 30" fill="none" stroke="K" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M32 15.5 V35.3" stroke="K" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="23" cy="39.5" r="2" fill="#FF8A1F"/><circle cx="23" cy="44" r="2" fill="#D53CF0"/><circle cx="23" cy="48.5" r="2" fill="#19C29A"/>
+<rect x="27" y="38.3" width="10" height="2.4" rx="1.2" fill="#BDBDCB"/><rect x="27" y="42.8" width="7" height="2.4" rx="1.2" fill="#BDBDCB"/><rect x="27" y="47.3" width="9" height="2.4" rx="1.2" fill="#BDBDCB"/>
+<rect x="39" y="38.3" width="4" height="2.4" rx="1.2" fill="#9A9AAA"/><rect x="38" y="42.8" width="5" height="2.4" rx="1.2" fill="#9A9AAA"/>
+<path d="M46 43 C44.5 48.5 39 52 31 52 H46 Z" fill="#B0A3FF"/>`},
+{id:'plane',t:'Самолёт',a:'белый самолёт на чёрном',bg:['#2C2C30','#121214'],w:'#FFFFFF',k:'#1A1A1D',art:u=>`
+<defs><linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="W:#D5D8DF"/><stop offset=".5" stop-color="W"/><stop offset="1" stop-color="W:#C9CCD4"/></linearGradient></defs>
+<g stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".12"><path d="M17 39 L9 47"/><path d="M24 44 L15 53"/><path d="M27 25 L20 32"/></g>
+<g transform="translate(32 32) rotate(45)">
+<path d="M-2.5 -4 L-19 6 V9.5 L-2.5 5 Z M2.5 -4 L19 6 V9.5 L2.5 5 Z" fill="url(#${u}p)"/>
+<rect x="-12" y="-1.5" width="3.4" height="6" rx="1.7" fill="W:#D5D8DF"/><rect x="8.6" y="-1.5" width="3.4" height="6" rx="1.7" fill="W:#D5D8DF"/>
+<path d="M-2 14 L-9 19 V21.5 L-2 19 Z M2 14 L9 19 V21.5 L2 19 Z" fill="url(#${u}p)"/>
+<path d="M0 -22 C2.3 -22 3.4 -19 3.4 -15 V16 C3.4 20 1.6 23 0 23 C-1.6 23 -3.4 20 -3.4 16 V-15 C-3.4 -19 -2.3 -22 0 -22 Z" fill="url(#${u}p)"/>
+<path d="M-1.6 -17.5 H1.6" stroke="K" stroke-width="1.6" stroke-linecap="round"/></g>`},
+{id:'letter-t',t:'Буква t',a:'своя буква t с шариком',bg:['#2C2C30','#19191C'],w:'#FFFFFF',k:'#6E6E74',art:u=>`
+<defs><linearGradient id="${u}s" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8B7BFF"/><stop offset="1" stop-color="#E86BE6"/></linearGradient>
+<radialGradient id="${u}h" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#9B4DFF" stop-opacity=".55"/><stop offset="1" stop-color="#9B4DFF" stop-opacity="0"/></radialGradient></defs>
+<circle cx="31" cy="25" r="16" fill="url(#${u}h)"/>
+<path d="M35 25 V40 C35 45 38 47.5 43 47.5" fill="none" stroke="W:#6E6E74" stroke-width="9" stroke-linecap="round"/>
+<path d="M30 31.5 H41" stroke="W:#6E6E74" stroke-width="9" stroke-linecap="round"/>
+<path d="M25 33 C25.5 27 29.5 22 35 20" fill="none" stroke="url(#${u}s)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="37" cy="18.5" r="5.8" fill="W"/>`},
+{id:'fire-003',t:'Огонь 003',a:'пламя и счёт дней',light:1,inv:1,bg:['#FFFFFF','#E6E6EA'],w:'#FFFFFF',k:'#111113',art:u=>`
+<defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="K"/><stop offset="1" stop-color="#A3A3A8"/></linearGradient></defs>
+<path d="M14 38 C13 30 16 23 21 16 C22.5 22 24.5 24.5 27 26.5 C28 19.5 31.5 14 37 10.5 C37 18.5 40 23 43.5 27 C45.5 24.5 46.5 22 46.5 19 C50.5 25 51.5 31 50.5 38 Z" fill="url(#${u}f)"/>
+<text x="11" y="53" font-family="Inter" font-weight="800" font-size="21" fill="#8E8E93">00</text>
+<text x="37.5" y="53" font-family="Inter" font-weight="800" font-size="21" fill="K">3</text>`},
+{id:'detective',t:'Сыщик',a:'кот с лупой',light:1,inv:1,bg:['#FFFFFF','#ECECEF'],w:'#FFFFFF',k:'#2A2A2E',art:u=>`
+<defs><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="K:#4A4A50"/><stop offset="1" stop-color="K"/></linearGradient></defs>
+<path d="M21 53 C20 46 21.5 41 24.5 38 C21.5 35 20.5 30.5 21.5 26 L21 15 L28.5 20.5 C33 18.5 38 18.5 42 20.5 L49.5 15 L48.5 26.5 C50.5 30.5 50 35.5 47 38.5 C50.5 42 51 47 50 53 Z" fill="url(#${u}c)"/>
+<path d="M41 30 Q43.5 28 46 30" fill="none" stroke="W" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M25 39 L19 47.5" stroke="W" stroke-width="3.6" stroke-linecap="round"/>
+<circle cx="31" cy="32" r="9" fill="K" stroke="W" stroke-width="3.2"/>
+<circle cx="31" cy="32" r="5.2" fill="W"/><ellipse cx="31.6" cy="32" rx="1.8" ry="3" fill="K"/>
+<path d="M13 21 L17.5 19.5 M15 15.5 L19 17.5 M19.5 12 L21 16" stroke="K" stroke-width="2" stroke-linecap="round"/>`},
+{id:'password',t:'Пароль',a:'три звёздочки в поле',bg:['#3B3C40','#1F2023'],w:'#7A7B80',k:'#111214',art:u=>`
+<rect x="9" y="22.5" width="46" height="19" rx="9.5" fill="K"/>
+<g stroke-width="3.2" stroke-linecap="round" fill="none">
+<g transform="translate(19 32)" stroke="#F2C335"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g>
+<g transform="translate(30 32)" stroke="#3BC94A"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g>
+<g transform="translate(41 32)" stroke="#2C9CF0"><path d="M0 -5.2 V5.2 M-4.5 -2.6 L4.5 2.6 M-4.5 2.6 L4.5 -2.6"/></g></g>
+<rect x="48" y="26.5" width="2.6" height="11" rx="1.3" fill="W"/>`},
+{id:'robot',t:'Робот',a:'робот в шлеме',bg:['#1E1478','#0F0A4A'],w:'#F6F0FF',k:'#120A4A',art:u=>`
+<defs><linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E77BF0"/><stop offset=".55" stop-color="#8E6CFF"/><stop offset="1" stop-color="#7DCBFF"/></linearGradient></defs>
+<path d="M27.5 21 C26.5 15 30.5 12.5 33 15.5 C34.5 12.5 38.5 13.5 36.5 20" fill="#F28BE8"/>
+<path d="M11 46 C11 30 19.5 19 32 19 C44.5 19 53 30 53 46 C53 51 50 53.5 45 53.5 H19 C14 53.5 11 51 11 46 Z" fill="url(#${u}h)"/>
+<rect x="17.5" y="29" width="29" height="16" rx="8" fill="K"/>
+<ellipse cx="26" cy="37" rx="3.2" ry="4.6" fill="W"/><ellipse cx="38" cy="37" rx="3.2" ry="4.6" fill="W"/>`},
+{id:'sound',t:'Звук',a:'стеклянный динамик',bg:['#2A2A2D','#0E0E10'],w:'#F4F4F6',k:'#5C5C61',art:u=>`
+<defs><linearGradient id="${u}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="#85858C"/></linearGradient></defs>
+<rect x="16" y="26" width="7" height="12" rx="2.4" fill="K"/>
+<rect x="20.5" y="21.5" width="9" height="21" rx="3.2" fill="#8E8E94"/>
+<path d="M28 18 Q28 14.8 31 16.6 L47.4 29 Q50 31.9 47.4 34.8 L31 47.3 Q28 49.2 28 46 Z" fill="url(#${u}g)"/>
+<path d="M44 37 L48 34" stroke="#E68A3A" stroke-width="2" stroke-linecap="round" opacity=".8"/>`},
+{id:'nodes',t:'Узлы',a:'три связанных узла',light:1,bg:['#DADCE3','#A6A9B4'],w:'#FFFFFF',k:'#7C808C',art:u=>`
+<g opacity=".18" transform="translate(0 1.6)"><path d="M21 45 C21 35 32 37 32 25 M43 45 C43 35 32 37 32 25" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round"/></g>
+<path d="M21 45 C21 35 32 37 32 25 M43 45 C43 35 32 37 32 25" fill="none" stroke="W" stroke-width="10" stroke-linecap="round"/>
+<circle cx="21" cy="45" r="7" fill="W"/><circle cx="43" cy="45" r="7" fill="W"/><circle cx="32" cy="24" r="7" fill="W"/>`},
+{id:'cat-m',t:'Кошка',a:'чёрная кошка буквой М',light:1,inv:1,bg:['#FFFFFF','#E2E2E6'],w:'#FFFFFF',k:'#0E0E10',art:u=>`
+<path d="M14 15 L24.5 25 L32 20 L39.5 25 L50 15 V48 C50 50.5 48 52.5 45.5 52.5 H18.5 C16 52.5 14 50.5 14 48 Z" fill="K"/>
+<path d="M22 44 A4.2 4.2 0 0 1 30.4 44 Z" fill="W"/><path d="M33.6 44 A4.2 4.2 0 0 1 42 44 Z" fill="W"/>`},
+{id:'lock',t:'Замок',a:'замок в рамке телефона',bg:['#131315','#050506'],w:'#E9E9EC',k:'#0F0F10',art:u=>`
+<defs><linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#B9B9BF"/></linearGradient></defs>
+<rect x="3.5" y="3.5" width="57" height="57" rx="12" fill="none" stroke="W" stroke-width="3"/>
+<rect x="24" y="3" width="16" height="4.5" rx="2.2" fill="W"/>
+<path d="M25 30 V25 C25 21 28 18 32 18 C36 18 39 21 39 25 V30" fill="none" stroke="W" stroke-width="4"/>
+<rect x="20.5" y="29" width="23" height="18" rx="5" fill="url(#${u}b)"/>`},
+{id:'card-phone',t:'Карта',a:'карта и телефон',light:1,inv:1,bg:['#FFFFFF','#EDEDF0'],w:'#FFFFFF',k:'#0E0E10',art:u=>`
+<rect x="18" y="6" width="28" height="52" rx="6" fill="K"/>
+<rect x="27" y="7.5" width="10" height="3.4" rx="1.7" fill="W"/>
+<g transform="translate(31 35) rotate(-28)"><rect x="-15" y="-9.5" width="30" height="19" rx="3.6" fill="#2D2D32" stroke="#4A4A50" stroke-width="1"/>
+<rect x="-10" y="-4.5" width="7" height="6" rx="1.3" fill="#D4D4D8"/><path d="M-6.5 -4.5 V1.5 M-10 -1.5 H-3" stroke="#2D2D32" stroke-width=".9"/></g>`},
+{id:'kitty',t:'Котик',a:'чёрный котик',inv:1,bg:['#DCCBFF','#A589F5'],w:'#FFFFFF',k:'#0E0A14',art:u=>`
+<defs><linearGradient id="${u}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="K:#2E2240"/><stop offset="1" stop-color="K"/></linearGradient></defs>
+<path d="M20 52 C17 40 17 28 19 17 C20.5 12.5 24 13.5 26 18 L28 22 C30.5 21.4 33.5 21.4 36 22 L38 18 C40 13.5 43.5 12.5 45 17 C47 28 47 40 44 52 Z" fill="url(#${u}c)"/>
+<ellipse cx="27" cy="35" rx="3.2" ry="5.2" fill="W"/><ellipse cx="37" cy="35" rx="3.2" ry="5.2" fill="W"/>`},
+{id:'grump',t:'Ворчун',a:'сонный монстрик',bg:['#FFB5EE','#F25CD3'],w:'#FFFFFF',k:'#E24FC4',art:u=>`
+<defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#FFD3F4"/></linearGradient></defs>
+<path d="M17 27 C17 22.5 19.5 20 24 20 L26 15 L28.8 20 H34.5 L36.8 14 L39.4 20 H40 C44.5 20 47 22.5 47 27 V40 C47 44.5 44.5 47 40 47 L38.5 51.5 L36 47 H28 L25.5 51.5 L24 47 C19.5 47 17 44.5 17 40 Z" fill="url(#${u}m)"/>
+<path d="M23.5 33 H31 A3.75 3.75 0 0 1 23.5 33 Z M33 33 H40.5 A3.75 3.75 0 0 1 33 33 Z" fill="K"/>
+<path d="M23 32.2 H31.5 M32.5 32.2 H41" stroke="K" stroke-width="1.7" stroke-linecap="round"/>`},
+{id:'chef',t:'Повар',a:'сонный повар в колпаке',bg:['#FF6A00','#FF5A00'],w:'#FFFFFF',k:'#141414',art:u=>`
+<path d="M13 58 C13 44 21.5 36 33.5 36 C45.5 36 54 44 54 58 C54 60.5 52.5 61.5 50 61.5 H17 C14.5 61.5 13 60.5 13 58 Z" fill="#FFBF00"/>
+<ellipse cx="32.5" cy="36.5" rx="11.5" ry="4.5" fill="#ECECEC"/>
+<rect x="21" y="25" width="23" height="11.5" fill="W"/>
+<circle cx="22" cy="24" r="8" fill="W"/><circle cx="32.5" cy="18.5" r="9.5" fill="W"/><circle cx="43" cy="23.5" r="7.6" fill="W"/>
+<path d="M22.5 47.5 Q26 50.5 29.5 47.5 M36 46.5 Q39.5 49.5 43 46.5" fill="none" stroke="K" stroke-width="2.4" stroke-linecap="round"/>`},
+{id:'rabbit',t:'Кролик',a:'чёрный кролик',inv:1,bg:['#B9A8FF','#6A45F5'],w:'#FFFFFF',k:'#0B0A10',art:u=>`
+<path d="M30 18 C34 19 37 22.5 38.5 27" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".18"/>
+<path d="M19 61.5 C15.5 55 16 46 21.5 41 C16.5 39.5 12.5 36.5 11 33 C17.5 32 23.5 33 27.5 35 C26.5 31 25 26 22 20 C29.5 22 33.5 27 35.5 32 C44 32 50 38.5 50 47.5 C50 53.5 47.5 58 45 61.5 Z" fill="K"/>
+<ellipse cx="39.5" cy="43.5" rx="4.2" ry="5" fill="W"/>`},
+{id:'skull',t:'Череп',a:'котик-черепок',bg:['#D9BBFF','#8C48E8'],w:'#F1EDFF',k:'#141018',art:u=>`
+<path d="M18 22 L22 12.5 L28 19 H36 L42 12.5 L46 22 L50.5 36 C50.5 44.5 44.5 50.5 36 51 H28 C19.5 50.5 13.5 44.5 13.5 36 Z" fill="W" stroke="K" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="25.5" cy="34" r="4.4" fill="K"/><circle cx="38.5" cy="34" r="4.4" fill="K"/>
+<path d="M28.5 43 L30.5 45.2 L32.5 43 L34.5 45.2" fill="none" stroke="K" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>`},
+{id:'flame',t:'Пламя',a:'белое пламя с глазами',bg:['#FF80C8','#FF1C42'],w:'#FFFFFF',k:'#FF3E7E',art:u=>`
+<defs><linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#FFDDEB"/></linearGradient></defs>
+<path d="M32 51 C22 51 16.5 45 16.5 37 C16.5 29.5 21 24 24 17.5 C26 21.5 28 23.5 30 24.5 C31 19.5 33.5 15.5 36.5 12.5 C38.5 19 41.5 22 44.5 26 C47.5 30 47.5 33 47.5 37 C47.5 45 41.5 51 32 51 Z" fill="url(#${u}f)"/>
+<ellipse cx="27.5" cy="38.5" rx="3.2" ry="4.6" fill="K"/><ellipse cx="37" cy="38.5" rx="3.2" ry="4.6" fill="K"/>
+<circle cx="26.6" cy="37" r="1.3" fill="W"/><circle cx="36.1" cy="37" r="1.3" fill="W"/>`},
+{id:'pointer',t:'Указатель',a:'указатель под стеклом',bg:['#2B2B2E','#141416'],w:'#FFFFFF',k:'#2A2A2E',art:u=>`
+<defs><linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#B5B7BF"/></linearGradient></defs>
+<path d="M15 38.5 C19.5 34.5 25.5 33 31 33 C33 28.5 35.5 26 38 26 C37 30 36 35 36 40 C36 45 35 49 32 50.5 C30 46.5 28 42.5 24 40.5 C21 39.5 18 39.2 15 38.5 Z" fill="url(#${u}p)"/>
+<circle cx="39" cy="27" r="12" fill="K:#4A4A50" fill-opacity=".6" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.4"/>
+<path d="M29.5 33.5 Q31 37 34.5 38.5" fill="none" stroke="#E8893A" stroke-width="1.8" stroke-linecap="round" opacity=".85"/>`},
+{id:'ghost',t:'Призрак',a:'призрак выглядывает',light:1,bg:['#F1ECE6','#DAD2C8'],w:'#FFFFFF',k:'#151313',art:u=>`
+<defs><linearGradient id="${u}g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="W"/><stop offset="1" stop-color="W:#EFE9E2"/></linearGradient></defs>
+<path d="M14 60.5 C19.5 56.5 23 51 24 45 C25.5 35 32 29 41 29 C50 29 55.5 35 55.5 44 V60.5 Z" fill="url(#${u}g)"/>
+<ellipse cx="37.5" cy="42.5" rx="3.2" ry="3.8" fill="K"/><ellipse cx="49" cy="41.5" rx="3.2" ry="3.8" fill="K"/>
+<circle cx="38.5" cy="41.3" r="1" fill="#FFFFFF"/><circle cx="50" cy="40.3" r="1" fill="#FFFFFF"/>
+<ellipse cx="43.5" cy="50" rx="1.9" ry="2.5" fill="K"/>`},
+{id:'holo',t:'Голограмма',a:'радужный призрак и искра',bg:['#2A2A2D','#141416'],w:'#FFFFFF',k:'#111113',art:u=>`
+<defs><linearGradient id="${u}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="W"/><stop offset=".45" stop-color="#FFC3DA"/><stop offset=".7" stop-color="#9FF0E6"/><stop offset="1" stop-color="#B4C4FF"/></linearGradient></defs>
+<path d="M19 47 V30 C19 21.5 24.5 16 32 16 C39.5 16 45 21.5 45 30 V47 C45 49 43 49.6 41.5 48 C40 50.4 36.8 50.4 35.3 48 C33.8 50.4 30.2 50.4 28.7 48 C27.2 50.4 24 50.4 22.5 48 C21 49.6 19 49 19 47 Z" fill="url(#${u}h)"/>
+<ellipse cx="28" cy="29" rx="2.4" ry="3.1" fill="K"/><ellipse cx="35.5" cy="29" rx="2.4" ry="3.1" fill="K"/>
+<path d="M50 9 C50.6 13 51.5 14 55.5 15 C51.5 15.6 50.6 16.5 50 20.5 C49.4 16.5 48.5 15.6 44.5 15 C48.5 14 49.4 13 50 9 Z" fill="W"/>`},
+{id:'fan',t:'Веер',a:'веер из листов',bg:['#3A2D33','#21181D'],w:'#FBE8B4',k:'#2A1F24',art:u=>`
+<g transform="translate(19 51)">
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(66)" fill="#E5453E"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(44)" fill="#FF983A"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" transform="rotate(22)" fill="#FFC867"/>
+<path d="M0 0 C-2 -15 2.5 -31 11 -37 C15 -28 12.5 -12 0 0 Z" fill="W"/></g>`},
+{id:'cards',t:'Карточки',a:'карточки с кодом в кармане',light:1,bg:['#F3F0ED','#DAD4CE'],w:'#FFFFFF',k:'#8A1F1A',art:u=>`
+<defs><linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A1E"/><stop offset="1" stop-color="#FF3D6E"/></linearGradient></defs>
+<rect x="15" y="11" width="33" height="22" rx="4" fill="#2DB4F5" transform="rotate(-6 31 22)"/>
+<rect x="14.5" y="15" width="34" height="24" rx="4" fill="#FFC21A" transform="rotate(-3 31 27)"/>
+<rect x="14" y="19.5" width="36" height="29" rx="5" fill="url(#${u}c)"/>
+<g fill="K"><rect x="21" y="25" width="6" height="6" rx="1"/><rect x="37" y="25" width="6" height="6" rx="1"/><rect x="29" y="25" width="3" height="3"/><rect x="32" y="28" width="3" height="3"/><rect x="29" y="31" width="3" height="3"/><rect x="24" y="33" width="3" height="3"/><rect x="35" y="33" width="3" height="3"/><rect x="38" y="35" width="3" height="3"/></g>
+<path d="M8 35 H21.5 C23.5 35 24.5 37 27 38 H37 C39.5 37 40.5 35 42.5 35 H56 V50 C56 54 53 57 49 57 H15 C11 57 8 54 8 50 Z" fill="W" fill-opacity=".88"/>`},
+{id:'arrow',t:'Стрелка',a:'стрелка на матовом листе',bg:['#2E9DF2','#1B76DD'],w:'#EEF6FF',k:'#1B1D22',art:u=>`
+<defs><radialGradient id="${u}r" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FF3DF2" stop-opacity=".55"/><stop offset="1" stop-color="#FF3DF2" stop-opacity="0"/></radialGradient>
+<radialGradient id="${u}q" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2AF27A" stop-opacity=".6"/><stop offset="1" stop-color="#2AF27A" stop-opacity="0"/></radialGradient></defs>
+<rect x="7" y="7" width="50" height="50" rx="11" fill="W" fill-opacity=".9" transform="rotate(-6 32 32)"/>
+<circle cx="27" cy="34" r="11" fill="url(#${u}r)"/><circle cx="40" cy="32" r="10" fill="url(#${u}q)"/>
+<path d="M25 25 L45 30.5 L36 33.5 L33 42.5 Z" fill="#3A3D44" transform="translate(1.4 1.4)"/>
+<path d="M25 25 L45 30.5 L36 33.5 L33 42.5 Z" fill="K"/>
+<path d="M8 44 C13 44 18 47 20 55 C14 55 9.5 51 8 44 Z" fill="#FFFFFF" fill-opacity=".95"/>`},
+];
+
+let GID=0;
+// "W:#цвет" — оттенок светлой части: в иконке свой цвет, в знаке цвет темы
+const fill=(s,w,k,own)=>s.replace(/"W:(#[0-9A-Fa-f]+)"/g,(m,c)=>'"'+(own?c:w)+'"').replace(/"K:(#[0-9A-Fa-f]+)"/g,(m,c)=>'"'+(own?c:k)+'"').replace(/"W"/g,'"'+w+'"').replace(/"K"/g,'"'+k+'"');
+function app(l){const u=l.id+'-'+(++GID);const edge=l.light?'#0D0F1214':'#FFFFFF24';
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="${u}bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l.bg[0]}"/><stop offset="1" stop-color="${l.bg[1]}"/></linearGradient>
+<linearGradient id="${u}gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".22"/><stop offset=".5" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="url(#${u}bg)"/>${fill(l.art(u),l.w,l.k,1)}
+<rect width="64" height="64" rx="15" fill="url(#${u}gl)"/>
+<rect x=".5" y=".5" width="63" height="63" rx="14.5" fill="none" stroke="${edge}"/>
+</svg>`}
+function mark(l){const u=l.id+'-'+(++GID);const w=l.inv?'var(--bg)':'var(--ink)',k=l.inv?'var(--ink)':'var(--bg)';
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${fill(l.art(u),w,k)}
+</svg>`}
+const CTX=document.createElement('canvas').getContext('2d');
+function full(l){CTX.font='800 26px Inter, system-ui, sans-serif';const W=Math.ceil(70+CTX.measureText(l.t).width+2);
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} 64" width="${W}" height="64">
+<g transform="translate(4 8) scale(.75)">${app(l).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')}</g>
+<text x="66" y="42" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="26" style="fill:var(--ink)">${l.t}</text>
+</svg>`}
+const KINDS=[['app','Иконка'],['mark','Знак'],['full','Полный']];
+const view={};
+function draw(l){const k=view[l.id]||'app';const s=k==='app'?app(l):k==='mark'?mark(l):full(l);
+ const st=document.getElementById('st-'+l.id);st.innerHTML=s;st.firstElementChild.classList.add(k);return s}
+const home=document.getElementById('home'),grid=document.getElementById('grid');
+document.getElementById('cnt').textContent=LOGOS.length;
+for(const l of LOGOS){
+ const a=document.createElement('a');a.innerHTML=app(l)+`<span>${l.t}</span>`;a.title=l.t;
+ a.onclick=()=>document.getElementById('c-'+l.id).scrollIntoView({behavior:'smooth',block:'center'});home.append(a);
+ const c=document.createElement('div');c.id='c-'+l.id;
+ c.innerHTML=`<div class="card"><div class="ch"><div class="seg">${KINDS.map(([k,t])=>`<button data-k="${k}" class="${k==='app'?'on':''}">${t}</button>`).join('')}</div>
+ <button class="icb" title="Код SVG"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
+ <div class="stage" id="st-${l.id}"></div></div><div class="cf"><b>${l.t}</b><span>${l.a}</span></div>`;
+ grid.append(c);draw(l);
+ c.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{view[l.id]=b.dataset.k;c.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));draw(l)});
+ c.querySelector('.icb').onclick=()=>{const k=view[l.id]||'app';document.getElementById('dt').textContent=`${l.id}/${k}.svg`;
+  document.getElementById('dc').textContent=(k==='app'?app(l):k==='mark'?mark(l):full(l)).replace(/[a-z]+(-[a-z0-9]+)?-\d+/g,m=>m.replace(/-\d+$/,''));dlg.showModal()};
+}
+document.fonts&&document.fonts.ready.then(()=>LOGOS.forEach(l=>view[l.id]==='full'&&draw(l)));
+document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.documentElement.dataset.theme=b.dataset.t;document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b))});
+</script>
+</body>
+</html>
