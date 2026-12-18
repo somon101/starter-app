@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-18T22:54:25.490Z",
+  "built": "2026-12-18T22:59:14.387Z",
   "flutter": "Flutter 3.50.3 • channel stable • https://github.com/flutter/flutter.git",
   "components": {
     "account-menu": "9f2c1ffbb09e0405",
@@ -12,7 +12,7 @@
     "avatar-group": "cc8cebaa2150263c",
     "balance-menu": "2213ea6123ae10c8",
     "bottom-nav": "1759392214e461b9",
-    "budget-card": "ec602a81c9873730",
+    "budget-card": "de652bd09f770b1c",
     "button": "a690eaa9dc24b32e",
     "call-pill": "2088a4b640f5edbf",
     "chip": "c872130bfcc32964",
@@ -36,7 +36,7 @@
     "flow-graph": "68b683f937211901",
     "header-search": "e98414e08b46726a",
     "hint-bubble": "0c2eae866d6d97cd",
-    "home-hero": "5542c37b076ed3cd",
+    "home-hero": "18e7adb8f4a93b98",
     "home-nav": "99227c1bd3e57238",
     "home-search": "d1516f5bf349f586",
     "import-folder": "76c6d69e320ae6ea",
@@ -64,7 +64,7 @@
     "refund-receipts": "7e50a57d4b9dd2f9",
     "screen-code-verify": "c72ab451893666d1",
     "screen-day-plan": "8c5311a388ba0d2a",
-    "screen-home": "e066b11e5c9ee1e3",
+    "screen-home": "6b3e264570635749",
     "screen-my-day": "7df66e0ca340e9af",
     "screen-notes": "1b285e95b3f4e694",
     "screen-order-review": "043fe41fe59e2fef",
