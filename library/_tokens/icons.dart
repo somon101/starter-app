@@ -83,6 +83,19 @@ Color? palColor(Pal p, String name) => switch (name) {
       'livPill' => p.livPill,
       'livPillInk' => p.livPillInk,
       'livDot' => p.livDot,
+      'updBg' => p.updBg,
+      'updLine' => p.updLine,
+      'updGroup' => p.updGroup,
+      'updSep' => p.updSep,
+      'updInk' => p.updInk,
+      'updMut' => p.updMut,
+      'updLink' => p.updLink,
+      'updBtn' => p.updBtn,
+      'updMenu' => p.updMenu,
+      'updMenuLine' => p.updMenuLine,
+      'updHl' => p.updHl,
+      'updOnHl' => p.updOnHl,
+      'updPrimary' => p.updPrimary,
       'hmHdA' => p.hmHdA,
       'hmHdB' => p.hmHdB,
       'hmHdC' => p.hmHdC,
@@ -705,6 +718,7 @@ class SIcons {
   static const wrench = '<path class="b" d="M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z"/>';
   static const expand = '<path d="M14 5h5v5 M10 19h-5v-5"/>';
   static const collapse = '<path d="M19 10h-5v-5 M5 14h5v5"/>';
+  static const chevronsUpdown = '<path d="M8 9.5l4-4 4 4 M8 14.5l4 4 4-4"/>';
   static const terminal = '<path class="b" d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z"/><path d="M7 9.5l3 2.5-3 2.5 M12.5 15h4.5"/>';
   static const flame = '<path class="b" d="M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z"/><path class="o" d="M12 21a3 3 0 0 1-3-3c0-2 1.5-3 3-5 1.5 2 3 3 3 5a3 3 0 0 1-3 3Z"/>';
   static const drop = '<path class="b" d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z"/><path d="M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9"/>';
@@ -884,6 +898,7 @@ class SIcons {
     'wrench': wrench,
     'expand': expand,
     'collapse': collapse,
+    'chevrons-updown': chevronsUpdown,
     'terminal': terminal,
     'flame': flame,
     'drop': drop,
@@ -1066,6 +1081,7 @@ class SIconsColor {
   static const wrench = '<path d="M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z" style="fill:var(--orange);stroke:var(--orange)" fill-opacity=".2"/>';
   static const expand = '<path d="M14 5h5v5 M10 19h-5v-5" style="stroke:var(--blue)"/>';
   static const collapse = '<path d="M19 10h-5v-5 M5 14h5v5" style="stroke:var(--blue)"/>';
+  static const chevronsUpdown = '<path d="M8 9.5l4-4 4 4 M8 14.5l4 4 4-4" style="stroke:var(--blue)"/>';
   static const terminal = '<path d="M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z" style="fill:var(--cyan);stroke:var(--cyan)" fill-opacity=".2"/><path d="M7 9.5l3 2.5-3 2.5 M12.5 15h4.5" style="stroke:var(--cyan)"/>';
   static const flame = '<path d="M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z" style="fill:var(--bad);stroke:var(--bad)" fill-opacity=".2"/>';
   static const drop = '<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z" style="fill:var(--blue);stroke:var(--blue)" fill-opacity=".2"/><path d="M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9" style="stroke:var(--blue)"/>';
@@ -1245,6 +1261,7 @@ class SIconsColor {
     'wrench': wrench,
     'expand': expand,
     'collapse': collapse,
+    'chevrons-updown': chevronsUpdown,
     'terminal': terminal,
     'flame': flame,
     'drop': drop,

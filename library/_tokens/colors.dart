@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.nodePage, required this.nodeDot, required this.nodeEdge, required this.nodeLine, required this.nodeInk, required this.nodePort, required this.nodeLink, required this.livScreen, required this.livSkyA, required this.livSkyB, required this.livSkyC, required this.livCloud, required this.livShade, required this.livBtn, required this.livPill, required this.livPillInk, required this.livDot, required this.hmHdA, required this.hmHdB, required this.hmHdC, required this.hmPage, required this.hmCard, required this.hmTrack, required this.hmNav, required this.hmGreen, required this.hmLink, required this.hmYel, required this.hmOnYel});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.nodePage, required this.nodeDot, required this.nodeEdge, required this.nodeLine, required this.nodeInk, required this.nodePort, required this.nodeLink, required this.livScreen, required this.livSkyA, required this.livSkyB, required this.livSkyC, required this.livCloud, required this.livShade, required this.livBtn, required this.livPill, required this.livPillInk, required this.livDot, required this.updBg, required this.updLine, required this.updGroup, required this.updSep, required this.updInk, required this.updMut, required this.updLink, required this.updBtn, required this.updMenu, required this.updMenuLine, required this.updHl, required this.updOnHl, required this.updPrimary, required this.hmHdA, required this.hmHdB, required this.hmHdC, required this.hmPage, required this.hmCard, required this.hmTrack, required this.hmNav, required this.hmGreen, required this.hmLink, required this.hmYel, required this.hmOnYel});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -77,6 +77,19 @@ class Pal extends ThemeExtension<Pal> {
   final Color livPill; // раскрывающаяся карточка: белая кнопка и круг внутри
   final Color livPillInk; // раскрывающаяся карточка: текст белой кнопки
   final Color livDot; // раскрывающаяся карточка: красная точка «в эфире»
+  final Color updBg; // окно с выбором: фон окна (с картинки владельца)
+  final Color updLine; // окно с выбором: рамка окна
+  final Color updGroup; // окно с выбором: блок строк
+  final Color updSep; // окно с выбором: линия между строками и над кнопкой
+  final Color updInk; // окно с выбором: текст строк и пунктов
+  final Color updMut; // окно с выбором: пояснение мелким
+  final Color updLink; // окно с выбором: ссылка
+  final Color updBtn; // окно с выбором: кнопка выпадающего списка
+  final Color updMenu; // окно с выбором: фон выпадающего списка
+  final Color updMenuLine; // окно с выбором: рамка выпадающего списка
+  final Color updHl; // окно с выбором: подсветка пункта и рамка нажатой кнопки
+  final Color updOnHl; // окно с выбором: текст на синем
+  final Color updPrimary; // окно с выбором: кнопка «Готово»
   final Color hmHdA; // главная FinTrack: шапка, светлая лавандовая часть градиента (с картинки владельца)
   final Color hmHdB; // главная FinTrack: шапка, тёмная сине-фиолетовая часть градиента
   final Color hmHdC; // главная FinTrack: шапка, нижняя пурпурная часть градиента
@@ -164,6 +177,19 @@ class Pal extends ThemeExtension<Pal> {
     livPill: Color(0xFFFFFFFF),
     livPillInk: Color(0xFF111111),
     livDot: Color(0xFFF64758),
+    updBg: Color(0xFF242424),
+    updLine: Color(0xFF424242),
+    updGroup: Color(0xFF2B2B2B),
+    updSep: Color(0xFF313131),
+    updInk: Color(0xFFE4E4E4),
+    updMut: Color(0xFF8D8D8D),
+    updLink: Color(0xFF6594C8),
+    updBtn: Color(0xFF4A4947),
+    updMenu: Color(0xFF1E1E20),
+    updMenuLine: Color(0xFF4E4E4E),
+    updHl: Color(0xFF2164CF),
+    updOnHl: Color(0xFFFFFFFF),
+    updPrimary: Color(0xFF007AFF),
     hmHdA: Color(0xFF9568F7),
     hmHdB: Color(0xFF6A3CE5),
     hmHdC: Color(0xFFA728F5),
@@ -251,6 +277,19 @@ class Pal extends ThemeExtension<Pal> {
     livPill: Color(0xFFFFFFFF),
     livPillInk: Color(0xFF111111),
     livDot: Color(0xFFF64758),
+    updBg: Color(0xFFECECEC),
+    updLine: Color(0xFFC9C9C9),
+    updGroup: Color(0xFFE3E3E3),
+    updSep: Color(0xFFD4D4D4),
+    updInk: Color(0xFF1F1F1F),
+    updMut: Color(0xFF808080),
+    updLink: Color(0xFF2F6FD0),
+    updBtn: Color(0xFFFFFFFF),
+    updMenu: Color(0xFFF5F5F5),
+    updMenuLine: Color(0xFFCFCFCF),
+    updHl: Color(0xFF2164CF),
+    updOnHl: Color(0xFFFFFFFF),
+    updPrimary: Color(0xFF007AFF),
     hmHdA: Color(0xFF9568F7),
     hmHdB: Color(0xFF6A3CE5),
     hmHdC: Color(0xFFA728F5),
