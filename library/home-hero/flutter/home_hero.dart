@@ -30,11 +30,15 @@ class FtHero extends StatelessWidget {
     this.onTile,
     this.onProfile,
     this.onBell,
+    this.bellDot = true,
+    this.fmt,
   });
   final String label, name, pct;
   final double sum, month;
   final double? from;
-  final bool hidden;
+  final bool hidden, bellDot;
+  /// Как писать деньги (валюта приложения). По умолчанию рубли.
+  final String Function(num)? fmt;
   final Widget? account;
   final VoidCallback? onEye, onProfile, onBell;
   final ValueChanged<int>? onTile;
@@ -44,6 +48,7 @@ class FtHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = context.pal;
+    final money = fmt ?? _rub;
     final glass = p.onBrand.withValues(alpha: .16);
     final soft = p.onBrand.withValues(alpha: .85);
     final chipBg = Color.alphaBlend(p.ok.withValues(alpha: .24), p.hmHdB);
@@ -109,7 +114,7 @@ class FtHero extends StatelessWidget {
                     decoration: BoxDecoration(color: glass, shape: BoxShape.circle),
                     child: SIcon(SIcons.bell, size: 20, color: p.onBrand),
                   ),
-                  Positioned(top: 9, right: 10, child: Container(width: 8, height: 8, decoration: BoxDecoration(color: p.bad, shape: BoxShape.circle))),
+                  if (bellDot) Positioned(top: 9, right: 10, child: Container(width: 8, height: 8, decoration: BoxDecoration(color: p.bad, shape: BoxShape.circle))),
                 ]),
               ),
             ),
@@ -128,7 +133,7 @@ class FtHero extends StatelessWidget {
                 builder: (_, v, __) => FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerLeft,
-                  child: Text(hidden ? '••••••' : _rub(v), style: TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w800, letterSpacing: -1.4, color: p.onBrand)),
+                  child: Text(hidden ? '••••••' : money(v), style: TextStyle(fontSize: 40, height: 1.1, fontWeight: FontWeight.w800, letterSpacing: -1.4, color: p.onBrand)),
                 ),
               ),
             ),
@@ -140,7 +145,7 @@ class FtHero extends StatelessWidget {
           const SizedBox(height: 4),
           if (month > 0)
             Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              chip('+${_rub(month)}'),
+              chip('+${money(month)}'),
               chip('+$pct%'),
               Text('за месяц', style: TextStyle(fontSize: 13, color: soft)),
             ])

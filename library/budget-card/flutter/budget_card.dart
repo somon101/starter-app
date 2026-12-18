@@ -21,8 +21,11 @@ class FtBudget {
 
 /// Полоса: до 80 % зелёная, от 80 % жёлтая, больше 100 % красная. Пусто: ноль и подсказка.
 class FtBudgetRow extends StatelessWidget {
-  const FtBudgetRow({super.key, required this.items});
+  const FtBudgetRow({super.key, required this.items, this.onTap, this.fmt});
   final List<FtBudget> items;
+  final ValueChanged<int>? onTap;
+  /// Как писать деньги (валюта приложения). По умолчанию рубли.
+  final String Function(num)? fmt;
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +50,9 @@ class FtBudgetRow extends StatelessWidget {
           final pc = (share * 100).round();
           final color = share > 1 ? p.bad : (share >= .8 ? p.run : p.hmGreen);
           final edge = share > 1 ? p.bad : (share >= .8 ? p.run : null);
-          return Container(
+          return GestureDetector(
+            onTap: () => onTap?.call(i),
+            child: Container(
             width: 176,
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -69,7 +74,7 @@ class FtBudgetRow extends StatelessWidget {
               ]),
               const Spacer(),
               Text('Лимит на месяц', style: TextStyle(fontSize: 12, color: p.mut)),
-              Text(_rub(b.limit), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.ink)),
+              Text((fmt ?? _rub)(b.limit), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.ink)),
               const SizedBox(height: 10),
               Row(children: [
                 Expanded(
@@ -92,6 +97,7 @@ class FtBudgetRow extends StatelessWidget {
                 Text('$pc%', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: share > 1 ? p.bad : p.ink)),
               ]),
             ]),
+            ),
           );
         },
       ),

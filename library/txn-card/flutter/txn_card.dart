@@ -10,7 +10,7 @@ String _rub(num n) {
     if (i > 0 && (s.length - i) % 3 == 0) b.write('\u00A0');
     b.write(s[i]);
   }
-  return '${n > 0 ? '+' : (n < 0 ? '−' : '')}$b\u00A0₽';
+  return '$b\u00A0₽';
 }
 
 class FtTxn {
@@ -20,9 +20,11 @@ class FtTxn {
 }
 
 class FtTxnList extends StatelessWidget {
-  const FtTxnList({super.key, required this.items, this.onTap});
+  const FtTxnList({super.key, required this.items, this.onTap, this.fmt});
   final List<FtTxn> items;
   final ValueChanged<int>? onTap;
+  /// Как писать деньги без знака (валюта приложения). По умолчанию рубли.
+  final String Function(num)? fmt;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +61,7 @@ class FtTxnList extends StatelessWidget {
                 ]),
               ),
               const SizedBox(width: 8),
-              Text(_rub(items[i].amount), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: items[i].amount > 0 ? p.ok : p.bad)),
+              Text('${items[i].amount > 0 ? '+' : (items[i].amount < 0 ? '−' : '')}${(fmt ?? _rub)(items[i].amount.abs())}', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: items[i].amount > 0 ? p.ok : p.bad)),
             ]),
           ),
         ),
