@@ -1,0 +1,41 @@
+{
+  "title": "Экран: главная FinTrack",
+  "section": "Шаблоны",
+  "order": 300,
+  "phone": true,
+  "about": "Главный экран FinTrack по двум картинкам владельца: шапка с градиентом и счётом, поиск, «Мои бюджеты» вбок, «Последние операции», нижнее меню с жёлтой кнопкой. Счёт меняется одним нажатием в списке, сумма докручивается со звуком, «глаз» скрывает сумму.",
+  "rules": [
+    "Собран из компонентов: шапка счёта, меню счетов, строка поиска, карточки бюджетов, операции карточками, меню с кнопкой, звуки",
+    "Пусто: суммы 0, подсказки вместо бюджетов и операций",
+    "Звуки только из «Звуков»: щелчок и счёт суммы"
+  ],
+  "uses": [
+    "home-hero",
+    "account-menu",
+    "home-search",
+    "budget-card",
+    "txn-card",
+    "home-nav",
+    "sounds"
+  ],
+  "pub": {
+    "audioplayers": "^6.8.0"
+  },
+  "web": {
+    "css": "web/screen-home.css",
+    "js": "web/screen-home.js"
+  },
+  "flutter": "flutter/screen_home.dart",
+  "variants": [
+    {
+      "name": "Данные",
+      "html": "<div data-screen-home=\"own\"></div>",
+      "dart": "const FtHomeScreen()"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-screen-home=\"empty\"></div>",
+      "dart": "const FtHomeScreen(empty: true)"
+    }
+  ]
+}

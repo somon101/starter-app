@@ -1,0 +1,5 @@
+/* Строка поиска таблеткой. Нужен tokens.css и icons.js */
+.hfind{display:flex;align-items:center;gap:10px;width:100%;max-width:380px;height:48px;padding:0 16px;border-radius:var(--radius-pill);background:var(--hmCard);color:var(--mut);font:14px var(--font-family)}
+.hfind input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ink);font:inherit}
+.hfind input::placeholder{color:var(--mut)}
+.hfind:focus-within{color:var(--ink)}

@@ -1,0 +1,15 @@
+/* Экран «Главная FinTrack»: шапка, поиск, бюджеты, операции, нижнее меню. Нужен tokens.css, icons.js и компоненты из uses */
+[data-screen-home]{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--hmPage);color:var(--ink);font:15px/1.45 var(--font-family)}
+[data-screen-home] *{box-sizing:border-box;min-width:0}
+.hscr{height:100%;overflow-y:auto;padding:12px 12px 120px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.hscr::-webkit-scrollbar{display:none}
+.hscr>*{flex:none}
+.hscr [data-home-hero],.hscr [data-budget-card],.hscr [data-txn-card],.hscr .hfind{max-width:none}
+.hscr__sec{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hscr__sec b{font-size:18px;font-weight:700}
+.hscr__sec button{background:none;border:0;cursor:pointer;color:var(--hmLink);font:700 13px var(--font-family);white-space:nowrap}
+.hscr__nav{position:absolute;left:0;right:0;bottom:0;z-index:4}
+.hscr__nav [data-home-nav]{max-width:none}
+.hscr__in{animation:hscr-in .5s var(--motion-curve) both}
+@keyframes hscr-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hscr__in{animation:none}}

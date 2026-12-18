@@ -1,0 +1,43 @@
+{
+  "title": "Шапка счёта",
+  "section": "Компоненты",
+  "order": 300,
+  "height": 360,
+  "about": "Цветная шапка главной по картинке владельца: аватар и имя, колокольчик, кнопка выбора счёта, сумма с «глазом», плашка «за месяц» и четыре плитки действий (Расход, Доход, Перевод, Ещё). Градиент из токенов hm*. При смене счёта сумма докручивается.",
+  "rules": [
+    "Градиент только на этой шапке, цвета из токенов hmHdA, hmHdB, hmHdC",
+    "«Глаз» скрывает сумму: ••••••",
+    "Пусто: сумма 0 и подсказка «В этом месяце 0 доходов. Нажмите «Доход»»",
+    "Список счетов даёт компонент «Меню счетов», он стоит в слоте под именем"
+  ],
+  "uses": [
+    "account-menu"
+  ],
+  "web": {
+    "css": "web/home-hero.css",
+    "js": "web/home-hero.js"
+  },
+  "flutter": "flutter/home_hero.dart",
+  "variants": [
+    {
+      "name": "Личные",
+      "html": "<div data-home-hero=\"own\"></div>",
+      "dart": "FtHero(label: 'Мои личные деньги', sum: 48250, month: 60000, pct: '2,1', account: FtAccountMenu())"
+    },
+    {
+      "name": "Фонд",
+      "html": "<div data-home-hero=\"fund\"></div>",
+      "dart": "FtHero(label: 'Баланс фонда', sum: 6000, month: 6000, pct: '0,9', account: FtAccountMenu(selected: 1))"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-home-hero=\"empty\"></div>",
+      "dart": "FtHero(label: 'На счёте', sum: 0, account: FtAccountMenu(selected: 2))"
+    },
+    {
+      "name": "Скрыто",
+      "html": "<div data-home-hero=\"hidden\"></div>",
+      "dart": "FtHero(label: 'Мои личные деньги', sum: 48250, month: 60000, pct: '2,1', hidden: true, account: FtAccountMenu())"
+    }
+  ]
+}
