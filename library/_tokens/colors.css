@@ -42,6 +42,21 @@
   --calYear: #7A7A7A;
   --calDay: #9B999A;
   --calMut: #676767;
+  --codePage: #0E0E10;
+  --codeBox: #26262B;
+  --codeBlue: #5AA2F5;
+  --codeSoft: #16263A;
+  --codeSub: #8D929C;
+  --codeLink: #C8CAD0;
+  --dayPage: #0E0E10;
+  --dayCard: #17171A;
+  --dayMut: #9A98A0;
+  --dayLine: #26262B;
+  --dayRing: #5C616B;
+  --dayDoneFill: #123824;
+  --dayDone: #3DDC7A;
+  --dayFade: #5C616B;
+  --dayPanel: #1D1D21;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -86,4 +101,19 @@
   --calYear: #9C9CA2;
   --calDay: #6B6B72;
   --calMut: #8C8C93;
+  --codePage: #EAEAEC;
+  --codeBox: #F2F3F5;
+  --codeBlue: #1669C7;
+  --codeSoft: #E2EFFF;
+  --codeSub: #717171;
+  --codeLink: #434446;
+  --dayPage: #F8F8F8;
+  --dayCard: #FCFAFD;
+  --dayMut: #636162;
+  --dayLine: #F4F2F5;
+  --dayRing: #A9A9A9;
+  --dayDoneFill: #C4FED8;
+  --dayDone: #149051;
+  --dayFade: #A6A4A5;
+  --dayPanel: #E2E2E2;
 }
