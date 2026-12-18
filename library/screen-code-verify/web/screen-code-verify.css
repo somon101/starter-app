@@ -1,0 +1,26 @@
+/* Окно «Код подтверждения». Корень .cdv. Нужны токены. */
+.cdv{position:relative;height:100%;background:var(--codePage);font-family:var(--font-family);color:var(--ink)}
+.cdv__m{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border-radius:32px;padding:16px 16px 14px;display:grid;justify-items:center;animation:cdvup .4s cubic-bezier(.22,.8,.3,1) both;transition:transform .32s ease-in,opacity .32s}
+.cdv__m.out{transform:translateY(110%);opacity:0}
+.cdv__hd{display:grid;grid-template-columns:30px 1fr 30px;align-items:center;width:100%;gap:8px}
+.cdv__hd b{text-align:center;font-size:17px;font-weight:700;color:var(--ink)}
+.cdv__c{width:30px;height:30px;border-radius:50%;border:0;background:var(--codeBox);color:var(--codeLink);display:grid;place-items:center;cursor:pointer;padding:0}
+.cdv__p{margin:14px 6px 0;text-align:center;font-size:12.5px;line-height:1.35;color:var(--codeSub)}.cdv__p b{color:var(--ink);font-weight:500;overflow-wrap:anywhere}
+.cdv__l{margin-top:14px;display:flex;align-items:center;gap:10px;height:28px;padding:0 10px 0 5px;border:0;border-radius:999px;background:var(--codeBox);color:var(--codeLink);font:500 13.5px var(--font-family);cursor:pointer}
+.cdv__l span{display:grid;place-items:center}.cdv__l i{display:grid;margin-left:6px;color:var(--codeLink)}
+.cdv__bx{margin-top:34px;display:flex;gap:5px;cursor:text}
+.cdv__bx div{position:relative;width:39px;height:47px;border-radius:12px;background:var(--codeBox);display:grid;place-items:center;font-size:22px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.cdv__bx .cur{box-shadow:0 0 0 2px var(--codeBlue);background:var(--card)}
+.cdv__bx u{position:absolute;width:2px;height:24px;background:var(--ink);animation:cdvb 1s steps(2) infinite}
+@keyframes cdvb{50%{opacity:0}}
+.cdv__r{margin-top:20px;display:flex;align-items:center;gap:6px;border:0;background:none;color:var(--codeLink);font:500 14px var(--font-family);cursor:pointer}
+.cdv__r svg{color:var(--codeBlue);transition:transform .35s}
+.cdv__go{margin-top:44px;width:100%;height:50px;border:0;border-radius:999px;background:var(--codeSoft);color:var(--codeBlue);font:500 18px var(--font-family);display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background .25s,color .25s,transform .15s}
+.cdv__go.on{background:var(--codeBlue);color:var(--card)}.cdv__go.on.ok{background:var(--ok)}.cdv__go:disabled{cursor:default}.cdv__go:active:not(:disabled){transform:scale(.97)}
+.cdv__sp{width:20px;height:20px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--card) 40%,transparent);border-top-color:var(--card);animation:cdvs .7s linear infinite}@keyframes cdvs{to{transform:rotate(360deg)}}
+.cdv__in{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.cdv__again{position:absolute;left:50%;top:44%;transform:translateX(-50%);height:44px;padding:0 22px;border:0;border-radius:999px;background:var(--codeSoft);color:var(--codeBlue);font:500 16px var(--font-family);cursor:pointer;animation:cdvfade .3s both}
+@keyframes cdvup{from{transform:translateY(100%)}}@keyframes cdvfade{from{opacity:0}}
+[data-codeverify] *,[data-codeverify] *::before,[data-codeverify] *::after{box-sizing:border-box;min-width:0}
+[data-codeverify]{position:relative;overflow:hidden;font-family:var(--font-family)}
+@media (prefers-reduced-motion:reduce){.cdv *{animation:none!important}}
