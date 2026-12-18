@@ -226,79 +226,56 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .nc__hint{padding:0 16px 14px;color:var(--mut);font-size:13px}
 @media (prefers-reduced-motion:reduce){.nd__p::after{transition:none}}
 @media (max-width:420px){.pg{padding:20px 12px 40px}}
-/* ---------- новое: терминал у поля узлов ---------- */
-.ncw{display:grid;gap:14px}
-@media (min-width:1000px){.ncw{grid-template-columns:minmax(0,1fr) 360px;align-items:stretch}}
-.ncp{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
-.ncp>.codewin{height:100%;max-height:none}
+/* ---------- новое: блоки с кодом и плавающий терминал ---------- */
+.nc__add{position:absolute;top:10px;right:10px;z-index:30;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--nodeLine);background:color-mix(in srgb,var(--nodeInk) 8.5%,transparent);color:var(--nodeInk);font:500 13px/1 var(--font-family);cursor:pointer;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.nc__add:active{transform:scale(.96)}
+.nd__h .nd__cd{display:none;align-items:center;gap:4px;font:10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--nodePort)}
 .nd.sel{border-color:var(--nodeLink);box-shadow:inset 0 1px 0 var(--nodeEdge),0 0 0 1px var(--nodeLink)}
 .nd.run{border-color:var(--ok);box-shadow:inset 0 1px 0 var(--nodeEdge),0 0 0 1px var(--ok)}
+.nd.err{border-color:var(--bad);box-shadow:inset 0 1px 0 var(--nodeEdge),0 0 0 1px var(--bad)}
+.nd__p--in::before,.nd__p--out::before{content:"";position:absolute;top:-2px;bottom:-2px;width:22px}
+.nd__p--in::before{left:-11px}.nd__p--out::before{right:-11px}
+.nd__p.tgt::after{opacity:1;background:var(--nodeLink)}
+.nd__pv{grid-column:1/-1;margin:2px 16px 0;padding-top:8px;border-top:1px dashed var(--nodeLine);font:10.5px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:color-mix(in srgb,var(--nodePort) 60%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .nc__ln g.run path:not(.hit){stroke:var(--ok)}
-.tm{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;border-radius:16px;background:var(--nodePage);border:1px solid var(--nodeLine);box-shadow:inset 0 1px 0 var(--nodeEdge);color:var(--nodeInk);overflow:hidden}
-.tm__h{display:flex;align-items:center;justify-content:space-between;gap:8px;height:41px;padding:0 10px 0 16px;border-bottom:1px solid var(--nodeLine)}
-.tm__h b{font:400 14px/1 var(--font-family);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
-.tm__bt{display:flex;gap:6px}
-.tm__bt button{width:30px;height:30px;border-radius:50%;border:1px solid var(--nodeLine);background:none;color:var(--nodePort);display:grid;place-items:center;cursor:pointer;padding:0}
-.tm__bt button:active{transform:scale(.94)}
-.tm__o{overflow-y:auto;padding:12px 16px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--nodePort);scrollbar-width:thin;scrollbar-color:var(--nodeLine) transparent}
-.tm__o div{white-space:pre-wrap;overflow-wrap:anywhere;animation:tmin .18s ease-out both}
-.tm__o .c{color:var(--nodeInk)}.tm__o .c::before{content:"› ";color:var(--nodeLink)}
-.tm__o .ok{color:var(--ok)}.tm__o .mu{color:color-mix(in srgb,var(--nodePort) 55%,transparent)}.tm__o .ln{color:var(--nodeLink)}
+.nc{min-height:0}
+.tw{position:absolute;z-index:40;width:360px;max-width:calc(100% - 20px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-radius:16px;background:var(--nodePage);border:1px solid var(--nodeLine);box-shadow:inset 0 1px 0 var(--nodeEdge),0 18px 50px color-mix(in srgb,black 45%,transparent);color:var(--nodeInk);overflow:hidden;animation:twin .22s cubic-bezier(.22,.8,.3,1) both}
+.tw.out{animation:twout .18s ease-in both}
+
+.tw--dock{position:relative;width:auto;max-width:none;box-shadow:inset 0 1px 0 var(--nodeEdge)}.tw--dock .tw__h{cursor:default}
+@keyframes twin{from{opacity:0;transform:translateY(10px) scale(.98)}}@keyframes twout{to{opacity:0;transform:translateY(8px) scale(.98)}}
+.tw__h{display:flex;align-items:center;gap:8px;height:41px;padding:0 8px 0 14px;border-bottom:1px solid var(--nodeLine);cursor:grab;touch-action:none;user-select:none}
+.tw__h b{flex:1;min-width:0;display:flex;align-items:center;gap:8px;font:400 13px/1 var(--font-family);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tw__h b svg{flex:none}
+.tw__h button{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--nodeLine);background:none;color:var(--nodePort);display:grid;place-items:center;cursor:pointer;padding:0}
+.tw__h button:active{transform:scale(.94)}
+.tw__h button[data-t=del]{color:var(--bad)}
+.tw__ed{display:flex;min-height:150px;max-height:260px;overflow:auto;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;scrollbar-width:thin;scrollbar-color:var(--nodeLine) transparent}
+.tw__ln{flex:none;margin:0;padding:10px 8px 10px 14px;text-align:right;color:color-mix(in srgb,var(--nodePort) 40%,transparent);user-select:none;font:inherit;white-space:pre}
+.tw__ed textarea{flex:1;min-width:0;border:0;outline:0;resize:none;background:none;color:var(--nodeInk);font:inherit;padding:10px 14px 10px 4px;white-space:pre;overflow:hidden;caret-color:var(--nodeLink);tab-size:2}
+.tw__o{max-height:120px;min-height:64px;overflow-y:auto;border-top:1px solid var(--nodeLine);padding:8px 14px 10px;font:11.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--nodePort);scrollbar-width:thin;scrollbar-color:var(--nodeLine) transparent}
+.tw__o div{white-space:pre-wrap;overflow-wrap:anywhere;animation:tmin .18s ease-out both}
+.tw__o .c{color:var(--nodeInk)}.tw__o .c::before{content:"› ";color:var(--nodeLink)}
+.tw__o .ok{color:var(--ok)}.tw__o .er{color:var(--bad)}.tw__o .mu{color:color-mix(in srgb,var(--nodePort) 55%,transparent)}
 @keyframes tmin{from{opacity:0;transform:translateY(3px)}}
-.tm__i{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-top:1px solid var(--nodeLine);font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
-.tm__i span{color:var(--nodeLink)}
-.tm__i input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--nodeInk);font:inherit;caret-color:var(--nodeLink)}
-.tm__i input::placeholder{color:color-mix(in srgb,var(--nodePort) 45%,transparent)}
-@media (prefers-reduced-motion:reduce){.tm__o div{animation:none}}
-/* library/code-window/web/code-window.css */
-/* Окно кода: три точки, имя файла, «Копировать всё», номера строк, подсветка. */
-.codewin{container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-menu);overflow:hidden;font-family:var(--font-family)}
-.codewin__bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
-.codewin__dots{display:flex;gap:7px}
-.codewin__dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
-.codewin__dots i:nth-child(2){background:#FEBC2E}
-.codewin__dots i:nth-child(3){background:#28C840}
-.codewin__file{height:32px;display:inline-flex;align-items:center;padding:0 12px;margin-left:6px;border-radius:var(--radius-pill);background:var(--card2);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.codewin__sp{flex:1}
-.codewin__copy{flex:none;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap;transition:transform var(--motion-fast) var(--motion-curve)}
-.codewin__copy:active{transform:scale(.95)}
-.codewin__close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
-.codewin__body{display:flex;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;margin:10px;border-radius:var(--radius-item);background:var(--card2);font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
-.codewin__body pre{margin:0;padding:14px 0}
-.codewin__ln{position:sticky;left:0;padding:14px 12px 14px 16px!important;text-align:right;color:color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card2);user-select:none}
-.codewin__code{color:var(--ink);padding-right:20px!important}
-.codewin .c-com{color:var(--mut)}
-.codewin .c-prop,.codewin .c-type{color:var(--info)}
-.codewin .c-str{color:var(--ok)}
-.codewin .c-num,.codewin .c-sel{color:var(--run)}
-.codewin .c-key{color:var(--plan)}
-.codewin .c-sw{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);vertical-align:-1px}
-.codewin__copy span{display:none}
-.codewin__copy svg,.codewin__close svg{width:16px;height:16px}
-.codewin__copy:hover,.codewin__close:hover{color:var(--ink)}
-@container (min-width:420px){.codewin__copy{width:auto;padding:0 12px;border-radius:var(--radius-pill);color:var(--ink)}.codewin__copy span{display:inline}}
-.codewin__body::-webkit-scrollbar{width:8px;height:8px}
-.codewin__body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:8px}
-.codewin__body::-webkit-scrollbar-track,.codewin__body::-webkit-scrollbar-corner{background:transparent}
-
-
+@media (prefers-reduced-motion:reduce){.tw,.tw__o div{animation:none}}
 </style>
 </head>
 <body>
 <div class="pg">
   <div class="head">
-    <div><h1>Узлы: поле со связями</h1><p>Компонент по вашей картинке: карточки-узлы на точечном поле, связь между ними синей линией с прямыми углами. Карточки двигаются за заголовок, связь тянется от порта «Выход» к порту слева, нажатие на линию её удаляет.</p></div>
+    <div><h1>Узлы: поле со связями</h1><p>Блоки на точечном поле, в каждом свой код. Нажмите на блок — откроется плавающее окно-терминал с его кодом: правьте и запускайте. Связи передают результат одного блока на вход другого.</p></div>
     <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
   </div>
   <div class="card">
-    <div class="card__h"><b>Поле узлов<span class="tag">Новый</span></b><div class="seg" id="pv"><button class="on" data-v="tm">Терминал</button><button data-v="cw">Окно кода</button></div><button class="sm" id="reset">Вернуть как было</button></div>
-    <div class="ncw"><div class="nc"><svg class="nc__bg" aria-hidden="true"><defs><pattern id="dots" width="32.5" height="32.5" patternUnits="userSpaceOnUse" x="-1" y="-3.5"><circle cx="2.5" cy="2.5" r="1.1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg><div class="nc__sc" id="sc"><div class="nc__st" id="st"></div></div></div><div class="ncp" id="pn"></div></div>
-    <p>Нажмите на заголовок — карточка выделится, терминал покажет её входы и связи. Наберите в терминале «запуск», «связи», «узлы», «очистить» или «помощь». Сверху переключатель: «Терминал» (новый вид) или «Окно кода» Студии, где схема записана кодом. Потяните карточку за заголовок. Чтобы соединить, тяните от «ВЫХОД», «ДЕЙСТВИЯ» или «СООБЩЕНИЯ» к порту слева у «ИСПОЛНИТЕЛЯ». Нажмите на синюю линию, чтобы убрать связь. Карточка, которую двигаете, ложится поверх и просвечивает соседей размытием.</p>
+    <div class="card__h"><b>Поле узлов<span class="tag">Новый</span></b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="sm" id="reset">Вернуть как было</button><button class="sm" id="add">Блок</button></div></div>
+    <div class="nc" id="nc"><svg class="nc__bg" aria-hidden="true"><defs><pattern id="dots" width="32.5" height="32.5" patternUnits="userSpaceOnUse" x="-1" y="-3.5"><circle cx="2.5" cy="2.5" r="1.1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg><div class="nc__sc" id="sc"><div class="nc__st" id="st"></div></div></div>
+    <p>Нажмите на заголовок или на строку кода блока — откроется терминал с кодом. «Запуск» выполняет код блока; то, что пришло по связям слева, лежит в <b>input</b>, а <b>log()</b> пишет в терминал. Соединить: потяните от порта справа («ВЫХОД») к порту слева другого блока — или наоборот. Нажмите на синюю линию — связь уберётся. «+ Блок» вверху справа добавляет новый блок, корзина в окне его удаляет.</p>
   </div>
   <div class="lists">
-    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Значки набора: профиль, мозг (уже были)</li><li>Звук «щелчок» из компонента «Звуки» при соединении и разрыве</li><li>«Окно кода» — второй вид панели, схема записана кодом и меняется вместе с полем</li><li>Значки «терминал», «запуск», «корзина»</li></ul></div>
-    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, карточки с заголовком и портами, связь с прямыми углами и чёрточками на концах</li><li>Значки набора (2 новых): открытая книга, гаечный ключ</li><li>Цвета (7 новых токенов node*), сняты с картинки</li><li>Терминал рядом с полем: пишет, что вы соединили и разорвали; команды «запуск», «связи», «узлы», «очистить», «помощь»; «запуск» по очереди подсвечивает связи зелёным; цвета те же, что у узлов</li><li>Выбор карточки нажатием на заголовок</li></ul></div>
-    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter из токенов вместо тонкого шрифта картинки; подписи портов 10,5 px, чтобы «ИНСТРУМЕНТЫ» и «СООБЩЕНИЯ» поместились в карточку того же размера</li><li>Рамка карточки одного цвета, светлая кромка сверху сделана тонкой линией без градиента</li><li>Точки сетки нарисованы рисунком, цвет и шаг сняты с картинки (шаг 32,5 px)</li><li>На узком экране поле уменьшается до 50 %, дальше прокручивается вбок</li><li>Размытая карточка «Инструмент» под «Исполнителем» остаётся на месте, пока её не сдвинете</li></ul></div>
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Значки набора: профиль, мозг, терминал, код, запуск, корзина, крестик, плюс</li><li>Звук «щелчок» из компонента «Звуки»</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, блоки с заголовком, портами и строкой кода, связь с прямыми углами</li><li>Плавающее окно-терминал: номера строк, правка кода, «Запуск» с выводом, перетаскивается за шапку</li><li>«+ Блок», удаление блока из окна</li><li>Значки (2 новых): открытая книга, гаечный ключ; цвета node* (7)</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter вместо тонкого; подписи портов 10,5 px</li><li>У «Знаний», «Памяти» и «Инструмента» добавлен вход слева и строка кода внизу: без них блоки не соединить и код не видно, поэтому карточки на 30 px выше</li><li>Кромка сверху линией без градиента</li><li>На узком экране поле уменьшается до 50 %, окно-терминал встаёт на всю ширину</li></ul></div>
   </div>
 </div>
 <script>
@@ -758,148 +735,115 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
   window.sIconDraw = draw;
 })();
 
-// Окно кода. Разметка: <div class="codewin" data-file="colors.css"><pre>код</pre></div>
-// Скрипт сам добавит точки, имя файла, «Копировать всё», номера строк и подсветку.
-// Закрытие (необязательно): добавьте data-close — появится крестик, окно шлёт событие 'close'.
-(function () {
-  const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
-  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
-  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  const RX = /(\/\*.*?\*\/|\/\/.*$)|(--[\w-]+)(?=\s*:)|(#[0-9A-Fa-f]{6,8}\b)|\b(static|const|final|class|import|return|double|int|void|var|let|function)\b|\b([A-Z][A-Za-z0-9]+)\b|(0x[0-9A-Fa-f]+|\b\d+(?:\.\d+)?(?:px|ms|s|%)?\b)|('[^']*'|"[^"]*")|(^\s*[:.\[\w][^{]*(?=\{\s*$))/g;
-  function line(l) {
-    let o = '', i = 0;
-    l.replace(RX, (m, com, prop, hex, key, type, num, str, sel, at) => {
-      o += esc(l.slice(i, at)); i = at + m.length;
-      if (com) o += `<span class="c-com">${esc(m)}</span>`;
-      else if (prop) o += `<span class="c-prop">${m}</span>`;
-      else if (hex) o += `<span class="c-sw" style="background:${m}"></span><span class="c-str">${m}</span>`;
-      else if (key) o += `<span class="c-key">${m}</span>`;
-      else if (type) o += `<span class="c-type">${m}</span>`;
-      else if (num) o += `<span class="c-num">${m}</span>`;
-      else if (str) o += `<span class="c-str">${esc(m)}</span>`;
-      else o += `<span class="c-sel">${esc(m)}</span>`;
-      return m;
-    });
-    return o + esc(l.slice(i));
-  }
-  function mount(w) {
-    if (w.dataset.ready) return; w.dataset.ready = '1';
-    const src = (w.querySelector('pre') || w).textContent.replace(/^\n+|\s+$/g, '');
-    const L = src.split('\n');
-    w.innerHTML = `<div class="codewin__bar"><span class="codewin__dots"><i></i><i></i><i></i></span>
-      <span class="codewin__file">${esc(w.dataset.file || 'код')}</span><span class="codewin__sp"></span>
-      <button class="codewin__copy" type="button" aria-label="Копировать всё" title="Копировать всё">${COPY}<span>Копировать всё</span></button>${w.hasAttribute('data-close') ? `<button class="codewin__close" type="button" aria-label="Закрыть" title="Закрыть">${X}</button>` : ''}</div>
-      <div class="codewin__body"><pre class="codewin__ln">${L.map((_, k) => k + 1).join('\n')}</pre><pre class="codewin__code">${L.map(line).join('\n')}</pre></div>`;
-    w.querySelector('.codewin__copy').onclick = () => {
-      navigator.clipboard && navigator.clipboard.writeText(src).catch(() => {});
-      if (window.toast) window.toast('Скопировано: ' + (w.dataset.file || 'код'));
-    };
-    const x = w.querySelector('.codewin__close');
-    if (x) x.onclick = () => w.dispatchEvent(new Event('close'));
-  }
-  const all = () => document.querySelectorAll('.codewin').forEach(mount);
-  window.codeWindow = all;
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
-})();
-
 const snd=k=>{if(window.sSound)sSound(k)};
-const W=600,H=380,CW=204;
-const Z={actor:5,tool:2,knowledge:3,memory:4};
+const W=600,H=440,CW=204;
+const Z0={actor:5,tool:2,knowledge:3,memory:4};
 const T0=[
- {id:'actor',x:356,y:32,t:'Исполнитель',ic:'user',rows:[['knowledge','Знания',''],['memory','Память','actions|Действия'],['tools','Инструменты','messages|Сообщения']]},
- {id:'tool',x:256,y:90,t:'Инструмент',ic:'wrench',rows:[['','','output|Выход']]},
- {id:'knowledge',x:20,y:167,t:'Знания',ic:'book-open',rows:[['','','output|Выход']]},
- {id:'memory',x:336,y:253,t:'Память',ic:'brain',rows:[['','','output|Выход']]}];
-const L0=[['knowledge.output','actor.tools']];
-let N,L,z=1;
-const st=document.getElementById('st'),sc=document.getElementById('sc');
+ {id:'actor',x:356,y:32,t:'Исполнитель',ic:'user',rows:[['knowledge','Знания',''],['memory','Память','actions|Действия'],['tools','Инструменты','messages|Сообщения']],
+  code:"// входы приходят в input\nlog('знает:', input.знания)\nlog('помнит:', input.память)\nconst n = (input.инструменты || []).length\nreturn 'готово, инструментов: ' + n"},
+ {id:'tool',x:256,y:110,t:'Инструмент',ic:'wrench',rows:[['in','Вход','output|Выход']],code:"return ['поиск', 'калькулятор']"},
+ {id:'knowledge',x:20,y:187,t:'Знания',ic:'book-open',rows:[['in','Вход','output|Выход']],code:"// что знает исполнитель\nreturn ['цены', 'адреса', 'часы работы']"},
+ {id:'memory',x:336,y:283,t:'Память',ic:'brain',rows:[['in','Вход','output|Выход']],code:"return { имя: 'Анна', заказов: 3 }"}];
+const L0=[['knowledge.output','actor.tools'],['tool.output','actor.tools']];
+let N,L,z=10,cnt=0;
+const st=document.getElementById('st'),sc=document.getElementById('sc'),nc=document.getElementById('nc');
+document.getElementById('add').innerHTML=sIcon('plus',16)+'Блок';
 const E=s=>{const d=document.createElement('div');d.innerHTML=s;return d.firstElementChild};
-function build(){
- N=JSON.parse(JSON.stringify(T0));N.forEach(n=>n.z=Z[n.id]);z=10;L=JSON.parse(JSON.stringify(L0));
- st.innerHTML='';
- N.forEach(n=>{const el=E(`<div class="nd" data-n="${n.id}" style="left:${n.x}px;top:${n.y}px;z-index:${n.z}"><div class="nd__h"><b>${n.t}</b><i>${sIcon(n.ic,16)}</i></div><div class="nd__b">${n.rows.map(r=>`<div class="nd__p nd__p--in" ${r[0]?`data-n="${n.id}" data-p="${r[0]}" data-k="in"`:'style="pointer-events:none"'}>${r[1]}</div>${r[2]?`<div class="nd__p nd__p--out" data-n="${n.id}" data-p="${r[2].split('|')[0]}" data-k="out">${r[2].split('|')[1]}</div>`:'<div></div>'}`).join('')}</div></div>`);
-  n.el=el;st.append(el)});
- st.append(E(`<svg class="nc__ln" id="ln"></svg>`));draw()}
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const first=c=>(c.split('\n').find(l=>l.trim()&&!l.trim().startsWith('//'))||c.split('\n')[0]||'').trim();
+function nodeEl(n){const el=E(`<div class="nd" data-n="${n.id}" style="left:${n.x}px;top:${n.y}px;z-index:${n.z}"><div class="nd__h"><b>${esc(n.t)}</b><i>${sIcon(n.ic,16)}</i></div><div class="nd__b">${n.rows.map(r=>`<div class="nd__p nd__p--in" ${r[0]?`data-n="${n.id}" data-p="${r[0]}" data-k="in"`:'style="pointer-events:none"'}>${r[1]}</div>${r[2]?`<div class="nd__p nd__p--out" data-n="${n.id}" data-p="${r[2].split('|')[0]}" data-k="out">${r[2].split('|')[1]}</div>`:'<div></div>'}`).join('')}<div class="nd__pv" data-open title="Открыть код">${esc(first(n.code))}</div></div></div>`);
+ n.el=el;st.append(el)}
+function build(){N=JSON.parse(JSON.stringify(T0));N.forEach(n=>n.z=Z0[n.id]);L=JSON.parse(JSON.stringify(L0));cnt=0;st.innerHTML='';N.forEach(nodeEl);st.append(E(`<svg class="nc__ln" id="ln"></svg>`));draw()}
 const port=(ref,k)=>{const [n,p]=ref.split('.');return st.querySelector(`.nd__p[data-n="${n}"][data-p="${p}"][data-k="${k}"]`)};
 const sx=()=>st.getBoundingClientRect().width/W;
 const anchor=(el,k)=>{const s=sx(),a=st.getBoundingClientRect(),r=el.getBoundingClientRect(),nd=el.closest('.nd').getBoundingClientRect();return [((k==='out'?nd.right:nd.left)-a.left)/s,((r.top+r.bottom)/2-a.top)/s]};
 function path(a,b){const R=14;let pts;
  if(b[0]-a[0]>=48){const m=(a[0]+b[0])/2;pts=[a,[m,a[1]],[m,b[1]],b]}
- else{const ym=(a[1]+b[1])/2;pts=[a,[a[0]+24,a[1]],[a[0]+24,ym],[b[0]-24,ym],[b[0]-24,b[1]],b]}
+ else{const ym=Math.abs(a[1]-b[1])<30?Math.max(a[1],b[1])+40:(a[1]+b[1])/2;pts=[a,[a[0]+24,a[1]],[a[0]+24,ym],[b[0]-24,ym],[b[0]-24,b[1]],b]}
  let d=`M${pts[0][0]},${pts[0][1]}`;
- for(let i=1;i<pts.length-1;i++){const p=pts[i-1],c=pts[i],n=pts[i+1];const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(n[0]-c[0],n[1]-c[1]),r=Math.min(R,l1/2,l2/2);
+ for(let i=1;i<pts.length-1;i++){const p=pts[i-1],c=pts[i],n=pts[i+1];const l1=Math.hypot(c[0]-p[0],c[1]-p[1]),l2=Math.hypot(n[0]-c[0],n[1]-c[1]),r=Math.min(R,l1/2,l2/2);if(!l1||!l2)continue;
   const A=[c[0]-(c[0]-p[0])/l1*r,c[1]-(c[1]-p[1])/l1*r],B=[c[0]+(n[0]-c[0])/l2*r,c[1]+(n[1]-c[1])/l2*r];d+=`L${A[0]},${A[1]}Q${c[0]},${c[1]} ${B[0]},${B[1]}`}
  return d+`L${pts[pts.length-1][0]},${pts[pts.length-1][1]}`}
-function draw(tmp){const svg=document.getElementById('ln');let h='';
- document.querySelectorAll('.nd__p.hit').forEach(x=>x.classList.remove('hit'));
+function draw(tmp){const svg=document.getElementById('ln');if(!svg)return;let h='';
+ st.querySelectorAll('.nd__p.hit').forEach(x=>x.classList.remove('hit'));
  L.forEach((l,i)=>{const o=port(l[0],'out'),t=port(l[1],'in');if(!o||!t)return;o.classList.add('hit');t.classList.add('hit');const a=anchor(o,'out'),b=anchor(t,'in'),d=path(a,b);
   h+=`<g data-i="${i}"><path d="${d}"/><path class="hit" d="${d}"><title>Нажмите, чтобы убрать связь</title></path><path class="mk" d="M${a[0]},${a[1]-5}v10"/><path class="mk" d="M${b[0]},${b[1]-5}v10"/></g>`});
  if(tmp)h+=`<path class="tmp" d="${tmp}"/>`;svg.innerHTML=h}
+const nm=id=>(N.find(n=>n.id===id)||{t:id}).t;
+const pl=ref=>{const [n,p]=ref.split('.');const el=st.querySelector(`.nd__p[data-n="${n}"][data-p="${p}"]`);return nm(n).toLowerCase()+'.'+(el?el.textContent.toLowerCase():p)};
 
-// ---------- новое: терминал и окно кода ----------
-const pn=document.getElementById('pn');let pv='tm',sel=null,busy=false;
-const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
-const nm=id=>(N.find(n=>n.id===id)||{t:id}).t.toLowerCase();
-const pl=ref=>{const [n,p]=ref.split('.');const el=st.querySelector(`.nd__p[data-n="${n}"][data-p="${p}"]`);return nm(n)+'.'+(el?el.textContent.toLowerCase():p)};
-const LOG=[];
-function log(cls,t){LOG.push([cls,t]);if(LOG.length>200)LOG.shift();const o=pn.querySelector('.tm__o');if(!o)return;const d=document.createElement('div');d.className=cls;d.textContent=t;o.append(d);o.scrollTop=o.scrollHeight}
-function codeText(){const ids=N.map(n=>n.id);return `// Схема поля узлов: собрана из того, что на поле
-const nodes = [
-${N.map(n=>`  { id: '${n.id}', title: '${n.t}' },${sel===n.id?' // выбран':''}`).join('\n')}
-];
+// ---------- плавающее окно-терминал ----------
+let tw=null;
+function closeTw(){if(!tw)return;const w=tw.el;tw=null;w.classList.add('out');setTimeout(()=>w.remove(),180);st.querySelectorAll('.nd.sel').forEach(x=>x.classList.remove('sel'))}
+function openTw(id){const n=N.find(x=>x.id===id);if(!n)return;
+ if(tw&&tw.id===id){tw.el.querySelector('textarea').focus({preventScroll:true});return}
+ if(tw){tw.el.remove();tw=null}
+ st.querySelectorAll('.nd').forEach(x=>x.classList.toggle('sel',x.dataset.n===id));snd('tick');
+ const el=E(`<div class="tw" role="dialog" aria-label="Код блока"><div class="tw__h"><b>${sIcon('terminal',16)}Код · ${esc(n.t)}</b><button data-t="run" aria-label="Запуск" title="Запуск">${sIcon('play',14)}</button><button data-t="del" aria-label="Удалить блок" title="Удалить блок">${sIcon('trash',14)}</button><button data-t="x" aria-label="Закрыть" title="Закрыть">${sIcon('close',14)}</button></div><div class="tw__ed"><pre class="tw__ln"></pre><textarea spellcheck="false" autocomplete="off" aria-label="Код"></textarea></div><div class="tw__o"></div></div>`);
+ const dock=nc.clientWidth<520;if(dock){el.classList.add('tw--dock');nc.after(el)}else nc.append(el);tw={id,el};
+ // где встать: справа от блока, если помещается; на узком — внизу во всю ширину
+ if(!dock){const R=nc.getBoundingClientRect(),b=n.el.getBoundingClientRect(),ww=Math.min(360,R.width-20);
+ let x=b.right-R.left+12,y=b.top-R.top;if(x+ww>R.width-10)x=b.left-R.left-ww-12;if(x<10)x=(R.width-ww)/2;
+ y=Math.max(10,Math.min(y,R.height-el.offsetHeight-10));el.style.left=Math.max(10,x)+'px';el.style.top=Math.max(10,y)+'px';}
+ const ta=el.querySelector('textarea'),ln=el.querySelector('.tw__ln'),o=el.querySelector('.tw__o');
+ const fit=()=>{ln.textContent=ta.value.split('\n').map((_,i)=>i+1).join('\n');ta.style.height='auto';ta.style.height=ta.scrollHeight+'px'};
+ ta.value=n.code;fit();
+ ta.oninput=()=>{n.code=ta.value;fit();const pv=n.el.querySelector('.nd__pv');if(pv)pv.textContent=first(n.code)};
+ ta.onkeydown=e=>{if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');ta.oninput()}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();run(id)}};
+ out(o,'mu','Ctrl+Enter или кнопка запуска. input — что пришло по связям, log() — вывод сюда');
+ el.querySelector('[data-t=run]').onclick=()=>run(id);
+ el.querySelector('[data-t=x]').onclick=()=>{snd('tick');closeTw()};
+ el.querySelector('[data-t=del]').onclick=()=>{snd('tick');N=N.filter(x=>x.id!==id);L=L.filter(l=>!l[0].startsWith(id+'.')&&!l[1].startsWith(id+'.'));n.el.remove();closeTw();draw()};
+ // окно двигается за шапку
+ const h=el.querySelector('.tw__h');h.onpointerdown=e=>{if(e.target.closest('button')||dock)return;const r=nc.getBoundingClientRect(),x0=e.clientX-el.offsetLeft,y0=e.clientY-el.offsetTop;h.setPointerCapture(e.pointerId);
+  h.onpointermove=ev=>{el.style.left=Math.max(0,Math.min(r.width-el.offsetWidth,ev.clientX-x0))+'px';el.style.top=Math.max(0,Math.min(r.height-41,ev.clientY-y0))+'px'};
+  h.onpointerup=h.onpointercancel=()=>{h.onpointermove=null}}}
+function out(o,c,t){const d=document.createElement('div');d.className=c;d.textContent=t;o.append(d);o.scrollTop=o.scrollHeight}
+const show=v=>{try{return typeof v==='string'?v:JSON.stringify(v)}catch(e){return String(v)}};
+// запуск: сначала блоки слева по связям, их результат — во входы этого блока
+function run(id){const o=tw&&tw.el.querySelector('.tw__o');if(!o)return;o.innerHTML='';const t0=performance.now(),memo={},used=[];
+ out(o,'c','запуск '+nm(id).toLowerCase());st.querySelectorAll('.nd.run,.nd.err').forEach(x=>x.classList.remove('run','err'));
+ const calc=(nid,stack)=>{if(nid in memo)return memo[nid];if(stack.includes(nid))throw new Error('связи идут по кругу: '+stack.concat(nid).map(nm).join(' → '));
+  const n=N.find(x=>x.id===nid),input={};
+  L.forEach((l,i)=>{if(!l[1].startsWith(nid+'.'))return;const v=calc(l[0].split('.')[0],stack.concat(nid)),p=port(l[1],'in'),key=p?p.textContent.toLowerCase():l[1].split('.')[1];used.push(i);
+   if(key in input)input[key]=[].concat(input[key],v);else input[key]=v});
+  const log=(...a)=>out(o,'',(nid!==id?nm(nid)+': ':'')+a.map(show).join(' '));
+  let r;try{r=new Function('input','log',n.code)(input,log)}catch(e){n.el.classList.add('err');throw new Error(nm(nid)+': '+e.message)}
+  n.el.classList.add('run');return memo[nid]=r};
+ try{const r=calc(id,[]);used.forEach(i=>{const g=st.querySelector(`#ln g[data-i="${i}"]`);if(g)g.classList.add('run')});
+  out(o,'ok','= '+show(r));out(o,'mu',`готово за ${Math.max(1,Math.round(performance.now()-t0))} мс`);snd('tick')}
+ catch(e){out(o,'er','ошибка: '+e.message);snd('tick')}
+ setTimeout(()=>{st.querySelectorAll('.nd.run').forEach(x=>x.classList.remove('run'));st.querySelectorAll('#ln g.run').forEach(x=>x.classList.remove('run'))},1600)}
 
-const links = [
-${L.length?L.map(l=>`  ['${l[0]}', '${l[1]}'],`).join('\n'):'  // связей нет: потяните от «Выход» к порту слева'}
-];
-
-function run() {
-  for (const [from, to] of links) send(from, to);
-}`}
-function panel(){
- if(pv==='cw'){pn.innerHTML=`<div class="codewin" data-file="схема.js"><pre>\n${esc(codeText())}\n</pre></div>`;window.codeWindow&&codeWindow();return}
- pn.innerHTML=`<div class="tm"><div class="tm__h"><b>${sIcon('terminal',16)}Терминал</b><div class="tm__bt"><button data-t="run" aria-label="Запустить" title="Запустить">${sIcon('play',14)}</button><button data-t="clear" aria-label="Очистить" title="Очистить">${sIcon('trash',14)}</button></div></div><div class="tm__o"></div><label class="tm__i"><span>›</span><input placeholder="Команда, например «запуск»" autocomplete="off" spellcheck="false" aria-label="Команда"></label></div>`;
- const o=pn.querySelector('.tm__o');LOG.forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;d.style.animation='none';o.append(d)});o.scrollTop=o.scrollHeight;
- const inp=pn.querySelector('input');inp.onkeydown=e=>{if(e.key==='Enter'){const v=inp.value.trim();inp.value='';if(v)cmd(v)}};
- pn.querySelector('[data-t=run]').onclick=()=>cmd('запуск');pn.querySelector('[data-t=clear]').onclick=()=>cmd('очистить')}
-function changed(){if(pv==='cw')panel()}
-function cmd(v){const c=v.toLowerCase();log('c',v);
- if(c==='помощь'||c==='help')log('mu','запуск · связи · узлы · очистить · помощь');
- else if(c==='узлы')N.forEach(n=>{const k=L.filter(l=>l[0].startsWith(n.id+'.')||l[1].startsWith(n.id+'.')).length;log('',`${n.t.padEnd(12)} связей: ${k}`)});
- else if(c==='связи'){if(!L.length)log('mu','связей нет: потяните от «Выход» к порту слева');L.forEach(l=>log('ln',`${pl(l[0])} → ${pl(l[1])}`))}
- else if(c==='очистить'){LOG.length=0;const o=pn.querySelector('.tm__o');if(o)o.innerHTML='';snd('tick')}
- else if(c==='запуск')runAll();
- else log('mu',`нет такой команды: «${v}». Наберите «помощь»`)}
-function runAll(){if(busy)return;if(!L.length){log('mu','нечего запускать: связей нет');return}busy=true;const t0=performance.now();let i=0;
- const step=()=>{st.querySelectorAll('.nd.run').forEach(x=>x.classList.remove('run'));st.querySelectorAll('#ln g.run').forEach(x=>x.classList.remove('run'));
-  if(i>=L.length){busy=false;log('ok',`готово: ${L.length} ${L.length===1?'связь':L.length<5?'связи':'связей'} за ${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} с`);snd('tick');return}
-  const l=L[i],g=st.querySelector(`#ln g[data-i="${i}"]`);if(g)g.classList.add('run');[l[0],l[1]].forEach(r=>{const n=st.querySelector(`.nd[data-n="${r.split('.')[0]}"]`);if(n)n.classList.add('run')});
-  log('',`передаю  ${pl(l[0])} → ${pl(l[1])}`);snd('tick');i++;setTimeout(step,450)};step()}
-function select(id){sel=id;st.querySelectorAll('.nd').forEach(x=>x.classList.toggle('sel',x.dataset.n===id));const n=N.find(x=>x.id===id),ins=L.filter(l=>l[1].startsWith(id+'.')),outs=L.filter(l=>l[0].startsWith(id+'.'));
- log('c',`открыть ${n.t.toLowerCase()}`);log('mu',`входов связано: ${ins.length} · выходов связано: ${outs.length}`);[...ins,...outs].forEach(l=>log('ln',`${pl(l[0])} → ${pl(l[1])}`));changed()}
-document.querySelectorAll('#pv button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pv button').forEach(x=>x.classList.toggle('on',x===b));pv=b.dataset.v;snd('tick');panel()});
-// двигаем карточки и тянем связи
+// ---------- двигаем блоки и тянем связи ----------
 let drag=null,lk=null;
+const pick=(e,k)=>{const t=document.elementFromPoint(e.clientX,e.clientY);return t&&t.closest&&t.closest(`.nd__p[data-k="${k}"]`)};
 st.addEventListener('pointerdown',e=>{
- const p=e.target.closest('.nd__p[data-k="out"]');
- if(p){e.preventDefault();lk={from:p.dataset.n+'.'+p.dataset.p,a:anchor(p,'out')};st.setPointerCapture(e.pointerId);return}
- const h=e.target.closest('.nd__h');if(!h)return;const n=h.closest('.nd'),s=sx(),r=st.getBoundingClientRect();
+ const p=e.target.closest('.nd__p[data-k]');
+ if(p){e.preventDefault();const k=p.dataset.k;lk={k,ref:p.dataset.n+'.'+p.dataset.p,a:anchor(p,k)};st.setPointerCapture(e.pointerId);return}
+ const h=e.target.closest('.nd__h,.nd__pv');if(!h)return;const n=h.closest('.nd'),s=sx(),r=st.getBoundingClientRect();
  drag={n,x0:e.clientX,y0:e.clientY,dx:(e.clientX-r.left)/s-n.offsetLeft,dy:(e.clientY-r.top)/s-n.offsetTop};n.style.zIndex=++z;n.classList.add('drag');st.setPointerCapture(e.pointerId)});
 st.addEventListener('pointermove',e=>{const s=sx(),r=st.getBoundingClientRect(),x=(e.clientX-r.left)/s,y=(e.clientY-r.top)/s;
- if(drag){const n=drag.n;n.style.left=Math.max(0,Math.min(W-CW,x-drag.dx))+'px';n.style.top=Math.max(0,Math.min(H-n.offsetHeight,y-drag.dy))+'px';draw()}
- else if(lk){const t=document.elementFromPoint(e.clientX,e.clientY),q=t&&t.closest&&t.closest('.nd__p[data-k="in"]');document.querySelectorAll('.nd__p.tgt').forEach(z=>z.classList.remove('tgt'));
-  const b=q&&q.dataset.n!==lk.from.split('.')[0]?anchor(q,'in'):[x,y];draw(path(lk.a,b))}});
-const end=e=>{if(drag){drag.n.classList.remove('drag');if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<4){snd('tick');select(drag.n.dataset.n)}drag=null}
- if(lk){const t=document.elementFromPoint(e.clientX,e.clientY),q=t&&t.closest&&t.closest('.nd__p[data-k="in"]');
-  if(q&&q.dataset.n!==lk.from.split('.')[0]){const to=q.dataset.n+'.'+q.dataset.p;L=L.filter(l=>l[1]!==to&&!(l[0]===lk.from&&l[1]===to));L.push([lk.from,to]);snd('tick');log('ok',`+ связь  ${pl(lk.from)} → ${pl(to)}`);changed()}
+ if(drag){const n=drag.n;n.style.left=Math.max(0,Math.min(W-CW,x-drag.dx))+'px';n.style.top=Math.max(0,Math.min(H-n.offsetHeight,y-drag.dy))+'px';const m=N.find(q=>q.id===n.dataset.n);if(m){m.x=n.offsetLeft;m.y=n.offsetTop}draw()}
+ else if(lk){const want=lk.k==='out'?'in':'out',q=pick(e,want);st.querySelectorAll('.nd__p.tgt').forEach(z=>z.classList.remove('tgt'));
+  const ok=q&&q.dataset.n!==lk.ref.split('.')[0];if(ok)q.classList.add('tgt');const b=ok?anchor(q,want):[x,y];draw(lk.k==='out'?path(lk.a,b):path(b,lk.a))}});
+const end=e=>{if(drag){drag.n.classList.remove('drag');if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<4)openTw(drag.n.dataset.n);drag=null}
+ if(lk){const want=lk.k==='out'?'in':'out',q=pick(e,want);st.querySelectorAll('.nd__p.tgt').forEach(z=>z.classList.remove('tgt'));
+  if(q&&q.dataset.n!==lk.ref.split('.')[0]){const other=q.dataset.n+'.'+q.dataset.p,from=lk.k==='out'?lk.ref:other,to=lk.k==='out'?other:lk.ref;
+   if(!L.some(l=>l[0]===from&&l[1]===to)){L.push([from,to]);snd('tick')}}
   lk=null;draw()}};
 st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
-st.addEventListener('click',e=>{const g=e.target.closest('#ln g');if(!g)return;const r=L.splice(+g.dataset.i,1)[0];snd('tick');draw();log('mu',`− связь  ${pl(r[0])} → ${pl(r[1])}`);changed()});
+st.addEventListener('click',e=>{const g=e.target.closest('#ln g');if(!g)return;L.splice(+g.dataset.i,1);snd('tick');draw()});
+// новый блок: на свободное место
+document.getElementById('add').onclick=()=>{cnt++;const id='b'+Date.now().toString(36);const spots=[[20,30],[20,290],[90,350],[150,40],[150,300]];let sp=spots.find(([x,y])=>!N.some(n=>Math.abs(n.x-x)<150&&Math.abs(n.y-y)<90))||[20+cnt*16%120,30+cnt*24%300];
+ const n={id,x:sp[0],y:sp[1],t:'Блок '+cnt,ic:'code',z:++z,rows:[['in','Вход','output|Выход']],code:"// input — что пришло по связям слева\nlog('пришло:', input.вход)\nreturn input.вход"};
+ N.push(n);nodeEl(n);st.append(document.getElementById('ln'));draw();snd('tick');openTw(id)};
 // масштаб под ширину
-function fit(){const w=sc.parentElement.clientWidth,s=Math.max(.5,Math.min(1,w/W));st.style.transform=`scale(${s})`;st.style.marginRight=(W*s-W)+'px';sc.style.height=H*s+'px';pn.style.height=innerWidth>=1000?(H*s+2)+'px':'320px';st.style.width=W+'px';st.style.marginLeft=Math.max(0,(w-W*s)/2)/s*0+Math.max(0,(w-W*s)/2)+'px';draw()}
+function fit(){const w=sc.parentElement.clientWidth,s=Math.max(.5,Math.min(1,w/W));st.style.transform=`scale(${s})`;st.style.marginRight=(W*s-W)+'px';sc.style.height=H*s+'px';st.style.width=W+'px';st.style.height=H+'px';st.style.marginLeft=Math.max(0,(w-W*s)/2)+'px';draw()}
 new ResizeObserver(fit).observe(sc.parentElement);
-document.getElementById('reset').onclick=()=>{build();fit();sel=null;snd('tick');log('c','вернуть как было');changed()};
+document.getElementById('reset').onclick=()=>{closeTw();build();fit();snd('tick')};
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
-build();fit();log('mu','Студия · терминал поля узлов. Наберите «помощь»');panel();
+build();fit();
 </script>
 </body>
 </html>
