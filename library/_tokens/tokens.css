@@ -57,6 +57,16 @@
   --dayDone: #3DDC7A;
   --dayFade: #5C616B;
   --dayPanel: #1D1D21;
+  --hmHdA: #9568F7;
+  --hmHdB: #6A3CE5;
+  --hmHdC: #A728F5;
+  --hmPage: #16172D;
+  --hmCard: #37394B;
+  --hmTrack: #4C4D59;
+  --hmNav: #111227;
+  --hmGreen: #43BE53;
+  --hmLink: #9D8EDF;
+  --hmYel: #FFE94E;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -116,6 +126,16 @@
   --dayDone: #149051;
   --dayFade: #A6A4A5;
   --dayPanel: #E2E2E2;
+  --hmHdA: #9568F7;
+  --hmHdB: #6A3CE5;
+  --hmHdC: #A728F5;
+  --hmPage: #F1F0FA;
+  --hmCard: #FFFFFF;
+  --hmTrack: #DADBE6;
+  --hmNav: #FFFFFF;
+  --hmGreen: #2FA34A;
+  --hmLink: #5B3FD0;
+  --hmYel: #FFE94E;
 }
 :root {
   --radius-item: 15px;
