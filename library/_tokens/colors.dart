@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -45,6 +45,21 @@ class Pal extends ThemeExtension<Pal> {
   final Color calYear; // календарь подписок: год
   final Color calDay; // календарь подписок: число
   final Color calMut; // календарь подписок: подпись
+  final Color codePage; // код: фон под окном
+  final Color codeBox; // код: клетка цифры
+  final Color codeBlue; // код: синий
+  final Color codeSoft; // код: светло-синий
+  final Color codeSub; // код: подпись
+  final Color codeLink; // код: ссылка
+  final Color dayPage; // мой день: фон
+  final Color dayCard; // мой день: карточка
+  final Color dayMut; // мой день: дата и время
+  final Color dayLine; // мой день: разделитель
+  final Color dayRing; // мой день: кружок
+  final Color dayDoneFill; // мой день: выполнено, заливка
+  final Color dayDone; // мой день: выполнено
+  final Color dayFade; // мой день: выполненный текст
+  final Color dayPanel; // мой день: подложка
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -89,6 +104,21 @@ class Pal extends ThemeExtension<Pal> {
     calYear: Color(0xFF7A7A7A),
     calDay: Color(0xFF9B999A),
     calMut: Color(0xFF676767),
+    codePage: Color(0xFF0E0E10),
+    codeBox: Color(0xFF26262B),
+    codeBlue: Color(0xFF5AA2F5),
+    codeSoft: Color(0xFF16263A),
+    codeSub: Color(0xFF8D929C),
+    codeLink: Color(0xFFC8CAD0),
+    dayPage: Color(0xFF0E0E10),
+    dayCard: Color(0xFF17171A),
+    dayMut: Color(0xFF9A98A0),
+    dayLine: Color(0xFF26262B),
+    dayRing: Color(0xFF5C616B),
+    dayDoneFill: Color(0xFF123824),
+    dayDone: Color(0xFF3DDC7A),
+    dayFade: Color(0xFF5C616B),
+    dayPanel: Color(0xFF1D1D21),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -133,6 +163,21 @@ class Pal extends ThemeExtension<Pal> {
     calYear: Color(0xFF9C9CA2),
     calDay: Color(0xFF6B6B72),
     calMut: Color(0xFF8C8C93),
+    codePage: Color(0xFFEAEAEC),
+    codeBox: Color(0xFFF2F3F5),
+    codeBlue: Color(0xFF1669C7),
+    codeSoft: Color(0xFFE2EFFF),
+    codeSub: Color(0xFF717171),
+    codeLink: Color(0xFF434446),
+    dayPage: Color(0xFFF8F8F8),
+    dayCard: Color(0xFFFCFAFD),
+    dayMut: Color(0xFF636162),
+    dayLine: Color(0xFFF4F2F5),
+    dayRing: Color(0xFFA9A9A9),
+    dayDoneFill: Color(0xFFC4FED8),
+    dayDone: Color(0xFF149051),
+    dayFade: Color(0xFFA6A4A5),
+    dayPanel: Color(0xFFE2E2E2),
   );
 
   @override
