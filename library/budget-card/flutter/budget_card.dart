@@ -73,8 +73,16 @@ class FtBudgetRow extends StatelessWidget {
                 Expanded(child: Text(b.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.ink))),
               ]),
               const Spacer(),
-              Text('Лимит на месяц', style: TextStyle(fontSize: 12, color: p.mut)),
-              Text((fmt ?? _rub)(b.limit), style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.ink)),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text('Лимит на месяц', maxLines: 1, style: TextStyle(fontSize: 12, color: p.mut)),
+              ),
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text((fmt ?? _rub)(b.limit), maxLines: 1, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: p.ink)),
+              ),
               const SizedBox(height: 10),
               Row(children: [
                 Expanded(
