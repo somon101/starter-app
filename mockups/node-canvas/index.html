@@ -72,6 +72,17 @@
   --nodeInk: #FFFFFF;
   --nodePort: #E4E4E4;
   --nodeLink: #4150C9;
+  --hmHdA: #9568F7;
+  --hmHdB: #6A3CE5;
+  --hmHdC: #A728F5;
+  --hmPage: #16172D;
+  --hmCard: #37394B;
+  --hmTrack: #4C4D59;
+  --hmNav: #111227;
+  --hmGreen: #43BE53;
+  --hmLink: #9D8EDF;
+  --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -138,6 +149,17 @@
   --nodeInk: #111111;
   --nodePort: #3F3F46;
   --nodeLink: #3140B8;
+  --hmHdA: #9568F7;
+  --hmHdB: #6A3CE5;
+  --hmHdC: #A728F5;
+  --hmPage: #F1F0FA;
+  --hmCard: #FFFFFF;
+  --hmTrack: #DADBE6;
+  --hmNav: #FFFFFF;
+  --hmGreen: #2FA34A;
+  --hmLink: #5B3FD0;
+  --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 :root {
   --radius-item: 15px;
@@ -204,6 +226,62 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .nc__hint{padding:0 16px 14px;color:var(--mut);font-size:13px}
 @media (prefers-reduced-motion:reduce){.nd__p::after{transition:none}}
 @media (max-width:420px){.pg{padding:20px 12px 40px}}
+/* ---------- новое: терминал у поля узлов ---------- */
+.ncw{display:grid;gap:14px}
+@media (min-width:1000px){.ncw{grid-template-columns:minmax(0,1fr) 360px;align-items:stretch}}
+.ncp{display:grid;grid-template-rows:minmax(0,1fr);min-height:0}
+.ncp>.codewin{height:100%;max-height:none}
+.nd.sel{border-color:var(--nodeLink);box-shadow:inset 0 1px 0 var(--nodeEdge),0 0 0 1px var(--nodeLink)}
+.nd.run{border-color:var(--ok);box-shadow:inset 0 1px 0 var(--nodeEdge),0 0 0 1px var(--ok)}
+.nc__ln g.run path:not(.hit){stroke:var(--ok)}
+.tm{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0;border-radius:16px;background:var(--nodePage);border:1px solid var(--nodeLine);box-shadow:inset 0 1px 0 var(--nodeEdge);color:var(--nodeInk);overflow:hidden}
+.tm__h{display:flex;align-items:center;justify-content:space-between;gap:8px;height:41px;padding:0 10px 0 16px;border-bottom:1px solid var(--nodeLine)}
+.tm__h b{font:400 14px/1 var(--font-family);letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.tm__bt{display:flex;gap:6px}
+.tm__bt button{width:30px;height:30px;border-radius:50%;border:1px solid var(--nodeLine);background:none;color:var(--nodePort);display:grid;place-items:center;cursor:pointer;padding:0}
+.tm__bt button:active{transform:scale(.94)}
+.tm__o{overflow-y:auto;padding:12px 16px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--nodePort);scrollbar-width:thin;scrollbar-color:var(--nodeLine) transparent}
+.tm__o div{white-space:pre-wrap;overflow-wrap:anywhere;animation:tmin .18s ease-out both}
+.tm__o .c{color:var(--nodeInk)}.tm__o .c::before{content:"› ";color:var(--nodeLink)}
+.tm__o .ok{color:var(--ok)}.tm__o .mu{color:color-mix(in srgb,var(--nodePort) 55%,transparent)}.tm__o .ln{color:var(--nodeLink)}
+@keyframes tmin{from{opacity:0;transform:translateY(3px)}}
+.tm__i{display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-top:1px solid var(--nodeLine);font:12px ui-monospace,SFMono-Regular,Consolas,monospace}
+.tm__i span{color:var(--nodeLink)}
+.tm__i input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--nodeInk);font:inherit;caret-color:var(--nodeLink)}
+.tm__i input::placeholder{color:color-mix(in srgb,var(--nodePort) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){.tm__o div{animation:none}}
+/* library/code-window/web/code-window.css */
+/* Окно кода: три точки, имя файла, «Копировать всё», номера строк, подсветка. */
+.codewin{container-type:inline-size;display:grid;grid-template-rows:auto minmax(0,1fr);width:100%;max-height:100%;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-menu);overflow:hidden;font-family:var(--font-family)}
+.codewin__bar{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--line)}
+.codewin__dots{display:flex;gap:7px}
+.codewin__dots i{width:12px;height:12px;border-radius:50%;background:#FF5F57}
+.codewin__dots i:nth-child(2){background:#FEBC2E}
+.codewin__dots i:nth-child(3){background:#28C840}
+.codewin__file{height:32px;display:inline-flex;align-items:center;padding:0 12px;margin-left:6px;border-radius:var(--radius-pill);background:var(--card2);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.codewin__sp{flex:1}
+.codewin__copy{flex:none;width:32px;height:32px;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap;transition:transform var(--motion-fast) var(--motion-curve)}
+.codewin__copy:active{transform:scale(.95)}
+.codewin__close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:grid;place-items:center;cursor:pointer;padding:0}
+.codewin__body{display:flex;overflow:auto;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 20%,transparent) transparent;margin:10px;border-radius:var(--radius-item);background:var(--card2);font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.codewin__body pre{margin:0;padding:14px 0}
+.codewin__ln{position:sticky;left:0;padding:14px 12px 14px 16px!important;text-align:right;color:color-mix(in srgb,var(--ink) 25%,transparent);background:var(--card2);user-select:none}
+.codewin__code{color:var(--ink);padding-right:20px!important}
+.codewin .c-com{color:var(--mut)}
+.codewin .c-prop,.codewin .c-type{color:var(--info)}
+.codewin .c-str{color:var(--ok)}
+.codewin .c-num,.codewin .c-sel{color:var(--run)}
+.codewin .c-key{color:var(--plan)}
+.codewin .c-sw{display:inline-block;width:11px;height:11px;margin-right:5px;border-radius:4px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);vertical-align:-1px}
+.codewin__copy span{display:none}
+.codewin__copy svg,.codewin__close svg{width:16px;height:16px}
+.codewin__copy:hover,.codewin__close:hover{color:var(--ink)}
+@container (min-width:420px){.codewin__copy{width:auto;padding:0 12px;border-radius:var(--radius-pill);color:var(--ink)}.codewin__copy span{display:inline}}
+.codewin__body::-webkit-scrollbar{width:8px;height:8px}
+.codewin__body::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink) 20%,transparent);border-radius:8px}
+.codewin__body::-webkit-scrollbar-track,.codewin__body::-webkit-scrollbar-corner{background:transparent}
+
+
 </style>
 </head>
 <body>
@@ -213,13 +291,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     <div class="seg" id="theme"><button class="on" data-v="dark">Тёмная</button><button data-v="light">Светлая</button></div>
   </div>
   <div class="card">
-    <div class="card__h"><b>Поле узлов<span class="tag">Новый</span></b><button class="sm" id="reset">Вернуть как было</button></div>
-    <div class="nc"><svg class="nc__bg" aria-hidden="true"><defs><pattern id="dots" width="32.5" height="32.5" patternUnits="userSpaceOnUse" x="-1" y="-3.5"><circle cx="2.5" cy="2.5" r="1.1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg><div class="nc__sc" id="sc"><div class="nc__st" id="st"></div></div></div>
-    <p>Потяните карточку за заголовок. Чтобы соединить, тяните от «ВЫХОД», «ДЕЙСТВИЯ» или «СООБЩЕНИЯ» к порту слева у «ИСПОЛНИТЕЛЯ». Нажмите на синюю линию, чтобы убрать связь. Карточка, которую двигаете, ложится поверх и просвечивает соседей размытием.</p>
+    <div class="card__h"><b>Поле узлов<span class="tag">Новый</span></b><div class="seg" id="pv"><button class="on" data-v="tm">Терминал</button><button data-v="cw">Окно кода</button></div><button class="sm" id="reset">Вернуть как было</button></div>
+    <div class="ncw"><div class="nc"><svg class="nc__bg" aria-hidden="true"><defs><pattern id="dots" width="32.5" height="32.5" patternUnits="userSpaceOnUse" x="-1" y="-3.5"><circle cx="2.5" cy="2.5" r="1.1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg><div class="nc__sc" id="sc"><div class="nc__st" id="st"></div></div></div><div class="ncp" id="pn"></div></div>
+    <p>Нажмите на заголовок — карточка выделится, терминал покажет её входы и связи. Наберите в терминале «запуск», «связи», «узлы», «очистить» или «помощь». Сверху переключатель: «Терминал» (новый вид) или «Окно кода» Студии, где схема записана кодом. Потяните карточку за заголовок. Чтобы соединить, тяните от «ВЫХОД», «ДЕЙСТВИЯ» или «СООБЩЕНИЯ» к порту слева у «ИСПОЛНИТЕЛЯ». Нажмите на синюю линию, чтобы убрать связь. Карточка, которую двигаете, ложится поверх и просвечивает соседей размытием.</p>
   </div>
   <div class="lists">
-    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Значки набора: профиль, мозг (уже были)</li><li>Звук «щелчок» из компонента «Звуки» при соединении и разрыве</li></ul></div>
-    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, карточки с заголовком и портами, связь с прямыми углами и чёрточками на концах</li><li>Значки набора (2 новых): открытая книга, гаечный ключ</li><li>Цвета (7 новых токенов node*), сняты с картинки</li></ul></div>
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Значки набора: профиль, мозг (уже были)</li><li>Звук «щелчок» из компонента «Звуки» при соединении и разрыве</li><li>«Окно кода» — второй вид панели, схема записана кодом и меняется вместе с полем</li><li>Значки «терминал», «запуск», «корзина»</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, карточки с заголовком и портами, связь с прямыми углами и чёрточками на концах</li><li>Значки набора (2 новых): открытая книга, гаечный ключ</li><li>Цвета (7 новых токенов node*), сняты с картинки</li><li>Терминал рядом с полем: пишет, что вы соединили и разорвали; команды «запуск», «связи», «узлы», «очистить», «помощь»; «запуск» по очереди подсвечивает связи зелёным; цвета те же, что у узлов</li><li>Выбор карточки нажатием на заголовок</li></ul></div>
     <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter из токенов вместо тонкого шрифта картинки; подписи портов 10,5 px, чтобы «ИНСТРУМЕНТЫ» и «СООБЩЕНИЯ» поместились в карточку того же размера</li><li>Рамка карточки одного цвета, светлая кромка сверху сделана тонкой линией без градиента</li><li>Точки сетки нарисованы рисунком, цвет и шаг сняты с картинки (шаг 32,5 px)</li><li>На узком экране поле уменьшается до 50 %, дальше прокручивается вбок</li><li>Размытая карточка «Инструмент» под «Исполнителем» остаётся на месте, пока её не сдвинете</li></ul></div>
   </div>
 </div>
@@ -465,7 +543,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "plan-box": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"6\"/>",
     "plan-habit": "<circle cx=\"20.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"20.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"19.36\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"16.25\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"3.50\" cy=\"12.00\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"4.64\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"7.75\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12.00\" cy=\"3.50\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"16.25\" cy=\"4.64\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"19.36\" cy=\"7.75\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/>",
     "plan-gear": "<path d=\"M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z\" stroke-width=\"4.2\"/>",
-    "plan-plus": "<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\"/>"
+    "plan-plus": "<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\"/>",
+    "pill": "<path class=\"b\" d=\"M11.29 17.65L17.65 11.29A3.5 3.5 0 0 0 12.71 6.35L6.35 12.71A3.5 3.5 0 0 0 11.29 17.65z\"/><path d=\"M9.53 9.53l4.94 4.94\"/>",
+    "film": "<rect class=\"b\" x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\"/><path d=\"M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4\"/>",
+    "heart": "<path class=\"b\" d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\"/>",
+    "bag": "<path class=\"b\" d=\"M6 8h12l1 12H5z\"/><path d=\"M9 11V7a3 3 0 0 1 6 0v4\"/>",
+    "food": "<path d=\"M7 4v6a2 2 0 0 0 4 0V4M9 4v16M16 20V4c-2 1.5-3 4-3 7h3\"/>",
+    "shirt": "<path class=\"b\" d=\"M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z\"/>",
+    "book": "<path class=\"b\" d=\"M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z\"/><path d=\"M5 18.5A1.5 1.5 0 0 0 6.5 20H19v-3M9 8h6\"/>",
+    "dumbbell": "<path d=\"M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12\"/>",
+    "phone": "<rect class=\"b\" x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.5\"/><path d=\"M11 18h2\"/>",
+    "plane": "<path class=\"b\" d=\"M21 3L3 10.5l6 2.5 2.5 6z\"/><path d=\"M9 13l6-5\"/>",
+    "paw": "<path class=\"b\" d=\"M12 12.5c-3 0-5 2.5-5 4.5 0 1.7 1.5 2.5 3 2.5 1 0 1.5-.5 2-.5s1 .5 2 .5c1.5 0 3-.8 3-2.5 0-2-2-4.5-5-4.5z\"/><circle cx=\"6.5\" cy=\"9.5\" r=\"1.6\"/><circle cx=\"10\" cy=\"6\" r=\"1.6\"/><circle cx=\"14\" cy=\"6\" r=\"1.6\"/><circle cx=\"17.5\" cy=\"9.5\" r=\"1.6\"/>",
+    "scissors": "<circle cx=\"6\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"6\" cy=\"17.5\" r=\"2.5\"/><path d=\"M8 8l12 9M8 16l12-9\"/>",
+    "music": "<path d=\"M9 18V6l10-2v12\"/><circle class=\"b\" cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle class=\"b\" cx=\"16.5\" cy=\"16\" r=\"2.5\"/>",
+    "tools": "<path class=\"b\" d=\"M15 4a4.5 4.5 0 0 0-4 6.3L4.5 16.8a2 2 0 0 0 2.7 2.7l6.5-6.5A4.5 4.5 0 0 0 20 9l-3 3-2.5-.5L14 9l3-3a4.5 4.5 0 0 0-2-2z\"/>"
   };
   var C = {
     "plus": "<path d=\"M12 5v14M5 12h14\" style=\"stroke:var(--ok)\"/>",
@@ -628,7 +720,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "plan-box": "<rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"6\" style=\"stroke:var(--ink)\"/>",
     "plan-habit": "<circle cx=\"20.50\" cy=\"12.00\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"19.36\" cy=\"16.25\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"16.25\" cy=\"19.36\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"12.00\" cy=\"20.50\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"7.75\" cy=\"19.36\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"4.64\" cy=\"16.25\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"3.50\" cy=\"12.00\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"4.64\" cy=\"7.75\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"7.75\" cy=\"4.64\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"12.00\" cy=\"3.50\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"16.25\" cy=\"4.64\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/><circle cx=\"19.36\" cy=\"7.75\" r=\"0.9\" stroke=\"none\" style=\"fill:var(--ink)\"/>",
     "plan-gear": "<path d=\"M12 3.4l7.4 4.3v8.6L12 20.6l-7.4-4.3V7.7Z\" stroke-width=\"4.2\" style=\"stroke:var(--ink)\"/>",
-    "plan-plus": "<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\" style=\"stroke:var(--ink)\"/>"
+    "plan-plus": "<path d=\"M12 4.5v15 M4.5 12h15\" stroke-width=\"3.2\" style=\"stroke:var(--ink)\"/>",
+    "pill": "<path d=\"M11.29 17.65L17.65 11.29A3.5 3.5 0 0 0 12.71 6.35L6.35 12.71A3.5 3.5 0 0 0 11.29 17.65z\" style=\"fill:var(--pink);stroke:var(--pink)\" fill-opacity=\".2\"/><path d=\"M9.53 9.53l4.94 4.94\" style=\"stroke:var(--pink)\"/>",
+    "film": "<rect x=\"4\" y=\"5\" width=\"16\" height=\"14\" rx=\"2\" style=\"fill:var(--plan);stroke:var(--plan)\" fill-opacity=\".2\"/><path d=\"M8 5v14M16 5v14M4 9.5h4M4 14.5h4M16 9.5h4M16 14.5h4\" style=\"stroke:var(--plan)\"/>",
+    "heart": "<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z\" style=\"fill:var(--bad);stroke:var(--bad)\" fill-opacity=\".2\"/>",
+    "bag": "<path d=\"M6 8h12l1 12H5z\" style=\"fill:var(--orange);stroke:var(--orange)\" fill-opacity=\".2\"/><path d=\"M9 11V7a3 3 0 0 1 6 0v4\" style=\"stroke:var(--orange)\"/>",
+    "food": "<path d=\"M7 4v6a2 2 0 0 0 4 0V4M9 4v16M16 20V4c-2 1.5-3 4-3 7h3\" style=\"stroke:var(--orange)\"/>",
+    "shirt": "<path d=\"M8 4L3 7l2 4 3-1v10h8V10l3 1 2-4-5-3a4 4 0 0 1-8 0z\" style=\"fill:var(--pink);stroke:var(--pink)\" fill-opacity=\".2\"/>",
+    "book": "<path d=\"M5 5.5A1.5 1.5 0 0 1 6.5 4H19v13H6.5A1.5 1.5 0 0 0 5 18.5z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/><path d=\"M5 18.5A1.5 1.5 0 0 0 6.5 20H19v-3M9 8h6\" style=\"stroke:var(--blue)\"/>",
+    "dumbbell": "<path d=\"M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12\" style=\"stroke:var(--teal)\"/>",
+    "phone": "<rect x=\"7\" y=\"3\" width=\"10\" height=\"18\" rx=\"2.5\" style=\"fill:var(--indigo);stroke:var(--indigo)\" fill-opacity=\".2\"/><path d=\"M11 18h2\" style=\"stroke:var(--indigo)\"/>",
+    "plane": "<path d=\"M21 3L3 10.5l6 2.5 2.5 6z\" style=\"fill:var(--cyan);stroke:var(--cyan)\" fill-opacity=\".2\"/><path d=\"M9 13l6-5\" style=\"stroke:var(--cyan)\"/>",
+    "paw": "<path d=\"M12 12.5c-3 0-5 2.5-5 4.5 0 1.7 1.5 2.5 3 2.5 1 0 1.5-.5 2-.5s1 .5 2 .5c1.5 0 3-.8 3-2.5 0-2-2-4.5-5-4.5z\" style=\"fill:var(--orange);stroke:var(--orange)\" fill-opacity=\".2\"/><circle cx=\"6.5\" cy=\"9.5\" r=\"1.6\" style=\"stroke:var(--orange)\"/><circle cx=\"10\" cy=\"6\" r=\"1.6\" style=\"stroke:var(--orange)\"/><circle cx=\"14\" cy=\"6\" r=\"1.6\" style=\"stroke:var(--orange)\"/><circle cx=\"17.5\" cy=\"9.5\" r=\"1.6\" style=\"stroke:var(--orange)\"/>",
+    "scissors": "<circle cx=\"6\" cy=\"6.5\" r=\"2.5\" style=\"stroke:var(--pink)\"/><circle cx=\"6\" cy=\"17.5\" r=\"2.5\" style=\"stroke:var(--pink)\"/><path d=\"M8 8l12 9M8 16l12-9\" style=\"stroke:var(--pink)\"/>",
+    "music": "<path d=\"M9 18V6l10-2v12\" style=\"stroke:var(--plan)\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" style=\"fill:var(--plan);stroke:var(--plan)\" fill-opacity=\".2\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" style=\"fill:var(--plan);stroke:var(--plan)\" fill-opacity=\".2\"/>",
+    "tools": "<path d=\"M15 4a4.5 4.5 0 0 0-4 6.3L4.5 16.8a2 2 0 0 0 2.7 2.7l6.5-6.5A4.5 4.5 0 0 0 20 9l-3 3-2.5-.5L14 9l3-3a4.5 4.5 0 0 0-2-2z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/>"
   };
   function sIcon(name, size, color) {
     var s = size || 24, d = (color ? C : I)[name];
@@ -650,6 +756,50 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { draw(); });
   else draw();
   window.sIconDraw = draw;
+})();
+
+// Окно кода. Разметка: <div class="codewin" data-file="colors.css"><pre>код</pre></div>
+// Скрипт сам добавит точки, имя файла, «Копировать всё», номера строк и подсветку.
+// Закрытие (необязательно): добавьте data-close — появится крестик, окно шлёт событие 'close'.
+(function () {
+  const COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="3"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const RX = /(\/\*.*?\*\/|\/\/.*$)|(--[\w-]+)(?=\s*:)|(#[0-9A-Fa-f]{6,8}\b)|\b(static|const|final|class|import|return|double|int|void|var|let|function)\b|\b([A-Z][A-Za-z0-9]+)\b|(0x[0-9A-Fa-f]+|\b\d+(?:\.\d+)?(?:px|ms|s|%)?\b)|('[^']*'|"[^"]*")|(^\s*[:.\[\w][^{]*(?=\{\s*$))/g;
+  function line(l) {
+    let o = '', i = 0;
+    l.replace(RX, (m, com, prop, hex, key, type, num, str, sel, at) => {
+      o += esc(l.slice(i, at)); i = at + m.length;
+      if (com) o += `<span class="c-com">${esc(m)}</span>`;
+      else if (prop) o += `<span class="c-prop">${m}</span>`;
+      else if (hex) o += `<span class="c-sw" style="background:${m}"></span><span class="c-str">${m}</span>`;
+      else if (key) o += `<span class="c-key">${m}</span>`;
+      else if (type) o += `<span class="c-type">${m}</span>`;
+      else if (num) o += `<span class="c-num">${m}</span>`;
+      else if (str) o += `<span class="c-str">${esc(m)}</span>`;
+      else o += `<span class="c-sel">${esc(m)}</span>`;
+      return m;
+    });
+    return o + esc(l.slice(i));
+  }
+  function mount(w) {
+    if (w.dataset.ready) return; w.dataset.ready = '1';
+    const src = (w.querySelector('pre') || w).textContent.replace(/^\n+|\s+$/g, '');
+    const L = src.split('\n');
+    w.innerHTML = `<div class="codewin__bar"><span class="codewin__dots"><i></i><i></i><i></i></span>
+      <span class="codewin__file">${esc(w.dataset.file || 'код')}</span><span class="codewin__sp"></span>
+      <button class="codewin__copy" type="button" aria-label="Копировать всё" title="Копировать всё">${COPY}<span>Копировать всё</span></button>${w.hasAttribute('data-close') ? `<button class="codewin__close" type="button" aria-label="Закрыть" title="Закрыть">${X}</button>` : ''}</div>
+      <div class="codewin__body"><pre class="codewin__ln">${L.map((_, k) => k + 1).join('\n')}</pre><pre class="codewin__code">${L.map(line).join('\n')}</pre></div>`;
+    w.querySelector('.codewin__copy').onclick = () => {
+      navigator.clipboard && navigator.clipboard.writeText(src).catch(() => {});
+      if (window.toast) window.toast('Скопировано: ' + (w.dataset.file || 'код'));
+    };
+    const x = w.querySelector('.codewin__close');
+    if (x) x.onclick = () => w.dispatchEvent(new Event('close'));
+  }
+  const all = () => document.querySelectorAll('.codewin').forEach(mount);
+  window.codeWindow = all;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
 })();
 
 const snd=k=>{if(window.sSound)sSound(k)};
@@ -685,29 +835,71 @@ function draw(tmp){const svg=document.getElementById('ln');let h='';
  L.forEach((l,i)=>{const o=port(l[0],'out'),t=port(l[1],'in');if(!o||!t)return;o.classList.add('hit');t.classList.add('hit');const a=anchor(o,'out'),b=anchor(t,'in'),d=path(a,b);
   h+=`<g data-i="${i}"><path d="${d}"/><path class="hit" d="${d}"><title>Нажмите, чтобы убрать связь</title></path><path class="mk" d="M${a[0]},${a[1]-5}v10"/><path class="mk" d="M${b[0]},${b[1]-5}v10"/></g>`});
  if(tmp)h+=`<path class="tmp" d="${tmp}"/>`;svg.innerHTML=h}
+
+// ---------- новое: терминал и окно кода ----------
+const pn=document.getElementById('pn');let pv='tm',sel=null,busy=false;
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const nm=id=>(N.find(n=>n.id===id)||{t:id}).t.toLowerCase();
+const pl=ref=>{const [n,p]=ref.split('.');const el=st.querySelector(`.nd__p[data-n="${n}"][data-p="${p}"]`);return nm(n)+'.'+(el?el.textContent.toLowerCase():p)};
+const LOG=[];
+function log(cls,t){LOG.push([cls,t]);if(LOG.length>200)LOG.shift();const o=pn.querySelector('.tm__o');if(!o)return;const d=document.createElement('div');d.className=cls;d.textContent=t;o.append(d);o.scrollTop=o.scrollHeight}
+function codeText(){const ids=N.map(n=>n.id);return `// Схема поля узлов: собрана из того, что на поле
+const nodes = [
+${N.map(n=>`  { id: '${n.id}', title: '${n.t}' },${sel===n.id?' // выбран':''}`).join('\n')}
+];
+
+const links = [
+${L.length?L.map(l=>`  ['${l[0]}', '${l[1]}'],`).join('\n'):'  // связей нет: потяните от «Выход» к порту слева'}
+];
+
+function run() {
+  for (const [from, to] of links) send(from, to);
+}`}
+function panel(){
+ if(pv==='cw'){pn.innerHTML=`<div class="codewin" data-file="схема.js"><pre>\n${esc(codeText())}\n</pre></div>`;window.codeWindow&&codeWindow();return}
+ pn.innerHTML=`<div class="tm"><div class="tm__h"><b>${sIcon('terminal',16)}Терминал</b><div class="tm__bt"><button data-t="run" aria-label="Запустить" title="Запустить">${sIcon('play',14)}</button><button data-t="clear" aria-label="Очистить" title="Очистить">${sIcon('trash',14)}</button></div></div><div class="tm__o"></div><label class="tm__i"><span>›</span><input placeholder="Команда, например «запуск»" autocomplete="off" spellcheck="false" aria-label="Команда"></label></div>`;
+ const o=pn.querySelector('.tm__o');LOG.forEach(([c,t])=>{const d=document.createElement('div');d.className=c;d.textContent=t;d.style.animation='none';o.append(d)});o.scrollTop=o.scrollHeight;
+ const inp=pn.querySelector('input');inp.onkeydown=e=>{if(e.key==='Enter'){const v=inp.value.trim();inp.value='';if(v)cmd(v)}};
+ pn.querySelector('[data-t=run]').onclick=()=>cmd('запуск');pn.querySelector('[data-t=clear]').onclick=()=>cmd('очистить')}
+function changed(){if(pv==='cw')panel()}
+function cmd(v){const c=v.toLowerCase();log('c',v);
+ if(c==='помощь'||c==='help')log('mu','запуск · связи · узлы · очистить · помощь');
+ else if(c==='узлы')N.forEach(n=>{const k=L.filter(l=>l[0].startsWith(n.id+'.')||l[1].startsWith(n.id+'.')).length;log('',`${n.t.padEnd(12)} связей: ${k}`)});
+ else if(c==='связи'){if(!L.length)log('mu','связей нет: потяните от «Выход» к порту слева');L.forEach(l=>log('ln',`${pl(l[0])} → ${pl(l[1])}`))}
+ else if(c==='очистить'){LOG.length=0;const o=pn.querySelector('.tm__o');if(o)o.innerHTML='';snd('tick')}
+ else if(c==='запуск')runAll();
+ else log('mu',`нет такой команды: «${v}». Наберите «помощь»`)}
+function runAll(){if(busy)return;if(!L.length){log('mu','нечего запускать: связей нет');return}busy=true;const t0=performance.now();let i=0;
+ const step=()=>{st.querySelectorAll('.nd.run').forEach(x=>x.classList.remove('run'));st.querySelectorAll('#ln g.run').forEach(x=>x.classList.remove('run'));
+  if(i>=L.length){busy=false;log('ok',`готово: ${L.length} ${L.length===1?'связь':L.length<5?'связи':'связей'} за ${((performance.now()-t0)/1000).toFixed(1).replace('.',',')} с`);snd('tick');return}
+  const l=L[i],g=st.querySelector(`#ln g[data-i="${i}"]`);if(g)g.classList.add('run');[l[0],l[1]].forEach(r=>{const n=st.querySelector(`.nd[data-n="${r.split('.')[0]}"]`);if(n)n.classList.add('run')});
+  log('',`передаю  ${pl(l[0])} → ${pl(l[1])}`);snd('tick');i++;setTimeout(step,450)};step()}
+function select(id){sel=id;st.querySelectorAll('.nd').forEach(x=>x.classList.toggle('sel',x.dataset.n===id));const n=N.find(x=>x.id===id),ins=L.filter(l=>l[1].startsWith(id+'.')),outs=L.filter(l=>l[0].startsWith(id+'.'));
+ log('c',`открыть ${n.t.toLowerCase()}`);log('mu',`входов связано: ${ins.length} · выходов связано: ${outs.length}`);[...ins,...outs].forEach(l=>log('ln',`${pl(l[0])} → ${pl(l[1])}`));changed()}
+document.querySelectorAll('#pv button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pv button').forEach(x=>x.classList.toggle('on',x===b));pv=b.dataset.v;snd('tick');panel()});
 // двигаем карточки и тянем связи
 let drag=null,lk=null;
 st.addEventListener('pointerdown',e=>{
  const p=e.target.closest('.nd__p[data-k="out"]');
  if(p){e.preventDefault();lk={from:p.dataset.n+'.'+p.dataset.p,a:anchor(p,'out')};st.setPointerCapture(e.pointerId);return}
  const h=e.target.closest('.nd__h');if(!h)return;const n=h.closest('.nd'),s=sx(),r=st.getBoundingClientRect();
- drag={n,dx:(e.clientX-r.left)/s-n.offsetLeft,dy:(e.clientY-r.top)/s-n.offsetTop};n.style.zIndex=++z;n.classList.add('drag');st.setPointerCapture(e.pointerId)});
+ drag={n,x0:e.clientX,y0:e.clientY,dx:(e.clientX-r.left)/s-n.offsetLeft,dy:(e.clientY-r.top)/s-n.offsetTop};n.style.zIndex=++z;n.classList.add('drag');st.setPointerCapture(e.pointerId)});
 st.addEventListener('pointermove',e=>{const s=sx(),r=st.getBoundingClientRect(),x=(e.clientX-r.left)/s,y=(e.clientY-r.top)/s;
  if(drag){const n=drag.n;n.style.left=Math.max(0,Math.min(W-CW,x-drag.dx))+'px';n.style.top=Math.max(0,Math.min(H-n.offsetHeight,y-drag.dy))+'px';draw()}
  else if(lk){const t=document.elementFromPoint(e.clientX,e.clientY),q=t&&t.closest&&t.closest('.nd__p[data-k="in"]');document.querySelectorAll('.nd__p.tgt').forEach(z=>z.classList.remove('tgt'));
   const b=q&&q.dataset.n!==lk.from.split('.')[0]?anchor(q,'in'):[x,y];draw(path(lk.a,b))}});
-const end=e=>{if(drag){drag.n.classList.remove('drag');drag=null}
+const end=e=>{if(drag){drag.n.classList.remove('drag');if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<4){snd('tick');select(drag.n.dataset.n)}drag=null}
  if(lk){const t=document.elementFromPoint(e.clientX,e.clientY),q=t&&t.closest&&t.closest('.nd__p[data-k="in"]');
-  if(q&&q.dataset.n!==lk.from.split('.')[0]){const to=q.dataset.n+'.'+q.dataset.p;L=L.filter(l=>l[1]!==to&&!(l[0]===lk.from&&l[1]===to));L.push([lk.from,to]);snd('tick')}
+  if(q&&q.dataset.n!==lk.from.split('.')[0]){const to=q.dataset.n+'.'+q.dataset.p;L=L.filter(l=>l[1]!==to&&!(l[0]===lk.from&&l[1]===to));L.push([lk.from,to]);snd('tick');log('ok',`+ связь  ${pl(lk.from)} → ${pl(to)}`);changed()}
   lk=null;draw()}};
 st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
-st.addEventListener('click',e=>{const g=e.target.closest('#ln g');if(!g)return;L.splice(+g.dataset.i,1);snd('tick');draw()});
+st.addEventListener('click',e=>{const g=e.target.closest('#ln g');if(!g)return;const r=L.splice(+g.dataset.i,1)[0];snd('tick');draw();log('mu',`− связь  ${pl(r[0])} → ${pl(r[1])}`);changed()});
 // масштаб под ширину
-function fit(){const w=sc.parentElement.clientWidth,s=Math.max(.5,Math.min(1,w/W));st.style.transform=`scale(${s})`;st.style.marginRight=(W*s-W)+'px';sc.style.height=H*s+'px';st.style.width=W+'px';st.style.marginLeft=Math.max(0,(w-W*s)/2)/s*0+Math.max(0,(w-W*s)/2)+'px';draw()}
+function fit(){const w=sc.parentElement.clientWidth,s=Math.max(.5,Math.min(1,w/W));st.style.transform=`scale(${s})`;st.style.marginRight=(W*s-W)+'px';sc.style.height=H*s+'px';pn.style.height=innerWidth>=1000?(H*s+2)+'px':'320px';st.style.width=W+'px';st.style.marginLeft=Math.max(0,(w-W*s)/2)/s*0+Math.max(0,(w-W*s)/2)+'px';draw()}
 new ResizeObserver(fit).observe(sc.parentElement);
-document.getElementById('reset').onclick=()=>{build();fit();snd('tick')};
+document.getElementById('reset').onclick=()=>{build();fit();sel=null;snd('tick');log('c','вернуть как было');changed()};
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
-build();fit();
+build();fit();log('mu','Студия · терминал поля узлов. Наберите «помощь»');panel();
 </script>
 </body>
 </html>
