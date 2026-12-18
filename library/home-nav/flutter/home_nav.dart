@@ -4,10 +4,12 @@ import 'tokens.dart';
 import 'icons.dart';
 
 class FtNav extends StatelessWidget {
-  const FtNav({super.key, this.index = 0, this.onTab, this.onScan});
+  const FtNav({super.key, this.index = 0, this.onTab, this.onScan, this.names = _names});
   final int index;
   final ValueChanged<int>? onTab;
   final VoidCallback? onScan;
+  /// Подписи вкладок для подсказок и озвучки (четыре).
+  final List<String> names;
 
   static const _icons = [SIcons.home, SIcons.chart, SIcons.wallet, SIcons.target];
   static const _names = ['Главная', 'Расходы', 'Бюджет', 'Копилка'];
@@ -18,7 +20,7 @@ class FtNav extends StatelessWidget {
     Widget tab(int i) => Expanded(
           child: Semantics(
             button: true,
-            label: _names[i],
+            label: names[i],
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: () => onTab?.call(i),

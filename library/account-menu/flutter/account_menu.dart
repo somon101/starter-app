@@ -28,12 +28,14 @@ const ftAccounts = [
 
 /// Кнопка на цветной шапке (стекло) и список под ней. [open] — открыть сразу (для показа).
 class FtAccountMenu extends StatefulWidget {
-  const FtAccountMenu({super.key, this.accounts = ftAccounts, this.selected = 0, this.onPick, this.onOpen, this.open = false});
+  const FtAccountMenu({super.key, this.accounts = ftAccounts, this.selected = 0, this.onPick, this.onOpen, this.open = false, this.fmt});
   final List<FtAcc> accounts;
   final int selected;
   final ValueChanged<int>? onPick;
   final ValueChanged<bool>? onOpen;
   final bool open;
+  /// Как писать деньги (валюта приложения). По умолчанию рубли.
+  final String Function(num)? fmt;
 
   @override
   State<FtAccountMenu> createState() => _FtAccountMenuState();
@@ -104,7 +106,7 @@ class _FtAccountMenuState extends State<FtAccountMenu> {
                           const SizedBox(width: 10),
                           Expanded(child: Text(widget.accounts[i].name, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: p.ink))),
                           const SizedBox(width: 8),
-                          Text(_rub(widget.accounts[i].sum), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.mut)),
+                          Text((widget.fmt ?? _rub)(widget.accounts[i].sum), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: p.mut)),
                         ]),
                       ),
                     ),

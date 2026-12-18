@@ -157,5 +157,19 @@
   {"name":"plan-box","ru":"Квадрат","group":"План дня","color":"ink"},
   {"name":"plan-habit","ru":"Пунктирный круг","group":"План дня","color":"ink"},
   {"name":"plan-gear","ru":"Шестерня","group":"План дня","color":"ink"},
-  {"name":"plan-plus","ru":"Плюс (толстый)","group":"План дня","color":"ink"}
+  {"name":"plan-plus","ru":"Плюс (толстый)","group":"План дня","color":"ink"},
+  {"name":"pill","ru":"Таблетка","group":"Повседневное","color":"pink"},
+  {"name":"film","ru":"Кино","group":"Повседневное","color":"plan"},
+  {"name":"heart","ru":"Сердце","group":"Повседневное","color":"bad"},
+  {"name":"bag","ru":"Пакет","group":"Деньги","color":"orange"},
+  {"name":"food","ru":"Еда","group":"Повседневное","color":"orange"},
+  {"name":"shirt","ru":"Одежда","group":"Повседневное","color":"pink"},
+  {"name":"book","ru":"Книга","group":"Повседневное","color":"blue"},
+  {"name":"dumbbell","ru":"Спорт","group":"Повседневное","color":"teal"},
+  {"name":"phone","ru":"Телефон","group":"Технологии","color":"indigo"},
+  {"name":"plane","ru":"Самолёт","group":"Повседневное","color":"cyan"},
+  {"name":"paw","ru":"Питомец","group":"Повседневное","color":"orange"},
+  {"name":"scissors","ru":"Ножницы","group":"Повседневное","color":"pink"},
+  {"name":"music","ru":"Музыка","group":"Файлы и медиа","color":"plan"},
+  {"name":"tools","ru":"Инструменты","group":"Технологии","color":"blue"}
 ]
