@@ -82,6 +82,19 @@
   --livPill: #FFFFFF;
   --livPillInk: #111111;
   --livDot: #F64758;
+  --updBg: #242424;
+  --updLine: #424242;
+  --updGroup: #2B2B2B;
+  --updSep: #313131;
+  --updInk: #E4E4E4;
+  --updMut: #8D8D8D;
+  --updLink: #6594C8;
+  --updBtn: #4A4947;
+  --updMenu: #1E1E20;
+  --updMenuLine: #4E4E4E;
+  --updHl: #2164CF;
+  --updOnHl: #FFFFFF;
+  --updPrimary: #007AFF;
   --hmHdA: #9568F7;
   --hmHdB: #6A3CE5;
   --hmHdC: #A728F5;
@@ -169,6 +182,19 @@
   --livPill: #FFFFFF;
   --livPillInk: #111111;
   --livDot: #F64758;
+  --updBg: #ECECEC;
+  --updLine: #C9C9C9;
+  --updGroup: #E3E3E3;
+  --updSep: #D4D4D4;
+  --updInk: #1F1F1F;
+  --updMut: #808080;
+  --updLink: #2F6FD0;
+  --updBtn: #FFFFFF;
+  --updMenu: #F5F5F5;
+  --updMenuLine: #CFCFCF;
+  --updHl: #2164CF;
+  --updOnHl: #FFFFFF;
+  --updPrimary: #007AFF;
   --hmHdA: #9568F7;
   --hmHdB: #6A3CE5;
   --hmHdC: #A728F5;
@@ -253,6 +279,36 @@
 .lv button:focus-visible{outline:2px solid var(--livSkyB);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.lv{--lvT:0s}}
 
+/* ---------- новое: окно с выпадающим списком (размеры и цвета сняты с картинки владельца) ---------- */
+.upd{position:relative;container-type:inline-size;width:440px;max-width:100%;background:var(--updBg);border:1px solid var(--updLine);border-radius:16px;padding:18px 20px 0;color:var(--updInk);font:400 13px/16px var(--font-family);box-shadow:0 18px 50px color-mix(in srgb,black 45%,transparent)}
+.upd *{box-sizing:border-box;min-width:0}
+.upd__g{background:var(--updGroup);border-radius:6px;padding:0 9px}
+.upd__r{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;min-height:34px;padding:6px 0}
+.upd__r>span{flex:none}
+.upd__r+.upd__r{border-top:1px solid var(--updSep)}
+.upd__pb{flex:0 1 266px;min-width:0;display:flex;align-items:center;gap:8px;height:22px;margin-right:-3px;padding:0 2px 0 8px;border:0;border-radius:5px;background:var(--updBtn);color:var(--updInk);font:inherit;text-align:left;cursor:pointer;transition:box-shadow .15s}
+.upd__pb span{flex:1;overflow-wrap:anywhere;line-height:16px}
+.upd__pb i{flex:none;width:16px;height:18px;border-radius:4px;background:var(--updHl);color:var(--updOnHl);display:grid;place-items:center}
+.upd__pb i svg{width:12px;height:12px}
+.upd--open .upd__pb,.upd__pb:focus-visible{outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--updHl) 55%,transparent)}
+.upd .upd__d{margin:10px 18px 0;color:var(--updMut);font-size:11px;line-height:13px}
+.upd .upd__d+.upd__g{margin-top:29px}
+@container (max-width:360px){.upd__r{flex-wrap:wrap}.upd__pb{flex-basis:100%;margin-right:0}}
+.upd__ln{color:var(--updLink);font-size:11px;text-decoration:none;cursor:pointer;border-radius:3px}
+.upd__ln:hover{text-decoration:underline}
+.upd__f{display:flex;justify-content:flex-end;margin:19px -20px 0;padding:18px 18px 16px;border-top:1px solid var(--updSep)}
+.upd__ok{height:24px;min-width:60px;padding:0 12px;border:0;border-radius:6px;background:var(--updPrimary);color:var(--updOnHl);font:500 13px/1 var(--font-family);cursor:pointer}
+.upd__ok:active{filter:brightness(.9)}
+.upd__m{position:absolute;z-index:30;display:none;padding:4px;background:var(--updMenu);border:1px solid var(--updMenuLine);border-radius:8px;box-shadow:0 10px 30px color-mix(in srgb,black 40%,transparent);outline:0}
+.upd--open .upd__m{display:block;animation:updIn .12s ease-out}
+.upd__m.upd__m--out{display:block;animation:updOut .18s ease-in forwards}
+.upd__o{position:relative;display:flex;align-items:center;min-height:22px;padding:3px 16px 3px 18px;border-radius:5px;color:var(--updInk);cursor:default;line-height:16px;overflow-wrap:anywhere}
+.upd__o svg{position:absolute;left:4px;top:5px;width:12px;height:12px;stroke-width:2.4}
+.upd__o--hl{background:var(--updHl);color:var(--updOnHl)}
+@keyframes updIn{from{opacity:0}}
+@keyframes updOut{to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.upd__m{animation:none!important}}
+
 /* ---------- страница макета ---------- */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);overflow-x:clip}
@@ -270,6 +326,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .card p{margin:0;color:var(--mut);font-size:14px}
 .sm{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px/1 var(--font-family);cursor:pointer}
 .lvw{display:flex;justify-content:center;overflow:hidden}.lvw__s{flex:none;border:1px solid var(--line);border-radius:56px;overflow:hidden}
+.upw{display:flex;justify-content:center;padding:70px 0 40px;border-radius:18px;background:var(--card2)}
+@media (max-width:520px){.upw{padding:70px 8px 30px}}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
 .lists>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .lists b{display:block;margin-bottom:6px}.lists ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}.lists li{margin:3px 0}
@@ -363,10 +421,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     <div class="lvw" id="lvw"><div class="lvw__s" id="lvh"></div></div>
     <p>Карточка с картинкой, видео или фото и кругом внизу справа. Нажмите на круг: карточка плавно, за 0,4 с, растёт на весь экран, круг плавно поднимается в верхний правый угол и становится «свернуть», остальное на экране уходит вверх и гаснет. В свёрнутой карточке кадр заполняет её, в раскрытой виден целиком, ничего не обрезано. Приблизить: два пальца, двойное нажатие или колесо мыши; приближенный кадр двигается пальцем, двойное нажатие возвращает как было. Ещё нажатие — всё возвращается. Серые полосы за карточкой — только заглушка экрана. «Видео» и «Фото» ставят в карточку ваши файлы, «Свой файл» — любое видео или фото с вашего устройства.</p>
   </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card__h"><b>Окно с выпадающим списком<span class="tag">Новый</span></b><div class="seg" id="ups"><button class="on" data-v="0">Закрыт</button><button data-v="1">Открыт</button></div></div>
+    <div class="upw" id="upw"><div id="uph" style="width:100%;display:flex;justify-content:center"></div></div>
+    <p>Окно поверх экрана: строка «Бета-обновления» с кнопкой выбора, пояснение, блок аккаунта со ссылкой и «Готово». Нажмите на кнопку выбора: поверх откроется список, выбранный пункт встанет ровно на кнопку, у него галочка. Наведение и стрелки двигают синюю подсветку, нажатие или Enter выбирает, Esc или нажатие мимо закрывает.</p>
+  </div>
   <div class="lists">
-    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Поле, главная кнопка, кнопка «Удалить», переключатель</li><li>Значки набора: профиль, мозг, терминал, код, запуск, корзина, крестик, плюс</li><li>Звук «щелчок» из компонента «Звуки»</li><li>Шрифт и переключатель состояний в шапке карточки</li></ul></div>
-    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, блоки с заголовком, портами и строкой кода, связь с прямыми углами</li><li>Плавающее окно-терминал: номера строк, правка кода, «Запуск» с выводом, перетаскивается за шапку</li><li>«+ Блок»: окно, где вы сами пишете название и выбираете «Просто блок» или «Код»; двойное нажатие — правка</li><li>Значки (2 новых): открытая книга, гаечный ключ; цвета node* (7)</li><li>Раскрывающаяся карточка: рост на весь экран, внутри облака, видео или фото; раскрытый кадр целиком, приближение и сдвиг; значки «раскрыть» и «свернуть»; цвета liv* (10)</li></ul></div>
-    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter вместо тонкого; подписи портов 10,5 px</li><li>У «Знаний», «Памяти» и «Инструмента» добавлен вход слева и строка кода внизу: без них блоки не соединить и код не видно, поэтому карточки на 30 px выше</li><li>Кромка сверху линией без градиента</li><li>На узком экране поле уменьшается до 50 %, окно-терминал встаёт на всю ширину</li><li>Карточка: облака нарисованы, а не фото из видео; подписи сверху и кнопки «На карте» нет — убраны по вашей просьбе; шрифт Inter</li></ul></div>
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Поле, главная кнопка, кнопка «Удалить», переключатель</li><li>Значки набора: профиль, мозг, терминал, код, запуск, корзина, крестик, плюс</li><li>Звук «щелчок» из компонента «Звуки»</li><li>Шрифт и переключатель состояний в шапке карточки</li><li>Значок «галочка» для выбранного пункта</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, блоки с заголовком, портами и строкой кода, связь с прямыми углами</li><li>Плавающее окно-терминал: номера строк, правка кода, «Запуск» с выводом, перетаскивается за шапку</li><li>«+ Блок»: окно, где вы сами пишете название и выбираете «Просто блок» или «Код»; двойное нажатие — правка</li><li>Значки (2 новых): открытая книга, гаечный ключ; цвета node* (7)</li><li>Раскрывающаяся карточка: рост на весь экран, внутри облака, видео или фото; раскрытый кадр целиком, приближение и сдвиг; значки «раскрыть» и «свернуть»; цвета liv* (10)</li><li>Окно с выпадающим списком: блоки строк, кнопка выбора, список поверх с подсветкой и галочкой, «Готово»; значок «выбор из списка»; цвета upd* (13)</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter вместо тонкого; подписи портов 10,5 px</li><li>У «Знаний», «Памяти» и «Инструмента» добавлен вход слева и строка кода внизу: без них блоки не соединить и код не видно, поэтому карточки на 30 px выше</li><li>Кромка сверху линией без градиента</li><li>На узком экране поле уменьшается до 50 %, окно-терминал встаёт на всю ширину</li><li>Карточка: облака нарисованы, а не фото из видео; подписи сверху и кнопки «На карте» нет — убраны по вашей просьбе; шрифт Inter</li><li>Окно: подписи по-русски и без названий чужой программы; шрифт Inter вместо системного; галочка значком из набора, а не символом</li></ul></div>
   </div>
 </div>
 <script>
@@ -573,6 +636,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "wrench": "<path class=\"b\" d=\"M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z\"/>",
     "expand": "<path d=\"M14 5h5v5 M10 19h-5v-5\"/>",
     "collapse": "<path d=\"M19 10h-5v-5 M5 14h5v5\"/>",
+    "chevrons-updown": "<path d=\"M8 9.5l4-4 4 4 M8 14.5l4 4 4-4\"/>",
     "terminal": "<path class=\"b\" d=\"M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z\"/><path d=\"M7 9.5l3 2.5-3 2.5 M12.5 15h4.5\"/>",
     "flame": "<path class=\"b\" d=\"M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z\"/><path class=\"o\" d=\"M12 21a3 3 0 0 1-3-3c0-2 1.5-3 3-5 1.5 2 3 3 3 5a3 3 0 0 1-3 3Z\"/>",
     "drop": "<path class=\"b\" d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\"/>",
@@ -752,6 +816,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "wrench": "<path d=\"M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z\" style=\"fill:var(--orange);stroke:var(--orange)\" fill-opacity=\".2\"/>",
     "expand": "<path d=\"M14 5h5v5 M10 19h-5v-5\" style=\"stroke:var(--blue)\"/>",
     "collapse": "<path d=\"M19 10h-5v-5 M5 14h5v5\" style=\"stroke:var(--blue)\"/>",
+    "chevrons-updown": "<path d=\"M8 9.5l4-4 4 4 M8 14.5l4 4 4-4\" style=\"stroke:var(--blue)\"/>",
     "terminal": "<path d=\"M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z\" style=\"fill:var(--cyan);stroke:var(--cyan)\" fill-opacity=\".2\"/><path d=\"M7 9.5l3 2.5-3 2.5 M12.5 15h4.5\" style=\"stroke:var(--cyan)\"/>",
     "flame": "<path d=\"M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z\" style=\"fill:var(--bad);stroke:var(--bad)\" fill-opacity=\".2\"/>",
     "drop": "<path d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\" style=\"stroke:var(--blue)\"/>",
@@ -879,6 +944,33 @@ function lvMount(host,o={}){
   else if(kind){if(vid.getAttribute('src')!==src)vid.src=src;else if(vid.error)bad();else lay();vid.play().catch(()=>{})}else vid.pause()};
  if(o.media)media(o.media,o.kind);
  set(!!o.open);return {el,set,media,get open(){return isOpen()}}}
+
+// окно с выпадающим списком: список открывается поверх, выбранный пункт встаёт ровно на кнопку
+function updMount(host,o={}){
+ const items=o.items||['Выключено','Бета 26 для разработчиков','Бета 27 для разработчиков','Бета 27 для тестировщиков','Бета 26 для тестировщиков','Бета 26 для всех'];
+ let sel=o.sel??2,hl=sel,open=false;
+ const ic=n=>window.sIcon?sIcon(n,12):'';
+ host.innerHTML=`<div class="upd" role="dialog" aria-label="${o.title||'Бета-обновления'}"><div class="upd__g"><div class="upd__r"><span>${o.label||'Бета-обновления'}</span><button class="upd__pb" aria-haspopup="listbox" aria-expanded="false"><span></span><i>${ic('chevrons-updown')}</i></button></div></div><p class="upd__d">${o.hint||'Получать бета-версии, чтобы пробовать новое до выхода. Бета-версии могут работать нестабильно.'}</p><div class="upd__g"><div class="upd__r"><span>Аккаунт:</span></div><div class="upd__r"><a class="upd__ln" tabindex="0">Использовать другой аккаунт для бета-обновлений…</a></div></div><div class="upd__f"><button class="upd__ok">${o.done||'Готово'}</button></div><div class="upd__m" role="listbox" tabindex="-1"></div></div>`;
+ const el=host.firstChild,pb=el.querySelector('.upd__pb'),pv=pb.querySelector('span'),m=el.querySelector('.upd__m');
+ const draw=()=>{pv.textContent=items[sel];m.innerHTML=items.map((t,i)=>`<div class="upd__o${i===hl?' upd__o--hl':''}" role="option" aria-selected="${i===sel}" data-i="${i}">${i===sel?ic('check'):''}${t}</div>`).join('')};
+ // список: выбранный пункт поверх кнопки, текст пункта на месте текста кнопки; не выходит за край
+ const place=()=>{const E=el.getBoundingClientRect(),B=pb.getBoundingClientRect(),k=E.width/el.offsetWidth||1,lim=(o.bounds?o.bounds():document.documentElement).getBoundingClientRect();
+  m.style.minWidth=(B.width/k+10)+'px';m.style.maxWidth=Math.max(160,(lim.width-16)/k)+'px';
+  const row=m.children[sel],rTop=row.offsetTop+row.offsetHeight/2;
+  let x=(B.left-E.left)/k-11-el.clientLeft-m.clientLeft,y=(B.top-E.top+B.height/2)/k-rTop-el.clientTop-m.clientTop;
+  const w=m.offsetWidth,h=m.offsetHeight,minX=(lim.left-E.left)/k+8,maxX=(lim.right-E.left)/k-8-w,minY=(lim.top-E.top)/k+8,maxY=(lim.bottom-E.top)/k-8-h;
+  x=Math.min(Math.max(x,minX),Math.max(minX,maxX));y=Math.min(Math.max(y,minY),Math.max(minY,maxY));m.style.left=x+'px';m.style.top=y+'px'};
+ const setOpen=v=>{if(v===open)return;open=v;pb.setAttribute('aria-expanded',v);if(v){hl=sel;draw();m.classList.remove('upd__m--out');el.classList.add('upd--open');place();m.focus({preventScroll:true})}
+  else{el.classList.remove('upd--open');m.classList.add('upd__m--out');setTimeout(()=>m.classList.remove('upd__m--out'),190);pb.focus({preventScroll:true})}if(o.onOpen)o.onOpen(v)};
+ const pick=i=>{sel=i;hl=i;draw();if(window.sSound)sSound('tick');setOpen(false);if(o.onChange)o.onChange(i,items[i])};
+ pb.onclick=e=>{e.stopPropagation();setOpen(!open)};
+ m.onpointermove=e=>{const r=e.target.closest('.upd__o');if(r&&+r.dataset.i!==hl){hl=+r.dataset.i;[...m.children].forEach((c,i)=>c.classList.toggle('upd__o--hl',i===hl))}};
+ m.onclick=e=>{e.stopPropagation();const r=e.target.closest('.upd__o');if(r)pick(+r.dataset.i)};
+ m.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();setOpen(false)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();hl=(hl+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;draw()}else if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(hl)}};
+ document.addEventListener('pointerdown',e=>{if(open&&!m.contains(e.target)&&!pb.contains(e.target))setOpen(false)});
+ addEventListener('resize',()=>open&&place());
+ el.querySelector('.upd__ok').onclick=()=>{if(window.sSound)sSound('tick');if(o.onDone)o.onDone(sel)};
+ draw();return {el,setOpen,get open(){return open},get sel(){return sel}}}
 
 const snd=k=>{if(window.sSound)sSound(k)};
 const W=600,H=440,CW=204;
@@ -1026,6 +1118,10 @@ const lvMedia=v=>{lvmb.forEach(b=>b.classList.toggle('on',b.dataset.v===v));LV.m
 lvmb.forEach(b=>b.onclick=()=>{if(window.sSound)sSound('tick');lvMedia(b.dataset.v)});
 document.getElementById('lvf').onchange=e=>{const f=e.target.files[0];if(!f)return;const k=f.type.startsWith('image')?'i':'v';lvSrc[k]=URL.createObjectURL(f);lvMedia(k)};
 new ResizeObserver(lvFit).observe(document.getElementById('lvw'));lvFit();
+// окно с выпадающим списком
+const upb=[...document.querySelectorAll('#ups button')];
+const UP=updMount(document.getElementById('uph'),{bounds:()=>document.getElementById('upw'),onOpen:v=>upb.forEach(b=>b.classList.toggle('on',b.dataset.v==(v?1:0)))});
+upb.forEach(b=>b.onclick=e=>{e.stopPropagation();if(window.sSound)sSound('tick');UP.setOpen(b.dataset.v==='1')});
 </script>
 </body>
 </html>
