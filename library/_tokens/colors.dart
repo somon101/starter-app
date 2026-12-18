@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.nodePage, required this.nodeDot, required this.nodeEdge, required this.nodeLine, required this.nodeInk, required this.nodePort, required this.nodeLink});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.nodePage, required this.nodeDot, required this.nodeEdge, required this.nodeLine, required this.nodeInk, required this.nodePort, required this.nodeLink, required this.hmHdA, required this.hmHdB, required this.hmHdC, required this.hmPage, required this.hmCard, required this.hmTrack, required this.hmNav, required this.hmGreen, required this.hmLink, required this.hmYel, required this.hmOnYel});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -67,6 +67,17 @@ class Pal extends ThemeExtension<Pal> {
   final Color nodeInk; // узел: заголовок, значок, стекло карточки
   final Color nodePort; // узел: подписи портов
   final Color nodeLink; // узел: связь между портами
+  final Color hmHdA; // главная FinTrack: шапка, светлая лавандовая часть градиента (с картинки владельца)
+  final Color hmHdB; // главная FinTrack: шапка, тёмная сине-фиолетовая часть градиента
+  final Color hmHdC; // главная FinTrack: шапка, нижняя пурпурная часть градиента
+  final Color hmPage; // главная FinTrack: фон экрана
+  final Color hmCard; // главная FinTrack: карточки бюджетов и операций
+  final Color hmTrack; // главная FinTrack: плитка значка и дорожка полосы
+  final Color hmNav; // главная FinTrack: нижнее меню
+  final Color hmGreen; // главная FinTrack: полоса бюджета
+  final Color hmLink; // главная FinTrack: ссылка «Все»
+  final Color hmYel; // главная FinTrack: круглая кнопка в меню (скан чека)
+  final Color hmOnYel; // главная FinTrack: значок на жёлтой кнопке (всегда тёмный)
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -133,6 +144,17 @@ class Pal extends ThemeExtension<Pal> {
     nodeInk: Color(0xFFFFFFFF),
     nodePort: Color(0xFFE4E4E4),
     nodeLink: Color(0xFF4150C9),
+    hmHdA: Color(0xFF9568F7),
+    hmHdB: Color(0xFF6A3CE5),
+    hmHdC: Color(0xFFA728F5),
+    hmPage: Color(0xFF16172D),
+    hmCard: Color(0xFF37394B),
+    hmTrack: Color(0xFF4C4D59),
+    hmNav: Color(0xFF111227),
+    hmGreen: Color(0xFF43BE53),
+    hmLink: Color(0xFF9D8EDF),
+    hmYel: Color(0xFFFFE94E),
+    hmOnYel: Color(0xFF111227),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -199,6 +221,17 @@ class Pal extends ThemeExtension<Pal> {
     nodeInk: Color(0xFF111111),
     nodePort: Color(0xFF3F3F46),
     nodeLink: Color(0xFF3140B8),
+    hmHdA: Color(0xFF9568F7),
+    hmHdB: Color(0xFF6A3CE5),
+    hmHdC: Color(0xFFA728F5),
+    hmPage: Color(0xFFF1F0FA),
+    hmCard: Color(0xFFFFFFFF),
+    hmTrack: Color(0xFFDADBE6),
+    hmNav: Color(0xFFFFFFFF),
+    hmGreen: Color(0xFF2FA34A),
+    hmLink: Color(0xFF5B3FD0),
+    hmYel: Color(0xFFFFE94E),
+    hmOnYel: Color(0xFF111227),
   );
 
   @override

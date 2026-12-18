@@ -1,0 +1,30 @@
+{
+  "title": "Меню счетов",
+  "section": "Компоненты",
+  "order": 301,
+  "height": 300,
+  "about": "Кнопка с именем счёта на цветной шапке и список всех счетов с суммами. Выбор счёта одним нажатием: список открывается под кнопкой, закрывается по выбору и по нажатию вне его. Показан на градиенте шапки, потому что кнопка прозрачная белая.",
+  "rules": [
+    "Все счета видны в списке сразу, с суммами",
+    "Выбранный счёт подсвечен, подсветка внутри строки",
+    "Событие выбора: web — «account» с detail.index, Flutter — onPick(i)",
+    "Если счетов много, список прокручивается внутри меню"
+  ],
+  "web": {
+    "css": "web/account-menu.css",
+    "js": "web/account-menu.js"
+  },
+  "flutter": "flutter/account_menu.dart",
+  "variants": [
+    {
+      "name": "Закрыто",
+      "html": "<div class=\"amenu-stage\"><div data-account-menu=\"Личные деньги\"></div></div>",
+      "dart": "SizedBox(\n  height: 300,\n  child: Container(\n    padding: const EdgeInsets.all(16),\n    decoration: BoxDecoration(\n      borderRadius: BorderRadius.circular(28),\n      gradient: LinearGradient(\n        begin: const Alignment(0.34, -1),\n        end: const Alignment(-0.34, 1),\n        colors: [context.pal.hmHdB, context.pal.hmHdA, context.pal.hmHdC],\n        stops: const [0, .45, 1],\n      ),\n    ),\n    child: Align(alignment: Alignment.topLeft, child: FtAccountMenu()),\n  ),\n)"
+    },
+    {
+      "name": "Открыто",
+      "html": "<div class=\"amenu-stage\"><div data-account-menu=\"Фонд\" data-open></div></div>",
+      "dart": "SizedBox(\n  height: 300,\n  child: Container(\n    padding: const EdgeInsets.all(16),\n    decoration: BoxDecoration(\n      borderRadius: BorderRadius.circular(28),\n      gradient: LinearGradient(\n        begin: const Alignment(0.34, -1),\n        end: const Alignment(-0.34, 1),\n        colors: [context.pal.hmHdB, context.pal.hmHdA, context.pal.hmHdC],\n        stops: const [0, .45, 1],\n      ),\n    ),\n    child: Align(alignment: Alignment.topLeft, child: FtAccountMenu(selected: 1, open: true)),\n  ),\n)"
+    }
+  ]
+}
