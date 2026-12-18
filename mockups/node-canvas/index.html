@@ -72,6 +72,16 @@
   --nodeInk: #FFFFFF;
   --nodePort: #E4E4E4;
   --nodeLink: #4150C9;
+  --livScreen: #000000;
+  --livSkyA: #80A4D5;
+  --livSkyB: #4F93C8;
+  --livSkyC: #C3DAEA;
+  --livCloud: #F4F8FC;
+  --livShade: #D8E6F1;
+  --livBtn: #1C1C1E;
+  --livPill: #FFFFFF;
+  --livPillInk: #111111;
+  --livDot: #F64758;
   --hmHdA: #9568F7;
   --hmHdB: #6A3CE5;
   --hmHdC: #A728F5;
@@ -149,6 +159,16 @@
   --nodeInk: #111111;
   --nodePort: #3F3F46;
   --nodeLink: #3140B8;
+  --livScreen: #FDFDFD;
+  --livSkyA: #80A4D5;
+  --livSkyB: #4F93C8;
+  --livSkyC: #C3DAEA;
+  --livCloud: #F4F8FC;
+  --livShade: #D8E6F1;
+  --livBtn: #F6F6F6;
+  --livPill: #FFFFFF;
+  --livPillInk: #111111;
+  --livDot: #F64758;
   --hmHdA: #9568F7;
   --hmHdB: #6A3CE5;
   --hmHdC: #A728F5;
@@ -208,6 +228,30 @@
 .field--err input { border-color: var(--bad); }
 .field em { font-style: normal; font-size: var(--font-small); color: var(--bad); }
 
+/* ---------- новое: раскрывающаяся карточка (размеры, время и цвета сняты с видео владельца) ---------- */
+.lv{position:relative;width:390px;height:852px;background:var(--livScreen);border-radius:54px;overflow:hidden;font-family:var(--font-family);color:var(--ink);transform-origin:0 0;--lvT:.42s;--lvE:cubic-bezier(.32,.72,0,1)}
+.lv__bg{position:absolute;inset:58px 6px auto;height:410px;display:grid;align-content:start;justify-items:center;gap:14px;padding-top:24px;transition:opacity var(--lvT) var(--lvE),transform var(--lvT) var(--lvE)}
+.lv__bg i{display:block;background:var(--card2);border-radius:999px}
+.lv--open .lv__bg{opacity:0;transform:translateY(-44px)}
+.lv__cd{position:absolute;left:6px;width:378px;top:485px;height:240px;border-radius:42px;overflow:hidden;transition:top var(--lvT) var(--lvE),height var(--lvT) var(--lvE),border-radius var(--lvT) var(--lvE);background:var(--livSkyB)}
+.lv--open .lv__cd{top:58px;height:750px;border-radius:46px}
+.lv__art{position:absolute;left:0;width:378px;height:750px;top:-164px;transition:top var(--lvT) var(--lvE);background:linear-gradient(180deg,var(--livSkyA),var(--livSkyB) 18%,var(--livSkyC) 31%,var(--livShade) 60%,var(--livCloud))}
+.lv--open .lv__art{top:0}
+.lv__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;background:var(--livSkyB)}
+.lv--vid .lv__vid{display:block}.lv--vid .lv__art{display:none}
+.lv__ms{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--livPill);font:500 14px/1.4 var(--font-family)}.lv--vid.lv--novid .lv__ms{display:grid}
+.lv__art svg{position:absolute;inset:0;width:100%;height:100%}
+.lv__lb{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;align-items:center;gap:6px;color:var(--livPill);font:500 13px/18px var(--font-family);letter-spacing:.01em;pointer-events:none}
+.lv__lb::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--livDot)}
+.lv__ex{position:absolute;right:24px;bottom:24px;width:45px;height:45px;border-radius:50%;border:0;background:color-mix(in srgb,var(--livPill) 88%,transparent);color:var(--livPillInk);display:grid;place-items:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lv__ex .sicon,.lv__ex svg{width:20px;height:20px}
+.lv__go{position:absolute;left:6px;top:730px;width:378px;height:75px;border-radius:38px;border:0;background:var(--livBtn);color:var(--ink);font:500 16px/1 var(--font-family);cursor:pointer;white-space:nowrap;transition:left var(--lvT) var(--lvE),top var(--lvT) var(--lvE),width var(--lvT) var(--lvE),height var(--lvT) var(--lvE),background-color var(--lvT) var(--lvE),color var(--lvT) var(--lvE)}
+.lv--open .lv__go{left:128px;top:740px;width:135px;height:45px;background:var(--livPill);color:var(--livPillInk)}
+.lv__hm{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.18}
+.lv__sb{position:absolute;left:34px;right:30px;top:20px;display:flex;justify-content:space-between;font:600 16px/20px var(--font-family);color:var(--ink)}
+.lv button:focus-visible{outline:2px solid var(--livSkyB);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lv{--lvT:0s}}
+
 /* ---------- страница макета ---------- */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-family);overflow-x:clip}
@@ -224,6 +268,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
 .tag{font:600 12px/1 var(--font-family);padding:5px 9px;border-radius:999px;background:var(--card2);color:var(--mut);border:1px solid var(--line)}
 .card p{margin:0;color:var(--mut);font-size:14px}
 .sm{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:600 13px/1 var(--font-family);cursor:pointer}
+.lvw{display:flex;justify-content:center;overflow:hidden}.lvw__s{flex:none;border:1px solid var(--line);border-radius:56px;overflow:hidden}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:22px}
 .lists>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .lists b{display:block;margin-bottom:6px}.lists ul{margin:0;padding-left:18px;color:var(--mut);font-size:14px}.lists li{margin:3px 0}
@@ -312,10 +357,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     <div class="nc" id="nc"><svg class="nc__bg" aria-hidden="true"><defs><pattern id="dots" width="32.5" height="32.5" patternUnits="userSpaceOnUse" x="-1" y="-3.5"><circle cx="2.5" cy="2.5" r="1.1" fill="currentColor"/></pattern></defs><rect width="100%" height="100%" fill="url(#dots)"/></svg><div class="nc__sc" id="sc"><div class="nc__st" id="st"></div></div></div>
     <p>«+ Блок» вверху справа: напишите название и выберите, что внутри — просто блок или код. Нажмёте на блок с кодом — откроется терминал с этим кодом; дважды нажмёте на любой блок — можно переименовать, добавить или убрать код. «Запуск» выполняет код блока; то, что пришло по связям слева, лежит в <b>input</b>, а <b>log()</b> пишет в терминал. Соединить: потяните от порта справа («ВЫХОД») к порту слева другого блока — или наоборот. Нажмите на синюю линию — связь уберётся. Удалить блок — в окне блока или корзиной в терминале.</p>
   </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card__h"><b>Раскрывающаяся карточка<span class="tag">Новый</span></b><div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" id="lvs"><button class="on" data-v="0">Свёрнута</button><button data-v="1">Раскрыта</button></div><div class="seg" id="lvm"><button class="on" data-v="">Облака</button><button data-v="v">Видео</button></div><label class="sm" style="height:44px">Своё видео<input type="file" accept="video/*" id="lvf" hidden></label></div></div>
+    <div class="lvw" id="lvw"><div class="lvw__s" id="lvh"></div></div>
+    <p>Карточка с картинкой, подписью сверху и кругом внизу справа. Нажмите на круг: карточка плавно, за 0,4 с, растёт на весь экран, кнопка «На карте» из-под карточки въезжает внутрь белой капсулой, значок меняется на «свернуть», остальное на экране уходит вверх и гаснет. Ещё нажатие — всё возвращается. Серые полосы за карточкой — только заглушка экрана. «Видео» ставит в карточку ваше видео, «Своё видео» — любое с вашего устройства: так видно, как схема открытия работает с настоящим видео.</p>
+  </div>
   <div class="lists">
-    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Поле, главная кнопка, кнопка «Удалить», переключатель</li><li>Значки набора: профиль, мозг, терминал, код, запуск, корзина, крестик, плюс</li><li>Звук «щелчок» из компонента «Звуки»</li></ul></div>
-    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, блоки с заголовком, портами и строкой кода, связь с прямыми углами</li><li>Плавающее окно-терминал: номера строк, правка кода, «Запуск» с выводом, перетаскивается за шапку</li><li>«+ Блок»: окно, где вы сами пишете название и выбираете «Просто блок» или «Код»; двойное нажатие — правка</li><li>Значки (2 новых): открытая книга, гаечный ключ; цвета node* (7)</li></ul></div>
-    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter вместо тонкого; подписи портов 10,5 px</li><li>У «Знаний», «Памяти» и «Инструмента» добавлен вход слева и строка кода внизу: без них блоки не соединить и код не видно, поэтому карточки на 30 px выше</li><li>Кромка сверху линией без градиента</li><li>На узком экране поле уменьшается до 50 %, окно-терминал встаёт на всю ширину</li></ul></div>
+    <div><b>Из Студии</b><ul><li>Токены, шрифт и обе темы</li><li>Поле, главная кнопка, кнопка «Удалить», переключатель</li><li>Значки набора: профиль, мозг, терминал, код, запуск, корзина, крестик, плюс</li><li>Звук «щелчок» из компонента «Звуки»</li><li>Шрифт и переключатель состояний в шапке карточки</li></ul></div>
+    <div><b>Новое (станет компонентом после «делаем»)</b><ul><li>Поле узлов: точечная сетка, блоки с заголовком, портами и строкой кода, связь с прямыми углами</li><li>Плавающее окно-терминал: номера строк, правка кода, «Запуск» с выводом, перетаскивается за шапку</li><li>«+ Блок»: окно, где вы сами пишете название и выбираете «Просто блок» или «Код»; двойное нажатие — правка</li><li>Значки (2 новых): открытая книга, гаечный ключ; цвета node* (7)</li><li>Раскрывающаяся карточка: рост на весь экран, кнопка въезжает внутрь капсулой; значки «раскрыть» и «свернуть»; цвета liv* (10)</li></ul></div>
+    <div><b>Отличия от картинки</b><ul><li>Подписи по-русски; шрифт Inter вместо тонкого; подписи портов 10,5 px</li><li>У «Знаний», «Памяти» и «Инструмента» добавлен вход слева и строка кода внизу: без них блоки не соединить и код не видно, поэтому карточки на 30 px выше</li><li>Кромка сверху линией без градиента</li><li>На узком экране поле уменьшается до 50 %, окно-терминал встаёт на всю ширину</li><li>Карточка: облака нарисованы, а не фото из видео; подписи по-русски («Вид из кабины», «На карте»); шрифт Inter</li></ul></div>
   </div>
 </div>
 <script>
@@ -520,6 +570,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "brain": "<path class=\"b\" d=\"M12 5.2a3 3 0 0 0-5.6-1.3A3.4 3.4 0 0 0 4.2 9a3.4 3.4 0 0 0 .2 6 3.4 3.4 0 0 0 3.3 4.8A3 3 0 0 0 12 20.5Zm0 0a3 3 0 0 1 5.6-1.3A3.4 3.4 0 0 1 19.8 9a3.4 3.4 0 0 1-.2 6 3.4 3.4 0 0 1-3.3 4.8A3 3 0 0 1 12 20.5Z\"/><path d=\"M12 5.5v14.5 M8 9.5c1.2 0 2 .8 2 2 M16 14.5c-1.2 0-2-.8-2-2\"/>",
     "book-open": "<path class=\"b\" d=\"M12 7C10.4 5.5 8 4.9 3.8 5.1v13.4c4.2-.2 6.6.4 8.2 1.9Z\"/><path class=\"b\" d=\"M12 7c1.6-1.5 4-2.1 8.2-1.9v13.4c-4.2-.2-6.6.4-8.2 1.9Z\"/>",
     "wrench": "<path class=\"b\" d=\"M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z\"/>",
+    "expand": "<path d=\"M14 5h5v5 M10 19h-5v-5\"/>",
+    "collapse": "<path d=\"M19 10h-5v-5 M5 14h5v5\"/>",
     "terminal": "<path class=\"b\" d=\"M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z\"/><path d=\"M7 9.5l3 2.5-3 2.5 M12.5 15h4.5\"/>",
     "flame": "<path class=\"b\" d=\"M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z\"/><path class=\"o\" d=\"M12 21a3 3 0 0 1-3-3c0-2 1.5-3 3-5 1.5 2 3 3 3 5a3 3 0 0 1-3 3Z\"/>",
     "drop": "<path class=\"b\" d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\"/>",
@@ -697,6 +749,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
     "brain": "<path d=\"M12 5.2a3 3 0 0 0-5.6-1.3A3.4 3.4 0 0 0 4.2 9a3.4 3.4 0 0 0 .2 6 3.4 3.4 0 0 0 3.3 4.8A3 3 0 0 0 12 20.5Zm0 0a3 3 0 0 1 5.6-1.3A3.4 3.4 0 0 1 19.8 9a3.4 3.4 0 0 1-.2 6 3.4 3.4 0 0 1-3.3 4.8A3 3 0 0 1 12 20.5Z\" style=\"fill:var(--pink);stroke:var(--pink)\" fill-opacity=\".2\"/><path d=\"M12 5.5v14.5 M8 9.5c1.2 0 2 .8 2 2 M16 14.5c-1.2 0-2-.8-2-2\" style=\"stroke:var(--pink)\"/>",
     "book-open": "<path d=\"M12 7C10.4 5.5 8 4.9 3.8 5.1v13.4c4.2-.2 6.6.4 8.2 1.9Z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/><path d=\"M12 7c1.6-1.5 4-2.1 8.2-1.9v13.4c-4.2-.2-6.6.4-8.2 1.9Z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/>",
     "wrench": "<path d=\"M14.6 3.8a4.6 4.6 0 0 0-4.2 6.1l-6 6a2.1 2.1 0 0 0 3 3l6-6a4.6 4.6 0 0 0 6.1-4.2l-2.6 2.5-2.4-.5-.6-2.4Z\" style=\"fill:var(--orange);stroke:var(--orange)\" fill-opacity=\".2\"/>",
+    "expand": "<path d=\"M14 5h5v5 M10 19h-5v-5\" style=\"stroke:var(--blue)\"/>",
+    "collapse": "<path d=\"M19 10h-5v-5 M5 14h5v5\" style=\"stroke:var(--blue)\"/>",
     "terminal": "<path d=\"M6 4h12a3 3 0 0 1 3 3v10a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3Z\" style=\"fill:var(--cyan);stroke:var(--cyan)\" fill-opacity=\".2\"/><path d=\"M7 9.5l3 2.5-3 2.5 M12.5 15h4.5\" style=\"stroke:var(--cyan)\"/>",
     "flame": "<path d=\"M12 21.5a7 7 0 0 0 7-7c0-3.5-2.5-5.6-3.5-8.6-1 1.8-2 2.6-3 3.1C12.4 6 10.8 4 9.2 2.5 8.6 6 5 8.6 5 14.5a7 7 0 0 0 7 7Z\" style=\"fill:var(--bad);stroke:var(--bad)\" fill-opacity=\".2\"/>",
     "drop": "<path d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\" style=\"fill:var(--blue);stroke:var(--blue)\" fill-opacity=\".2\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\" style=\"stroke:var(--blue)\"/>",
@@ -774,6 +828,23 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font-fam
   else draw();
   window.sIconDraw = draw;
 })();
+
+// раскрывающаяся карточка: нажатие на круг раскрывает на весь экран и сворачивает
+function lvCloud(){let r=7;const R=()=>(r=(r*9301+49297)%233280)/233280;let sh='',hi='',hz='';
+ for(let i=0;i<30;i++)hz+=`<ellipse cx="${(R()*400-10).toFixed(0)}" cy="${(226+R()*12).toFixed(0)}" rx="${(16+R()*30).toFixed(0)}" ry="${(5+R()*6).toFixed(0)}"/>`;
+ for(let row=0;row<11;row++){const y=244+row*50,k=1+row*.14;for(let i=0;i<8;i++){const x=i*54-24+R()*40,rx=(26+R()*30)*k,ry=(14+R()*12)*k,yy=y+R()*24;
+  sh+=`<ellipse cx="${x.toFixed(0)}" cy="${(yy+ry*.45).toFixed(0)}" rx="${(rx*1.05).toFixed(0)}" ry="${(ry*.9).toFixed(0)}"/>`;
+  hi+=`<ellipse cx="${(x-rx*.1).toFixed(0)}" cy="${(yy-ry*.15).toFixed(0)}" rx="${(rx*.85).toFixed(0)}" ry="${(ry*.8).toFixed(0)}"/>`}}
+ return `<svg viewBox="0 0 378 750" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="lvF1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter><filter id="lvF2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><g filter="url(#lvF2)" style="fill:var(--livCloud);opacity:.9">${hz}</g><g filter="url(#lvF1)" style="fill:var(--livShade)">${sh}</g><g filter="url(#lvF2)" style="fill:var(--livCloud)">${hi}</g></svg>`}
+function lvMount(host,o={}){
+ host.innerHTML=`<div class="lv"><div class="lv__sb"><span>9:41</span><span></span></div><div class="lv__bg" aria-hidden="true"><i style="width:80px;height:80px"></i><i style="width:150px;height:22px"></i><i style="width:230px;height:16px"></i><i style="width:330px;height:12px;margin-top:14px"></i><i style="width:250px;height:30px;margin-top:14px"></i></div><div class="lv__cd"><div class="lv__art">${lvCloud()}</div><video class="lv__vid" muted loop playsinline preload="metadata"></video><div class="lv__ms">Видео не найдено. Выберите своё кнопкой «Своё видео».</div><div class="lv__lb">${o.label||'Вид из кабины'}</div><button class="lv__ex" aria-label="Раскрыть"></button></div><button class="lv__go">${o.button||'На карте'}</button><div class="lv__hm"></div></div>`;
+ const el=host.firstChild,ex=el.querySelector('.lv__ex');
+ const set=v=>{el.classList.toggle('lv--open',v);ex.innerHTML=window.sIcon?sIcon(v?'collapse':'expand',20):'';ex.setAttribute('aria-label',v?'Свернуть':'Раскрыть');ex.setAttribute('aria-expanded',v);if(o.onChange)o.onChange(v)};
+ ex.onclick=()=>{if(window.sSound)sSound('tick');set(!el.classList.contains('lv--open'))};
+ const vid=el.querySelector('.lv__vid');vid.onerror=()=>el.classList.add('lv--novid');vid.onloadeddata=()=>el.classList.remove('lv--novid');
+ const media=src=>{el.classList.toggle('lv--vid',!!src);if(src){if(vid.getAttribute('src')!==src){el.classList.remove('lv--novid');vid.src=src}vid.play().catch(()=>{})}else vid.pause()};
+ if(o.video)media(o.video);
+ set(!!o.open);return {el,set,media,get open(){return el.classList.contains('lv--open')}}}
 
 const snd=k=>{if(window.sSound)sSound(k)};
 const W=600,H=440,CW=204;
@@ -911,6 +982,16 @@ new ResizeObserver(fit).observe(sc.parentElement);
 document.getElementById('reset').onclick=()=>{closeTw();build();fit();snd('tick')};
 document.querySelectorAll('#theme button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#theme button').forEach(x=>x.classList.toggle('on',x===b));document.documentElement.dataset.theme=b.dataset.v});
 build();fit();
+// раскрывающаяся карточка
+const lvh=document.getElementById('lvh'),lvb=[...document.querySelectorAll('#lvs button')];
+const LV=lvMount(lvh,{onChange:v=>lvb.forEach(b=>b.classList.toggle('on',b.dataset.v==(v?1:0)))});
+lvb.forEach(b=>b.onclick=()=>{if(window.sSound)sSound('tick');LV.set(b.dataset.v==='1')});
+function lvFit(){const w=document.getElementById('lvw').clientWidth,s=Math.min(1,(w-2)/392,640/854);LV.el.style.transform=`scale(${s})`;lvh.style.width=390*s+2+'px';lvh.style.height=852*s+2+'px'}
+let lvSrc='test.mp4';const lvmb=[...document.querySelectorAll('#lvm button')];
+const lvMedia=v=>{lvmb.forEach(b=>b.classList.toggle('on',b.dataset.v===v));LV.media(v?lvSrc:null)};
+lvmb.forEach(b=>b.onclick=()=>{if(window.sSound)sSound('tick');lvMedia(b.dataset.v)});
+document.getElementById('lvf').onchange=e=>{const f=e.target.files[0];if(!f)return;lvSrc=URL.createObjectURL(f);lvMedia('v')};
+new ResizeObserver(lvFit).observe(document.getElementById('lvw'));lvFit();
 </script>
 </body>
 </html>
