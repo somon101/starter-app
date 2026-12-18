@@ -1,0 +1,39 @@
+{
+  "title": "Экран: проверка заказа",
+  "section": "Шаблоны",
+  "order": 16,
+  "phone": true,
+  "about": "Экран проверки заказа по картинке владельца: две карточки монет со стрелкой между ними (меняет местами, щелчок выбора), строки «название — значение», «Подтвердить». Затем отправка (крутилка) и «Заказ отправлен» с рисующейся галочкой и звуком успеха. Из макета «Экраны: заказ и план дня», одобрен владельцем.",
+  "rules": [
+    "Монеты в карточках: цвета coinA и coinB из токенов",
+    "Стрелка между монетами меняет их местами, карточки сдвигаются со звуком щелчка",
+    "Кнопка «Подтвердить» одна на экране; при отправке в ней крутилка и нажать нельзя",
+    "Звуки только из «Звуков»: щелчок выбора и успех"
+  ],
+  "uses": [
+    "sounds",
+    "button"
+  ],
+  "web": {
+    "css": "web/screen-order-review.css",
+    "js": "web/screen-order-review.js"
+  },
+  "flutter": "flutter/screen_order_review.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-orderrev=\"0\"></div>",
+      "dart": "const OrderReviewScreen()"
+    },
+    {
+      "name": "Отправка",
+      "html": "<div data-orderrev=\"1\"></div>",
+      "dart": "const OrderReviewScreen(start: OrderReviewStart.busy)"
+    },
+    {
+      "name": "Готово",
+      "html": "<div data-orderrev=\"2\"></div>",
+      "dart": "const OrderReviewScreen(start: OrderReviewStart.done)"
+    }
+  ]
+}
