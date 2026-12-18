@@ -66,6 +66,16 @@ Color? palColor(Pal p, String name) => switch (name) {
       'dayDone' => p.dayDone,
       'dayFade' => p.dayFade,
       'dayPanel' => p.dayPanel,
+      'hmHdA' => p.hmHdA,
+      'hmHdB' => p.hmHdB,
+      'hmHdC' => p.hmHdC,
+      'hmPage' => p.hmPage,
+      'hmCard' => p.hmCard,
+      'hmTrack' => p.hmTrack,
+      'hmNav' => p.hmNav,
+      'hmGreen' => p.hmGreen,
+      'hmLink' => p.hmLink,
+      'hmYel' => p.hmYel,
       _ => null,
     };
 
