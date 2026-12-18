@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinTrack: главная, варианты</title>
+<meta name="claude:search" content="Макет главного экрана приложения личных финансов FinTrack: четыре телефона рядом, текущая главная и три новых варианта. Баланс счёта, кнопки расхода и дохода, бюджеты с полосами, операции за сегодня и нижнее меню. Тёмная тема, можно нажимать вкладки, счёт и листать карточки.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --onBrand: #FFFFFF;
+  --track: #2C3150;
+  --blue: #5B86F5;
+  --pink: #FF7AB6;
+  --orange: #FF9F45;
+  --teal: #2DD4BF;
+  --cyan: #5CE1E6;
+  --indigo: #8B93FF;
+  --edit: #FF9A5F;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #F4F5F7;
+  --planMut: #8D929C;
+  --planSoft: #5C616B;
+  --planPill: #1D1D21;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+  --calBg: #000000;
+  --calCell: #1C1A1D;
+  --calVoid: #0B090A;
+  --calPill: #2E2C2D;
+  --calInk: #EFEDEE;
+  --calYear: #7A7A7A;
+  --calDay: #9B999A;
+  --calMut: #676767;
+  --codePage: #0E0E10;
+  --codeBox: #26262B;
+  --codeBlue: #5AA2F5;
+  --codeSoft: #16263A;
+  --codeSub: #8D929C;
+  --codeLink: #C8CAD0;
+  --dayPage: #0E0E10;
+  --dayCard: #17171A;
+  --dayMut: #9A98A0;
+  --dayLine: #26262B;
+  --dayRing: #5C616B;
+  --dayDoneFill: #123824;
+  --dayDone: #3DDC7A;
+  --dayFade: #5C616B;
+  --dayPanel: #1D1D21;
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --onBrand: #FFFFFF;
+  --track: #E4E7F5;
+  --blue: #2F5DE0;
+  --pink: #D6337A;
+  --orange: #D9730D;
+  --teal: #0F9488;
+  --cyan: #0E9AA7;
+  --indigo: #4F46E5;
+  --edit: #E0702A;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #000000;
+  --planMut: #767676;
+  --planSoft: #B4B4B4;
+  --planPill: #F5F5F5;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+  --calBg: #FFFFFF;
+  --calCell: #F1F1F3;
+  --calVoid: #F8F8F9;
+  --calPill: #E6E6E9;
+  --calInk: #111114;
+  --calYear: #9C9CA2;
+  --calDay: #6B6B72;
+  --calMut: #8C8C93;
+  --codePage: #EAEAEC;
+  --codeBox: #F2F3F5;
+  --codeBlue: #1669C7;
+  --codeSoft: #E2EFFF;
+  --codeSub: #717171;
+  --codeLink: #434446;
+  --dayPage: #F8F8F8;
+  --dayCard: #FCFAFD;
+  --dayMut: #636162;
+  --dayLine: #F4F2F5;
+  --dayRing: #A9A9A9;
+  --dayDoneFill: #C4FED8;
+  --dayDone: #149051;
+  --dayFade: #A6A4A5;
+  --dayPanel: #E2E2E2;
+}
+:root {
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* ---- Из Студии без изменений: button, bottom-nav, progress-bar, list, chip ---- */
+/* Кнопки. Нужен tokens.css */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px;
+  border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; user-select: none;
+  font: 700 var(--font-button)/1 var(--font-family);
+  transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast); }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--primary   { background: var(--accent); color: var(--onAccent); }
+.btn--secondary { background: var(--card2); color: var(--ink); border-color: var(--line); }
+.btn--danger    { background: var(--card2); color: var(--bad); border-color: var(--line); }
+.btn--add       { height: 38px; padding: 0 14px 0 10px; gap: 4px; font-size: 14px; background: var(--accent); color: var(--onAccent); }
+.btn--wide      { width: 100%; }
+.btn__spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* Плавающее нижнее меню. Нужен tokens.css */
+.bnav { display: inline-flex; gap: 8px; padding: 8px; border-radius: var(--radius-pill); background: var(--card);
+  border: 1px solid var(--line); box-shadow: 0 8px 24px #0004; }
+.bnav button { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--mut); cursor: pointer; transition: background var(--motion-normal), color var(--motion-normal); }
+.bnav button.bnav--on { background: var(--accent); color: var(--onAccent); }
+
+/* Полоса прогресса (из GuYo). Нужен tokens.css */
+.pbar { display: flex; align-items: center; gap: 10px; font-family: var(--font-family); }
+.pbar__t { flex: 1; min-width: 0; height: 8px; border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
+.pbar__f { display: block; height: 100%; border-radius: inherit; background: var(--brand); transition: width var(--motion-normal) ease; }
+.pbar__l { flex: none; font-size: 12px; font-weight: 700; color: var(--mut); white-space: nowrap; }
+.pbar--done .pbar__f { background: var(--ok); }
+.pbar--done .pbar__l { color: var(--ok); }
+.pbar-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); padding: var(--space-lg); font-family: var(--font-family); }
+.pbar-card > b { display: block; margin-bottom: 10px; font-size: var(--font-body); font-weight: 700; color: var(--ink); }
+
+/* Строки, группы, заголовок. Нужен tokens.css */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px; font-family: var(--font-family); }
+.top b { font-size: var(--font-title); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.label { padding: 16px 6px 8px; font: var(--font-small) var(--font-family); color: var(--mut); }
+.grp { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 14px;
+  font: var(--font-body) var(--font-family); color: var(--ink); }
+.row + .row { border-top: 1px solid var(--line); }
+.row > span { color: var(--mut); }
+.lst { display: grid; gap: var(--space-sm); }
+.row--card, .lst .row + .row { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.row__main { flex: 1; min-width: 0; padding: 10px 0; line-height: 1.3; }
+.row__main small { display: block; font-size: var(--font-small); color: var(--mut); }
+.row > .row__lead { flex: none; display: grid; place-items: center; margin-right: 4px; color: var(--ink); }
+.row--bad .row__main { color: var(--bad); }
+
+/* Чип состояния. Нужен tokens.css */
+.chip { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--radius-pill);
+  font: 700 var(--font-small) var(--font-family); color: var(--c); background: color-mix(in srgb, var(--c) 16%, transparent); white-space: nowrap; }
+.chip--ok { --c: var(--ok); }
+.chip--run { --c: var(--run); }
+.chip--bad { --c: var(--bad); }
+
+/* ---- Свой CSS макета (префикс fh-) ---- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-family);overflow-x:clip}
+.sicon{display:inline-flex}
+.fh-head{max-width:1500px;margin:0 auto;padding:28px 20px 8px}
+.fh-head h1{margin:0 0 6px;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.fh-head p{margin:0;color:var(--mut);max-width:760px}
+.fh-grid{max-width:1500px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start}
+@media(max-width:1300px){.fh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fh-grid{grid-template-columns:minmax(0,1fr);padding:12px}}
+.fh-cap{display:flex;align-items:baseline;gap:8px;padding:0 4px 10px}
+.fh-cap b{font-size:17px;font-weight:800}
+.fh-cap span{color:var(--mut);font-size:13px}
+.fh-ph{position:relative;width:100%;max-width:360px;height:740px;margin:0 auto;border-radius:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;box-shadow:0 20px 44px #0006}
+@media(max-width:700px){.fh-ph{max-width:none;border-radius:32px}}
+.fh-scr{height:100%;overflow-y:auto;padding:18px 16px 104px;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.fh-scr>*{flex:none}
+.fh-scr::-webkit-scrollbar{display:none}
+.fh-ph .bnav{position:absolute;left:50%;bottom:16px;transform:translateX(-50%)}
+.fh-why{margin:12px auto 0;max-width:360px;padding:0 4px 0 22px;color:var(--mut);font-size:13px;display:grid;gap:4px}
+.fh-why b{color:var(--ink);font-weight:600}
+/* шапка */
+.fh-top{display:flex;align-items:center;gap:8px;height:52px}
+.fh-me{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.fh-av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--card2);color:var(--ink)}
+.fh-me small{display:block;font-size:12px;color:var(--mut)}
+.fh-me b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-rb{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+/* карточки */
+.fh-card{background:var(--card);border-radius:26px;padding:16px;display:grid;gap:14px}
+.fh-big{border-radius:24px;padding:20px}
+.fh-pk{justify-self:start;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border:0;border-radius:var(--radius-pill);background:var(--card2);color:var(--ink);font:700 13px var(--font-family);cursor:pointer}
+.fh-pk i:first-child{width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--onAccent);display:grid !important;place-items:center}
+.fh-lb{font-size:13px;font-weight:600}
+.fh-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fh-sum b{font-size:34px;line-height:1.1;font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.fh-big .fh-sum b{font-size:40px}
+.fh-held{padding:6px 10px;border-radius:var(--radius-pill);background:var(--card2);font-size:12px;font-weight:700;white-space:nowrap}
+.fh-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fh-two .btn{padding:0 12px}
+.fh-flip{transform:rotate(-45deg)}.fh-flip2{transform:rotate(135deg)}
+.fh-sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.fh-sec b{font-size:17px;font-weight:700}
+.fh-link{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font:600 13px var(--font-family);cursor:pointer;white-space:nowrap}
+/* бюджеты вбок */
+.fh-hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.fh-hs::-webkit-scrollbar{display:none}
+.fh-bc{flex:none;width:156px;height:132px;scroll-snap-align:start;background:var(--card);border-radius:20px;padding:12px 14px;display:flex;flex-direction:column;border:1px solid transparent}
+.fh-bc--warn{border-color:color-mix(in srgb,var(--run) 35%,transparent)}
+.fh-bh{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.fh-bh span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-bi{flex:none;width:32px;height:32px;border-radius:10px;background:var(--card2);display:grid;place-items:center}
+.fh-bc .fh-pc{margin-top:auto;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.fh-bc small{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-bar{margin-top:8px;height:6px;border-radius:var(--radius-pill);background:var(--card2);overflow:hidden}
+.fh-bar i{display:block;height:100%;border-radius:inherit}
+/* операции */
+.fh-dot{flex:none;width:36px;height:36px;border-radius:50%;background:var(--card2);display:grid;place-items:center}
+.fh-amt{flex:none;font-weight:700;white-space:nowrap}
+.fh-st{background:var(--card);border-radius:20px;padding:14px 16px}
+.fh-st small{display:block;color:var(--mut);font-size:13px}
+.fh-st b{display:block;margin-top:6px;font-size:21px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-ok{color:var(--ok)}.fh-bad{color:var(--bad)}.fh-mut{color:var(--mut)}
+/* вариант Б: счета листаются */
+.fh-acc{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scrollbar-width:none}
+.fh-acc::-webkit-scrollbar{display:none}
+.fh-acc .fh-card{flex:none;width:86%;scroll-snap-align:center}
+.fh-dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
+.fh-dots i{width:6px;height:6px;border-radius:50%;background:var(--off);transition:width var(--motion-normal),background var(--motion-normal)}
+.fh-dots i.on{width:18px;border-radius:3px;background:var(--ink)}
+.fh-act{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;font-weight:600}
+.fh-act button{width:56px;height:56px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.fh-act button.on{background:var(--accent);color:var(--onAccent);border-color:transparent}
+/* вариант В: месяц сверху */
+.fh-mon{display:grid;gap:12px}
+.fh-mon .fh-two div small{display:block;color:var(--mut);font-size:13px}
+.fh-mon .fh-two div b{font-size:19px;font-weight:800;white-space:nowrap}
+.fh-tiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fh-tile{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:12px 14px;display:grid;gap:6px}
+.fh-tile .fh-bh{font-size:13px}
+.fh-tile b{font-size:18px;font-weight:800}
+/* блок «что из Студии» */
+.fh-src{max-width:1500px;margin:0 auto;padding:8px 20px 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.fh-src{grid-template-columns:minmax(0,1fr);padding:8px 12px 40px}}
+.fh-src h2{margin:0 0 8px;font-size:17px}
+.fh-src ul{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:4px}
+</style>
+</head>
+<body>
+<header class="fh-head">
+  <h1>Главная FinTrack: сейчас и три варианта</h1>
+  <p>Слева то, что в приложении сейчас. Справа три новых варианта из тех же компонентов Студии. Нажимайте счёт, вкладки меню, листайте бюджеты и счета. Суммы для примера.</p>
+</header>
+<main class="fh-grid" id="grid"></main>
+<section class="fh-src">
+  <div><h2>Из Студии</h2><ul>
+    <li>Кнопки: главная «Расход», второстепенная «Доход» (button)</li>
+    <li>Нижнее меню (bottom-nav), 5 вкладок как в приложении</li>
+    <li>Полоса прогресса бюджета (progress-bar), строки и группы операций (list), чип «почти» (chip)</li>
+    <li>Значки из набора «Иконки», цвета и размеры из токенов</li>
+  </ul></div>
+  <div><h2>Новое или из приложения</h2><ul>
+    <li>Карточка счёта с переключателем, карточки бюджетов вбок и строка операций взяты из кода FinTrack (их в Студии нет)</li>
+    <li>Б: счета листаются карточками и ряд круглых действий: новое</li>
+    <li>В: карточка «Месяц» с полосой потраченного и плитки бюджетов: новое</li>
+    <li>Вкладка «Долги»: в приложении значок двух стрелок, в Студии такого нет, здесь значок «рука»</li>
+  </ul></div>
+</section>
+<script>/* Сгенерировано из library/_icons. Руками не менять: node tools/build.js */
+/* Иконки Студии: sIcon('plus', 24) — строка <svg>; <i class="sicon" data-icon="plus"></i> рисуется сама. Цвет — currentColor.
+   Цветная (вид «Мягкие»): sIcon('plus', 24, true) или <i class="sicon" data-icon="plus" data-color></i>, цвета из токенов. */
+(function () {
+  var I = {
+ "home": "<path class=\"b\" d=\"M4 10.5L12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z\"/><path d=\"M9.7 14a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z\"/>",
+ "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M21 20H3\"/>",
+ "wallet": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3\"/><rect class=\"b\" x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"2.5\"/><path d=\"M16 13.5h.01\"/>",
+ "target": "<circle class=\"b\" cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/>",
+ "hand": "<path class=\"b\" d=\"M8 12.5V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V14c0 4.2-2.6 7.5-6.5 7.5-2.4 0-4-1.1-5.2-3L3.6 14a1.5 1.5 0 0 1 2.5-1.7L8 15Z\"/><path d=\"M11 11V7 M14 11V7\"/>",
+ "photo-scan": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3 M16 3h3a2 2 0 0 1 2 2v3 M21 16v3a2 2 0 0 1-2 2h-3 M8 21H5a2 2 0 0 1-2-2v-3\"/><path class=\"b\" d=\"M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2Z\"/><path d=\"M8 15.5l2.5-2.5 2 2 1.5-1.5 2 2\"/>",
+ "settings": "<path d=\"M5 7h9M18 7h1M5 17h1M10 17h9\"/><circle class=\"b\" cx=\"16\" cy=\"7\" r=\"2\"/><circle class=\"b\" cx=\"8\" cy=\"17\" r=\"2\"/>",
+ "user": "<circle class=\"b\" cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M6.6 18.4a6.5 6.5 0 0 1 10.8 0\"/>",
+ "chevron-down": "<path d=\"M6 9l6 6 6-6\"/>",
+ "chevron-right": "<path d=\"M9 6l6 6-6 6\"/>",
+ "arrow-right": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>",
+ "cart": "<path d=\"M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2\"/><circle cx=\"9.5\" cy=\"19.5\" r=\"1.3\"/><circle cx=\"16.5\" cy=\"19.5\" r=\"1.3\"/>",
+ "car": "<path class=\"b\" d=\"M5.2 11l1.4-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L18.8 11A2 2 0 0 1 21 13v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 2.2-2Z\"/><path d=\"M6.5 18.5v2 M17.5 18.5v2\"/><path d=\"M5.5 11h13\"/><path d=\"M5.9 14.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.9 14.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "cup": "<path class=\"b\" d=\"M4 7.5h12V14a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z\"/><path d=\"M16 9.5h1.5a2.5 2.5 0 0 1 0 5H15.7 M3 21.5h14\"/><path d=\"M8 2.5v2 M12 2.5v2\"/>",
+ "banknote": "<path class=\"b\" d=\"M5.5 5.5h13a3 3 0 0 1 3 3v7a3 3 0 0 1 -3 3h-13a3 3 0 0 1 -3 -3v-7a3 3 0 0 1 3 -3Z\"/><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><path d=\"M5 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "drop": "<path class=\"b\" d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\"/>",
+ "gift": "<path class=\"b\" d=\"M5.5 10.5h13a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2Z\"/><path class=\"b\" d=\"M4 7h16a1.5 1.5 0 0 1 1.5 1.5v0.5a1.5 1.5 0 0 1 -1.5 1.5h-16a1.5 1.5 0 0 1 -1.5 -1.5v-0.5a1.5 1.5 0 0 1 1.5 -1.5Z\"/><path d=\"M12 7.5v13 M3.5 10.5h17\"/><path d=\"M12 7C10.4 4 7 3.6 7 5.5S10 7 12 7Zm0 0c1.6-3 5-3.4 5-1.5S14 7 12 7Z\"/>"
+};
+  var C = {};
+  function sIcon(name, size, color) {
+    var s = size || 24, d = (color ? C : I)[name];
+    if (!d) return '';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  function draw(root) {
+    (root || document).querySelectorAll('i.sicon[data-icon]').forEach(function (e) {
+      var k = e.dataset.icon + (e.hasAttribute('data-color') ? ':c' : '');
+      if (e.dataset.drawn === k) return;
+      e.innerHTML = sIcon(e.dataset.icon, parseFloat(e.dataset.size) || 24, e.hasAttribute('data-color'));
+      e.dataset.drawn = k;
+      e.style.display = 'inline-flex';
+    });
+  }
+  window.SIcons = I;
+  window.SIconsColor = C;
+  window.sIcon = sIcon;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { draw(); });
+  else draw();
+  window.sIconDraw = draw;
+})();
+</script>
+<script>
+{
+const ic = (n, s = 20, c = '') => `<i class="sicon ${c}" data-icon="${n}" data-size="${s}"></i>`;
+const rub = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + Math.abs(n).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+const pockets = [
+  { name: 'Личные деньги', label: 'Мои личные деньги', icon: 'wallet', sum: 48250, held: 21400 },
+  { name: 'Фонд', label: 'Баланс фонда', icon: 'gift', sum: 6000, held: 0 },
+  { name: 'Наличные', label: 'На счёте', icon: 'banknote', sum: 3500, held: 0 },
+];
+const budgets = [
+  { name: 'Продукты', icon: 'cart', spent: 6200, lim: 12000, c: '--ok' },
+  { name: 'Транспорт', icon: 'car', spent: 2700, lim: 3000, c: '--info' },
+  { name: 'Кафе', icon: 'cup', spent: 1800, lim: 4000, c: '--run' },
+  { name: 'Уход', icon: 'drop', spent: 900, lim: 2400, c: '--plan' },
+];
+const today = [
+  { t: 'Пятёрочка', s: 'Продукты · карта', a: -1240, icon: 'cart' },
+  { t: 'Такси', s: 'Транспорт · карта', a: -380, icon: 'car' },
+  { t: 'Зарплата', s: 'Работа · в фонд 10%', a: 60000, icon: 'banknote' },
+];
+const month = { inc: 60000, exp: 11600, plan: 21400 };
+const share = (b) => b.spent / b.lim;
+
+const head = (scan = true) => `<div class="fh-top">
+  <button class="fh-me"><span class="fh-av">${ic('user')}</span><span><small>Добрый день</small><b>Мария</b></span></button>
+  ${scan ? `<button class="fh-rb" title="Сканировать чек">${ic('photo-scan')}</button>` : ''}
+  <button class="fh-rb" title="Настройки">${ic('settings')}</button></div>`;
+const pk = (p) => `<button class="fh-pk" data-pk>${ic(p.icon, 14)}<span>${p.name}</span>${ic('chevron-down', 18)}</button>`;
+const sum = (p) => `<div><div class="fh-lb">${p.label}</div><div class="fh-sum"><b>${rub(p.sum)}</b>${p.held ? `<span class="fh-held">в бюджетах ${rub(p.held)}</span>` : ''}</div></div>`;
+const btns = (wide) => `<div class="fh-two"><button class="btn btn--primary">${ic('arrow-right', 18, 'fh-flip')}Расход</button><button class="btn btn--secondary">${ic('arrow-right', 18, 'fh-flip2')}Доход</button></div>`;
+const sec = (t, link) => `<div class="fh-sec"><b>${t}</b>${link ? `<button class="fh-link">${link}${ic('chevron-right', 18)}</button>` : ''}</div>`;
+const color = (b) => share(b) > 1 ? '--bad' : share(b) >= .8 ? '--run' : b.c;
+const hBudgets = () => `<div class="fh-hs">${budgets.map((b) => {
+  const w = share(b) >= .8 && share(b) <= 1;
+  return `<div class="fh-bc ${w ? 'fh-bc--warn' : ''}"><div class="fh-bh"><span class="fh-bi" style="color:var(${color(b)})">${ic(b.icon, 17)}</span><span>${b.name}</span></div>
+  <div class="fh-pc" style="${w ? 'color:var(--run)' : ''}">${Math.round(share(b) * 100)}%</div><small>${rub(b.spent)} из ${rub(b.lim)}</small>
+  <div class="fh-bar"><i style="width:${Math.min(100, share(b) * 100)}%;background:var(${color(b)})"></i></div></div>`;
+}).join('')}</div>`;
+const ops = () => `<div class="grp">${today.map((o) => `<div class="row"><span class="fh-dot ${o.a > 0 ? 'fh-ok' : 'fh-bad'}">${ic(o.icon, 18)}</span>
+  <div class="row__main">${o.t}<small>${o.s}</small></div><b class="fh-amt ${o.a > 0 ? 'fh-ok' : 'fh-bad'}">${rub(o.a, true)}</b></div>`).join('')}</div>`;
+const stats = () => `<div class="fh-two"><div class="fh-st"><small>Доход за месяц</small><b>${rub(month.inc)}</b></div><div class="fh-st"><small>Расходы за месяц</small><b>${rub(month.exp)}</b></div></div>`;
+const pbar = (part, total, done) => `<div class="pbar ${done ? 'pbar--done' : ''}"><div class="pbar__t"><span class="pbar__f" style="width:${Math.min(100, part / total * 100)}%"></span></div><span class="pbar__l">${Math.round(part / total * 100)}%</span></div>`;
+const nav = `<nav class="bnav">${['home', 'chart', 'wallet', 'target', 'hand'].map((n, i) => `<button class="${i ? '' : 'bnav--on'}" title="${['Главная', 'Расходы', 'Бюджет', 'Копилка', 'Долги'][i]}">${ic(n, 22)}</button>`).join('')}</nav>`;
+
+const screens = [
+  { name: 'Сейчас', sub: 'как в приложении', why: ['Счёт, сумма и две кнопки в одной карточке', 'Бюджеты листаются вбок, у каждого свой цвет', '«Доход / Расходы за месяц» в самом низу'],
+    html: () => `${head()}<div class="fh-card">${pk(pockets[0])}${sum(pockets[0])}${btns()}</div>
+      ${sec('Бюджеты')}${hBudgets()}${sec('Сегодня', 'Вся история')}${ops()}${stats()}` },
+  { name: 'А · Крупно', sub: 'стиль «крупно и просто»', why: ['<b>Одна большая карточка на одну вещь</b>, сумма 40, кнопка во всю ширину', 'Итог месяца поднят под баланс: видно сразу, без прокрутки', 'Бюджеты списком с полосой, «почти» отмечено чипом'],
+    html: () => `${head()}<div class="fh-card fh-big">${pk(pockets[0])}${sum(pockets[0])}
+      <button class="btn btn--primary btn--wide">${ic('arrow-right', 18, 'fh-flip')}Расход</button><button class="btn btn--secondary btn--wide" style="margin-top:-6px">${ic('arrow-right', 18, 'fh-flip2')}Доход</button></div>
+      ${stats()}${sec('Бюджеты', 'Все')}<div class="lst">${budgets.slice(0, 3).map((b) => `<div class="row row--card" style="display:grid;gap:8px;padding:12px 14px">
+        <div style="display:flex;align-items:center;gap:10px"><span class="fh-bi" style="color:var(${b.c})">${ic(b.icon, 17)}</span><div class="row__main" style="padding:0">${b.name}<small>${rub(b.spent)} из ${rub(b.lim)}</small></div>${share(b) >= .8 ? '<span class="chip chip--run">почти</span>' : ''}</div>${pbar(b.spent, b.lim)}</div>`).join('')}</div>
+      ${sec('Сегодня', 'Вся история')}${ops()}` },
+  { name: 'Б · Счета', sub: 'счета листаются', why: ['<b>Каждый счёт своя карточка</b>, листаются пальцем, точки внизу', 'Ряд действий: «Расход» главная, «Доход», «Перевод», «Чек»', 'Скан чека переехал из шапки в ряд действий'],
+    html: () => `${head(false)}<div class="fh-acc" data-acc>${pockets.map((p) => `<div class="fh-card"><div class="fh-pk" style="cursor:default">${ic(p.icon, 14)}<span>${p.name}</span></div>${sum(p)}</div>`).join('')}</div>
+      <div class="fh-dots">${pockets.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>
+      <div class="fh-act"><div><button class="on">${ic('arrow-right', 22, 'fh-flip')}</button>Расход</div><div><button>${ic('arrow-right', 22, 'fh-flip2')}</button>Доход</div><div><button>${ic('arrow-right', 22)}</button>Перевод</div><div><button>${ic('photo-scan', 22)}</button>Чек</div></div>
+      ${sec('Бюджеты')}${hBudgets()}${sec('Сегодня', 'Вся история')}${ops()}` },
+  { name: 'В · Месяц', sub: 'месяц сверху', why: ['<b>Сверху итог месяца</b>: сколько потрачено из бюджетов, доход и расход', 'Бюджеты плитками 2 × 2, все видно без прокрутки вбок', 'Счёт и сумма компактнее, кнопки под ними'],
+    html: () => `${head()}<div class="fh-card">${pk(pockets[0])}${sum(pockets[0])}${btns()}</div>
+      <div class="pbar-card fh-mon"><b style="margin:0">Декабрь</b><div class="fh-mut" style="margin-top:-8px;font-size:13px">потрачено ${rub(month.exp)} из ${rub(month.plan)}</div>${pbar(month.exp, month.plan)}
+      <div class="fh-two"><div><small>Доход</small><b class="fh-ok">${rub(month.inc, true)}</b></div><div><small>Расход</small><b class="fh-bad">${rub(-month.exp)}</b></div></div></div>
+      ${sec('Бюджеты', 'Все')}<div class="fh-tiles">${budgets.map((b) => `<div class="fh-tile"><div class="fh-bh"><span class="fh-bi" style="color:var(${b.c})">${ic(b.icon, 17)}</span><span>${b.name}</span></div>
+        <b>${rub(b.lim - b.spent)}</b><small class="fh-mut" style="font-size:12px">осталось из ${rub(b.lim)}</small>${pbar(b.spent, b.lim)}</div>`).join('')}</div>
+      ${sec('Сегодня', 'Вся история')}${ops()}` },
+];
+
+document.getElementById('grid').innerHTML = screens.map((s, i) => `<section><div class="fh-cap"><b>${s.name}</b><span>${s.sub}</span></div>
+  <div class="fh-ph"><div class="fh-scr" data-i="${i}">${s.html()}</div>${nav}</div>
+  <ul class="fh-why">${s.why.map((w) => `<li>${w}</li>`).join('')}</ul></section>`).join('');
+sIconDraw();
+
+// счёт: нажатие переключает на следующий
+let cur = 0;
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-pk]');
+  if (!b) return;
+  cur = (cur + 1) % pockets.length;
+  const card = b.closest('.fh-card');
+  b.outerHTML = pk(pockets[cur]);
+  card.querySelector('.fh-lb').parentElement.outerHTML = sum(pockets[cur]);
+  sIconDraw(card);
+});
+// вариант Б: точки следуют за карточкой
+document.querySelectorAll('[data-acc]').forEach((a) => a.addEventListener('scroll', () => {
+  const w = a.firstElementChild.offsetWidth + 10, n = Math.round(a.scrollLeft / w);
+  a.nextElementSibling.querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === n));
+}, { passive: true }));
+}
+</script>
+<script>// Нижнее меню: активный пункт. Событие "tab" с detail = номер пункта.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.bnav button');
+  if (!b) return;
+  const all = [...b.parentElement.children];
+  all.forEach((x) => x.classList.toggle('bnav--on', x === b));
+  b.dispatchEvent(new CustomEvent('tab', { detail: all.indexOf(b), bubbles: true }));
+});
+</script>
+</body>
+</html>
