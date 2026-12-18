@@ -117,6 +117,8 @@
   {"name":"hand","ru":"Рука","group":"Повседневное","color":"orange"},
   {"name":"calc","ru":"Плюс и минус","group":"Повседневное","color":"teal"},
   {"name":"brain","ru":"Мозг","group":"Повседневное","color":"pink"},
+  {"name":"book-open","ru":"Открытая книга","group":"Повседневное","color":"blue"},
+  {"name":"wrench","ru":"Гаечный ключ","group":"Повседневное","color":"orange"},
   {"name":"terminal","ru":"Терминал","group":"Повседневное","color":"cyan"},
   {"name":"flame","ru":"Огонь","group":"Погода и природа","color":"bad"},
   {"name":"drop","ru":"Капля","group":"Погода и природа","color":"blue"},

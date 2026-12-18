@@ -57,6 +57,13 @@
   --dayDone: #3DDC7A;
   --dayFade: #5C616B;
   --dayPanel: #1D1D21;
+  --nodePage: #000000;
+  --nodeDot: #282828;
+  --nodeEdge: #3F3F3F;
+  --nodeLine: #303030;
+  --nodeInk: #FFFFFF;
+  --nodePort: #E4E4E4;
+  --nodeLink: #4150C9;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -116,6 +123,13 @@
   --dayDone: #149051;
   --dayFade: #A6A4A5;
   --dayPanel: #E2E2E2;
+  --nodePage: #F4F4F5;
+  --nodeDot: #D4D4D8;
+  --nodeEdge: #FFFFFF;
+  --nodeLine: #D9D9DE;
+  --nodeInk: #111111;
+  --nodePort: #3F3F46;
+  --nodeLink: #3140B8;
 }
 :root {
   --radius-item: 15px;
