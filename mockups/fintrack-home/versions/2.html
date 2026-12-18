@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FinTrack: главная, варианты</title>
+<meta name="claude:search" content="Макет главного экрана приложения личных финансов FinTrack: один и тот же экран в трёх цветовых видах рядом. Счета видны сразу и переключаются одним нажатием, сумма докручивается, кольцо трат за месяц по бюджетам, операции за сегодня и нижнее меню. Тёмная тема, со звуком и движением.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Сгенерировано из tokens/tokens.json. Руками не менять: node tools/build.js */
+:root, [data-theme="dark"] {
+  --bg: #0B0B0D;
+  --card: #17171A;
+  --card2: #1D1D21;
+  --ink: #F4F5F7;
+  --mut: #8D929C;
+  --line: #FFFFFF14;
+  --accent: #F4F5F7;
+  --onAccent: #0B0C0E;
+  --ok: #3DDC7A;
+  --bad: #FF6B7D;
+  --run: #FFD25F;
+  --info: #6FB0FF;
+  --plan: #B99DFF;
+  --off: #3A3A40;
+  --brand: #7C84F0;
+  --brandSoft: #262A46;
+  --onBrand: #FFFFFF;
+  --track: #2C3150;
+  --blue: #5B86F5;
+  --pink: #FF7AB6;
+  --orange: #FF9F45;
+  --teal: #2DD4BF;
+  --cyan: #5CE1E6;
+  --indigo: #8B93FF;
+  --edit: #FF9A5F;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #F4F5F7;
+  --planMut: #8D929C;
+  --planSoft: #5C616B;
+  --planPill: #1D1D21;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+  --calBg: #000000;
+  --calCell: #1C1A1D;
+  --calVoid: #0B090A;
+  --calPill: #2E2C2D;
+  --calInk: #EFEDEE;
+  --calYear: #7A7A7A;
+  --calDay: #9B999A;
+  --calMut: #676767;
+  --codePage: #0E0E10;
+  --codeBox: #26262B;
+  --codeBlue: #5AA2F5;
+  --codeSoft: #16263A;
+  --codeSub: #8D929C;
+  --codeLink: #C8CAD0;
+  --dayPage: #0E0E10;
+  --dayCard: #17171A;
+  --dayMut: #9A98A0;
+  --dayLine: #26262B;
+  --dayRing: #5C616B;
+  --dayDoneFill: #123824;
+  --dayDone: #3DDC7A;
+  --dayFade: #5C616B;
+  --dayPanel: #1D1D21;
+}
+[data-theme="light"] {
+  --bg: #ECECEF;
+  --card: #FFFFFF;
+  --card2: #F4F4F6;
+  --ink: #0D0F12;
+  --mut: #6B7280;
+  --line: #0D0F1217;
+  --accent: #0D0F12;
+  --onAccent: #FFFFFF;
+  --ok: #16A34A;
+  --bad: #D7334A;
+  --run: #C88A00;
+  --info: #2F6BFF;
+  --plan: #7C5CFF;
+  --off: #C9CBD3;
+  --brand: #5862DD;
+  --brandSoft: #EEF0FF;
+  --onBrand: #FFFFFF;
+  --track: #E4E7F5;
+  --blue: #2F5DE0;
+  --pink: #D6337A;
+  --orange: #D9730D;
+  --teal: #0F9488;
+  --cyan: #0E9AA7;
+  --indigo: #4F46E5;
+  --edit: #E0702A;
+  --coinA: #E595FF;
+  --coinB: #529C3B;
+  --planInk: #000000;
+  --planMut: #767676;
+  --planSoft: #B4B4B4;
+  --planPill: #F5F5F5;
+  --planRed: #E45942;
+  --planSun: #FEB92E;
+  --planMoon: #5325E0;
+  --calBg: #FFFFFF;
+  --calCell: #F1F1F3;
+  --calVoid: #F8F8F9;
+  --calPill: #E6E6E9;
+  --calInk: #111114;
+  --calYear: #9C9CA2;
+  --calDay: #6B6B72;
+  --calMut: #8C8C93;
+  --codePage: #EAEAEC;
+  --codeBox: #F2F3F5;
+  --codeBlue: #1669C7;
+  --codeSoft: #E2EFFF;
+  --codeSub: #717171;
+  --codeLink: #434446;
+  --dayPage: #F8F8F8;
+  --dayCard: #FCFAFD;
+  --dayMut: #636162;
+  --dayLine: #F4F2F5;
+  --dayRing: #A9A9A9;
+  --dayDoneFill: #C4FED8;
+  --dayDone: #149051;
+  --dayFade: #A6A4A5;
+  --dayPanel: #E2E2E2;
+}
+:root {
+  --radius-item: 15px;
+  --radius-card: 20px;
+  --radius-menu: 22px;
+  --radius-pill: 999px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --font-family: Inter, system-ui, sans-serif;
+  --font-small: 13px;
+  --font-body: 15px;
+  --font-button: 15px;
+  --font-title: 28px;
+  --motion-fast: 120ms;
+  --motion-normal: 180ms;
+  --motion-curve: cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+/* ---- Из Студии без изменений: button, bottom-nav, list ---- */
+/* Кнопки. Нужен tokens.css */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 52px; padding: 0 24px;
+  border-radius: var(--radius-pill); border: 1px solid transparent; cursor: pointer; user-select: none;
+  font: 700 var(--font-button)/1 var(--font-family);
+  transition: transform var(--motion-fast) var(--motion-curve), opacity var(--motion-fast); }
+.btn:active { transform: scale(.96); }
+.btn:disabled { opacity: .4; pointer-events: none; }
+.btn--primary   { background: var(--accent); color: var(--onAccent); }
+.btn--secondary { background: var(--card2); color: var(--ink); border-color: var(--line); }
+.btn--danger    { background: var(--card2); color: var(--bad); border-color: var(--line); }
+.btn--add       { height: 38px; padding: 0 14px 0 10px; gap: 4px; font-size: 14px; background: var(--accent); color: var(--onAccent); }
+.btn--wide      { width: 100%; }
+.btn__spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: btn-spin .7s linear infinite; }
+@keyframes btn-spin { to { transform: rotate(360deg); } }
+
+/* Плавающее нижнее меню. Нужен tokens.css */
+.bnav { display: inline-flex; gap: 8px; padding: 8px; border-radius: var(--radius-pill); background: var(--card);
+  border: 1px solid var(--line); box-shadow: 0 8px 24px #0004; }
+.bnav button { width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: none; color: var(--mut); cursor: pointer; transition: background var(--motion-normal), color var(--motion-normal); }
+.bnav button.bnav--on { background: var(--accent); color: var(--onAccent); }
+
+/* Строки, группы, заголовок. Нужен tokens.css */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 4px; font-family: var(--font-family); }
+.top b { font-size: var(--font-title); font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+.label { padding: 16px 6px 8px; font: var(--font-small) var(--font-family); color: var(--mut); }
+.grp { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); overflow: hidden; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 0 14px;
+  font: var(--font-body) var(--font-family); color: var(--ink); }
+.row + .row { border-top: 1px solid var(--line); }
+.row > span { color: var(--mut); }
+.lst { display: grid; gap: var(--space-sm); }
+.row--card, .lst .row + .row { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-card); }
+.row__main { flex: 1; min-width: 0; padding: 10px 0; line-height: 1.3; }
+.row__main small { display: block; font-size: var(--font-small); color: var(--mut); }
+.row > .row__lead { flex: none; display: grid; place-items: center; margin-right: 4px; color: var(--ink); }
+.row--bad .row__main { color: var(--bad); }
+
+/* ---- Свой CSS макета (префикс fh-) ---- */
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font-family);overflow-x:clip}
+.sicon{display:inline-flex}
+button{font-family:inherit}
+.fh-head{max-width:1240px;margin:0 auto;padding:28px 20px 4px}
+.fh-head h1{margin:0 0 6px;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+.fh-head p{margin:0;color:var(--mut);max-width:760px}
+.fh-grid{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:start}
+@media(max-width:1150px){.fh-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fh-grid{grid-template-columns:minmax(0,1fr);padding:12px}}
+.fh-cap{display:flex;align-items:baseline;gap:8px;padding:0 4px 10px;max-width:360px;margin:0 auto}
+.fh-cap b{font-size:17px;font-weight:800}
+.fh-cap span{color:var(--mut);font-size:13px}
+.fh-ph{position:relative;width:100%;max-width:360px;height:760px;margin:0 auto;border-radius:44px;border:1px solid var(--line);background:var(--bg);overflow:hidden;box-shadow:0 20px 44px #0006}
+@media(max-width:700px){.fh-ph{max-width:none;border-radius:32px}}
+.fh-scr{height:100%;overflow-y:auto;padding:16px 16px 104px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.fh-scr::-webkit-scrollbar{display:none}
+.fh-scr>*{flex:none}
+.fh-ph .bnav{position:absolute;left:50%;bottom:16px;transform:translateX(-50%)}
+.fh-why{margin:12px auto 0;max-width:360px;padding:0 4px 0 22px;color:var(--mut);font-size:13px;display:grid;gap:4px}
+.fh-why b{color:var(--ink);font-weight:600}
+/* шапка */
+.fh-top{display:flex;align-items:center;gap:8px;height:48px}
+.fh-me{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;color:inherit;text-align:left;cursor:pointer}
+.fh-av{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card2)}
+.fh-me small{display:block;font-size:12px;color:var(--mut)}
+.fh-me b{display:block;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-rb{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);color:var(--ink);cursor:pointer}
+/* счета: все видны, нажатие переключает */
+.fh-accs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px;scrollbar-width:none}
+.fh-accs::-webkit-scrollbar{display:none}
+.fh-acc{flex:none;width:112px;display:grid;gap:6px;padding:10px 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:left;cursor:pointer;transition:border-color var(--motion-normal),background var(--motion-normal),transform var(--motion-fast) var(--motion-curve)}
+.fh-acc:active{transform:scale(.95)}
+.fh-acc span{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-acc b{font-size:15px;font-weight:800;white-space:nowrap}
+.fh-acc i.sicon{width:28px;height:28px;border-radius:9px;display:grid !important;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.fh-acc.on{border-color:var(--c)}
+.fh-accadd{flex:none;align-self:center}
+/* главная карточка счёта */
+.fh-hero{position:relative;border-radius:26px;padding:18px;display:grid;gap:12px;overflow:hidden;transition:background var(--motion-normal),color var(--motion-normal),border-color var(--motion-normal)}
+.fh-hero .fh-lb{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:600}
+.fh-held{padding:5px 10px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;white-space:nowrap}
+.fh-sum{font-size:40px;line-height:1.05;font-weight:800;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fh-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.fh-two .btn{padding:0 12px}
+.fh-flip{transform:rotate(-45deg)}.fh-flip2{transform:rotate(135deg)}
+.fh-hero.pop{animation:fh-pop .38s var(--motion-curve)}
+@keyframes fh-pop{0%{transform:translateY(6px) scale(.98)}100%{transform:none}}
+/* месяц: кольцо трат */
+.fh-mon{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:14px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center}
+.fh-ring{position:relative;width:118px;height:118px}
+.fh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.fh-ring circle{fill:none;stroke-width:13;transition:stroke-dasharray .9s var(--motion-curve),opacity var(--motion-normal),stroke-width var(--motion-normal)}
+.fh-ring circle.dim{opacity:.25}
+.fh-ring circle.hi{stroke-width:16}
+.fh-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.fh-ring b{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.fh-ring small{font-size:11px;color:var(--mut)}
+.fh-leg{display:grid;gap:2px}
+.fh-leg>b{font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.fh-leg button{display:flex;align-items:center;gap:8px;padding:4px 6px;margin:0 -6px;border:0;border-radius:10px;background:none;color:var(--ink);font-size:13px;font-weight:600;cursor:pointer;text-align:left}
+.fh-leg button.on{background:var(--card2)}
+.fh-leg button span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fh-leg button em{font-style:normal;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
+.fh-leg i.sicon{color:var(--c)}
+.fh-leg em.warn{color:var(--run)}
+/* операции */
+.fh-sec{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fh-sec b{font-size:17px;font-weight:700}
+.fh-link{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
+.fh-dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.fh-amt{flex:none;font-weight:700;white-space:nowrap}
+.fh-ok{color:var(--ok)}.fh-bad{color:var(--bad)}
+.fh-in{animation:fh-in .5s var(--motion-curve) both}
+@keyframes fh-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* три вида цвета */
+.v-juicy .fh-hero{background:var(--c);color:var(--f)}
+.v-juicy .fh-held{background:color-mix(in srgb,var(--f) 16%,transparent)}
+.v-soft .fh-hero{background:color-mix(in srgb,var(--c) 20%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.v-soft .fh-hero .fh-lb>span:first-child{color:var(--c)}
+.v-soft .fh-held{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
+.v-one .fh-hero{background:var(--brand);color:var(--onBrand)}
+.v-one .fh-held{background:color-mix(in srgb,var(--onBrand) 16%,transparent)}
+.v-one .fh-acc i.sicon{color:var(--ink);background:var(--card2)}
+.v-one .fh-acc.on{border-color:var(--brand)}
+.v-one .fh-acc.on i.sicon{background:var(--brand);color:var(--onBrand)}
+.fh-snd{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:38px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.fh-src{max-width:1240px;margin:0 auto;padding:8px 20px 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:700px){.fh-src{grid-template-columns:minmax(0,1fr);padding:8px 12px 40px}}
+.fh-src h2{margin:0 0 8px;font-size:17px}
+.fh-src ul{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:4px}
+</style>
+</head>
+<body>
+<header class="fh-head">
+  <h1>Главная FinTrack: один экран, три цвета</h1>
+  <p>Всё главное на одном экране: счета сверху, нажатие переключает сразу, сумма докручивается. Ниже кольцо трат за месяц: нажмите бюджет, его часть выделится. Выберите вид цвета. Суммы для примера.</p>
+  <button class="fh-snd" id="snd" aria-pressed="true"><i class="sicon" data-icon="bell" data-size="18"></i><span>Звук включён</span></button>
+</header>
+<main class="fh-grid" id="grid"></main>
+<section class="fh-src">
+  <div><h2>Из Студии</h2><ul>
+    <li>Кнопки «Расход» (главная), «Доход», «+ Счёт» (button)</li>
+    <li>Нижнее меню (bottom-nav), строки операций (list)</li>
+    <li>Звуки: щелчок при смене счёта, счёт суммы (sounds)</li>
+    <li>Значки из «Иконок», все цвета уже есть в токенах: новых цветов не нужно</li>
+  </ul></div>
+  <div><h2>Новое</h2><ul>
+    <li>Полоса счетов: все счета видны, нажатие переключает главную карточку</li>
+    <li>Цветная карточка счёта с докручиванием суммы</li>
+    <li>Кольцо трат за месяц с бюджетами, нажатие выделяет часть</li>
+    <li>После выбора вида: карточка счёта, полоса счетов и кольцо станут компонентами (HTML и Dart)</li>
+  </ul></div>
+</section>
+<script>/* Сгенерировано из library/_icons. Руками не менять: node tools/build.js */
+/* Иконки Студии: sIcon('plus', 24) — строка <svg>; <i class="sicon" data-icon="plus"></i> рисуется сама. Цвет — currentColor.
+   Цветная (вид «Мягкие»): sIcon('plus', 24, true) или <i class="sicon" data-icon="plus" data-color></i>, цвета из токенов. */
+(function () {
+  var I = {
+ "home": "<path class=\"b\" d=\"M4 10.5L12 4l8 6.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z\"/><path d=\"M9.7 14a2.3 2.3 0 1 0 4.6 0a2.3 2.3 0 1 0 -4.6 0Z\"/>",
+ "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M21 20H3\"/>",
+ "wallet": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3\"/><rect class=\"b\" x=\"4\" y=\"8\" width=\"16\" height=\"11\" rx=\"2.5\"/><path d=\"M16 13.5h.01\"/>",
+ "target": "<circle class=\"b\" cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/>",
+ "hand": "<path class=\"b\" d=\"M8 12.5V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V14c0 4.2-2.6 7.5-6.5 7.5-2.4 0-4-1.1-5.2-3L3.6 14a1.5 1.5 0 0 1 2.5-1.7L8 15Z\"/><path d=\"M11 11V7 M14 11V7\"/>",
+ "photo-scan": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3 M16 3h3a2 2 0 0 1 2 2v3 M21 16v3a2 2 0 0 1-2 2h-3 M8 21H5a2 2 0 0 1-2-2v-3\"/><path class=\"b\" d=\"M9 7h6a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-6a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2Z\"/><path d=\"M8 15.5l2.5-2.5 2 2 1.5-1.5 2 2\"/>",
+ "settings": "<path d=\"M5 7h9M18 7h1M5 17h1M10 17h9\"/><circle class=\"b\" cx=\"16\" cy=\"7\" r=\"2\"/><circle class=\"b\" cx=\"8\" cy=\"17\" r=\"2\"/>",
+ "user": "<circle class=\"b\" cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M6.6 18.4a6.5 6.5 0 0 1 10.8 0\"/>",
+ "chevron-right": "<path d=\"M9 6l6 6-6 6\"/>",
+ "arrow-right": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>",
+ "cart": "<path d=\"M3 4h2l2.2 10.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2\"/><circle cx=\"9.5\" cy=\"19.5\" r=\"1.3\"/><circle cx=\"16.5\" cy=\"19.5\" r=\"1.3\"/>",
+ "car": "<path class=\"b\" d=\"M5.2 11l1.4-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L18.8 11A2 2 0 0 1 21 13v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a2 2 0 0 1 2.2-2Z\"/><path d=\"M6.5 18.5v2 M17.5 18.5v2\"/><path d=\"M5.5 11h13\"/><path d=\"M5.9 14.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M15.9 14.3a1.1 1.1 0 1 0 2.2 0a1.1 1.1 0 1 0 -2.2 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "cup": "<path class=\"b\" d=\"M4 7.5h12V14a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z\"/><path d=\"M16 9.5h1.5a2.5 2.5 0 0 1 0 5H15.7 M3 21.5h14\"/><path d=\"M8 2.5v2 M12 2.5v2\"/>",
+ "banknote": "<path class=\"b\" d=\"M5.5 5.5h13a3 3 0 0 1 3 3v7a3 3 0 0 1 -3 3h-13a3 3 0 0 1 -3 -3v-7a3 3 0 0 1 3 -3Z\"/><path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0Z\"/><path d=\"M5 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M17 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0Z\" fill=\"currentColor\" stroke=\"none\"/>",
+ "drop": "<path class=\"b\" d=\"M12 3c3.5 4.2 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.8 6-11Z\"/><path d=\"M9.3 14.3a2.8 2.8 0 0 0 2.7 2.9\"/>",
+ "gift": "<path class=\"b\" d=\"M5.5 10.5h13a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-13a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2Z\"/><path class=\"b\" d=\"M4 7h16a1.5 1.5 0 0 1 1.5 1.5v0.5a1.5 1.5 0 0 1 -1.5 1.5h-16a1.5 1.5 0 0 1 -1.5 -1.5v-0.5a1.5 1.5 0 0 1 1.5 -1.5Z\"/><path d=\"M12 7.5v13 M3.5 10.5h17\"/><path d=\"M12 7C10.4 4 7 3.6 7 5.5S10 7 12 7Zm0 0c1.6-3 5-3.4 5-1.5S14 7 12 7Z\"/>",
+ "card": "<rect class=\"b\" x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2.5\"/><path d=\"M3 10h18M7 15h3\"/>",
+ "bell": "<path class=\"b\" d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/>",
+ "plus": "<path d=\"M12 5v14M5 12h14\"/>"
+};
+  var C = {};
+  function sIcon(name, size, color) {
+    var s = size || 24, d = (color ? C : I)[name];
+    if (!d) return '';
+    return '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  }
+  function draw(root) {
+    (root || document).querySelectorAll('i.sicon[data-icon]').forEach(function (e) {
+      var k = e.dataset.icon + (e.hasAttribute('data-color') ? ':c' : '');
+      if (e.dataset.drawn === k) return;
+      e.innerHTML = sIcon(e.dataset.icon, parseFloat(e.dataset.size) || 24, e.hasAttribute('data-color'));
+      e.dataset.drawn = k;
+      e.style.display = 'inline-flex';
+    });
+  }
+  window.SIcons = I;
+  window.SIconsColor = C;
+  window.sIcon = sIcon;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { draw(); });
+  else draw();
+  window.sIconDraw = draw;
+})();
+</script>
+<script>// Звуки Студии: sSound('tick') — щелчок выбора, sSound('done') — успех, sSound('count') — счёт суммы.
+// Звуки рисуются в коде по одному рецепту с Dart (sounds.dart), без файлов и интернета. sSoundOn(false) — выключить все.
+(() => {
+  const SR = 44100;
+  // рецепт: [вид, начало с, ...] tone: f, f2 (0 — без скольжения), волна, атака, пик, спад; noise: длина, пик, частота, Q
+  const SOUNDS = {
+    tick: { name: 'Щелчок выбора', when: 'Смена счёта, выбор из списка', parts: [['tone', 0, 2900, 0, 'square', 0.001, 0.12, 0.018], ['noise', 0, 0.012, 0.1, 4000, 2]] },
+    done: { name: 'Успех', when: 'Платёж прошёл: глухой удар и колокольчик', parts: [
+      ['tone', 0, 115, 60, 'sine', 0.003, 0.6, 0.35], ['noise', 0, 0.05, 0.15, 900, 0.7],
+      ...[[293.7, 0.16, 1.6], [440, 0.1, 1.4], [587.3, 0.12, 1.8], [740, 0.12, 2]].flatMap(([f, v, d]) => [['tone', 0.01, f, 0, 'sine', 0.004, v, d], ['tone', 0.01, f * 2.76, 0, 'sine', 0.002, v * 0.25, d * 0.35]]),
+    ] },
+    count: { name: 'Счёт суммы', when: 'Тихие щелчки, пока сумма докручивается', parts: (() => { const p = []; let t = 0; for (let i = 0; i < 14; i++) { p.push(['tone', t, 1400 + i * 30, 0, 'sine', 0.001, 0.05, 0.02]); t += (70 + i * 6) / 1000; } return p; })() },
+  };
+  const envAt = (x, a, peak, d) => (x < 0 ? 0 : x < a ? 0.0001 + (peak - 0.0001) * (x / a) : x < a + d ? peak * Math.pow(0.0001 / peak, (x - a) / d) : 0);
+  function render(name) {
+    const parts = SOUNDS[name].parts;
+    let len = 0;
+    for (const p of parts) len = Math.max(len, p[0] === 'tone' ? p[1] + p[5] + p[7] : p[1] + 0.004 + p[2]);
+    const n = Math.ceil((len + 0.02) * SR), out = new Float64Array(n);
+    let seed = 1;
+    for (const p of parts) {
+      const s0 = Math.floor(p[1] * SR);
+      if (p[0] === 'tone') {
+        const [, , f, f2, wave, a, peak, d] = p;
+        let ph = 0;
+        for (let i = s0; i < n; i++) {
+          const x = (i - s0) / SR; if (x > a + d) break;
+          const fr = f2 ? f * Math.pow(f2 / f, x / (a + d)) : f;
+          ph += fr / SR; ph -= Math.floor(ph);
+          const w = wave === 'square' ? (ph < 0.5 ? 1 : -1) : wave === 'triangle' ? 1 - 4 * Math.abs(ph - 0.5) : Math.sin(2 * Math.PI * ph);
+          out[i] += w * envAt(x, a, peak, d);
+        }
+      } else {
+        const [, , dur, peak, f, q] = p;
+        const w0 = 2 * Math.PI * f / SR, al = Math.sin(w0) / (2 * q), a0 = 1 + al;
+        const b0 = al / a0, b2 = -al / a0, a1 = -2 * Math.cos(w0) / a0, a2 = (1 - al) / a0;
+        let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+        for (let i = s0; i < n; i++) {
+          const x = (i - s0) / SR; if (x > 0.004 + dur) break;
+          seed = (seed * 16807) % 2147483647;
+          const v = seed / 1073741823.5 - 1, y = b0 * v + b2 * x2 - a1 * y1 - a2 * y2;
+          x2 = x1; x1 = v; y2 = y1; y1 = y;
+          out[i] += y * envAt(x, 0.004, peak, dur);
+        }
+      }
+    }
+    for (let i = 0; i < n; i++) out[i] = Math.max(-1, Math.min(1, out[i]));
+    return out;
+  }
+  let ac, on = true;
+  const cache = {};
+  function sSound(name) {
+    if (!on || !SOUNDS[name]) return;
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    if (!cache[name]) { const d = render(name), b = ac.createBuffer(1, d.length, SR); b.getChannelData(0).set(d); cache[name] = b; }
+    const s = ac.createBufferSource(); s.buffer = cache[name]; s.connect(ac.destination); s.start();
+  }
+  window.SSounds = SOUNDS;
+  window.sSound = sSound;
+  window.sSoundRender = render;
+  window.sSoundOn = (v) => { on = !!v; };
+
+  // карточка «Звуки»: <div class="sndl" data-sounds></div> — список звуков с кнопкой «послушать»
+  const ic = (n, s) => (window.sIcon ? sIcon(n, s) : '');
+  function mount(el) {
+    el.innerHTML = Object.entries(SOUNDS).map(([k, s]) => `<div class="sndl__r"><button class="sndl__p" data-snd="${k}" aria-label="Послушать: ${s.name}" title="Послушать">${ic('play', 18)}</button><span class="sndl__m"><b>${s.name}</b><span>${s.when}</span></span><code>${k}</code></div>`).join('');
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-snd]'); if (!b) return;
+      sSound(b.dataset.snd); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), b.dataset.snd === 'tick' ? 300 : 1400);
+    });
+  }
+  const go = () => document.querySelectorAll('[data-sounds]').forEach((x) => { if (!x.dataset.on) { x.dataset.on = 1; mount(x); } });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+<script>
+{
+const ic = (n, s = 20, c = '') => `<i class="sicon ${c}" data-icon="${n}" data-size="${s}"></i>`;
+const rub = (n, sign) => (sign && n > 0 ? '+' : n < 0 ? '−' : '') + Math.round(Math.abs(n)).toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽';
+const accs = [
+  { name: 'Личные', label: 'Мои личные деньги', icon: 'wallet', sum: 48250, held: 21400, c: '--blue', f: '--onBrand' },
+  { name: 'Фонд', label: 'Баланс фонда', icon: 'gift', sum: 6000, held: 0, c: '--pink', f: '--onAccent' },
+  { name: 'Наличные', label: 'На счёте', icon: 'banknote', sum: 3500, held: 0, c: '--orange', f: '--onAccent' },
+  { name: 'Карта', label: 'На счёте', icon: 'card', sum: 12800, held: 0, c: '--teal', f: '--onAccent' },
+];
+const budgets = [
+  { name: 'Продукты', icon: 'cart', spent: 6200, lim: 12000, c: '--ok' },
+  { name: 'Транспорт', icon: 'car', spent: 2700, lim: 3000, c: '--info' },
+  { name: 'Кафе', icon: 'cup', spent: 1800, lim: 4000, c: '--run' },
+  { name: 'Уход', icon: 'drop', spent: 900, lim: 2400, c: '--plan' },
+];
+const today = [
+  { t: 'Пятёрочка', s: 'Продукты · карта', a: -1240, icon: 'cart', c: '--ok' },
+  { t: 'Зарплата', s: 'Работа · в фонд 10%', a: 60000, icon: 'banknote', c: '--blue' },
+];
+const spent = budgets.reduce((a, b) => a + b.spent, 0), plan = budgets.reduce((a, b) => a + b.lim, 0);
+const views = [
+  { k: 'v-juicy', name: 'Сочный', sub: 'карточка цветом счёта', why: ['<b>Карточка залита цветом счёта</b>: сразу видно, какой счёт открыт', 'Самый яркий вариант'] },
+  { k: 'v-soft', name: 'Мягкий', sub: 'как цветные иконки', why: ['<b>Бледная заливка и контур</b> цветом счёта, как у иконок «Мягкие»', 'Спокойнее, текст белый'] },
+  { k: 'v-one', name: 'Один цвет', sub: 'фиолетовый Студии', why: ['<b>Карточка всегда фиолетовая</b>, цвет есть только у кольца и операций', 'Счета различаются значком'] },
+];
+const R = 50, C = 2 * Math.PI * R;
+const ring = (grow) => {
+  let off = 0;
+  return budgets.map((b, i) => {
+    const len = grow ? b.spent / plan * C : 0, gap = 3;
+    const el = `<circle data-b="${i}" r="${R}" cx="59" cy="59" style="stroke:var(${b.c})" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-off}"></circle>`;
+    off += b.spent / plan * C;
+    return el;
+  }).join('');
+};
+const nav = `<nav class="bnav">${['home', 'chart', 'wallet', 'target', 'hand'].map((n, i) => `<button class="${i ? '' : 'bnav--on'}" title="${['Главная', 'Расходы', 'Бюджет', 'Копилка', 'Долги'][i]}">${ic(n, 22)}</button>`).join('')}</nav>`;
+const heroIn = (a) => `<div class="fh-lb"><span>${a.label}</span>${a.held ? `<span class="fh-held">в бюджетах ${rub(a.held)}</span>` : ''}</div>
+  <div class="fh-sum" data-sum>${rub(0)}</div>
+  <div class="fh-two"><button class="btn btn--primary">${ic('arrow-right', 18, 'fh-flip')}Расход</button><button class="btn btn--secondary">${ic('arrow-right', 18, 'fh-flip2')}Доход</button></div>`;
+const screen = (v, vi) => `<div class="fh-top"><button class="fh-me"><span class="fh-av">${ic('user')}</span><span><small>Добрый день</small><b>Мария</b></span></button>
+  <button class="fh-rb" title="Сканировать чек">${ic('photo-scan')}</button><button class="fh-rb" title="Настройки">${ic('settings')}</button></div>
+  <div class="fh-accs">${accs.map((a, i) => `<button class="fh-acc ${i ? '' : 'on'}" data-acc="${i}" style="--c:var(${a.c})">${ic(a.icon, 16)}<span>${a.name}</span><b>${rub(a.sum)}</b></button>`).join('')}
+    <button class="btn btn--add fh-accadd">${ic('plus', 18)}Счёт</button></div>
+  <div class="fh-hero" data-hero style="--c:var(${accs[0].c});--f:var(${accs[0].f})">${heroIn(accs[0])}</div>
+  <div class="fh-mon"><div class="fh-ring"><svg viewBox="0 0 118 118"><circle r="${R}" cx="59" cy="59" style="stroke:var(--card2)"></circle>${ring(false)}</svg>
+    <div><b data-spent>${rub(spent)}</b><small>из ${rub(plan)}</small></div></div>
+    <div class="fh-leg"><b>Декабрь, траты</b>${budgets.map((b, i) => `<button data-leg="${i}" style="--c:var(${b.c})">${ic(b.icon, 16)}<span>${b.name}</span><em class="${b.spent / b.lim >= .8 ? 'warn' : ''}">${Math.round(b.spent / b.lim * 100)}%</em></button>`).join('')}</div></div>
+  <div class="fh-sec"><b>Сегодня</b><button class="fh-link">Вся история${ic('chevron-right', 18)}</button></div>
+  <div class="grp">${today.map((o) => `<div class="row"><span class="fh-dot" style="--c:var(${o.c})">${ic(o.icon, 18)}</span><div class="row__main">${o.t}<small>${o.s}</small></div><b class="fh-amt ${o.a > 0 ? 'fh-ok' : 'fh-bad'}">${rub(o.a, true)}</b></div>`).join('')}</div>`;
+
+const grid = document.getElementById('grid');
+grid.innerHTML = views.map((v, i) => `<section class="${v.k}"><div class="fh-cap"><b>${v.name}</b><span>${v.sub}</span></div>
+  <div class="fh-ph"><div class="fh-scr">${screen(v, i)}</div>${nav}</div>
+  <ul class="fh-why">${v.why.map((w) => `<li>${w}</li>`).join('')}</ul></section>`).join('');
+sIconDraw();
+
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sound = true;
+const play = (n) => { if (sound && window.sSound) try { sSound(n); } catch (e) {} };
+const count = (el, from, to) => {
+  if (still) { el.textContent = rub(to); return; }
+  const t0 = performance.now(), d = 650;
+  cancelAnimationFrame(el._r);
+  const step = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - (1 - k) ** 3; el.textContent = rub(from + (to - from) * e); if (k < 1) el._r = requestAnimationFrame(step); };
+  el._r = requestAnimationFrame(step);
+};
+// при загрузке: кольцо растёт, сумма докручивается, блоки выезжают по очереди
+document.querySelectorAll('.fh-scr').forEach((s) => {
+  [...s.children].forEach((c, i) => { c.classList.add('fh-in'); c.style.animationDelay = i * 60 + 'ms'; });
+  const svg = s.querySelector('.fh-ring svg');
+  setTimeout(() => { svg.querySelectorAll('circle[data-b]').forEach((c) => c.remove()); svg.insertAdjacentHTML('beforeend', ring(false)); requestAnimationFrame(() => requestAnimationFrame(() => {
+    svg.querySelectorAll('circle[data-b]').forEach((c, i) => { const b = budgets[i]; c.setAttribute('stroke-dasharray', `${Math.max(0, b.spent / plan * C - 3)} ${C}`); });
+  })); }, 200);
+  count(s.querySelector('[data-sum]'), 0, accs[0].sum);
+});
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-acc]');
+  if (a) {
+    const scr = a.closest('.fh-scr'), n = +a.dataset.acc, acc = accs[n], hero = scr.querySelector('[data-hero]');
+    if (a.classList.contains('on')) return;
+    const old = accs[+scr.querySelector('.fh-acc.on').dataset.acc];
+    scr.querySelectorAll('.fh-acc').forEach((x) => x.classList.toggle('on', x === a));
+    a.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+    hero.style.setProperty('--c', `var(${acc.c})`); hero.style.setProperty('--f', `var(${acc.f})`);
+    hero.innerHTML = heroIn(acc); sIconDraw(hero);
+    hero.classList.remove('pop'); void hero.offsetWidth; hero.classList.add('pop');
+    count(hero.querySelector('[data-sum]'), old.sum, acc.sum);
+    play('tick'); setTimeout(() => play('count'), 90);
+    return;
+  }
+  const l = e.target.closest('[data-leg]');
+  if (l) {
+    const mon = l.closest('.fh-mon'), on = !l.classList.contains('on'), i = +l.dataset.leg, b = budgets[i];
+    mon.querySelectorAll('[data-leg]').forEach((x) => x.classList.toggle('on', on && x === l));
+    mon.querySelectorAll('circle[data-b]').forEach((c) => { c.classList.toggle('dim', on && +c.dataset.b !== i); c.classList.toggle('hi', on && +c.dataset.b === i); });
+    const sp = mon.querySelector('[data-spent]');
+    sp.textContent = on ? rub(b.spent) : rub(spent);
+    sp.nextElementSibling.textContent = 'из ' + rub(on ? b.lim : plan);
+    play('tick');
+  }
+});
+document.getElementById('snd').addEventListener('click', (e) => {
+  sound = !sound; const b = e.currentTarget;
+  b.setAttribute('aria-pressed', sound); b.querySelector('span').textContent = sound ? 'Звук включён' : 'Звук выключен';
+});
+}
+</script>
+<script>// Нижнее меню: активный пункт. Событие "tab" с detail = номер пункта.
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.bnav button');
+  if (!b) return;
+  const all = [...b.parentElement.children];
+  all.forEach((x) => x.classList.toggle('bnav--on', x === b));
+  b.dispatchEvent(new CustomEvent('tab', { detail: all.indexOf(b), bubbles: true }));
+});
+</script>
+</body>
+</html>

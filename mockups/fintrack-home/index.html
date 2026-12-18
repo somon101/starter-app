@@ -221,8 +221,8 @@ button{font-family:inherit}
 .fh-acc:active{transform:scale(.95)}
 .fh-acc span{font-size:12px;font-weight:600;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fh-acc b{font-size:15px;font-weight:800;white-space:nowrap}
-.fh-acc i.sicon{width:28px;height:28px;border-radius:9px;display:grid !important;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
-.fh-acc.on{border-color:var(--c)}
+.fh-acc i.sicon{width:28px;height:28px;border-radius:9px;display:grid !important;place-items:center;color:var(--ink);background:var(--card2)}
+.fh-acc.on{border-color:var(--ink)}
 .fh-accadd{flex:none;align-self:center}
 /* главная карточка счёта */
 .fh-hero{position:relative;border-radius:26px;padding:18px;display:grid;gap:12px;overflow:hidden;transition:background var(--motion-normal),color var(--motion-normal),border-color var(--motion-normal)}
@@ -238,7 +238,7 @@ button{font-family:inherit}
 .fh-mon{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-card);padding:14px;display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center}
 .fh-ring{position:relative;width:118px;height:118px}
 .fh-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.fh-ring circle{fill:none;stroke-width:13;transition:stroke-dasharray .9s var(--motion-curve),opacity var(--motion-normal),stroke-width var(--motion-normal)}
+.fh-ring circle{fill:none;stroke:var(--rg);stroke-width:13;transition:stroke-dasharray .9s var(--motion-curve),opacity var(--motion-normal),stroke-width var(--motion-normal)}
 .fh-ring circle.dim{opacity:.25}
 .fh-ring circle.hi{stroke-width:16}
 .fh-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
@@ -250,28 +250,25 @@ button{font-family:inherit}
 .fh-leg button.on{background:var(--card2)}
 .fh-leg button span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fh-leg button em{font-style:normal;color:var(--mut);font-weight:700;font-variant-numeric:tabular-nums}
-.fh-leg i.sicon{color:var(--c)}
+.fh-leg i.sicon{color:var(--rg)}
 .fh-leg em.warn{color:var(--run)}
 /* операции */
 .fh-sec{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .fh-sec b{font-size:17px;font-weight:700}
 .fh-link{display:inline-flex;align-items:center;gap:2px;background:none;border:0;color:var(--ink);font-weight:600;font-size:13px;cursor:pointer;white-space:nowrap}
-.fh-dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.fh-dot{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--card2)}
 .fh-amt{flex:none;font-weight:700;white-space:nowrap}
 .fh-ok{color:var(--ok)}.fh-bad{color:var(--bad)}
 .fh-in{animation:fh-in .5s var(--motion-curve) both}
 @keyframes fh-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-/* три вида цвета */
-.v-juicy .fh-hero{background:var(--c);color:var(--f)}
-.v-juicy .fh-held{background:color-mix(in srgb,var(--f) 16%,transparent)}
-.v-soft .fh-hero{background:color-mix(in srgb,var(--c) 20%,var(--card));border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent)}
-.v-soft .fh-hero .fh-lb>span:first-child{color:var(--c)}
-.v-soft .fh-held{background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--ink)}
-.v-one .fh-hero{background:var(--brand);color:var(--onBrand)}
-.v-one .fh-held{background:color-mix(in srgb,var(--onBrand) 16%,transparent)}
-.v-one .fh-acc i.sicon{color:var(--ink);background:var(--card2)}
-.v-one .fh-acc.on{border-color:var(--brand)}
-.v-one .fh-acc.on i.sicon{background:var(--brand);color:var(--onBrand)}
+/* три степени цвета */
+.fh-hero{background:var(--card);border:1px solid var(--line)}
+.fh-held{background:var(--card2)}
+.v-calm,.v-brand{--r0:var(--brand);--r1:color-mix(in srgb,var(--brand) 72%,var(--card2));--r2:color-mix(in srgb,var(--brand) 48%,var(--card2));--r3:color-mix(in srgb,var(--brand) 28%,var(--card2))}
+.v-mono{--r0:var(--ink);--r1:color-mix(in srgb,var(--ink) 68%,var(--card2));--r2:color-mix(in srgb,var(--ink) 42%,var(--card2));--r3:color-mix(in srgb,var(--ink) 24%,var(--card2))}
+.v-calm .fh-acc.on,.v-brand .fh-acc.on{border-color:var(--brand)}
+.v-brand .fh-hero{background:var(--brand);border-color:transparent;color:var(--onBrand)}
+.v-brand .fh-held{background:color-mix(in srgb,var(--onBrand) 16%,transparent)}
 .fh-snd{display:inline-flex;align-items:center;gap:8px;margin-top:12px;height:38px;padding:0 14px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:13px;cursor:pointer}
 @media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 .fh-src{max-width:1240px;margin:0 auto;padding:8px 20px 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
@@ -282,8 +279,8 @@ button{font-family:inherit}
 </head>
 <body>
 <header class="fh-head">
-  <h1>Главная FinTrack: один экран, три цвета</h1>
-  <p>Всё главное на одном экране: счета сверху, нажатие переключает сразу, сумма докручивается. Ниже кольцо трат за месяц: нажмите бюджет, его часть выделится. Выберите вид цвета. Суммы для примера.</p>
+  <h1>Главная FinTrack: один экран, меньше цвета</h1>
+  <p>Всё главное на одном экране: счета сверху, нажатие переключает сразу, сумма докручивается. Ниже кольцо трат за месяц: нажмите бюджет, его часть выделится. Цвета только из Студии, выберите, сколько цвета оставить. Суммы для примера.</p>
   <button class="fh-snd" id="snd" aria-pressed="true"><i class="sicon" data-icon="bell" data-size="18"></i><span>Звук включён</span></button>
 </header>
 <main class="fh-grid" id="grid"></main>
@@ -447,16 +444,16 @@ const today = [
 ];
 const spent = budgets.reduce((a, b) => a + b.spent, 0), plan = budgets.reduce((a, b) => a + b.lim, 0);
 const views = [
-  { k: 'v-juicy', name: 'Сочный', sub: 'карточка цветом счёта', why: ['<b>Карточка залита цветом счёта</b>: сразу видно, какой счёт открыт', 'Самый яркий вариант'] },
-  { k: 'v-soft', name: 'Мягкий', sub: 'как цветные иконки', why: ['<b>Бледная заливка и контур</b> цветом счёта, как у иконок «Мягкие»', 'Спокойнее, текст белый'] },
-  { k: 'v-one', name: 'Один цвет', sub: 'фиолетовый Студии', why: ['<b>Карточка всегда фиолетовая</b>, цвет есть только у кольца и операций', 'Счета различаются значком'] },
+  { k: 'v-calm', name: 'Спокойный', sub: 'цвет только у выбранного', why: ['<b>Все карточки нейтральные</b>', 'Фиолетовый только у кольца и выбранного счёта, как в Студии'] },
+  { k: 'v-brand', name: 'Акцент', sub: 'одна цветная карточка', why: ['<b>Цветная только карточка счёта</b>, фиолетовая', 'Остальное нейтральное'] },
+  { k: 'v-mono', name: 'Чёрно-белый', sub: 'без цвета вообще', why: ['<b>Ни одного цвета</b>, кольцо в оттенках серого', 'Красный и зелёный только у чисел'] },
 ];
 const R = 50, C = 2 * Math.PI * R;
 const ring = (grow) => {
   let off = 0;
   return budgets.map((b, i) => {
     const len = grow ? b.spent / plan * C : 0, gap = 3;
-    const el = `<circle data-b="${i}" r="${R}" cx="59" cy="59" style="stroke:var(${b.c})" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-off}"></circle>`;
+    const el = `<circle data-b="${i}" r="${R}" cx="59" cy="59" style="--rg:var(--r${i})" stroke-dasharray="${Math.max(0, len - gap)} ${C}" stroke-dashoffset="${-off}"></circle>`;
     off += b.spent / plan * C;
     return el;
   }).join('');
@@ -467,14 +464,14 @@ const heroIn = (a) => `<div class="fh-lb"><span>${a.label}</span>${a.held ? `<sp
   <div class="fh-two"><button class="btn btn--primary">${ic('arrow-right', 18, 'fh-flip')}Расход</button><button class="btn btn--secondary">${ic('arrow-right', 18, 'fh-flip2')}Доход</button></div>`;
 const screen = (v, vi) => `<div class="fh-top"><button class="fh-me"><span class="fh-av">${ic('user')}</span><span><small>Добрый день</small><b>Мария</b></span></button>
   <button class="fh-rb" title="Сканировать чек">${ic('photo-scan')}</button><button class="fh-rb" title="Настройки">${ic('settings')}</button></div>
-  <div class="fh-accs">${accs.map((a, i) => `<button class="fh-acc ${i ? '' : 'on'}" data-acc="${i}" style="--c:var(${a.c})">${ic(a.icon, 16)}<span>${a.name}</span><b>${rub(a.sum)}</b></button>`).join('')}
+  <div class="fh-accs">${accs.map((a, i) => `<button class="fh-acc ${i ? '' : 'on'}" data-acc="${i}" >${ic(a.icon, 16)}<span>${a.name}</span><b>${rub(a.sum)}</b></button>`).join('')}
     <button class="btn btn--add fh-accadd">${ic('plus', 18)}Счёт</button></div>
-  <div class="fh-hero" data-hero style="--c:var(${accs[0].c});--f:var(${accs[0].f})">${heroIn(accs[0])}</div>
-  <div class="fh-mon"><div class="fh-ring"><svg viewBox="0 0 118 118"><circle r="${R}" cx="59" cy="59" style="stroke:var(--card2)"></circle>${ring(false)}</svg>
+  <div class="fh-hero" data-hero>${heroIn(accs[0])}</div>
+  <div class="fh-mon"><div class="fh-ring"><svg viewBox="0 0 118 118"><circle r="${R}" cx="59" cy="59" style="--rg:var(--card2)"></circle>${ring(false)}</svg>
     <div><b data-spent>${rub(spent)}</b><small>из ${rub(plan)}</small></div></div>
-    <div class="fh-leg"><b>Декабрь, траты</b>${budgets.map((b, i) => `<button data-leg="${i}" style="--c:var(${b.c})">${ic(b.icon, 16)}<span>${b.name}</span><em class="${b.spent / b.lim >= .8 ? 'warn' : ''}">${Math.round(b.spent / b.lim * 100)}%</em></button>`).join('')}</div></div>
+    <div class="fh-leg"><b>Декабрь, траты</b>${budgets.map((b, i) => `<button data-leg="${i}" style="--rg:var(--r${i})">${ic(b.icon, 16)}<span>${b.name}</span><em class="${b.spent / b.lim >= .8 ? 'warn' : ''}">${Math.round(b.spent / b.lim * 100)}%</em></button>`).join('')}</div></div>
   <div class="fh-sec"><b>Сегодня</b><button class="fh-link">Вся история${ic('chevron-right', 18)}</button></div>
-  <div class="grp">${today.map((o) => `<div class="row"><span class="fh-dot" style="--c:var(${o.c})">${ic(o.icon, 18)}</span><div class="row__main">${o.t}<small>${o.s}</small></div><b class="fh-amt ${o.a > 0 ? 'fh-ok' : 'fh-bad'}">${rub(o.a, true)}</b></div>`).join('')}</div>`;
+  <div class="grp">${today.map((o) => `<div class="row"><span class="fh-dot">${ic(o.icon, 18)}</span><div class="row__main">${o.t}<small>${o.s}</small></div><b class="fh-amt ${o.a > 0 ? 'fh-ok' : 'fh-bad'}">${rub(o.a, true)}</b></div>`).join('')}</div>`;
 
 const grid = document.getElementById('grid');
 grid.innerHTML = views.map((v, i) => `<section class="${v.k}"><div class="fh-cap"><b>${v.name}</b><span>${v.sub}</span></div>
@@ -509,7 +506,6 @@ document.addEventListener('click', (e) => {
     const old = accs[+scr.querySelector('.fh-acc.on').dataset.acc];
     scr.querySelectorAll('.fh-acc').forEach((x) => x.classList.toggle('on', x === a));
     a.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: still ? 'auto' : 'smooth' });
-    hero.style.setProperty('--c', `var(${acc.c})`); hero.style.setProperty('--f', `var(${acc.f})`);
     hero.innerHTML = heroIn(acc); sIconDraw(hero);
     hero.classList.remove('pop'); void hero.offsetWidth; hero.classList.add('pop');
     count(hero.querySelector('[data-sum]'), old.sum, acc.sum);
