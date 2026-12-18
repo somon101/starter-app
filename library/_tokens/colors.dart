@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 
 class Pal extends ThemeExtension<Pal> {
-  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.hmHdA, required this.hmHdB, required this.hmHdC, required this.hmPage, required this.hmCard, required this.hmTrack, required this.hmNav, required this.hmGreen, required this.hmLink, required this.hmYel});
+  const Pal({required this.bg, required this.card, required this.card2, required this.ink, required this.mut, required this.line, required this.accent, required this.onAccent, required this.ok, required this.bad, required this.run, required this.info, required this.plan, required this.off, required this.brand, required this.brandSoft, required this.onBrand, required this.track, required this.blue, required this.pink, required this.orange, required this.teal, required this.cyan, required this.indigo, required this.edit, required this.coinA, required this.coinB, required this.planInk, required this.planMut, required this.planSoft, required this.planPill, required this.planRed, required this.planSun, required this.planMoon, required this.calBg, required this.calCell, required this.calVoid, required this.calPill, required this.calInk, required this.calYear, required this.calDay, required this.calMut, required this.codePage, required this.codeBox, required this.codeBlue, required this.codeSoft, required this.codeSub, required this.codeLink, required this.dayPage, required this.dayCard, required this.dayMut, required this.dayLine, required this.dayRing, required this.dayDoneFill, required this.dayDone, required this.dayFade, required this.dayPanel, required this.hmHdA, required this.hmHdB, required this.hmHdC, required this.hmPage, required this.hmCard, required this.hmTrack, required this.hmNav, required this.hmGreen, required this.hmLink, required this.hmYel, required this.hmOnYel});
   final Color bg; // фон экрана
   final Color card; // карточки, меню
   final Color card2; // вложенные поверхности
@@ -70,6 +70,7 @@ class Pal extends ThemeExtension<Pal> {
   final Color hmGreen; // главная FinTrack: полоса бюджета
   final Color hmLink; // главная FinTrack: ссылка «Все»
   final Color hmYel; // главная FinTrack: круглая кнопка в меню (скан чека)
+  final Color hmOnYel; // главная FinTrack: значок на жёлтой кнопке (всегда тёмный)
 
   static const dark = Pal(
     bg: Color(0xFF0B0B0D),
@@ -139,6 +140,7 @@ class Pal extends ThemeExtension<Pal> {
     hmGreen: Color(0xFF43BE53),
     hmLink: Color(0xFF9D8EDF),
     hmYel: Color(0xFFFFE94E),
+    hmOnYel: Color(0xFF111227),
   );
   static const light = Pal(
     bg: Color(0xFFECECEF),
@@ -208,6 +210,7 @@ class Pal extends ThemeExtension<Pal> {
     hmGreen: Color(0xFF2FA34A),
     hmLink: Color(0xFF5B3FD0),
     hmYel: Color(0xFFFFE94E),
+    hmOnYel: Color(0xFF111227),
   );
 
   @override

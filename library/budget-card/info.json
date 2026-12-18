@@ -1,0 +1,34 @@
+{
+  "title": "Карточки бюджетов",
+  "section": "Компоненты",
+  "order": 303,
+  "height": 220,
+  "about": "Бюджеты вбок: значок, название, лимит на месяц и полоса. До 80 % полоса зелёная, от 80 % жёлтая с рамкой, больше 100 % красная. Лист пальцем.",
+  "rules": [
+    "Полоса растёт при появлении",
+    "Пусто: 0 бюджетов и подсказка «+ Бюджет»",
+    "Карточка 176 px, листается вбок, ничего не обрезается посередине"
+  ],
+  "web": {
+    "css": "web/budget-card.css",
+    "js": "web/budget-card.js"
+  },
+  "flutter": "flutter/budget_card.dart",
+  "variants": [
+    {
+      "name": "Обычно",
+      "html": "<div data-budget-card=\"list\"></div>",
+      "dart": "FtBudgetRow(items: const [\n  FtBudget('Продукты', SIcons.cart, 6200, 12000),\n  FtBudget('Транспорт', SIcons.car, 2700, 3000),\n  FtBudget('Кафе', SIcons.cup, 1800, 4000),\n  FtBudget('Уход', SIcons.drop, 900, 2400),\n])"
+    },
+    {
+      "name": "Превышен",
+      "html": "<div data-budget-card=\"over\"></div>",
+      "dart": "FtBudgetRow(items: const [\n  FtBudget('Кафе', SIcons.cup, 4600, 4000),\n  FtBudget('Продукты', SIcons.cart, 6200, 12000),\n])"
+    },
+    {
+      "name": "Пусто",
+      "html": "<div data-budget-card=\"empty\"></div>",
+      "dart": "const FtBudgetRow(items: [])"
+    }
+  ]
+}

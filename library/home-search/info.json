@@ -1,0 +1,28 @@
+{
+  "title": "Строка поиска",
+  "section": "Компоненты",
+  "order": 302,
+  "height": 140,
+  "about": "Поиск таблеткой на карточном фоне: значок лупы и поле. Не серая рамка, а заливка цветом карточки.",
+  "rules": [
+    "Подсказка в поле говорит, что искать: «Поиск операций»",
+    "Высота 48, края круглые"
+  ],
+  "web": {
+    "css": "web/home-search.css",
+    "js": "web/home-search.js"
+  },
+  "flutter": "flutter/home_search.dart",
+  "variants": [
+    {
+      "name": "Пусто",
+      "html": "<label class=\"hfind\" data-home-search></label>",
+      "dart": "const FtSearch()"
+    },
+    {
+      "name": "С текстом",
+      "html": "<label class=\"hfind\" data-home-search=\"Пятёрочка\"></label>",
+      "dart": "const FtSearch(text: 'Пятёрочка')"
+    }
+  ]
+}

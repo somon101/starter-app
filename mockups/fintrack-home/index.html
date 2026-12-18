@@ -76,6 +76,7 @@
   --hmGreen: #43BE53;
   --hmLink: #9D8EDF;
   --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -145,6 +146,7 @@
   --hmGreen: #2FA34A;
   --hmLink: #5B3FD0;
   --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 :root {
   --radius-item: 15px;
@@ -252,7 +254,7 @@ button{font-family:inherit;color:inherit}
 .hm-nav{position:absolute;left:0;right:0;bottom:0;height:84px;padding:0 20px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--hmNav);border-top:1px solid var(--line);z-index:4}
 .hm-nav>button{flex:1;height:52px;border:0;background:none;display:grid;place-items:center;color:var(--mut);cursor:pointer}
 .hm-nav>button.on{color:var(--ink)}
-.hm-nav>.hm-scan{flex:none;width:58px;height:58px;margin:0 6px;transform:translateY(-14px);border-radius:50%;background:var(--hmYel);color:var(--onAccent);box-shadow:0 8px 22px #0006;transition:transform var(--motion-fast) var(--motion-curve)}
+.hm-nav>.hm-scan{flex:none;width:58px;height:58px;margin:0 6px;transform:translateY(-14px);border-radius:50%;background:var(--hmYel);color:var(--hmOnYel);box-shadow:0 8px 22px #0006;transition:transform var(--motion-fast) var(--motion-curve)}
 .hm-nav>.hm-scan:active{transform:translateY(-14px) scale(.93)}
 .hm-in{animation:hm-in .5s var(--motion-curve) both}
 @keyframes hm-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

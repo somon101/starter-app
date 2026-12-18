@@ -1,0 +1,17 @@
+/* Меню счетов: кнопка с именем и список всех счетов. Нужен tokens.css и icons.js */
+.amenu-stage{width:100%;max-width:380px;min-height:280px;padding:16px;border-radius:28px;background:linear-gradient(200deg,var(--hmHdB) 0%,var(--hmHdA) 45%,var(--hmHdC) 100%)}
+[data-account-menu]{position:relative;display:inline-block;font:15px/1.45 var(--font-family)}
+[data-account-menu] *{box-sizing:border-box;min-width:0}
+[data-account-menu] button{font-family:inherit;color:inherit}
+.amenu__pick{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px 0 14px;border:0;border-radius:var(--radius-pill);font-size:13px;font-weight:700;cursor:pointer;color:var(--onBrand);background:color-mix(in srgb,var(--onBrand) 16%,transparent)}
+.amenu__pick i{transition:transform var(--motion-normal)}
+.amenu__pick[aria-expanded=true] i{transform:rotate(180deg)}
+.amenu__list{position:absolute;left:0;top:40px;z-index:5;width:284px;max-width:calc(100vw - 56px);padding:6px;border-radius:var(--radius-menu);background:var(--hmNav);color:var(--ink);border:1px solid var(--line);box-shadow:0 14px 34px #0007;display:none}
+.amenu__list.open{display:block;animation:amenu-in .18s var(--motion-curve)}
+@keyframes amenu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.amenu__list button{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;border-radius:16px;background:none;cursor:pointer;text-align:left;font-size:14px;font-weight:600}
+.amenu__list button.on{background:var(--hmCard)}
+.amenu__list button span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.amenu__list button em{font-style:normal;font-weight:700;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.amenu__ic{width:30px;height:30px;border-radius:10px;background:var(--hmTrack);display:grid !important;place-items:center}
+@media(prefers-reduced-motion:reduce){.amenu__list.open{animation:none}.amenu__pick i{transition:none}}

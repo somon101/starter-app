@@ -1,0 +1,7 @@
+/* Нижнее меню с жёлтой круглой кнопкой по центру. Нужен tokens.css и icons.js */
+[data-home-nav]{display:block;width:100%;max-width:380px}
+.hnav{height:84px;padding:0 20px 10px;display:flex;align-items:center;justify-content:space-between;background:var(--hmNav);border-top:1px solid var(--line)}
+.hnav button{flex:1;height:52px;border:0;background:none;display:grid;place-items:center;color:var(--mut);cursor:pointer}
+.hnav button.on{color:var(--ink)}
+.hnav button.hnav__scan{flex:none;width:58px;height:58px;margin:0 6px;transform:translateY(-14px);border-radius:50%;background:var(--hmYel);color:var(--hmOnYel);box-shadow:0 8px 22px #0006;transition:transform var(--motion-fast) var(--motion-curve)}
+.hnav button.hnav__scan:active{transform:translateY(-14px) scale(.93)}

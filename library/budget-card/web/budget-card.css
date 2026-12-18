@@ -1,0 +1,21 @@
+/* Карточки бюджетов вбок: значок, лимит, полоса. Нужен tokens.css и icons.js */
+[data-budget-card]{display:block;width:100%;max-width:380px;font:15px/1.45 var(--font-family);color:var(--ink)}
+[data-budget-card] *{box-sizing:border-box;min-width:0}
+.bcard-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.bcard-row::-webkit-scrollbar{display:none}
+.bcard{flex:none;width:176px;scroll-snap-align:start;background:var(--hmCard);border-radius:20px;padding:14px;display:grid;gap:10px;border:1px solid transparent}
+.bcard--warn{border-color:color-mix(in srgb,var(--run) 45%,transparent)}
+.bcard--over{border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
+.bcard__h{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700}
+.bcard__h span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bcard__i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--hmTrack);display:grid;place-items:center}
+.bcard small{display:block;font-size:12px;color:var(--mut)}
+.bcard b{display:block;font-size:15px;font-weight:700;white-space:nowrap}
+.bcard__p{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.bcard__t{flex:1;height:6px;border-radius:var(--radius-pill);background:var(--hmTrack);overflow:hidden}
+.bcard__t i{display:block;height:100%;border-radius:inherit;background:var(--hmGreen);transition:width .9s var(--motion-curve)}
+.bcard--warn .bcard__t i{background:var(--run)}
+.bcard--over .bcard__t i{background:var(--bad)}
+.bcard--over .bcard__p{color:var(--bad)}
+.bcard-empty{padding:18px;border-radius:20px;background:var(--hmCard);color:var(--mut);font-size:14px}
+@media(prefers-reduced-motion:reduce){.bcard__t i{transition:none}}

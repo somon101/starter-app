@@ -76,6 +76,7 @@ Color? palColor(Pal p, String name) => switch (name) {
       'hmGreen' => p.hmGreen,
       'hmLink' => p.hmLink,
       'hmYel' => p.hmYel,
+      'hmOnYel' => p.hmOnYel,
       _ => null,
     };
 

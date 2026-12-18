@@ -1,0 +1,26 @@
+/* Шапка счёта: градиент, баланс, плитки действий. Нужен tokens.css и icons.js */
+[data-home-hero]{display:block;width:100%;max-width:380px;font:15px/1.45 var(--font-family);color:var(--ink)}
+[data-home-hero] *{box-sizing:border-box;min-width:0}
+[data-home-hero] button{font-family:inherit;color:inherit}
+.hhero{position:relative;z-index:3;border-radius:28px;padding:16px 16px 18px;color:var(--onBrand);display:grid;gap:14px;background:linear-gradient(200deg,var(--hmHdB) 0%,var(--hmHdA) 45%,var(--hmHdC) 100%)}
+.hhero__g{background:color-mix(in srgb,var(--onBrand) 16%,transparent)}
+.hhero__top{display:flex;align-items:center;gap:10px}
+.hhero__me{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.hhero__av{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
+.hhero__me small{display:block;font-size:12px;opacity:.8}
+.hhero__me b{display:block;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hhero__bell{position:relative;flex:none;width:42px;height:42px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer}
+.hhero__bell::after{content:"";position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.hhero__acc{justify-self:start;min-height:34px}
+.hhero__bal small{display:block;font-size:13px;opacity:.85}
+.hhero__row{display:flex;align-items:center;gap:10px}
+.hhero__sum{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-.035em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hhero__eye{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer;opacity:.85}
+.hhero__delta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;font-size:13px;font-weight:700}
+.hhero__delta span:last-child{opacity:.85;font-weight:500}
+.hhero__chip{padding:3px 9px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--ok) 24%,var(--hmHdB));color:var(--onBrand)}
+.hhero__tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hhero__tile{display:grid;justify-items:center;gap:6px;padding:12px 4px 10px;border:0;border-radius:16px;font-size:12px;font-weight:600;cursor:pointer;transition:transform var(--motion-fast) var(--motion-curve)}
+.hhero__tile:active{transform:scale(.94)}
+.hhero__tile span{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hhero__f1{transform:rotate(-45deg)}.hhero__f2{transform:rotate(135deg)}

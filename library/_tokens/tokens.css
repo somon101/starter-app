@@ -67,6 +67,7 @@
   --hmGreen: #43BE53;
   --hmLink: #9D8EDF;
   --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 [data-theme="light"] {
   --bg: #ECECEF;
@@ -136,6 +137,7 @@
   --hmGreen: #2FA34A;
   --hmLink: #5B3FD0;
   --hmYel: #FFE94E;
+  --hmOnYel: #111227;
 }
 :root {
   --radius-item: 15px;
