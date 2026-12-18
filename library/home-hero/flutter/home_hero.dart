@@ -32,6 +32,7 @@ class FtHero extends StatelessWidget {
     this.onBell,
     this.bellDot = true,
     this.fmt,
+    this.avatar,
   });
   final String label, name, pct;
   final double sum, month;
@@ -39,6 +40,8 @@ class FtHero extends StatelessWidget {
   final bool hidden, bellDot;
   /// Как писать деньги (валюта приложения). По умолчанию рубли.
   final String Function(num)? fmt;
+  /// Своя картинка профиля вместо значка (размер 46).
+  final Widget? avatar;
   final Widget? account;
   final VoidCallback? onEye, onProfile, onBell;
   final ValueChanged<int>? onTile;
@@ -85,13 +88,14 @@ class FtHero extends StatelessWidget {
                 behavior: HitTestBehavior.opaque,
                 onTap: onProfile,
                 child: Row(children: [
-                  Container(
-                    width: 46,
-                    height: 46,
-                    alignment: Alignment.center,
-                    decoration: BoxDecoration(color: glass, borderRadius: BorderRadius.circular(15)),
-                    child: SIcon(SIcons.user, size: 24, color: p.onBrand),
-                  ),
+                  avatar ??
+                      Container(
+                        width: 46,
+                        height: 46,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(color: glass, borderRadius: BorderRadius.circular(15)),
+                        child: SIcon(SIcons.user, size: 24, color: p.onBrand),
+                      ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -146,7 +150,7 @@ class FtHero extends StatelessWidget {
           if (month > 0)
             Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               chip('+${money(month)}'),
-              chip('+$pct%'),
+              chip(pct.startsWith('-') ? '$pct%' : '+$pct%'),
               Text('за месяц', style: TextStyle(fontSize: 13, color: soft)),
             ])
           else
