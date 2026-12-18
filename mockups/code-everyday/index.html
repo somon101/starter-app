@@ -928,7 +928,7 @@ function code(ph){
  ph.onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;const k=a.dataset.a;
   if(k==='focus'){const i=ph.querySelector('.cdv__in');i.value=s.d.join('');i.focus({preventScroll:true})}
   else if(k==='regen'){snd('tick');a.querySelector('svg').style.transform='rotate(360deg)';s.d=[];s.ok=false;setTimeout(draw,350)}
-  else if(k==='go'&&s.d.length===6){s.busy=true;snd('tick');draw();setTimeout(()=>{s.busy=false;s.ok=true;snd('done');draw()},1100)}
+  else if(k==='go'&&s.d.length===6){s.busy=true;snd('tick');draw();setTimeout(()=>{s.busy=false;s.ok=true;draw()},1100)}
   else if(k==='open'){snd('tick');toast_(ph,'Открываем приложение…')}
   else if(k==='help'){snd('tick');toast_(ph,'Код действует 30 секунд')}
   else if(k==='x'){snd('tick');const m=ph.querySelector('.cdv__m');m.classList.add('out');setTimeout(()=>{s.open=false;draw()},320)}
@@ -948,14 +948,14 @@ function day(ph){
  const settle=()=>{const mv=s.mv||new Set;s.mv=new Set;const un=s.list.filter(x=>!x[2]&&!mv.has(x)),dn=s.list.filter(x=>x[2]&&!mv.has(x));mv.forEach(x=>{if(x[2])dn.push(x);else{let k=un.findIndex(y=>y[1]>x[1]);if(k<0)k=un.length;un.splice(k,0,x)}});s.list=[...un,...dn];draw(false)};
  draw(true);
  ph.onclick=e=>{const a=e.target.closest('[data-a]'),k=e.target.closest('[data-k]');
-  if(k){const x=s.list.find(y=>y[3]===+k.dataset.k);x[2]=x[2]?0:1;(s.mv||(s.mv=new Set)).add(x);snd(x[2]?'done':'tick');draw(false);clearTimeout(s.rt);s.rt=setTimeout(settle,320);return}
+  if(k){const x=s.list.find(y=>y[3]===+k.dataset.k);x[2]=x[2]?0:1;(s.mv||(s.mv=new Set)).add(x);snd('tick');draw(false);clearTimeout(s.rt);s.rt=setTimeout(settle,320);return}
   if(!a)return;const t=a.dataset.a;
   if(t==='f'){s.f=(s.f+1)%3;snd('tick');draw(true)}
   else if(t==='mo'){snd('tick');toast_(ph.parentElement,'Меню')}
   else if(t==='add'){snd('tick');const host=ph.parentElement,w=document.createElement('div');
    w.innerHTML=`<div class="pln__bd"></div><form class="pln__sh dysh"><i></i><div class="pln__sht"><h3>Новое дело</h3></div><label class="field"><span>Название</span><input name="t" readonly maxlength="60" autocomplete="off" placeholder="Например, позвонить врачу"></label>${TMSH()}<button class="btn btn--primary" type="submit">Добавить</button></form>`;
    const bd=w.firstChild,fm=w.lastChild;host.append(bd,fm);bd.onclick=()=>out(bd,fm);fm.t.onpointerdown=()=>{fm.t.readOnly=false};const wh=wheels(fm,'');
-   fm.onsubmit=ev=>{ev.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.readOnly=false;fm.t.focus();return}const m=wh.v||'12:00',x=[v,m,0,++s.id];let i=s.list.findIndex(y=>!y[2]&&y[1]>m);if(i<0){i=s.list.findIndex(y=>y[2]);if(i<0)i=s.list.length}s.list.splice(i,0,x);out(bd,fm);snd('done');draw(false)}}};
+   fm.onsubmit=ev=>{ev.preventDefault();const v=fm.t.value.trim();if(!v){fm.t.readOnly=false;fm.t.focus();return}const m=wh.v||'12:00',x=[v,m,0,++s.id];let i=s.list.findIndex(y=>!y[2]&&y[1]>m);if(i<0){i=s.list.findIndex(y=>y[2]);if(i<0)i=s.list.length}s.list.splice(i,0,x);out(bd,fm);snd('tick');draw(false)}}};
 }
 const box=document.getElementById('cards');
 [['Код подтверждения','Окно поверх экрана: заголовок со справкой и крестиком, текст с почтой, ссылка на приложение, клетки кода (нажмите — введите цифры), «Создать код заново» и «Продолжить». Кнопка включается, когда введено 6 цифр.',code],
